@@ -1,0 +1,11 @@
+test_cli_raw_bytes_and_hex (test_motion_command.MotionCommandTests.test_cli_raw_bytes_and_hex) ... ok
+test_extended_cli (test_motion_command.MotionCommandTests.test_extended_cli) ... ok
+test_golden_frames (test_motion_command.MotionCommandTests.test_golden_frames) ... ok
+test_invalid_cli_prints_no_frame (test_motion_command.MotionCommandTests.test_invalid_cli_prints_no_frame) ... ok
+test_limits (test_motion_command.MotionCommandTests.test_limits) ... ok
+test_rpm_and_clear_frames (test_motion_command.MotionCommandTests.test_rpm_and_clear_frames) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.457s
+
+OK

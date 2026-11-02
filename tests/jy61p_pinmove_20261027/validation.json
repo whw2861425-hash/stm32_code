@@ -1,0 +1,76 @@
+{
+  "date": "2026-10-27",
+  "scope": "Direct migration of JY61P USART3 GPIO from PB10/PB11 to PC10/PC11 on supplied P1 header",
+  "ports": {
+    "jy61p": {
+      "uart": "USART3",
+      "tx": "PC10",
+      "rx": "PC11",
+      "p1_tx_pin": 26,
+      "p1_rx_pin": 25,
+      "af": 7,
+      "initial_baud": 9600,
+      "passive_baud_scan_unchanged": true
+    },
+    "raspberry_pi": {
+      "uart": "USART1",
+      "tx": "PA9",
+      "rx": "PA10",
+      "baud": 921600
+    },
+    "debug": {
+      "uart": "USART2",
+      "tx": "PD5",
+      "rx": "PD6",
+      "baud": 115200
+    }
+  },
+  "verification": {
+    "c_checks": {
+      "imu_uart.log": 4,
+      "parser.log": 9,
+      "fusion.log": 15
+    },
+    "c_total": 28,
+    "c_exit": 0,
+    "integration": "passed",
+    "configuration_helper": "migration, idempotence, conflict refusal passed",
+    "source_audit": "source_audit.json",
+    "keil_exit": 0,
+    "keil_errors": 0,
+    "keil_warnings": 0,
+    "first_compile_attempt": "restricted environment produced no image; unrestricted compile succeeded"
+  },
+  "implementation_method": "Direct edits to current IOC and generated GPIO code; isolated CubeMX invocation was declined before execution",
+  "cubemx_generated": false,
+  "flashed": false,
+  "hardware_tested": false,
+  "limitations": [
+    "No live JY61P RX or installed wiring verification",
+    "P1 numbering is from user-supplied image; confirm physical header orientation",
+    "Wheel/IMU fusion numerical parameters and real vehicle accuracy remain uncalibrated"
+  ],
+  "prechange_backup": "archive/JY61P引脚迁移前_20261027.zip",
+  "historical_evidence_preserved": true,
+  "sha256": {
+    "TB6612.ioc": "e9535f067f65016697bcb9416a92994f65d9a726783f12b9cdabc71824a73e80",
+    "Core/Src/usart.c": "9eddeef55b2c46d0ec744e188745281f41ce1fda6c19d18231ee06309b37caf5",
+    "Core/Inc/main.h": "f2dc44136e38a7f3935e24cf34ae46e3d93229c0e94ebf19b471f357032f8e3c",
+    "Core/Inc/imu_uart.h": "b00ddac8686a040edeb2350f6c9368e174b69b82e7ceb3058418879eaccaef69",
+    "Core/Inc/debug_uart.h": "360c34a462b6d31899099364ea49f4847a1cb032ee9de590b26b4c95558bc48a",
+    "tools/configure_rpi_uart.py": "04c02555b7268ebf9b5fe3914c6fd49fa4d83ba97d5fe7e463f476ab30891128",
+    "tests/check_project.ps1": "b0758e1f736934a504f0ee629eb378d67e6dff3430f3c69504d5a86a3eb99881",
+    "JY61P融合与里程记录说明_20261027.md": "9015f30688912fbee1fef9e70ab596e752beb9de5a6e52cefeb4c85987568ec7",
+    "README.md": "f08bf36eee95bafb313f778ddfcce84bd0e9cbb298c3e5278bf7070ace1dd529",
+    "当前状态与下一步.md": "f36fd49444b2718bb8f705e307f44e08744cb89787c8c52fd3563868a4ab48b7",
+    "串口通信协议与数据结构说明_20261026.md": "d314b3907a06ef789e1fee2562ee74069dacc244a42df7a5b7d10768cf0763bb",
+    "VOFA串口波形使用说明.md": "ec8e7ab8903781a1c5f86a3f2d0493fd86fca8de123a11c24d90fc10375aa1ae",
+    "四路驱动接线.md": "fee5e7a3288b424651d13281f1cba31c90820c27e28cc4903c58e48e1c8851c2",
+    "树莓派与调试双串口说明_20261027.md": "706c00b92b1ddde31bbb057e63318118190325f35d70f89b0ad449e8c32c0871",
+    "tests/validation_summary.md": "68ba0ed8fa0cdbe20a9fb70c50730d65b8255754222ec8a3b99c9d74a4e162b9",
+    "archive/README.md": "a32a3829ed07b622fe891b064bf1be9faec57e9436e0cdc47692f46ac2523087",
+    "MDK-ARM/TB6612/TB6612.hex": "c17df7f560ee322fab8de4504eea94f5ded735a348dff974bbe8d00fa400350e",
+    "MDK-ARM/TB6612/TB6612.axf": "3d5e37d1ca0e7394a30d4a32ea6ffd0ee445e741308909a3761341a4c9580563",
+    "MDK-ARM/TB6612/TB6612.map": "60a891a3c76b512354109fc793f92849345f3f8b4288a6393291d4798405652d"
+  }
+}

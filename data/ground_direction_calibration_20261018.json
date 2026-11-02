@@ -1,0 +1,46 @@
+{
+  "date_local": "2026-10-18",
+  "wheel_order": [
+    "A rear-left",
+    "B rear-right",
+    "C front-right",
+    "D left-front"
+  ],
+  "output_signs": [
+    1,
+    1,
+    -1,
+    -1
+  ],
+  "encoder_signs": [
+    -1,
+    1,
+    1,
+    -1
+  ],
+  "previous_output_signs": [
+    -1,
+    -1,
+    1,
+    1
+  ],
+  "previous_encoder_signs": [
+    1,
+    -1,
+    -1,
+    1
+  ],
+  "reason": "User clarified previous positive-forward command moved the body backward; old command/PWM logs kept one sign throughout each phase. Paired output/feedback correction preserves negative feedback.",
+  "user_observations": [
+    "5-second forward: toward vehicle front, correct",
+    "Reverse, sideways and rotations: correct directions, no obvious abnormality"
+  ],
+  "external_measurement_scope": "Visual direction observation only; no tachometer, distance or angle accuracy calibration",
+  "firmware_sha256": "4c57d9a06b4a9eaef7a651de5034d82e522358515b0ea36f13a5253c5f1c61a2",
+  "source_report": "地面方向修正与复测_20261018.md",
+  "source_captures": [
+    "tests/direction_fix_forward_long_20261018.json",
+    "tests/direction_fix_reverse_long_20261018.json",
+    "tests/direction_fix_ground_matrix_20261018.json"
+  ]
+}

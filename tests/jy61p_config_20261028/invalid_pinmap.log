@@ -1,0 +1,14 @@
+In file included from tests/test_imu_pinmap.c:10:
+Core/Inc/imu_uart_config.h:21:2: error: #error "Unsupported JY61P_UART_PINMAP: use PB10_PB11 or PC10_PC11"
+ #error "Unsupported JY61P_UART_PINMAP: use PB10_PB11 or PC10_PC11"
+  ^~~~~
+In file included from tests/test_imu_pinmap.c:1:
+tests/test_imu_pinmap.c: In function 'main':
+tests/test_imu_pinmap.c:15:10: error: 'JY61P_UART_GPIO_PORT' undeclared (first use in this function); did you mean 'JY61P_UART_PINMAP'?
+   assert(JY61P_UART_GPIO_PORT==EXPECTED_PORT);
+          ^~~~~~~~~~~~~~~~~~~~
+tests/test_imu_pinmap.c:15:10: note: each undeclared identifier is reported only once for each function it appears in
+tests/test_imu_pinmap.c:18:3: warning: implicit declaration of function 'JY61P_UART_GPIO_CLK_ENABLE'; did you mean 'JY61P_UART_PINMAP'? [-Wimplicit-function-declaration]
+   JY61P_UART_GPIO_CLK_ENABLE();
+   ^~~~~~~~~~~~~~~~~~~~~~~~~~
+   JY61P_UART_PINMAP

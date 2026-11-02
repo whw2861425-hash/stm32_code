@@ -1,0 +1,126 @@
+PROJECT INTEGRATION CHECK PASSED (400 MHz, 1kHz RTOS, 20kHz PWM, UART DMA, TIM7, sources, IRQ)
+RX DMA PASS 01 short frames delivered without IDLE/byte interrupts; stale cache replaced
+RX DMA PASS 02 bounded reads preserve unread data; zero capacity and null output are safe
+RX DMA PASS 03 physical ring wrap copies two aligned cache ranges in order
+RX DMA PASS 04 18400 continuous simulated bytes: no loss, no restart, no HT/TC interrupts
+RX DMA PASS 05 unread backlog overflow discards the discontinuous stream, then recovers
+RX DMA PASS 06 missed poll and exact deadline reject ambiguous full revolutions
+RX DMA PASS 07 HAL tick wrap and explicit STOP discard maintain continuity epochs
+RX DMA PASS 08 RX error during an unmasked copy rejects all copied bytes and restarts in task
+RX DMA PASS 09 DMA overwrite/preemption during copy is detected before publishing data
+RX DMA PASS 10 asynchronous DMA recovery does not reuse cache/buffer before abort completion
+RX DMA PASS 11 receive-start failure retries; per-call work is bounded to 256 bytes
+ALL RX DMA TESTS PASSED (11 groups)
+PINMAP PASS GPIO clock and pins select the expected single port
+PINMAP PASS GPIO clock and pins select the expected single port
+SERVO PASS 01 boot disabled: PB14/PB15 TIM12 and PB8 TIM16 start at zero duty
+SERVO PASS 02 all three reference angle tables and monotonic full travel
+SERVO PASS 03 invalid IDs/angles/pulses rejected without changing any output
+SERVO PASS 04 independent disable, stop all, invalid stop
+SERVO PASS 05 timed moves require a starting pulse; immediate and input validation
+SERVO PASS 06 three concurrent moves on two timers, independent direction/duration/completion
+SERVO PASS 07 retarget from current command and same-target no-op
+SERVO PASS 08 HAL tick wrap-around interpolation and completion
+SERVO PASS 09 maximum duration and missed service interval finish at target
+SERVO PASS 10 debugger pulse/disable overrides and invalid mailbox rejection
+SERVO PASS 11 stop cancels all motion and reinitialization never re-enables pulses
+SERVO PASS 12 both timers validated before any start; PWM start failure enters error handler
+SERVO PASS 13 four configured state pulses route only to PB14/PB15
+SERVO PASS 14 state mailboxes are one-shot; later raw pulse edits remain effective
+SERVO PASS 15 invalid named states are rejected once without changing outputs
+SERVO PASS 16 named states cancel ramps and can repeat after stop
+SERVO PASS 17 stop and initialization discard pending state commands; boot stays disabled
+ALL SERVO TESTS PASSED (17 groups)
+SERVO PASS 01 boot disabled: PB14/PB15 TIM12 and PB8 TIM16 start at zero duty
+SERVO PASS 02 all three reference angle tables and monotonic full travel
+SERVO PASS 03 invalid IDs/angles/pulses rejected without changing any output
+SERVO PASS 04 independent disable, stop all, invalid stop
+SERVO PASS 05 timed moves require a starting pulse; immediate and input validation
+SERVO PASS 06 three concurrent moves on two timers, independent direction/duration/completion
+SERVO PASS 07 retarget from current command and same-target no-op
+SERVO PASS 08 HAL tick wrap-around interpolation and completion
+SERVO PASS 09 maximum duration and missed service interval finish at target
+SERVO PASS 10 debugger pulse/disable overrides and invalid mailbox rejection
+SERVO PASS 11 stop cancels all motion and reinitialization never re-enables pulses
+SERVO PASS 12 both timers validated before any start; PWM start failure enters error handler
+SERVO PASS 13 four configured state pulses route only to PB14/PB15
+SERVO PASS 14 state mailboxes are one-shot; later raw pulse edits remain effective
+SERVO PASS 15 invalid named states are rejected once without changing outputs
+SERVO PASS 16 named states cancel ramps and can repeat after stop
+SERVO PASS 17 stop and initialization discard pending state commands; boot stays disabled
+ALL SERVO TESTS PASSED (17 groups)
+PASS 01 board-calibrated encoder defaults: replay measured positive/negative PWM count signs
+PASS 02 boot stopped / full PWM defaults and configuration mailbox
+PASS 03 four-axis speed PI exceeds old cap in both directions and stays within full range
+PASS 04 native 65 mm wheel, 10 ms period, m/s error, 700/370 discrete counts gains
+PASS 05 16-bit wrap in both directions
+PASS 06 64-bit accumulation
+PASS 07 390 RPM accumulated quantization (1466.985 counts / 10 ms)
+PASS 08 RPM conversion and alpha 0.25
+PASS 09 independent encoder signs
+PASS 10 atomic four-axis commands and independent PI / slew
+PASS 11 PI saturation blocks outward integration
+PASS 12 discrete integral per 10 ms update and saturation recovery
+PASS 13 zero target immediately resets integral and output
+PASS 14 reversal blank lasts a full control cycle
+PASS 15 target reversal clears integral
+PASS 16 NaN / infinity / bounds / null reject atomically
+PASS 17 config validation and per-axis stopped-only edits
+PASS 18 diagnostic / PI exclusion and shared output limit
+PASS 19 500 ms timeout boundary; invalid update does not renew
+PASS 20 fault latching and clear does not restart
+PASS 21 single-channel update cannot hide another channel timeout
+PASS 22 watchdog survives uint32 clock wrap
+PASS 23 300 ms grace + 500 ms no-feedback, diagnostic path
+PASS 24 speed-loop no-feedback detector and movement resets its timer
+PASS 25 29 RPM with high output and missing feedback faults and stops all axes
+PASS 26 output below 20 percent does not trigger no-feedback
+PASS 27 reversal restarts no-feedback grace
+PASS 28 four-axis unsaturated trace agrees with extracted WHEELTEC PI bodies
+PASS 29 100 Hz / 200 Hz match for one second using explicit Ki period scaling
+PASS 30 saturated PWM history follows incremental recurrence, not position PI
+PASS 31 positive / negative anti-windup and recovery from saturation
+PASS 32 sub-permille integral increments survive hardware output quantization
+PASS 33 integral contribution limit and complete PI history reset
+PASS 34 zero gains produce no accumulated PWM
+PASS 35 actual driver boot: four PWM + four encoders + TIM6 start
+PASS 36 hardware maps full positive/negative duty to ARR+1 and stop forces low
+PASS 37 ground-corrected polarity: A/B forward use IN1, C/D use IN2; reverse and stop verified
+PASS 38 debugger array alone cannot start; sequence commits
+PASS 39 native m/s public API: atomic four-axis conversion, physical endpoint and invalid inputs
+PASS 40 coherent snapshot and PRIMASK restoration
+PASS 41 real output module: forced-low before GPIO reversal, preload restored, other channel preserved
+PASS 42 stop immediately forces low and discards debugger targets
+PASS 43 hardware timeout stops all; clear discards pending commands
+PASS 44 late-axis no-feedback fault also zeroes earlier-axis hardware outputs
+PASS 45 debugger configuration mailbox
+PASS 46 manual diagnostic remains stopped after explicit stop
+PASS 47 optional tuning client: manual start, 100 ms renewal, automatic five-second stop
+PASS 48 optional tuning client never restarts after stop
+PASS 49 tuning-client absence still triggers watchdog; clear cannot resume it
+PASS 50 full manual A-D forward / pause / reverse diagnostic completes and stops
+PASS 51 integrated tuning client rejects manual forward, idle pause and reverse phases
+PASS 52 migrated motor pairs: forward/reverse GPIO, feedback and 10 ms reversal blank
+PASS 53 pending tuning request is discarded by explicit stop
+PASS 54 fault clear discards a pending tuning request, requiring a new sequence
+PASS 55 tuning client rejects invalid channel, zero, out-of-range RPM, NaN and infinity without starting
+PASS 56 busy request traffic cannot starve renewal, extend five seconds or restart
+PASS 57 all four tuning channels: +/-30, +/-60, +/-70, fractional and +/-390 RPM, exclusive axis, renewal and exact five-second stop
+PASS 58 manual diagnostic cannot interrupt or queue behind the five-second speed test
+PASS 59 manual diagnostic rejects all four inverted feedback signs even when directions are opposite
+STATUS SIZE: 16 bytes; feedback 400 bytes
+PASS 60 status-only snapshot: null/uninitialized/IRQ mask/coherence; repeated status reads cannot renew watchdog
+ALL 60 TEST GROUPS PASSED
+In file included from tests/test_serial.c:7:
+tests/test_serial.c: In function 'SCB_CleanDCache_by_Addr':
+tests/test_serial.c:34:45: error: comparison of integer expressions of different signedness: 'int32_t' {aka 'int'} and 'unsigned int' [-Werror=sign-compare]
+   assert(((uintptr_t)p & 31U)==0 && n>0 && n<=UART2_TX_CAPACITY && !(n&31));
+                                             ^~
+cc1.exe: all warnings being treated as errors
+Exception: C:\Users\whw\Desktop\32\TB6612\tests\run_tests.ps1:30
+Line |
+  30 |    if ($LASTEXITCODE -ne 0) { throw 'Serial compilation failed' }
+     |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Serial compilation failed
+
+

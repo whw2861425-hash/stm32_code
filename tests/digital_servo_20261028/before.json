@@ -1,0 +1,46 @@
+[
+  {
+    "path": "tools/autodebug_servo_test.py",
+    "sha256": "428b7ab6532754d22322fd0c60b16332be329b76a599a7c01c65ee8a5b0f5f1f"
+  },
+  {
+    "path": "tests/test_servo_bench.py",
+    "sha256": "70f4452449bc877ce3a2e664329844aa7f94b9b56359a508b26ac7232384e61f"
+  },
+  {
+    "path": "autodebug.config.yaml",
+    "sha256": "e23c323e364ba8f21e62d0c0a1173dbb07c506169928ad17cd2eaae722333893"
+  },
+  {
+    "path": "Core/Src/servo.c",
+    "sha256": "f583a07fa92ca79ba9f179d2b3c9e399041c5630daafcbb2707b01e03868e40a"
+  },
+  {
+    "path": "Core/Inc/servo.h",
+    "sha256": "b796878b23d11a27d3ae9661090375c5a54a36938071eaceb668506568969431"
+  },
+  {
+    "path": "Core/Inc/imu_uart_config.h",
+    "sha256": "f16c348d0f5b106e149985cc50146322eeb0ac74556326dd65d21da9745002a5"
+  },
+  {
+    "path": "MDK-ARM/TB6612.uvprojx",
+    "sha256": "79a6edcde28649481474a844ea333832d7eacafe67db9f66a37a7e38e03ed666"
+  },
+  {
+    "path": "MDK-ARM/diagnostic_report.json",
+    "sha256": "b5e5965d5468eacae7257e480318a059c0e91638c223e5b7b18248246f32f684"
+  },
+  {
+    "path": "MDK-ARM/TB6612/TB6612.axf",
+    "sha256": "4c1a613379017899313479f3d5135be8522b677d5a5df16f24fd84505fc5e1a0"
+  },
+  {
+    "path": "MDK-ARM/TB6612/TB6612.hex",
+    "sha256": "d182cc33ff8a755e52f03a9d542172c08947ec1fd4b9a4d5da96f9346f52c11e"
+  },
+  {
+    "path": "MDK-ARM/TB6612/TB6612.map",
+    "sha256": "062c3ef81b93ce4dd5001f6aff6d4cb3c6ca02f2a6ab2a51b3e0fdb5fe9c071f"
+  }
+]

@@ -1,0 +1,429 @@
+{
+  "source": "C:\\Users\\whw\\Documents\\vofa+（高速）.csv",
+  "sha256": "bc77f831c0e952c33409bc4ca035d6d58b70e71faa89da489f0c4b24da3661d7",
+  "rows": 7069,
+  "time_start": 381.850006,
+  "time_end": 523.210022,
+  "median_sample_dt": 0.019989000000009582,
+  "breaks": [],
+  "units": "unspecified; verify from targets and firmware",
+  "fault_values": [
+    0.0
+  ],
+  "fault_rows": 0,
+  "voltage": {
+    "mean": 12.081145848069033,
+    "min": 12.033,
+    "max": 12.108,
+    "std": 0.006046041936051428
+  },
+  "voltage_invalid_rows": 0,
+  "last_frame": [
+    523.210022,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    12.082,
+    1.0,
+    0.0,
+    5.0
+  ],
+  "runs": [
+    {
+      "channel": "D",
+      "target": 300.0,
+      "start": 389.269989,
+      "end": 394.25,
+      "duration": 4.98001099999999,
+      "samples": 250,
+      "tail_samples": 50,
+      "raw_tail": {
+        "mean": 300.07708186,
+        "min": 298.551086,
+        "max": 300.677917,
+        "std": 0.5094659575968972
+      },
+      "filtered_tail": {
+        "mean": 300.0789447,
+        "min": 299.618225,
+        "max": 300.442505,
+        "std": 0.21596412363096384
+      },
+      "pwm_tail": {
+        "mean": 659.0,
+        "min": 659.0,
+        "max": 659.0,
+        "std": 0.0
+      },
+      "integral_tail": {
+        "mean": 659.05987796,
+        "min": 658.645569,
+        "max": 659.395081,
+        "std": 0.21739682935948437
+      },
+      "bias_tail": -0.0789447000000223,
+      "mae_tail": 0.20469550000000025,
+      "within_tolerance_tail": 1,
+      "tolerance_rpm": 15.0,
+      "peak_signed_filtered": 300.442505,
+      "peak_abs_pwm": 660.0,
+      "pwm_300_fraction": 0.884,
+      "pwm_1000_fraction": 0,
+      "first_motion_s": 0.10000600000000759,
+      "first90_s": 1.160004000000015,
+      "voltage": {
+        "mean": 12.074668,
+        "min": 12.06,
+        "max": 12.092,
+        "std": 0.006020446495069985
+      },
+      "mode_values": [
+        1.0
+      ],
+      "tuning_values": [
+        1.0
+      ],
+      "fault_values": [
+        0.0
+      ],
+      "observed_start": true,
+      "following_target": 0.0,
+      "following_state": 2.0,
+      "last_ramp": 300.0
+    },
+    {
+      "channel": "D",
+      "target": -300.0,
+      "start": 407.48999,
+      "end": 412.470001,
+      "duration": 4.980011000000047,
+      "samples": 250,
+      "tail_samples": 50,
+      "raw_tail": {
+        "mean": -300.14620418,
+        "min": -301.209625,
+        "max": -299.082794,
+        "std": 0.4725889650387008
+      },
+      "filtered_tail": {
+        "mean": -300.12869378,
+        "min": -300.654846,
+        "max": -299.672363,
+        "std": 0.20414745145461208
+      },
+      "pwm_tail": {
+        "mean": -659.8,
+        "min": -660.0,
+        "max": -659.0,
+        "std": 0.4
+      },
+      "integral_tail": {
+        "mean": -659.99667838,
+        "min": -660.481628,
+        "max": -659.333618,
+        "std": 0.3942782566334003
+      },
+      "bias_tail": 0.12869377999999188,
+      "mae_tail": 0.1857861000000014,
+      "within_tolerance_tail": 1,
+      "tolerance_rpm": 15.0,
+      "peak_signed_filtered": 300.654846,
+      "peak_abs_pwm": 661.0,
+      "pwm_300_fraction": 0.884,
+      "pwm_1000_fraction": 0,
+      "first_motion_s": 0.10000600000000759,
+      "first90_s": 1.160004000000015,
+      "voltage": {
+        "mean": 12.072904,
+        "min": 12.058,
+        "max": 12.09,
+        "std": 0.0062455411294779425
+      },
+      "mode_values": [
+        1.0
+      ],
+      "tuning_values": [
+        1.0
+      ],
+      "fault_values": [
+        0.0
+      ],
+      "observed_start": true,
+      "following_target": 0.0,
+      "following_state": 2.0,
+      "last_ramp": -300.0
+    },
+    {
+      "channel": "D",
+      "target": -300.0,
+      "start": 451.869995,
+      "end": 456.850006,
+      "duration": 4.98001099999999,
+      "samples": 250,
+      "tail_samples": 50,
+      "raw_tail": {
+        "mean": -300.10366698,
+        "min": -301.209625,
+        "max": -298.285248,
+        "std": 0.5661072419203813
+      },
+      "filtered_tail": {
+        "mean": -300.13658624,
+        "min": -300.520996,
+        "max": -299.549988,
+        "std": 0.21687956060353644
+      },
+      "pwm_tail": {
+        "mean": -658.66,
+        "min": -659.0,
+        "max": -658.0,
+        "std": 0.4737087712930804
+      },
+      "integral_tail": {
+        "mean": -658.76744262,
+        "min": -659.421021,
+        "max": -658.195251,
+        "std": 0.3966887447786685
+      },
+      "bias_tail": 0.13658623999998554,
+      "mae_tail": 0.21524839999999926,
+      "within_tolerance_tail": 1,
+      "tolerance_rpm": 15.0,
+      "peak_signed_filtered": 300.520996,
+      "peak_abs_pwm": 660.0,
+      "pwm_300_fraction": 0.884,
+      "pwm_1000_fraction": 0,
+      "first_motion_s": 0.11999499999996033,
+      "first90_s": 1.160003999999958,
+      "voltage": {
+        "mean": 12.073144,
+        "min": 12.053,
+        "max": 12.108,
+        "std": 0.007162350452190925
+      },
+      "mode_values": [
+        1.0
+      ],
+      "tuning_values": [
+        1.0
+      ],
+      "fault_values": [
+        0.0
+      ],
+      "observed_start": true,
+      "following_target": 0.0,
+      "following_state": 2.0,
+      "last_ramp": -300.0
+    },
+    {
+      "channel": "D",
+      "target": -350.0,
+      "start": 464.75,
+      "end": 469.730011,
+      "duration": 4.98001099999999,
+      "samples": 250,
+      "tail_samples": 50,
+      "raw_tail": {
+        "mean": -350.1422137,
+        "min": -351.189667,
+        "max": -349.062866,
+        "std": 0.5166266234807173
+      },
+      "filtered_tail": {
+        "mean": -350.1320593,
+        "min": -350.517242,
+        "max": -349.80603,
+        "std": 0.20090274669304764
+      },
+      "pwm_tail": {
+        "mean": -765.84,
+        "min": -766.0,
+        "max": -765.0,
+        "std": 0.3666060555964672
+      },
+      "integral_tail": {
+        "mean": -766.03775874,
+        "min": -766.458252,
+        "max": -765.384277,
+        "std": 0.3607341030475948
+      },
+      "bias_tail": 0.13205929999998034,
+      "mae_tail": 0.20071046000000364,
+      "within_tolerance_tail": 1,
+      "tolerance_rpm": 17.5,
+      "peak_signed_filtered": 350.55722,
+      "peak_abs_pwm": 768.0,
+      "pwm_300_fraction": 0.884,
+      "pwm_1000_fraction": 0,
+      "first_motion_s": 0.11999500000001717,
+      "first90_s": 1.2600100000000225,
+      "voltage": {
+        "mean": 12.071312,
+        "min": 12.033,
+        "max": 12.092,
+        "std": 0.007019875782376794
+      },
+      "mode_values": [
+        1.0
+      ],
+      "tuning_values": [
+        1.0
+      ],
+      "fault_values": [
+        0.0
+      ],
+      "observed_start": true,
+      "following_target": 0.0,
+      "following_state": 2.0,
+      "last_ramp": -350.0
+    },
+    {
+      "channel": "D",
+      "target": -380.0,
+      "start": 479.450012,
+      "end": 484.429993,
+      "duration": 4.979981000000009,
+      "samples": 250,
+      "tail_samples": 50,
+      "raw_tail": {
+        "mean": -380.09303274,
+        "min": -381.230865,
+        "max": -379.104065,
+        "std": 0.5128686462721935
+      },
+      "filtered_tail": {
+        "mean": -380.10749688,
+        "min": -380.549316,
+        "max": -379.715363,
+        "std": 0.20082551769121473
+      },
+      "pwm_tail": {
+        "mean": -831.06,
+        "min": -832.0,
+        "max": -831.0,
+        "std": 0.23748684174075835
+      },
+      "integral_tail": {
+        "mean": -831.10487914,
+        "min": -831.553162,
+        "max": -830.567627,
+        "std": 0.2682464936144366
+      },
+      "bias_tail": 0.10749687999998514,
+      "mae_tail": 0.18854667999999833,
+      "within_tolerance_tail": 1,
+      "tolerance_rpm": 19.0,
+      "peak_signed_filtered": 380.567047,
+      "peak_abs_pwm": 833.0,
+      "pwm_300_fraction": 0.884,
+      "pwm_1000_fraction": 0,
+      "first_motion_s": 0.11999499999996033,
+      "first90_s": 1.2999879999999848,
+      "voltage": {
+        "mean": 12.07442,
+        "min": 12.055,
+        "max": 12.099,
+        "std": 0.006812018790344018
+      },
+      "mode_values": [
+        1.0
+      ],
+      "tuning_values": [
+        1.0
+      ],
+      "fault_values": [
+        0.0
+      ],
+      "observed_start": true,
+      "following_target": 0.0,
+      "following_state": 2.0,
+      "last_ramp": -380.0
+    },
+    {
+      "channel": "D",
+      "target": -390.0,
+      "start": 495.570007,
+      "end": 500.549988,
+      "duration": 4.979981000000009,
+      "samples": 250,
+      "tail_samples": 50,
+      "raw_tail": {
+        "mean": -390.05714592,
+        "min": -391.333221,
+        "max": -387.877167,
+        "std": 0.6015537947857995
+      },
+      "filtered_tail": {
+        "mean": -390.10445618,
+        "min": -390.501617,
+        "max": -389.473419,
+        "std": 0.2511085980837542
+      },
+      "pwm_tail": {
+        "mean": -851.92,
+        "min": -853.0,
+        "max": -851.0,
+        "std": 0.3919183588453085
+      },
+      "integral_tail": {
+        "mean": -851.99292236,
+        "min": -852.503357,
+        "max": -851.401001,
+        "std": 0.3427497243903001
+      },
+      "bias_tail": 0.10445617999999968,
+      "mae_tail": 0.22796570000000316,
+      "within_tolerance_tail": 1,
+      "tolerance_rpm": 19.5,
+      "peak_signed_filtered": 390.554291,
+      "peak_abs_pwm": 854.0,
+      "pwm_300_fraction": 0.884,
+      "pwm_1000_fraction": 0,
+      "first_motion_s": 0.11999500000001717,
+      "first90_s": 1.3200080000000298,
+      "voltage": {
+        "mean": 12.074232,
+        "min": 12.052,
+        "max": 12.102,
+        "std": 0.007233406942789848
+      },
+      "mode_values": [
+        1.0
+      ],
+      "tuning_values": [
+        1.0
+      ],
+      "fault_values": [
+        0.0
+      ],
+      "observed_start": true,
+      "following_target": 0.0,
+      "following_state": 2.0,
+      "last_ramp": -390.0
+    }
+  ]
+}

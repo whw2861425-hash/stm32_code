@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1120" height="430" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1120 430" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1120" height="430"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-430)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1120" height="430" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="34" y="390" style="font-family: Microsoft YaHei; font-size: 20px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,780) scale(1,-1)">参数修改后的速度响应与稳态波动</text>
+			<text x="34" y="350" style="font-family: Microsoft YaHei; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,700) scale(1,-1)">D路 +300RPM：修改前后启动过程</text>
+			<g transform="">
+				<g transform="">
+					<g transform="">
+						<path d="M 76,102 L 521,102 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 76,102 L 76,97 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 165,102 L 165,97 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 254,102 L 254,97 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 343,102 L 343,97 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 432,102 L 432,97 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 521,102 L 521,97 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,76,97)">
+							<text x="-2.6389160156250004" y="-9.0" style="font-family: Microsoft YaHei; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-18) scale(1,-1)">0</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,165,97)">
+							<text x="-6.361083984375001" y="-9.0" style="font-family: Microsoft YaHei; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-18) scale(1,-1)">0.4</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,254,97)">
+							<text x="-6.361083984375001" y="-9.0" style="font-family: Microsoft YaHei; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-18) scale(1,-1)">0.8</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,343,97)">
+							<text x="-6.361083984375001" y="-9.0" style="font-family: Microsoft YaHei; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-18) scale(1,-1)">1.2</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,432,97)">
+							<text x="-6.361083984375001" y="-9.0" style="font-family: Microsoft YaHei; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-18) scale(1,-1)">1.6</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,521,97)">
+							<text x="-2.6389160156250004" y="-9.0" style="font-family: Microsoft YaHei; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-18) scale(1,-1)">2</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 76,102 L 76,302 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 76,102 L 71,102 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 76,152 L 71,152 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 76,202 L 71,202 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 76,252 L 71,252 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 76,302 L 71,302 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,71,102)">
+							<text x="-5.277832031250001" y="-3.6000000000000005" style="font-family: Microsoft YaHei; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-7) scale(1,-1)">0</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,71,152)">
+							<text x="-10.555664062500002" y="-3.6000000000000005" style="font-family: Microsoft YaHei; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-7) scale(1,-1)">80</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,71,202)">
+							<text x="-15.833496093750002" y="-3.6000000000000005" style="font-family: Microsoft YaHei; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-7) scale(1,-1)">160</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,71,252)">
+							<text x="-15.833496093750002" y="-3.6000000000000005" style="font-family: Microsoft YaHei; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-7) scale(1,-1)">240</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,71,302)">
+							<text x="-15.833496093750002" y="-3.6000000000000005" style="font-family: Microsoft YaHei; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-7) scale(1,-1)">320</text>
+						</g>
+					</g>
+				</g>
+				<path d="M 165,102 L 165,302 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 254,102 L 254,302 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 343,102 L 343,302 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 432,102 L 432,302 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 521,102 L 521,302 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 76,152 L 521,152 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 76,202 L 521,202 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 76,252 L 521,252 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 76,302 L 521,302 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<g transform="">
+					<polyline points="76 102, 80.45445 102, 84.902 102, 89.34956 102, 93.80378 102.0831, 98.25134 102.3479, 102.7058 102.6422, 107.1533 102.9532, 111.6009 103.4916, 116.0551 105.2379, 120.5027 107.7779, 124.9502 110.6398, 129.4047 113.2777, 133.8522 115.9869, 138.2998 118.8713, 142.754 121.8749, 147.2016 125.226, 151.6491 128.5753, 156.1036 132.0066, 160.5511 135.5879, 165.0053 139.1393, 169.4529 142.8713, 173.9004 146.6424, 178.3549 150.3526, 182.8024 154.3296, 187.25 158.3217, 191.7044 162.2704, 196.152 166.34, 200.5996 170.5607, 205.0538 174.7626, 209.5013 178.9851, 213.9558 183.1775, 218.4033 187.4154, 222.8509 191.6893, 227.3051 196.1184, 231.7527 200.4063, 236.2002 204.968, 240.6547 209.4239, 245.1022 213.9658, 249.5498 218.3587, 254.004 223.0521, 258.4516 227.3641, 262.8991 231.6589, 267.3536 235.5804, 271.8011 239.3648, 276.2553 242.8955, 280.7029 246.3873, 285.1504 249.3069, 289.6049 252.0395, 294.0524 254.6151, 298.5 257.0504, 302.9544 259.4796, 307.402 261.6663, 311.8496 263.5922, 316.3038 265.4751, 320.7513 267.2923, 325.2058 268.9169, 329.6533 270.3914, 334.1009 271.8024, 338.5551 272.9908, 343.0027 274.0849, 347.4502 275.0639, 351.9047 276.0715, 356.3522 277.251, 360.7998 278.1844, 365.254 278.8653, 369.7016 279.8298, 374.1491 280.6943, 378.6036 281.2844, 383.0511 281.8448, 387.5053 282.3054, 391.9529 282.4399, 396.4004 283.0348, 400.8549 283.5875, 405.3024 284.158, 409.75 284.6451, 414.2044 284.9086, 418.652 285.3685, 423.0996 285.7621, 427.5538 286.0355, 432.0013 286.2411, 436.4558 286.2218, 440.9033 286.5745, 445.3509 286.804, 449.8051 287.1511, 454.2527 287.2426, 458.7002 287.4913, 463.1547 287.6416, 467.6022 287.8404, 472.0498 287.8691, 476.504 288.0618, 480.9516 287.9937, 485.3991 288.0488, 489.8536 288.1733, 494.3011 288.2745, 498.7553 288.4872, 503.2029 288.6276, 507.6504 288.7169, 512.1049 288.7049, 516.5524 288.9473, 521 289.0629" style="stroke: rgb(85%,46%,2%); stroke-linecap: round; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+					<polyline points="76 102, 80.45 102, 84.90022 102, 89.34978 102, 93.8 102.4251, 98.25 103.4473, 102.7002 105.4348, 107.1498 108.4524, 111.6 111.7932, 116.05 115.3518, 120.5002 119.4535, 124.9498 124.1826, 129.4 129.4274, 133.85 134.8398, 138.3002 140.8071, 142.7498 146.8382, 147.2 153.1067, 151.65 159.6023, 156.1002 166.2614, 160.5498 173.1648, 165 180.3132, 169.45 187.3153, 173.9002 193.988, 178.3498 200.3875, 182.8 206.4484, 187.25 211.9043, 191.7 217.0867, 196.1502 221.8305, 200.5998 226.4202, 205.05 230.7857, 209.5 234.9051, 213.9502 238.4824, 218.3998 242.0371, 222.85 245.229, 227.3 248.4761, 231.7502 251.297, 236.1998 253.8999, 240.65 256.3978, 245.1 258.7842, 249.5502 260.8559, 253.9998 262.7541, 258.45 264.5134, 262.9 266.3331, 267.3502 267.955, 271.7998 269.4996, 276.25 270.981, 280.7 272.3464, 285.1502 273.473, 289.5998 274.6573, 294.05 275.8857, 298.5 276.8698, 302.95 277.679, 307.4002 278.3715, 311.8498 279.2632, 316.3 279.8819, 320.75 280.5509, 325.2002 281.3727, 329.6498 281.9741, 334.1 282.5763, 338.55 283.1476, 343.0002 283.5027, 347.4498 283.9892, 351.9 284.2202, 356.35 284.3846, 360.8002 284.9155, 365.2498 285.2211, 369.7 285.6912, 374.15 285.9161, 378.6002 286.1731, 383.0498 286.5032, 387.5 286.7354, 391.95 287.0154, 396.4002 287.0856, 400.8498 287.2558, 405.3 287.2744, 409.75 287.5814, 414.2 287.6198, 418.6502 287.889, 423.0998 288.1301, 427.55 288.3068, 432 288.2803, 436.4502 288.4137, 440.8998 288.4407, 445.35 288.4719, 449.8 288.4504, 454.2502 288.6511, 458.6998 288.7604, 463.15 288.9569, 467.6 288.9451, 472.0502 289.1098, 476.4998 289.1299, 480.95 289.2312, 485.4 289.0895, 489.8502 288.9941, 494.2998 288.8623, 498.75 289.0838, 503.2 289.0825, 507.6502 289.3778, 512.0998 289.4349, 516.55 289.5401, 521 289.3677" style="stroke: rgb(14%,38%,92%); stroke-linecap: round; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+					<polyline points="76 289.5, 521 289.5" style="stroke: rgb(39%,45%,54%); stroke-linecap: round; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+				</g>
+			</g>
+			<text x="76" y="73" style="font-family: Microsoft YaHei; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,146) scale(1,-1)">时间（s）</text>
+			<text x="34" y="312" style="font-family: Microsoft YaHei; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,624) scale(1,-1)">RPM</text>
+			<path d="M 76,328 L 98,328 Z" style="stroke: rgb(85%,46%,2%); stroke-linecap: butt; stroke-width: 2;"/>
+			<text x="104" y="323" style="font-family: Microsoft YaHei; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,646) scale(1,-1)">历史实测</text>
+			<path d="M 231,328 L 253,328 Z" style="stroke: rgb(14%,38%,92%); stroke-linecap: butt; stroke-width: 2;"/>
+			<text x="259" y="323" style="font-family: Microsoft YaHei; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,646) scale(1,-1)">本次实测</text>
+			<path d="M 386,328 L 408,328 Z" style="stroke: rgb(39%,45%,54%); stroke-linecap: butt; stroke-width: 2;"/>
+			<text x="414" y="323" style="font-family: Microsoft YaHei; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,646) scale(1,-1)">目标</text>
+			<text x="585" y="350" style="font-family: Microsoft YaHei; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,700) scale(1,-1)">C / D路 +300RPM：最后1秒速度误差</text>
+			<g transform="">
+				<g transform="">
+					<g transform="">
+						<path d="M 627,102 L 1072,102 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 627,102 L 627,97 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 716,102 L 716,97 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 805,102 L 805,97 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 894,102 L 894,97 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 983,102 L 983,97 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 1072,102 L 1072,97 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,627,97)">
+							<text x="-2.6389160156250004" y="-9.0" style="font-family: Microsoft YaHei; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-18) scale(1,-1)">0</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,716,97)">
+							<text x="-6.361083984375001" y="-9.0" style="font-family: Microsoft YaHei; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-18) scale(1,-1)">0.2</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,805,97)">
+							<text x="-6.361083984375001" y="-9.0" style="font-family: Microsoft YaHei; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-18) scale(1,-1)">0.4</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,894,97)">
+							<text x="-6.361083984375001" y="-9.0" style="font-family: Microsoft YaHei; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-18) scale(1,-1)">0.6</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,983,97)">
+							<text x="-6.361083984375001" y="-9.0" style="font-family: Microsoft YaHei; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-18) scale(1,-1)">0.8</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,1072,97)">
+							<text x="-2.6389160156250004" y="-9.0" style="font-family: Microsoft YaHei; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-18) scale(1,-1)">1</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 627,102 L 627,302 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 627,122 L 622,122 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 627,162 L 622,162 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 627,202 L 622,202 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 627,242 L 622,242 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 627,282 L 622,282 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,622,122)">
+							<text x="-9.171386718750002" y="-3.6000000000000005" style="font-family: Microsoft YaHei; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-7) scale(1,-1)">-4</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,622,162)">
+							<text x="-9.171386718750002" y="-3.6000000000000005" style="font-family: Microsoft YaHei; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-7) scale(1,-1)">-2</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,622,202)">
+							<text x="-5.277832031250001" y="-3.6000000000000005" style="font-family: Microsoft YaHei; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-7) scale(1,-1)">0</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,622,242)">
+							<text x="-5.277832031250001" y="-3.6000000000000005" style="font-family: Microsoft YaHei; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-7) scale(1,-1)">2</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,622,282)">
+							<text x="-5.277832031250001" y="-3.6000000000000005" style="font-family: Microsoft YaHei; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-7) scale(1,-1)">4</text>
+						</g>
+					</g>
+				</g>
+				<path d="M 716,102 L 716,302 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 805,102 L 805,302 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 894,102 L 894,302 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 983,102 L 983,302 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 1072,102 L 1072,302 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 627,122 L 1072,122 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 627,162 L 1072,162 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 627,202 L 1072,202 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 627,242 L 1072,242 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 627,282 L 1072,282 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<g transform="">
+					<polyline points="627 205.3166, 635.9 245.5882, 644.8 272.8551, 653.7 283.1919, 662.6 260.6438, 671.5 220.4897, 680.4 167.5896, 689.3 125.8136, 698.2 129.5216, 707.1 157.5114, 716 205.252, 724.9 244.7596, 733.8 268.7945, 742.7 282.9392, 751.6 253.3981, 760.5 217.6808, 769.4 163.0176, 778.3 125.7313, 787.2 119.9782, 796.1 151.4116, 805 199.9808, 813.9 243.5784, 822.8 265.3802, 831.7 283.0097, 840.6 259.3274, 849.5 212.5212, 858.4 160.7082, 867.3 124.938, 876.2 116.9753, 885.1 153.8621, 894 196.3491, 902.9 242.9614, 911.8 268.5418, 920.7 277.6915, 929.6 256.7594, 938.5 211.8513, 947.4 164.2223, 956.3 128.8282, 965.2 123.7979, 974.1 161.4192, 983 206.1746, 991.9 240.5344, 1000.8 270.0462, 1009.7 278.1028, 1018.6 259.7329, 1027.5 207.8082, 1036.4 164.5925, 1045.3 129.5452, 1054.2 123.4747, 1063.1 155.8542" style="stroke: rgb(74%,7%,23%); stroke-linecap: round; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+					<polyline points="627 212.8914, 635.9 204.7584, 644.8004 204.0943, 653.6996 194.116, 662.6 198.2766, 671.5 195.2267, 680.4004 202.8955, 689.2996 201.5145, 698.2 205.5164, 707.1 202.7603, 716.0004 208.2666, 724.8996 204.6173, 733.8 204.9111, 742.7 193.7164, 751.6004 195.3325, 760.4996 196.2139, 769.4 201.4323, 778.3 200.3275, 787.2004 205.6692, 796.0996 206.7916, 805 206.1628, 813.9 205.7162, 822.8004 206.5154, 831.6996 197.2658, 840.6 197.2717, 849.5 200.4039, 858.4 208.2079, 867.3004 210.9169, 876.1996 205.963, 885.1 205.2285, 894 203.8651, 902.9004 203.5654, 911.7996 195.9495, 920.7 198.9171, 929.6 199.2697, 938.5004 200.5332, 947.3996 198.9465, 956.3 202.5899, 965.2 204.6526, 974.1004 213.15, 982.9996 207.9258, 991.9 205.6222, 1000.8 196.402, 1009.7 198.4352, 1018.6 196.6135, 1027.5 202.5018, 1036.4 201.2677, 1045.3 205.3578, 1054.2 199.4343, 1063.1 202.6252" style="stroke: rgb(14%,38%,92%); stroke-linecap: round; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+					<polyline points="627 202, 1072 202" style="stroke: rgb(39%,45%,54%); stroke-linecap: round; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+				</g>
+			</g>
+			<text x="627" y="73" style="font-family: Microsoft YaHei; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,146) scale(1,-1)">时间（s）</text>
+			<text x="585" y="312" style="font-family: Microsoft YaHei; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,624) scale(1,-1)">RPM</text>
+			<path d="M 627,328 L 649,328 Z" style="stroke: rgb(74%,7%,23%); stroke-linecap: butt; stroke-width: 2;"/>
+			<text x="655" y="323" style="font-family: Microsoft YaHei; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,646) scale(1,-1)">C路</text>
+			<path d="M 782,328 L 804,328 Z" style="stroke: rgb(14%,38%,92%); stroke-linecap: butt; stroke-width: 2;"/>
+			<text x="810" y="323" style="font-family: Microsoft YaHei; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,646) scale(1,-1)">D路</text>
+			<path d="M 937,328 L 959,328 Z" style="stroke: rgb(39%,45%,54%); stroke-linecap: butt; stroke-width: 2;"/>
+			<text x="965" y="323" style="font-family: Microsoft YaHei; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,646) scale(1,-1)">零误差</text>
+			<text x="34" y="36" style="font-family: Microsoft YaHei; font-size: 10px;fill: rgb(27%,33%,41%); stroke:none;" transform="translate(0,72) scale(1,-1)">50Hz记录，显示滤波速度；启动时间按首次记录非零目标对齐。C路启动段不完整。</text>
+		</g>
+	</g>
+</svg>

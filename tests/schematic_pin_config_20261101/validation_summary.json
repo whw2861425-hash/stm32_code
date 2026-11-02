@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "scope": "host regression and build only; no hardware connection or flash",
+  "source_pdf": "C:\\Users\\whw\\Desktop\\工创赛\\SCH_Schematic1_2026-11-01.pdf",
+  "source_pdf_sha256": "d2737b6c0934b2cd521444f52fe5c2616b144e7de03cff92c105cfb75f494f41",
+  "source_changes": [
+    "Core/Src/gpio.c",
+    "Core/Inc/gpio.h",
+    "Core/Inc/main.h",
+    "TB6612.ioc",
+    "tests/check_project.ps1",
+    "tests/run_tests.ps1"
+  ],
+  "gpio_map": {
+    "in1": "PE13",
+    "in2": "PE12",
+    "in3": "PE14",
+    "in4": "PE15",
+    "magnet": "PE8, output low at initialization"
+  },
+  "dip_pull": "internal pull-down; ON=1 and OFF=0 after initialization",
+  "dip_reader": "GPIO_ReadDipSwitches, raw in1..in4 -> bit0..bit3, no debounce",
+  "host_exit_code": 0,
+  "build_exit_code": 0,
+  "keil_errors": 0,
+  "keil_warnings": 0,
+  "artifacts_sha256": {
+    "MDK-ARM/TB6612/TB6612.hex": "3d1f0ca72dc4b4b2b337aba941b5aee806b50692fdd9103b05c49b2f70433e46",
+    "MDK-ARM/TB6612/TB6612.axf": "fac849806ef76e0cd90a39b724873602a52c8ad80779b800ac6dd76e20b0b151",
+    "MDK-ARM/TB6612/TB6612.map": "15d5a4b593d41c9cfb3b9666cb1033c64721802000de8278ff51124e70d197ff"
+  },
+  "backup": "C:\\Users\\whw\\Desktop\\32\\TB6612\\archive\\schematic_gpio_before_20261101_170551.zip",
+  "power_recommendation": "local 100nF + 10uF across confirmed MCU-board 5V input and GND; optional bulk based on measured droop; schematic not edited"
+}

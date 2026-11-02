@@ -1,0 +1,306 @@
+{
+  "recorded_local": "2026-10-18T18:00:45.992142+08:00",
+  "closed_loop": {
+    "status": "TEST_PASSED",
+    "exit_code": 0,
+    "iteration": 2,
+    "diagnostic_timestamp": "2026-10-18 17:56:13",
+    "port": "COM5",
+    "baud": 115200,
+    "probe": "005300515000000556305941",
+    "target": "stm32h743xx",
+    "swd_hz": 200000,
+    "hal_hz": 1002.3,
+    "rtos_hz": 1004.3
+  },
+  "keil": {
+    "errors": 0,
+    "warnings": 0,
+    "code": 80888,
+    "ro_data": 1572,
+    "rw_data": 336,
+    "zi_data": 26444
+  },
+  "regression": {
+    "exit_code": 0,
+    "groups": {
+      "motor": 60,
+      "serial": 18,
+      "production_1khz": 10,
+      "chassis": 7,
+      "chassis_hook": 1,
+      "command": 10,
+      "command_hook": 1,
+      "rtos": 32,
+      "response_model": 2,
+      "control_equivalence": 3
+    },
+    "total": 144,
+    "public_state_comparisons": 605338
+  },
+  "python": {
+    "exit_code": 0,
+    "tests": 14,
+    "command": "python -m unittest discover -s tests -p test_*.py",
+    "evidence": "Observed live tool output in this task: Ran 14 tests in 0.437s, OK",
+    "breakdown": {
+      "csv": 5,
+      "command_generation": 6,
+      "serial_sender": 3
+    }
+  },
+  "hardware": {
+    "host_assertions_passed": true,
+    "cleanup_error": null,
+    "motion_transport": "UART only",
+    "check_count": 15,
+    "transmission_count": 720,
+    "poll_count_including_repeats": 4306,
+    "captured_frames": 2379,
+    "pre_reset_residual_frames": 24,
+    "current_epoch_frames": 2355,
+    "current_epoch_start_s": 0.01899999938905239,
+    "current_epoch_end_s": 47.17900085449219,
+    "bench_output_cap_permille": 200,
+    "observed_max_pwm_permille": 99.0,
+    "final_sample": {
+      "label": "UART_STOP",
+      "time_ms": 45819,
+      "faults": 0,
+      "mode": 0,
+      "target": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "filtered_rpm": [
+        4.674363367485057e-07,
+        1.942660219356185e-06,
+        1.5032354667710024e-06,
+        4.400834541229415e-07
+      ],
+      "pwm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "distance_m": [
+        0.73424232006073,
+        0.731102705001831,
+        0.7612866759300232,
+        0.727130651473999
+      ]
+    },
+    "config_restore": "all four original configuration mailboxes acknowledged successfully",
+    "telemetry_final": "enabled, 41 channels, RPM/permille; boot default m/s/reference counts",
+    "checks": [
+      {
+        "name": "UART_boot_STOP_CLEAR",
+        "port": "COM5"
+      },
+      {
+        "name": "UART_single_wheel_RPM",
+        "channel": 0,
+        "targets": [
+          30,
+          12,
+          -30
+        ],
+        "measured_tail_means": [
+          31.13959632882425,
+          13.698725182000306,
+          -29.663414781308308
+        ]
+      },
+      {
+        "name": "UART_single_wheel_RPM",
+        "channel": 1,
+        "targets": [
+          30,
+          12,
+          -30
+        ],
+        "measured_tail_means": [
+          31.0486423590063,
+          13.033713092441454,
+          -29.614446657198062
+        ]
+      },
+      {
+        "name": "UART_single_wheel_RPM",
+        "channel": 2,
+        "targets": [
+          30,
+          12,
+          -30
+        ],
+        "measured_tail_means": [
+          30.10417398594675,
+          13.159636063829897,
+          -29.474524563269867
+        ]
+      },
+      {
+        "name": "UART_single_wheel_RPM",
+        "channel": 3,
+        "targets": [
+          30,
+          12,
+          -30
+        ],
+        "measured_tail_means": [
+          29.607452856883967,
+          13.320551080611944,
+          -29.20867373699745
+        ]
+      },
+      {
+        "name": "UART_all_wheel_RPM",
+        "measured_tail_means": [
+          29.474524563269867,
+          29.34859006996987,
+          29.446537840101914,
+          29.390575915677577
+        ]
+      },
+      {
+        "name": "UART_body_velocity",
+        "vx": 100,
+        "vy": 0,
+        "yaw": 0,
+        "measured_tail_means": [
+          30.63588716040314,
+          30.118184630398062,
+          29.35561843601863,
+          29.46051391881856
+        ],
+        "sampled_board_span_ms": 5680
+      },
+      {
+        "name": "UART_duplicate_renewal_6_seconds",
+        "updates": 1,
+        "renewals": 95
+      },
+      {
+        "name": "UART_body_velocity",
+        "vx": -100,
+        "vy": 0,
+        "yaw": 0,
+        "measured_tail_means": [
+          -27.22180650361364,
+          -28.012347899249455,
+          -28.907830865331427,
+          -28.739933570146835
+        ],
+        "sampled_board_span_ms": 1140
+      },
+      {
+        "name": "UART_body_velocity",
+        "vx": 0,
+        "vy": 100,
+        "yaw": 0,
+        "measured_tail_means": [
+          29.94328201298781,
+          -29.180669730962165,
+          28.879855664075034,
+          -28.788924738080194
+        ],
+        "sampled_board_span_ms": 1180
+      },
+      {
+        "name": "UART_body_velocity",
+        "vx": 0,
+        "vy": -100,
+        "yaw": 0,
+        "measured_tail_means": [
+          -26.739038409444383,
+          27.851409838644305,
+          -28.865845019623723,
+          28.530050429254544
+        ],
+        "sampled_board_span_ms": 1180
+      },
+      {
+        "name": "UART_body_velocity",
+        "vx": 0,
+        "vy": 0,
+        "yaw": 200,
+        "measured_tail_means": [
+          -18.077879230347513,
+          14.35597918444522,
+          12.70493534620948,
+          -12.767891070947924
+        ],
+        "sampled_board_span_ms": 1200
+      },
+      {
+        "name": "UART_body_velocity",
+        "vx": 0,
+        "vy": 0,
+        "yaw": -200,
+        "measured_tail_means": [
+          11.907342540701785,
+          -12.03325399017867,
+          -12.641933533824817,
+          12.495006117670963
+        ],
+        "sampled_board_span_ms": 1200
+      },
+      {
+        "name": "UART_CRC_watchdog_latch_CLEAR_restart",
+        "timeout_fault": 1
+      },
+      {
+        "name": "RTOS_no_control_overrun",
+        "overruns": 0
+      }
+    ]
+  },
+  "scope_limits": [
+    "Lifted-wheel encoder-based checks only",
+    "No external tachometer calibration",
+    "No loaded/high-speed/floor trajectory or centimetre positioning validation"
+  ],
+  "attempt01": {
+    "exit_code": 3,
+    "status": "ASSERTION_FAILED",
+    "cause": "host CLEAR sampling window too short",
+    "fix": "host observation window 0.4s -> 0.6s; firmware unchanged"
+  },
+  "sha256": {
+    "Core/Inc/chassis_serial.h": "6bfbb51917f2e819228fbcfc82e60379df4693fba180b7f2b7c24376a37030c8",
+    "Core/Src/chassis_serial.c": "ef98f188c45a5fd492559ecdd98982c260684dad98b6e8165970f1c70843adc7",
+    "Core/Src/motor_telemetry.c": "c930e275f92ba808778d6031bdc99a3f7703e653d921be346e83e1e0d61cb404",
+    "tools/motion_command.py": "4db816f91bd5bd0290cfb8501d5345f183fb28c4417e10b34b4f264bd581e102",
+    "tools/serial_control.py": "e513dd01041b1290aff7a19ea01699a03c54eb8bdd438327ca36802fc8eb03c3",
+    "tools/autodebug_serial_test.py": "b0cf7210fa80dbf9ae95652d7f349716e89ae985080926a71dbadcf6901ece5b",
+    "tests/test_chassis_serial.c": "d575f1f379c8bca7e50b4f340170e3f9ab640c5ad97d38d0382e18fc1ec6aca5",
+    "tests/test_chassis_serial_hooks.c": "f40596aff4a30e524f70e364f55a522c3afccf83112ef82e86cac9e29f10360e",
+    "tests/test_rtos.c": "b3a356771b2ca8e3eec781174fa2196e36a702ee60d5e5d571bd630278edd091",
+    "tests/test_motion_command.py": "4196953539c57075695e05ee1b1bf8a97ac837e5721bdbc851abd8c70a6017f3",
+    "tests/test_serial_control.py": "fb3f5b34512ff25125de6e8e77cfafb5a7535c14ef288113f4a3a2f37591aad2",
+    "README.md": "3691057e4e53f6b40a9486b5460a4584f1ee48eb3f203a39047772bb6444a7e5",
+    "FreeRTOS四路控制与测试说明.md": "28fa34bf2b7c034316850adfb095e710e570f14a2727441c48fc74e03c057f22",
+    "串口移动指令说明_20261008.md": "c3a5bed1970aa3d68c8a5cb82acde32395132f3fe04e6008b154082dd58c5bf9",
+    "串口控制优化与验收_20261018.md": "180b311d62bfa60f822a4a94aea82d54c1df5b1a35840bf47e48816ae0531074",
+    "tests/validation_summary.md": "bc11aa989cd46d5915dd89436316572b4fd695e6a0997584e5cb45320abeb66e",
+    "MDK-ARM/TB6612/TB6612.hex": "1fe65db341bd65baba5fe749049339b7e63a576e0341d0aad58a8daa128662a2",
+    "MDK-ARM/TB6612/TB6612.axf": "3983844d1f1c816db564caec7746bcdd467bebd0244e17db24dc9fcb6bede754",
+    "MDK-ARM/diagnostic_report.json": "70cb62a99ab2102af0b4e0eac44c60c1c344dacbbe4bcd25c3fc0125c8878c18",
+    "tests/serial_control_board_20261018.json": "eb031dc7ba6a1895a2f4bb8a8bc422c1c6a0c84a261548eb16bc9f4e0fe0be82",
+    "tests/serial_control_board_20261018.csv": "72ceb092be1499cb78e17c26f53ef2ae7bde0fecd5a90cfa04adcaa69165c55f",
+    "tests/serial_control_board_20261018.bin": "af792d2836be6c6331ec5ac010763f123bdee1e21d6fe9bf723421535bacf99c",
+    "tests/serial_control_closed_loop_20261018.log": "17ac566c6828edf85dabe116d84773db757947dfdf3adda662120974d371ccb0",
+    "tests/serial_control_regression_20261018.log": "654122099820142d86e41f50934db31ba823409b9344b553012e3e9cf9cf8769",
+    "tests/serial_control_changes_20261018.diff": "3c690d7ceff9c8a75d381bca075930ca9b376a676d8d432976a1529a235be6f4",
+    "archive/串口控制优化前_20261018.zip": "942ced5901cd01079068ce2982fad2040f41bfe5161f8bb39523c5f003ab9f05"
+  }
+}

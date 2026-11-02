@@ -1,0 +1,119 @@
+{
+  "before": {
+    "cpu_halted": false,
+    "tick_ms": 452298,
+    "motor_targets": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "motor_pwm": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "motor_faults": 0,
+    "motor_mode": 0,
+    "configs": [
+      {
+        "kp": 700.0,
+        "ki_per_10ms": 370.0,
+        "slew_rpm_s": 780.0,
+        "limit_permille": 1000,
+        "encoder_sign": -1
+      },
+      {
+        "kp": 700.0,
+        "ki_per_10ms": 370.0,
+        "slew_rpm_s": 780.0,
+        "limit_permille": 1000,
+        "encoder_sign": 1
+      },
+      {
+        "kp": 700.0,
+        "ki_per_10ms": 370.0,
+        "slew_rpm_s": 780.0,
+        "limit_permille": 1000,
+        "encoder_sign": 1
+      },
+      {
+        "kp": 700.0,
+        "ki_per_10ms": 370.0,
+        "slew_rpm_s": 780.0,
+        "limit_permille": 1000,
+        "encoder_sign": -1
+      }
+    ],
+    "rtos_overruns": 0,
+    "cfsr": 0,
+    "hfsr": 0,
+    "voltage_mv": 2827,
+    "voltage_valid": 1,
+    "servo_us": [
+      0,
+      0,
+      0
+    ]
+  },
+  "after": {
+    "cpu_halted": false,
+    "tick_ms": 452445,
+    "motor_targets": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "motor_pwm": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "motor_faults": 0,
+    "motor_mode": 0,
+    "configs": [
+      {
+        "kp": 700.0,
+        "ki_per_10ms": 370.0,
+        "slew_rpm_s": 780.0,
+        "limit_permille": 1000,
+        "encoder_sign": -1
+      },
+      {
+        "kp": 700.0,
+        "ki_per_10ms": 370.0,
+        "slew_rpm_s": 780.0,
+        "limit_permille": 1000,
+        "encoder_sign": 1
+      },
+      {
+        "kp": 700.0,
+        "ki_per_10ms": 370.0,
+        "slew_rpm_s": 780.0,
+        "limit_permille": 1000,
+        "encoder_sign": 1
+      },
+      {
+        "kp": 700.0,
+        "ki_per_10ms": 370.0,
+        "slew_rpm_s": 780.0,
+        "limit_permille": 1000,
+        "encoder_sign": -1
+      }
+    ],
+    "rtos_overruns": 0,
+    "cfsr": 0,
+    "hfsr": 0,
+    "voltage_mv": 2827,
+    "voltage_valid": 1,
+    "servo_us": [
+      0,
+      0,
+      0
+    ]
+  },
+  "scope": "Passive sequential read while parked; no reset/halt/register writes"
+}

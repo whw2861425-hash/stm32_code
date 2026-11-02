@@ -1,0 +1,14 @@
+{"timestamp": "2026-10-18 16:54:58", "iteration": 1, "status": "TIMEOUT", "summary": "3s 内未收到通过令牌 ['[ALL TESTS PASSED]', 'TESTS_PASSED', '[PASS]']", "signature": "TIMEOUT|no pass token"}
+{"timestamp": "2026-10-18 17:08:16", "iteration": 2, "status": "TIMEOUT", "summary": "35s 内未收到通过令牌 ['[ALL TESTS PASSED]', 'TESTS_PASSED', '[PASS]']", "signature": "TIMEOUT|no pass token"}
+{"timestamp": "2026-10-18 17:16:31", "iteration": 3, "status": "FLASH_FAILED", "summary": "烧录失败：Waiting for a debug probe matching unique ID '005300515000000556305941' to be connected...", "signature": "FLASH|Waiting for a debug probe matching unique ID '005300515000000556305941' to be co"}
+{"timestamp": "2026-10-18 17:21:12", "iteration": 4, "status": "TIMEOUT", "summary": "35s 内未收到通过令牌 ['[ALL TESTS PASSED]', 'TESTS_PASSED', '[PASS]']", "signature": "TIMEOUT|no pass token"}
+{"timestamp": "2026-10-18 17:29:21", "iteration": 5, "status": "TEST_PASSED", "summary": "编译 0 Error（0 Warning）+ 烧录成功 + 实机测试通过。", "signature": "PASS"}
+{"timestamp": "2026-10-18 17:54:18", "iteration": 1, "status": "ASSERTION_FAILED", "summary": "断言失败 C:\\Users\\whw\\Desktop\\32\\TB6612\\tools\\autodebug_serial_test.py:80 -> UART_CLEAR_stopped: insufficient fresh UART samples", "signature": "ASSERT|autodebug_serial_test.py:80"}
+{"timestamp": "2026-10-18 17:56:13", "iteration": 2, "status": "TEST_PASSED", "summary": "编译 0 Error（0 Warning）+ 烧录成功 + 实机测试通过。", "signature": "PASS"}
+{"timestamp": "2026-10-18 20:29:03", "iteration": 1, "status": "TEST_PASSED", "summary": "编译 0 Error（0 Warning）+ 烧录成功 + 实机测试通过。", "signature": "PASS"}
+{"timestamp": "2026-10-18 21:27:34", "iteration": 1, "status": "TEST_PASSED", "summary": "编译 0 Error（0 Warning）+ 烧录成功 + 实机测试通过。", "signature": "PASS"}
+{"timestamp": "2026-10-22 19:37:49", "iteration": 1, "status": "TEST_PASSED", "summary": "编译 0 Error（0 Warning）+ 烧录成功 + 实机测试通过。", "signature": "PASS"}
+{"timestamp": "2026-10-22 19:39:44", "iteration": 1, "status": "TEST_PASSED", "summary": "编译 0 Error（0 Warning）+ 烧录成功 + 实机测试通过。", "signature": "PASS"}
+{"timestamp": "2026-10-28 21:47:02", "iteration": 1, "status": "ASSERTION_FAILED", "summary": "断言失败 C:\\Users\\whw\\Desktop\\32\\TB6612\\tools\\autodebug_servo_test.py:268 -> Servo/chassis park failed: No UART telemetry", "signature": "ASSERT|autodebug_servo_test.py:268"}
+{"timestamp": "2026-10-28 21:52:31", "iteration": 2, "status": "TEST_PASSED", "summary": "编译 0 Error（0 Warning）+ 烧录成功 + 实机测试通过。", "signature": "PASS"}
+{"timestamp": "2026-10-28 23:35:51", "iteration": 1, "status": "TIMEOUT", "summary": "35s 内串口 COM3 没有收到任何字节", "signature": "TIMEOUT|no bytes"}

@@ -1,0 +1,117 @@
+{
+  "date": "2026-10-26",
+  "scope": "third PWM servo implementation, offline regression and compile only",
+  "pin": "PB8",
+  "timer": "TIM16_CH1 / AF1",
+  "index": 2,
+  "profile": {
+    "frequency_hz": 50,
+    "min_us": 500,
+    "center_us": 1500,
+    "max_us": 2500,
+    "logical_max_angle": 180
+  },
+  "model_identified": false,
+  "c_regression_exit_code": 0,
+  "servo_groups": 12,
+  "existing_groups": 144,
+  "total_c_groups": 156,
+  "python_tool_checks": 7,
+  "python_tool_exit_code": 0,
+  "build_exit_code": 0,
+  "build_errors": 0,
+  "build_warnings": 0,
+  "flashed": false,
+  "hardware_tested": false,
+  "original_files_byte_identical": [
+    "Core/Src/motor_control.c",
+    "Core/Src/motor_driver.c",
+    "Core/Src/motor_output.c",
+    "Core/Src/motor_encoder.c",
+    "Core/Src/motor_pi.c",
+    "Core/Src/chassis_serial.c",
+    "Core/Src/chassis_command.c",
+    "Core/Src/control_uart.c",
+    "Core/Src/app_rtos.c",
+    "Core/Src/main.c",
+    "Core/Inc/stm32h7xx_hal_conf.h",
+    "MDK-ARM/TB6612.uvprojx",
+    "MDK-ARM/TB6612/stm32h7xx_it.o"
+  ],
+  "prior_two_servo_hex_sha256": "da6d0313791763664efbfd99ab73063c9481c1498547013b86e5d437c34e2b11",
+  "limitations": [
+    "Actual servo type, travel, power and load not validated",
+    "Current local HEX/AXF not flashed; 2026-10-22 diagnostic report covers two-channel firmware only"
+  ],
+  "generator_reconciliation": "Broad restore was rejected by automatic review; performed read-only diff audit, repaired only two named Keil configs with SHA guards and restored original HAL tick value. No driver/library bulk overwrite.",
+  "files": [
+    {
+      "path": "Core/Inc/servo.h",
+      "sha256": "b796878b23d11a27d3ae9661090375c5a54a36938071eaceb668506568969431"
+    },
+    {
+      "path": "Core/Src/servo.c",
+      "sha256": "f1c7c9bc93803a2b902252968cb5914f38a4fd0a4de652a0566939ea9d1d6a00"
+    },
+    {
+      "path": "Core/Inc/main.h",
+      "sha256": "78c7c6fda4d1e8521aa4e257cb29d58301849f00e43b63e34cdc6447e1f66517"
+    },
+    {
+      "path": "Core/Src/gpio.c",
+      "sha256": "ae92b8661e95bf5b2a323e0fbee712615065b2aafbed13e1cbf1a761816b2f8e"
+    },
+    {
+      "path": "TB6612.ioc",
+      "sha256": "7e445db4ce526be73a13d44d4db5f5ecefb17f33e9ed1206903150289822076f"
+    },
+    {
+      "path": "tests/test_servo.c",
+      "sha256": "05c286fc0ffad81e7134ec6286742d4279cba3506b4f9ba35f8c17e9336020a0"
+    },
+    {
+      "path": "tests/mock_servo_hal.h",
+      "sha256": "bf0be33e0ea1d8d9e39df0762009ee4c0c1ee6e59eb5356dddd8de355ab721e4"
+    },
+    {
+      "path": "tests/check_project.ps1",
+      "sha256": "d782d23b2cd0fb4612c212c946279e22f2f7adb4e00ba97810c77e7338c3736e"
+    },
+    {
+      "path": "tests/test_servo_bench.py",
+      "sha256": "70f4452449bc877ce3a2e664329844aa7f94b9b56359a508b26ac7232384e61f"
+    },
+    {
+      "path": "tools/autodebug_servo_test.py",
+      "sha256": "428b7ab6532754d22322fd0c60b16332be329b76a599a7c01c65ee8a5b0f5f1f"
+    },
+    {
+      "path": "tests/third_servo_20261026/regression.log",
+      "sha256": "5cdb972b7941b70971675464456861f3028bbeb420738f5e1ee4f01fc0019c6e"
+    },
+    {
+      "path": "tests/third_servo_20261026/keil_build.htm",
+      "sha256": "087daf721807cd8f06f72d953979e7ea00969e12a16b7a64daaf323756b732bb"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.hex",
+      "sha256": "0a3a879f4266c2d1b5653fe26c5281e7505cf4a08295f3728b3601be8284848d"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.axf",
+      "sha256": "5c34050c921daa965862edab4bc42477eb13e5478c5e2c94679e1734ee3b016a"
+    },
+    {
+      "path": "三路舵机控制说明_20261026.md",
+      "sha256": "296d7c93f1392aa4ed7269a135c7613536e0dd4211044ed93549085741148dd9"
+    },
+    {
+      "path": "README.md",
+      "sha256": "26c701104c2740bc8c49910f299777f5ceb15ddd490eac028c9f605eac522d30"
+    },
+    {
+      "path": "当前状态与下一步.md",
+      "sha256": "9e123ff65bad6db42b08dbda861405fe7cd4d7f8a236aa73a18eb1e7674d2641"
+    }
+  ]
+}

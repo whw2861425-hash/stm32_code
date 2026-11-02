@@ -1,0 +1,16 @@
+#ifndef IMU_UART_CONFIG_H
+#define IMU_UART_CONFIG_H
+#include "app_config.h"
+/* 这里只将选项解析为 HAL 引脚；参数值统一在 app_config.h。 */
+#define IMU_UART_TX_PIN GPIO_PIN_10
+#define IMU_UART_RX_PIN GPIO_PIN_11
+#if IMU_UART_PINMAP == IMU_UART_PB10_PB11
+#define IMU_UART_GPIO_PORT GPIOB
+#define IMU_UART_GPIO_CLK_ENABLE() __HAL_RCC_GPIOB_CLK_ENABLE()
+#elif IMU_UART_PINMAP == IMU_UART_PC10_PC11
+#define IMU_UART_GPIO_PORT GPIOC
+#define IMU_UART_GPIO_CLK_ENABLE() __HAL_RCC_GPIOC_CLK_ENABLE()
+#else
+#error "Unsupported IMU_UART_PINMAP: use PB10_PB11 or PC10_PC11"
+#endif
+#endif

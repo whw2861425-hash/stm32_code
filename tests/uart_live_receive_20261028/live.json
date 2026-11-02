@@ -1,0 +1,101 @@
+{
+  "matched": false,
+  "exit_code": 1,
+  "error": "STLink error (22): DP error",
+  "duration_s": 20.39,
+  "sent_stop_frames": 79,
+  "host_received_bytes": 0,
+  "baseline": {
+    "uwTick": 3266256,
+    "g_uart2_rx_bytes": 3568,
+    "g_uart2_rx_errors": 5631,
+    "g_chassis_accepted": 135,
+    "g_chassis_rejected": 0,
+    "mode": 0,
+    "faults": 0,
+    "pwm": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cpu_halted": false
+  },
+  "final": {
+    "uwTick": 3285619,
+    "g_uart2_rx_bytes": 3568,
+    "g_uart2_rx_errors": 5631,
+    "g_chassis_accepted": 135,
+    "g_chassis_rejected": 0,
+    "mode": 0,
+    "faults": 0,
+    "pwm": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cpu_halted": false
+  },
+  "events": [
+    {
+      "event": "STARTED",
+      "elapsed_s": 0.937,
+      "baseline": {
+        "uwTick": 3266256,
+        "g_uart2_rx_bytes": 3568,
+        "g_uart2_rx_errors": 5631,
+        "g_chassis_accepted": 135,
+        "g_chassis_rejected": 0,
+        "mode": 0,
+        "faults": 0,
+        "pwm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_halted": false
+      },
+      "interval_ms": 200,
+      "wire_hex": "24 53 54 4f 50 2a 41 46 32 45 0d 0a"
+    },
+    {
+      "event": "CONNECTED",
+      "elapsed_s": 0.953,
+      "description": "USB 串行设备 (COM5)",
+      "serial_number": "123456",
+      "runtime_port": "COM5"
+    },
+    {
+      "event": "SENDING_WAITING_RX",
+      "elapsed_s": 0.984,
+      "sent_stop_frames": 1,
+      "host_rx_bytes": 0,
+      "board_rx_delta": 0,
+      "rx_error_delta": 0
+    },
+    {
+      "event": "SENDING_WAITING_RX",
+      "elapsed_s": 11.031,
+      "sent_stop_frames": 41,
+      "host_rx_bytes": 0,
+      "board_rx_delta": 0,
+      "rx_error_delta": 0
+    },
+    {
+      "event": "ERROR",
+      "elapsed_s": 20.375,
+      "error": "STLink error (22): DP error"
+    }
+  ],
+  "firmware_changed": false,
+  "operations": "Attach/read state, STOP TX only; no reset/halt/flash/movement",
+  "dma_config": {
+    "USART1_TX": "DMA1 Stream0",
+    "USART2_TX": "DMA1 Stream1",
+    "USART1_RX": "1-byte interrupt + ring",
+    "USART2_RX": "1-byte interrupt + ring",
+    "USART3": "retained, JY61P disabled"
+  }
+}

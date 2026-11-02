@@ -1,0 +1,13 @@
+test_count_speed_detects_ripple_hidden_by_display_filter (test_pid_bench.MetricsTests.test_count_speed_detects_ripple_hidden_by_display_filter) ... ok
+test_final_crossing_is_not_settled (test_pid_bench.MetricsTests.test_final_crossing_is_not_settled) ... ok
+test_forward_and_reverse_count_means (test_pid_bench.MetricsTests.test_forward_and_reverse_count_means) ... ok
+test_rejects_nonincreasing_or_short_intervals (test_pid_bench.MetricsTests.test_rejects_nonincreasing_or_short_intervals) ... ok
+test_early_failure_still_sends_stop_and_records_failure (test_pid_bench.SafetyTests.test_early_failure_still_sends_stop_and_records_failure) ... ok
+test_fresh_uart_fault_or_overspeed_aborts_collection (test_pid_bench.SafetyTests.test_fresh_uart_fault_or_overspeed_aborts_collection) ... ok
+test_invalid_phase_is_rejected_before_uart (test_pid_bench.SafetyTests.test_invalid_phase_is_rejected_before_uart) ... ok
+test_missing_uart_telemetry_aborts_collection (test_pid_bench.SafetyTests.test_missing_uart_telemetry_aborts_collection) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.117s
+
+OK

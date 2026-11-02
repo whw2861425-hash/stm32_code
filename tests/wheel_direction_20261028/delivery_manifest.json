@@ -1,0 +1,24 @@
+{
+  "result": "Lifted-wheel directions passed twice",
+  "user_observation": "All positive first, negative second",
+  "sha256": {
+    "tests/wheel_direction_20261028/board.bin": "9a561ed3e26420341a852db8f52442aa9b64b45c8dcfc352f5b997b171df9e42",
+    "tests/wheel_direction_20261028/board.csv": "f7ea42d2c68d60001a0fb93e96914aff3258dd5d75ccea7b4f705ee765cf9976",
+    "tests/wheel_direction_20261028/board.json": "d62fcd166ad4b6b9e1eaa0824fe5e79b90388b5afc1a83995eff5b38bbd8470d",
+    "tests/wheel_direction_20261028/board.result.json": "3ee0e55630fa460880abd033c877f85bc61bf187e874149a07879be2e1c842ec",
+    "tests/wheel_direction_20261028/board.sha256.json": "96bcfbc1fc1835599b4faa5c533c1c68e34746ca74d98e764805fbf625397c52",
+    "tests/wheel_direction_20261028/board_observe.bin": "175c862a2bf8d481e3235f31cfaea770231368419e3e708ff740fb281ff80b96",
+    "tests/wheel_direction_20261028/board_observe.csv": "d4a7ad89408e1ba8e83db4a9a274668f531bb8d26aca5aac0c6088bc9070177d",
+    "tests/wheel_direction_20261028/board_observe.json": "f576cbcdf926caf1eb4f9b33446aafa0dd1079bb60f31685f81a95ae494c7771",
+    "tests/wheel_direction_20261028/board_observe.result.json": "3ee0e55630fa460880abd033c877f85bc61bf187e874149a07879be2e1c842ec",
+    "tests/wheel_direction_20261028/board_observe.sha256.json": "f31e43fbfb9836c5b67c5ab537a8422b2a6ccc466c30b43004cfb0047445e455",
+    "tests/wheel_direction_20261028/run.log": "0d0dda6da8bf153460dbb129240cd52c735ecf6f7bab5846cb4aa5fe6fd59694",
+    "tests/wheel_direction_20261028/run_observe.log": "97f59c0111e506a5ae18079a50c3bc8cd974e76a67cd1d0d9680f2ec89483d87",
+    "tests/wheel_direction_20261028/summary.json": "78b5cb04a2e2a6818c7dd60403dee9f3823d8fa7f70dd3a3b76e4970078d82e1",
+    "tests/wheel_direction_20261028/tool_preflight.log": "347aaf65601efe1ad842ced53e4747cf2bdc194d3ccaa69a5f45aa5ff019f5ca",
+    "tests/wheel_direction_20261028/usage.txt": "5d814a78b246ed6b13017ec95ce9ea1362229efff97d0647b0828d8e77450e08",
+    "tools/autodebug_wheel_direction_test.py": "6b82b5fdd866419d996243be6df3857c4e63918c69cad2392b090ed0e4c5a0e8",
+    "四轮架空方向复核_20261028.md": "e87d9cc54438a785f0145685b7d26df1a835ea27144669461f5a1aea7605c50b",
+    "MDK-ARM/TB6612/TB6612.hex": "d182cc33ff8a755e52f03a9d542172c08947ec1fd4b9a4d5da96f9346f52c11e"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-01",
+  "status": "passed",
+  "scope": "documentation, evidence organization and cleanup only; no firmware changes, rebuild, flashing, reset or hardware I/O",
+  "deleted_count": 199,
+  "deleted_bytes": 4712161,
+  "archive": "archive/整理前接续与分项记录_20261101.zip",
+  "archive_sha256": "fe209018c7d2882e4f6a793a66f5160f6a4edef4a751025d900f097fc2e2daa9",
+  "archive_files_verified": 25,
+  "archive_crc": "passed",
+  "archive_sha256_per_file": "passed",
+  "protected_files_checked": 978,
+  "protected_file_changes": [],
+  "current_hex_sha256": "27bd3844c27d600e6516d33fcad5d0ea1e619de4f7d80db7b1ac6893e59c8839",
+  "integration": {
+    "command": "tests/check_project.ps1",
+    "exit_code": 0,
+    "timestamp": "2026-11-01T16:41:29.6935978+08:00"
+  },
+  "integration_log": "tests/cleanup_20261101/integration_check.log",
+  "documentation_links_checked": 80,
+  "documents_checked": [
+    "ATK_MS901M零漂优化说明.md",
+    "README.md",
+    "archive/README.md",
+    "tests/README.md",
+    "tests/validation_summary.md",
+    "夹爪与云台调试说明.md",
+    "当前状态与下一步.md",
+    "树莓派串口协议.md",
+    "舵机串口协议驱动测试_20261101.md"
+  ],
+  "latest_evidence": {
+    "pi_link": {
+      "path": "tests/pi_link_ping_20261101/check2.json",
+      "state_frames": 110,
+      "crc_errors": 0,
+      "length_errors": 0,
+      "actual_raspberry_pi_retested": false
+    },
+    "servo": {
+      "path": "tests/pi_servo_20261101/servo_both.json",
+      "state_frames": 558,
+      "crc_errors": 0,
+      "register_checks_passed": true,
+      "gimbal_mechanical_motion_confirmed": false
+    },
+    "build": {
+      "path": "MDK-ARM/build_autodebug.log",
+      "errors": 0,
+      "warnings": 0,
+      "rom_bytes": 100108,
+      "static_ram_bytes": 24360
+    },
+    "host_regression": "Latest repair report records exit 0; archived RX DMA output confirms 12 groups. No new full regression executed during cleanup."
+  }
+}

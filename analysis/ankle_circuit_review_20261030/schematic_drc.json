@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "result": {
+    "capturedAt": "2026-10-30T09:24:48.187Z",
+    "before": {
+      "documentType": 1,
+      "uuid": "0ef7e727636a14c5",
+      "tabId": "0ef7e727636a14c5@1904b210c67005776af74adb93c462c7b77318a25098a2308903c994f892fe20",
+      "parentProjectUuid": "1904b210c67005776af74adb93c462c7b77318a25098a2308903c994f892fe20"
+    },
+    "strictPassed": false,
+    "details": [
+      {
+        "type": "warn",
+        "count": 1
+      }
+    ],
+    "after": {
+      "documentType": 1,
+      "uuid": "0ef7e727636a14c5",
+      "tabId": "0ef7e727636a14c5@1904b210c67005776af74adb93c462c7b77318a25098a2308903c994f892fe20",
+      "parentProjectUuid": "1904b210c67005776af74adb93c462c7b77318a25098a2308903c994f892fe20"
+    }
+  },
+  "windowId": "51c1e665-bada-4562-854e-ee41745879ae"
+}

@@ -1,0 +1,283 @@
+{
+  "date_local": "2026-10-18",
+  "timezone": "Asia/Shanghai",
+  "status": "Direction correction flashed; user confirmed forward/reverse/sideways/rotation; full bounded matrix complete; parked",
+  "limitations": "Low-speed mean errors/ripple remain; no external distance/angle accuracy acceptance",
+  "final_diagnostics": {
+    "is_halted": false,
+    "rtos_overruns": 0,
+    "motor_faults": 0,
+    "motor_mode": 0,
+    "output_limits_permille": [
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "encoder_signs": [
+      -1,
+      1,
+      1,
+      -1
+    ],
+    "CFSR": 0,
+    "HFSR": 0
+  },
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "size_bytes": 917,
+      "sha256": "e537fd46fbc1f57b84ceb3e61447220ca38b9b29b4c0943a6ac50a9b1a081623"
+    },
+    {
+      "path": "archive\\地面方向修正前_20261018.zip",
+      "size_bytes": 429398,
+      "sha256": "4fb8aa54c74a16c2d1e5f749a78f7b717d40a2a5b4d2193ca0506188837a883b"
+    },
+    {
+      "path": "Core\\Inc\\motor_control.h",
+      "size_bytes": 4407,
+      "sha256": "e3ddce967fa8bade940a92c5a30e36c61c6eb5d8b8874d7d0a71d2f3986db276"
+    },
+    {
+      "path": "Core\\Inc\\motor_driver.h",
+      "size_bytes": 2427,
+      "sha256": "d01127766eb8eb5e9fc7615e6957af323367ed556f724cd3501632c94e8fdd15"
+    },
+    {
+      "path": "Core\\Inc\\motor_output.h",
+      "size_bytes": 270,
+      "sha256": "5c527acc5fe44c310db7a8ad553690b17ca9e44739d205d37565562f1aeeb100"
+    },
+    {
+      "path": "Core\\Src\\motor_control.c",
+      "size_bytes": 11013,
+      "sha256": "039b44f77f438a38051f8b2496deeb3c09ca86e5295ac04b5cc0591a85fdaff7"
+    },
+    {
+      "path": "Core\\Src\\motor_driver.c",
+      "size_bytes": 11148,
+      "sha256": "466ce69a0f7f0e2ddf605a2e0d5db2e9fda98a2457f13338a249ed9baccc5cf3"
+    },
+    {
+      "path": "Core\\Src\\motor_output.c",
+      "size_bytes": 3004,
+      "sha256": "3ceac6bbfb17957b251ec3d5f248ccd14fc6f1272c60069f8757b3df2a9beabc"
+    },
+    {
+      "path": "data\\ground_direction_calibration_20261018.json",
+      "size_bytes": 1260,
+      "sha256": "b63286644a549afeeaebd1e6a069edc74c0328645bf62894ff42a76b8f631df0"
+    },
+    {
+      "path": "data\\README.md",
+      "size_bytes": 2125,
+      "sha256": "2d7f458a4a4b70de164bf11b17e7979428612ba2b91ecae92f47242fcf8d97cf"
+    },
+    {
+      "path": "FreeRTOS四路控制与测试说明.md",
+      "size_bytes": 4883,
+      "sha256": "7c604a61db3423b727d02256d6ec0eeea81440f5df09afa87bebebc84b19a281"
+    },
+    {
+      "path": "MDK-ARM\\diagnostic_report.json",
+      "size_bytes": 815,
+      "sha256": "c0b3ffafd0847d7fb9759299ccd3d154a9a12aaaec9e8fcfe65401334e9eb60c"
+    },
+    {
+      "path": "MDK-ARM\\TB6612\\TB6612.hex",
+      "size_bytes": 232207,
+      "sha256": "4c57d9a06b4a9eaef7a651de5034d82e522358515b0ea36f13a5253c5f1c61a2"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 4757,
+      "sha256": "a920b1f6bd570c7d7c65de01a04bce3fc4669c5727f06376db05363a6ca639b2"
+    },
+    {
+      "path": "tests\\direction_fix_changes_20261018.diff",
+      "size_bytes": 80490,
+      "sha256": "02d697e5971d9ed55ccba566ac548c2bf95f139a938528581dd2b94be77ad37e"
+    },
+    {
+      "path": "tests\\direction_fix_closed_loop_20261018.log",
+      "size_bytes": 2298,
+      "sha256": "ab9c410334cc612302f2157f3591e0fb621eb566544028ce42a4459d77ed4f8a"
+    },
+    {
+      "path": "tests\\direction_fix_final_diagnostics_20261018.json",
+      "size_bytes": 260,
+      "sha256": "fd92861844973a3f1c57902b3fb87883a988ea84a86f1316a6970bcf975d21c9"
+    },
+    {
+      "path": "tests\\direction_fix_forward_20261018.bin",
+      "size_bytes": 62018,
+      "sha256": "aa1e69107c09c2d802c6b56a462e3dafa49f1486216367200177d4cdf22428e6"
+    },
+    {
+      "path": "tests\\direction_fix_forward_20261018.csv",
+      "size_bytes": 145265,
+      "sha256": "00f1aa30588e13581b3422f8e257a3f37f2c37260ce543751ba91abc1b8cf4bb"
+    },
+    {
+      "path": "tests\\direction_fix_forward_20261018.diagnostic.json",
+      "size_bytes": 815,
+      "sha256": "c0b3ffafd0847d7fb9759299ccd3d154a9a12aaaec9e8fcfe65401334e9eb60c"
+    },
+    {
+      "path": "tests\\direction_fix_forward_20261018.json",
+      "size_bytes": 377710,
+      "sha256": "ca8de56f2dcfd318cc85a3173c8120ff1417af1971a39924bc4749c3729137e4"
+    },
+    {
+      "path": "tests\\direction_fix_forward_20261018.previous_diagnostic.json",
+      "size_bytes": 815,
+      "sha256": "a5e401443e41922604b46d5d461b5aef2ad1bb51f862f98a9be730a341ad8d87"
+    },
+    {
+      "path": "tests\\direction_fix_forward_20261018.sha256.json",
+      "size_bytes": 694,
+      "sha256": "9f8271773eb59da3fd626aa165b3ea5e4fd48e7c1033246756b63a8815bc21d9"
+    },
+    {
+      "path": "tests\\direction_fix_forward_long_20261018.bin",
+      "size_bytes": 93872,
+      "sha256": "7d958284ab63a85e27cd806d0ba6fdd046c7f7c19704ac67e1bd1803baca88c6"
+    },
+    {
+      "path": "tests\\direction_fix_forward_long_20261018.csv",
+      "size_bytes": 260031,
+      "sha256": "c42b659e7bd924e36d20d614e432fd7535c08573b03a4922444fab960ee26215"
+    },
+    {
+      "path": "tests\\direction_fix_forward_long_20261018.json",
+      "size_bytes": 596946,
+      "sha256": "3804e0b033b5c007245a5e684c8fe411fe71626d39365fc740875d869360a094"
+    },
+    {
+      "path": "tests\\direction_fix_forward_long_20261018.log",
+      "size_bytes": 718,
+      "sha256": "9e258c4b4ce102aeb8b6e332dba7e71f398d8dbbb2a26c4ec9d9c3f8d4ac5907"
+    },
+    {
+      "path": "tests\\direction_fix_forward_long_20261018.sha256.json",
+      "size_bytes": 530,
+      "sha256": "2ef56049dd1731dbcc48cc3301c50833c4bb6f75fa13684e419490b721060cad"
+    },
+    {
+      "path": "tests\\direction_fix_ground_matrix_20261018.bin",
+      "size_bytes": 416936,
+      "sha256": "53cd30a01427d293f1e316d589d8b59db5c20c6ddac203de483fcd3ca48ed695"
+    },
+    {
+      "path": "tests\\direction_fix_ground_matrix_20261018.csv",
+      "size_bytes": 1295210,
+      "sha256": "881842cc8785c466e10287f4bc2371a46474825b645e16454373d77a15115f3b"
+    },
+    {
+      "path": "tests\\direction_fix_ground_matrix_20261018.json",
+      "size_bytes": 3153027,
+      "sha256": "5be01076459de5906fb2bd107d770d69c03585b85835108bd7ce93c9db509f11"
+    },
+    {
+      "path": "tests\\direction_fix_ground_matrix_20261018.log",
+      "size_bytes": 3747,
+      "sha256": "b72694cefb3f85ec9a7c14fba8780597d1cfea3c50f8b886ba05fa4dfad62411"
+    },
+    {
+      "path": "tests\\direction_fix_ground_matrix_20261018.sha256.json",
+      "size_bytes": 533,
+      "sha256": "740f47ac0778eac37add20af9a3ac2b95d31be11a1f5aadadee1a30e41f94c83"
+    },
+    {
+      "path": "tests\\direction_fix_ground_tool_checks_20261018.log",
+      "size_bytes": 927,
+      "sha256": "8ed568338d259917d799828251defe151e81f0dffd48f6c800480f43320e835b"
+    },
+    {
+      "path": "tests\\direction_fix_ground_tool_initial_20261018.py",
+      "size_bytes": 13959,
+      "sha256": "5549a598f6458a3e0889c15bb5e67fddc95ddf7a717e02da91e8262c1a55d043"
+    },
+    {
+      "path": "tests\\direction_fix_regression_20261018.log",
+      "size_bytes": 13200,
+      "sha256": "7b45c8f0512c7f8c06be70a5dad6ad85033cecc6778fcf4f855500fe1a55ffb7"
+    },
+    {
+      "path": "tests\\direction_fix_reverse_long_20261018.bin",
+      "size_bytes": 93704,
+      "sha256": "6312d48bd93952e4bdeeb2c911abdbbbc8c2945a067131b93d2645a70c7cfb83"
+    },
+    {
+      "path": "tests\\direction_fix_reverse_long_20261018.csv",
+      "size_bytes": 276374,
+      "sha256": "8435735eb770048aac4c3e486de702af159030748f6a0511904cc8bd3a8e7928"
+    },
+    {
+      "path": "tests\\direction_fix_reverse_long_20261018.json",
+      "size_bytes": 607669,
+      "sha256": "56d7c88957f68b9d3e3c282c1795116218761486289ddcb4d4829dec9422fc34"
+    },
+    {
+      "path": "tests\\direction_fix_reverse_long_20261018.log",
+      "size_bytes": 723,
+      "sha256": "37f52c532d714846d5d0951fbf469cbe03418e786fb699a4f10f8aea1e28a881"
+    },
+    {
+      "path": "tests\\direction_fix_reverse_long_20261018.sha256.json",
+      "size_bytes": 530,
+      "sha256": "bffc6ad0fb33786616fd6ff07defc128d251c15df702fc59f139341e8586d70e"
+    },
+    {
+      "path": "tests\\test_ground_test.py",
+      "size_bytes": 4144,
+      "sha256": "afc2aa6a037c2cf0a03148743789dc79fb0408b9d582fc3c9b565f751adc0a1a"
+    },
+    {
+      "path": "tests\\test_motor.c",
+      "size_bytes": 35212,
+      "sha256": "612b99a05f4a0d62382ce24f9be587c930723f23bf7fbeaaa86cb36a7cc6a1de"
+    },
+    {
+      "path": "tests\\test_rtos.c",
+      "size_bytes": 31907,
+      "sha256": "49b1bb648f64cd4e31d413d31510cd915632a74414343229ce4d576bdb3b3da0"
+    },
+    {
+      "path": "tools\\autodebug_direction_retest.py",
+      "size_bytes": 4245,
+      "sha256": "832f67a34befcbb86e1ffa59432ddc013275d69546364942be71443cd2f4a11f"
+    },
+    {
+      "path": "tools\\autodebug_ground_test.py",
+      "size_bytes": 14044,
+      "sha256": "eee89d71ed98ddcc398d4804d26987298fac63f827b8450ce1ffbff29368d255"
+    },
+    {
+      "path": "串口移动指令说明_20261008.md",
+      "size_bytes": 9197,
+      "sha256": "ee474373f476714c8f8c8e81ddd80c8a271d9eef2eb0ff975959dc1bcadbe6a6"
+    },
+    {
+      "path": "四路驱动接线.md",
+      "size_bytes": 8152,
+      "sha256": "ba0574634fb0f747c11d3e22af3acbc273ae804d9a88ecede776c5092f08b6de"
+    },
+    {
+      "path": "地面方向修正与复测_20261018.md",
+      "size_bytes": 6897,
+      "sha256": "70c8a7427ed9b5990bfaad6bacf1eb897b49f7f51c517ab56956efab0242e256"
+    },
+    {
+      "path": "地面测试与横移异常_20261018.md",
+      "size_bytes": 6461,
+      "sha256": "5a95f6bf95b5a2d7b86daa8f157e7435ddb4015cc4733cc31191e9d6f250083b"
+    },
+    {
+      "path": "当前状态与下一步.md",
+      "size_bytes": 11628,
+      "sha256": "145d401f20396c99639e6a1d8a25e07f5a36d174a39d8d028d253daae397ca1b"
+    }
+  ]
+}

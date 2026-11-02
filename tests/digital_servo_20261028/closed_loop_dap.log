@@ -1,0 +1,43 @@
+{"selected_serial_device": "USB 串行设备 (COM5)", "runtime_port": "COM5", "hwid": "USB VID:PID=0D28:4001 SER=123456 LOCATION=1-4:x.0"}
+
+===============================================================
+STM32 全自动开发闭环
+  工程：C:\Users\whw\Desktop\32\TB6612\MDK-ARM\TB6612.uvprojx
+  芯片：stm32h743xx
+  模式：单轮（由 AI 编辑器驱动）
+  预算：最多自动修复 5 轮
+===============================================================
+
+>>> [第 2 轮] 步骤 1/4  正在用 Keil 编译 ...
+[+] 编译通过  0 Error，0 Warning，耗时 5.2s
+    固件文件：C:\Users\whw\Desktop\32\TB6612\MDK-ARM\TB6612\TB6612.axf
+
+>>> [第 2 轮] 步骤 2/4  正在烧录到板子（烧完先让 CPU 停住不跑）...
+[---|---|---|---|---|---|---|---|---|----]
+[========================================]
+[---|---|---|---|---|---|---|---|---|----]
+[========================================]
+[+] 烧录成功（下载器 005300515000000556305941，芯片 stm32h743xx），CPU 已停在复位入口等待放行。
+
+>>> [第 2 轮] 步骤 3/4  先打开串口监听，再放 CPU 运行 ...
+[+] 已监听串口 COM5 @ 115200
+{"name": "timer_and_pin_configuration", "registers": {"0x40001800": {"cr1": 129, "ccmr1": 26728, "ccer": 17, "psc": 199, "arr": 19999}, "0x40014400": {"cr1": 129, "ccmr1": 104, "ccer": 1, "psc": 199, "arr": 19999, "bdtr": 40960}}, "gpiob_moder": 2947460799, "gpiob_afrh": 570455809}
+{"name": "boot_no_pulses", "commanded_us": [0, 0, 0], "gpio_observations": [{"high": 0, "low": 24, "stable_matches": 24, "ambiguous": 0}, {"high": 0, "low": 24, "stable_matches": 24, "ambiguous": 0}, {"high": 0, "low": 24, "stable_matches": 24, "ambiguous": 0}]}
+{"name": "channel_1_1500", "commanded_us": [0, 1500, 0], "gpio_observations": [{"high": 0, "low": 62, "stable_matches": 62, "ambiguous": 0}, {"high": 6, "low": 56, "stable_matches": 42, "ambiguous": 20}, {"high": 0, "low": 62, "stable_matches": 62, "ambiguous": 0}]}
+{"name": "channel_1_1400", "commanded_us": [0, 1400, 0], "gpio_observations": [{"high": 0, "low": 63, "stable_matches": 63, "ambiguous": 0}, {"high": 6, "low": 57, "stable_matches": 43, "ambiguous": 20}, {"high": 0, "low": 63, "stable_matches": 63, "ambiguous": 0}]}
+{"name": "channel_1_1600", "commanded_us": [0, 1600, 0], "gpio_observations": [{"high": 0, "low": 62, "stable_matches": 62, "ambiguous": 0}, {"high": 5, "low": 57, "stable_matches": 39, "ambiguous": 23}, {"high": 0, "low": 62, "stable_matches": 62, "ambiguous": 0}]}
+{"name": "channel_1_1500", "commanded_us": [0, 1500, 0], "gpio_observations": [{"high": 0, "low": 62, "stable_matches": 62, "ambiguous": 0}, {"high": 5, "low": 57, "stable_matches": 40, "ambiguous": 22}, {"high": 0, "low": 62, "stable_matches": 62, "ambiguous": 0}]}
+{"name": "channel_1_disabled", "commanded_us": [0, 0, 0], "gpio_observations": [{"high": 0, "low": 24, "stable_matches": 24, "ambiguous": 0}, {"high": 0, "low": 24, "stable_matches": 24, "ambiguous": 0}, {"high": 0, "low": 24, "stable_matches": 24, "ambiguous": 0}]}
+{"name": "selected_channels_independent", "commanded_us": [0, 1500, 0], "gpio_observations": [{"high": 0, "low": 63, "stable_matches": 63, "ambiguous": 0}, {"high": 5, "low": 58, "stable_matches": 38, "ambiguous": 25}, {"high": 0, "low": 63, "stable_matches": 63, "ambiguous": 0}]}
+{"name": "stop_channel_1_preserves_others", "commanded_us": [0, 0, 0], "gpio_observations": [{"high": 0, "low": 63, "stable_matches": 63, "ambiguous": 0}, {"high": 0, "low": 63, "stable_matches": 63, "ambiguous": 0}, {"high": 0, "low": 63, "stable_matches": 63, "ambiguous": 0}]}
+{"name": "invalid_mailboxes_rejected", "cases": 4, "invalid_requests": 4}
+  [MCU] [ALL TESTS PASSED] host control suite; firmware idle checks OK
+
+>>> [第 2 轮] 步骤 4/4  判定结果并分析根本原因 ...
+    时基自检：uwTick 实测 1003.4 Hz（应为 1000 Hz）
+    时基自检：xTickCount 实测 1003.4 Hz（应为 1000 Hz）
+
+===============================================================
+[+] 实机测试通过！（收到通过信号：[ALL TESTS PASSED]）
+===============================================================
+{"status": "TEST_PASSED", "exit_code": 0, "report_path": "C:\\Users\\whw\\Desktop\\32\\TB6612\\MDK-ARM\\diagnostic_report.json"}

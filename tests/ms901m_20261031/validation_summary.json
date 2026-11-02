@@ -1,0 +1,89 @@
+{
+  "recorded_at": "2026-11-01T10:45:12+08:00",
+  "project": "C:\\Users\\whw\\Desktop\\32\\TB6612",
+  "scope": "host validation and Keil build only",
+  "hardware": {
+    "module": "ATK-MS901M",
+    "uart": "USART3",
+    "tx": "PC10",
+    "rx": "PC11",
+    "baud": 115200,
+    "pins_confirmed_by_user": true,
+    "flashed": false,
+    "reset": false,
+    "actuated": false,
+    "mounting_yaw_sign_verified": false,
+    "physical_drift_measured": false
+  },
+  "validation": {
+    "full_host_regression": {
+      "exit_code": 0,
+      "log": "regression.log",
+      "parser_groups_per_orientation": 8,
+      "orientations": [
+        1,
+        -1
+      ],
+      "fusion_groups": 20,
+      "uart_groups": 7,
+      "note": "Full run passed before the additional RTOS-only testcase; the changed RTOS suite passed in its focused run."
+    },
+    "rtos_enabled_followup": {
+      "exit_code": 0,
+      "log": "rtos_enabled.log",
+      "assertion": "fresh MS901M data reaches published pose without initial heading jump"
+    },
+    "csv_python_tools": {
+      "exit_code": 0,
+      "tests": 10,
+      "result": "OK",
+      "evidence": "Observed unittest console result from the preceding task execution; no dedicated stdout file was captured."
+    },
+    "keil": {
+      "status": "BUILD_OK",
+      "errors": [],
+      "warnings": 0,
+      "axf": "C:\\Users\\whw\\Desktop\\32\\TB6612\\MDK-ARM\\TB6612\\TB6612.axf",
+      "seconds": 5.92,
+      "failure_reason": ""
+    },
+    "active_legacy_files_absent": [
+      "Core/Src/jy61p.c",
+      "Core/Inc/jy61p.h",
+      "tests/test_jy61p.c",
+      "tests/test_jy61p.exe",
+      "MDK-ARM/TB6612/jy61p.o",
+      "MDK-ARM/TB6612/jy61p.d"
+    ],
+    "elf_contains_ms901m_and_no_jy61p_symbols": true,
+    "config_fixture": "config_fixture.ioc"
+  },
+  "synthetic_drift_case": {
+    "duration_s": 60,
+    "input_bias_rad_s": 0.02,
+    "uncompensated_input_integral_rad": 1.2,
+    "published_yaw_rad": 0.019628159,
+    "growth_after_stationary_confirmation": false,
+    "hardware_measurement": false,
+    "old_algorithm_comparison": false
+  },
+  "resources": {
+    "map_total_rom_bytes_compressed": 101200,
+    "static_rw_plus_zi_bytes": 24360,
+    "previous_imu_disabled_rom_bytes": 95136,
+    "previous_imu_disabled_static_ram_bytes": 21696,
+    "delta_rom_bytes": 6064,
+    "delta_static_ram_bytes": 2664,
+    "service_known_max_stack_bytes": 1440,
+    "service_allocated_stack_bytes": 2048,
+    "stack_has_unresolved_paths": true,
+    "hardware_stack_watermark_measured": false
+  },
+  "limitations": [
+    "First stationary confirmation still allows some drift.",
+    "Very slow external rotation can be confused with bias.",
+    "Moving heading drift, magnetics and wheel slip are not proven corrected.",
+    "Current AXF/HEX have not been flashed; addresses must not be used with old board firmware."
+  ],
+  "hash_scope": "Current local sources, tests, tools, configuration, artifacts, reports and evidence. Hashes were recorded after validation; documentation/comment-only edits and the separately passed RTOS testcase followed the full build/regression."
+}

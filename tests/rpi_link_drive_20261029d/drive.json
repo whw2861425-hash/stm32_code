@@ -1,0 +1,112 @@
+{
+  "kind": "rpi_link_drive",
+  "started": "2026-10-29T08:16:35",
+  "conditions": "user confirmed grounded chassis and free space; debugger not used",
+  "port": "COM3",
+  "baud": 921600,
+  "speed_mm_s": 50,
+  "duration_s": 2.0,
+  "phases": {
+    "stop_handshake": {
+      "dx_mm": 0,
+      "dy_mm": 0,
+      "dyaw_deg": 0.0,
+      "frames": 25,
+      "mean_v_mm_s": 0.0,
+      "peak_v_mm_s": 0
+    },
+    "forward": {
+      "dx_mm": 3,
+      "dy_mm": 65,
+      "dyaw_deg": 0.15,
+      "frames": 100,
+      "mean_v_mm_s": 32.84,
+      "peak_v_mm_s": 65
+    },
+    "pause_after_forward": {
+      "dx_mm": 0,
+      "dy_mm": 1,
+      "dyaw_deg": 0.09,
+      "frames": 51,
+      "mean_v_mm_s": 0.98,
+      "peak_v_mm_s": 49
+    },
+    "reverse": {
+      "dx_mm": 1,
+      "dy_mm": -64,
+      "dyaw_deg": -0.93,
+      "frames": 100,
+      "mean_v_mm_s": -32.52,
+      "peak_v_mm_s": -78
+    },
+    "final_stop": {
+      "dx_mm": 1,
+      "dy_mm": -2,
+      "dyaw_deg": -0.24,
+      "frames": 61,
+      "mean_v_mm_s": -1.72,
+      "peak_v_mm_s": -54
+    }
+  },
+  "checks": [
+    {
+      "name": "state_frames",
+      "passed": true,
+      "detail": "337 frames"
+    },
+    {
+      "name": "motion_mode_active",
+      "passed": true,
+      "detail": "state mode stayed PROTO_STOP: latched fault (power-cycle) or rejected command"
+    },
+    {
+      "name": "forward_direction",
+      "passed": true,
+      "detail": "dy=65mm expected +100mm"
+    },
+    {
+      "name": "forward_travel",
+      "passed": true,
+      "detail": "dy=65mm, tolerance +/-65mm"
+    },
+    {
+      "name": "forward_cross_axis",
+      "passed": true,
+      "detail": "dx=3mm"
+    },
+    {
+      "name": "forward_heading",
+      "passed": true,
+      "detail": "dyaw=0.1deg"
+    },
+    {
+      "name": "reverse_direction",
+      "passed": true,
+      "detail": "dy=-64mm expected -100mm"
+    },
+    {
+      "name": "reverse_travel",
+      "passed": true,
+      "detail": "dy=-64mm, tolerance +/-65mm"
+    },
+    {
+      "name": "idle_after_stop",
+      "passed": true,
+      "detail": "|v|<=2mm/s, got 0"
+    }
+  ],
+  "fault_clear": {
+    "probe": "005300515000000556305941",
+    "faults_before": 4
+  },
+  "voltage_mv": {
+    "min": 11870,
+    "max": 11955,
+    "samples": 353
+  },
+  "sent_frames": 353,
+  "crc_errors": 0,
+  "length_errors": 0,
+  "passed": true,
+  "finished": "2026-10-29T08:16:43"
+}

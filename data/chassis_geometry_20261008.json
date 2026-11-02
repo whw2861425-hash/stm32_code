@@ -1,0 +1,35 @@
+{
+  "record_date_local": "2026-10-08",
+  "source": "User measurements supplied in this chat",
+  "raw_measurements": {
+    "front_back_distance_cm_approx": 17.1,
+    "left_right_outer_width_cm": 27.2,
+    "wheel_width_mm": 30.6,
+    "previously_confirmed_wheel_diameter_mm": 65.0
+  },
+  "nominal_geometry": {
+    "wheelbase_m": 0.171,
+    "track_width_m": 0.2414,
+    "wheel_diameter_m": 0.065,
+    "half_wheelbase_m": 0.0855,
+    "half_track_width_m": 0.1207,
+    "standard_45deg_X_layout_yaw_lever_arm_m": 0.2062
+  },
+  "derivation": {
+    "track_width_mm": "272 - 30.6/2 - 30.6/2 = 241.4",
+    "standard_45deg_X_layout_yaw_lever_arm_mm": "(171 + 241.4)/2 = 206.2"
+  },
+  "assumptions": [
+    "The reported front-back distance is the distance between front and rear wheel axle centres",
+    "The reported total width is between the outermost left and right wheel faces",
+    "All wheels have the reported 30.6mm width",
+    "Nominal symmetric rectangular wheel layout; side-specific and row-specific dimensions have not been separately verified",
+    "Dimensions are nominal/approximate, not calibrated odometry parameters"
+  ],
+  "wheel_order": ["A front-left", "B rear-left", "C rear-right", "D front-right"],
+  "roller_layout": "X, user-confirmed in this chat",
+  "roller_angle_assumption_deg": 45,
+  "firmware_geometry_enabled": true,
+  "encoder_only_pose_enabled": true,
+  "hardware_calibration_verified": false
+}

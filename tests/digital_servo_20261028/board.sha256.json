@@ -1,0 +1,9 @@
+{
+  "tests\\digital_servo_20261028\\board.json": "e98d3b53f6df680540121fc30840d852a2ec8e56d6056633ef0b4e2ddc421cac",
+  "tests\\digital_servo_20261028\\board.csv": "e64a28a7b9ac751dbbdcad88a24f909da257c5a1e5c104f32361170f7325d0da",
+  "tests\\digital_servo_20261028\\board.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tests\\digital_servo_20261028\\board.diagnostic.json": "eb820f30a54aea7d73405a278b293112e8ea096b7cbbb8c2ba93324a05fdb376",
+  "tools\\autodebug_servo_test.py": "20fa73aa40e32f81bb47473b27271adecf9702eafa8b12c06716b8bec3b5a309",
+  "MDK-ARM\\TB6612\\TB6612.hex": "d182cc33ff8a755e52f03a9d542172c08947ec1fd4b9a4d5da96f9346f52c11e",
+  "Core\\Src\\servo.c": "f583a07fa92ca79ba9f179d2b3c9e399041c5630daafcbb2707b01e03868e40a"
+}

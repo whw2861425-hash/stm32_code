@@ -1,0 +1,40 @@
+{
+  "core_files_changed": [
+    "Core/Inc/debug_uart.h",
+    "Core/Inc/imu_uart.h",
+    "Core/Inc/main.h",
+    "Core/Src/imu_uart.c",
+    "Core/Src/usart.c"
+  ],
+  "core_files_added": [
+    "Core/Inc/imu_uart_config.h"
+  ],
+  "other_preexisting_core_files_byte_identical": 58,
+  "keil_project_unchanged": true,
+  "all_protected_motor_servo_fusion_and_pi_files_unchanged": true,
+  "changed_backed_up_files": [
+    "TB6612.ioc",
+    "Core/Inc/debug_uart.h",
+    "Core/Inc/imu_uart.h",
+    "Core/Inc/main.h",
+    "Core/Src/imu_uart.c",
+    "Core/Src/usart.c",
+    "tools/configure_rpi_uart.py",
+    "tools/integrate_freertos.py",
+    "tools/record_mileage.py",
+    "JY61P融合与里程记录说明_20261027.md",
+    "README.md",
+    "VOFA串口波形使用说明.md",
+    "串口通信协议与数据结构说明_20261026.md",
+    "四路驱动接线.md",
+    "当前状态与下一步.md",
+    "树莓派与调试双串口说明_20261027.md",
+    "tests/check_project.ps1",
+    "tests/run_tests.ps1",
+    "tests/test_imu_uart.c",
+    "tests/test_record_mileage.py",
+    "MDK-ARM/TB6612/TB6612.axf",
+    "MDK-ARM/TB6612/TB6612.hex",
+    "MDK-ARM/TB6612/TB6612.map"
+  ]
+}

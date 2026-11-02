@@ -1,0 +1,43 @@
+{
+  "record_date_local": "2026-10-18",
+  "source": "User measurements and complete motor/encoder connector reassignment confirmed in this chat",
+  "supersedes_nominal_geometry": "chassis_geometry_20261008.json",
+  "raw_measurements": {
+    "front_back_axle_distance_cm": 20.4,
+    "left_right_inner_wheel_gap_cm": 19.6,
+    "wheel_width_cm": 3.04,
+    "previously_confirmed_wheel_diameter_mm": 65.0
+  },
+  "nominal_geometry": {
+    "wheelbase_m": 0.204,
+    "track_width_m": 0.2264,
+    "wheel_diameter_m": 0.065,
+    "half_wheelbase_m": 0.102,
+    "half_track_width_m": 0.1132,
+    "standard_45deg_X_layout_yaw_lever_arm_m": 0.2152,
+    "left_right_outer_wheel_width_m": 0.2568
+  },
+  "derivation": {
+    "track_width_mm": "196 + 30.4/2 + 30.4/2 = 226.4",
+    "standard_45deg_X_layout_yaw_lever_arm_mm": "(204 + 226.4)/2 = 215.2",
+    "left_right_outer_wheel_width_mm": "196 + 2*30.4 = 256.8"
+  },
+  "wheel_order": ["A rear-left", "B rear-right", "C front-right", "D front-left"],
+  "new_channel_to_previous_channel_indices": [1, 2, 3, 0],
+  "new_channel_to_previous_channel_names": ["B", "C", "D", "A"],
+  "motor_output_signs": [-1, -1, 1, 1],
+  "encoder_forward_signs": [-1, 1, 1, -1],
+  "calibration_migration": "Previous per-motor signs follow each complete motor/encoder pair; no new hardware measurement is implied",
+  "roller_layout": "X, retained from previous user confirmation",
+  "roller_angle_assumption_deg": 45,
+  "assumptions": [
+    "Front-back axle distance is measured between front and rear wheel axle centres",
+    "Inner gap is measured between the left and right inner wheel faces",
+    "All wheels have the reported 30.4mm width and retain their previous encoder phase order and motor lead polarity",
+    "Nominal symmetric rectangular X layout; left/right and front/rear dimensions are not independently calibrated",
+    "Wheel diameter remains the previously confirmed 65mm"
+  ],
+  "firmware_geometry_enabled": true,
+  "encoder_only_pose_enabled": true,
+  "hardware_calibration_verified": false
+}

@@ -1,0 +1,11 @@
+test_ambiguous_or_unrelated_devices_are_not_guessed (test_serial_control.SenderTests.test_ambiguous_or_unrelated_devices_are_not_guessed) ... ok
+test_invalid_duration_never_sends (test_serial_control.SenderTests.test_invalid_duration_never_sends) ... ok
+test_normal_usb_preferred_over_approved_vcp (test_serial_control.SenderTests.test_normal_usb_preferred_over_approved_vcp) ... ok
+test_periodic_send_and_final_stop (test_serial_control.SenderTests.test_periodic_send_and_final_stop) ... ok
+test_vcp_requires_approval_and_explicit_choice_selects_runtime_device (test_serial_control.SenderTests.test_vcp_requires_approval_and_explicit_choice_selects_runtime_device) ... ok
+test_write_error_still_attempts_stop (test_serial_control.SenderTests.test_write_error_still_attempts_stop) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK

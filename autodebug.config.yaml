@@ -1,0 +1,17 @@
+debugger:
+  target_override: stm32h743xx
+  probe_id: '005300515000000556305941'
+  frequency_hz: 200000
+  connect_mode: under-reset
+  auto_install_pack: false
+serial:
+  port: null
+  baudrate: 115200
+  timeout_seconds: 35
+build:
+  rebuild: true
+  timeout_seconds: 120
+loop:
+  timebase_check: true
+  halt_target_on_finish: false
+  git_snapshot: false

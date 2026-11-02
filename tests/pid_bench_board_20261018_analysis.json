@@ -1,0 +1,302 @@
+[
+  {
+    "speed_rpm": 12,
+    "runs": 4,
+    "wheels": [
+      {
+        "wheel": "A_left_rear",
+        "max_abs_mean_error_rpm": 0.8472684001306341,
+        "max_speed_100ms_std_rpm": 0.7633109022690314,
+        "max_speed_100ms_peak_to_peak_rpm": 3.2699561836168307,
+        "max_filtered_overshoot_percent": 41.228485107421875,
+        "settled_runs": 1,
+        "total_runs": 4,
+        "max_settling_s": 4.180000305175781,
+        "max_repeat_mean_difference_rpm": 0.6752627117995598,
+        "max_tail_pwm_abs_permille": 61.0,
+        "quality_ok": false
+      },
+      {
+        "wheel": "B_right_rear",
+        "max_abs_mean_error_rpm": 0.5986976759324705,
+        "max_speed_100ms_std_rpm": 0.6798329678523005,
+        "max_speed_100ms_peak_to_peak_rpm": 2.7914046526945313,
+        "max_filtered_overshoot_percent": 23.980029424031578,
+        "settled_runs": 0,
+        "total_runs": 4,
+        "max_settling_s": null,
+        "max_repeat_mean_difference_rpm": 0.2990834757715177,
+        "max_tail_pwm_abs_permille": 57.0,
+        "quality_ok": false
+      },
+      {
+        "wheel": "C_right_front",
+        "max_abs_mean_error_rpm": 0.07629903081326894,
+        "max_speed_100ms_std_rpm": 0.5281190826897764,
+        "max_speed_100ms_peak_to_peak_rpm": 2.0203551294102624,
+        "max_filtered_overshoot_percent": 16.92026456197103,
+        "settled_runs": 1,
+        "total_runs": 4,
+        "max_settling_s": 3.4599990844726562,
+        "max_repeat_mean_difference_rpm": 0.09038918011589558,
+        "max_tail_pwm_abs_permille": 47.0,
+        "quality_ok": false
+      },
+      {
+        "wheel": "D_left_front",
+        "max_abs_mean_error_rpm": 0.16535904681273728,
+        "max_speed_100ms_std_rpm": 0.495607238460992,
+        "max_speed_100ms_peak_to_peak_rpm": 1.6748566969228555,
+        "max_filtered_overshoot_percent": 13.91588052113851,
+        "settled_runs": 1,
+        "total_runs": 4,
+        "max_settling_s": 1.899993896484375,
+        "max_repeat_mean_difference_rpm": 0.13159600417916018,
+        "max_tail_pwm_abs_permille": 48.0,
+        "quality_ok": false
+      }
+    ],
+    "max_four_wheel_mean_spread_rpm": 0.8174926446122921,
+    "quality_ok": false
+  },
+  {
+    "speed_rpm": 30,
+    "runs": 4,
+    "wheels": [
+      {
+        "wheel": "A_left_rear",
+        "max_abs_mean_error_rpm": 0.05051074048725823,
+        "max_speed_100ms_std_rpm": 1.4890685730658966,
+        "max_speed_100ms_peak_to_peak_rpm": 6.1677686421430735,
+        "max_filtered_overshoot_percent": 9.511858622233072,
+        "settled_runs": 0,
+        "total_runs": 4,
+        "max_settling_s": null,
+        "max_repeat_mean_difference_rpm": 0.03721933171398106,
+        "max_tail_pwm_abs_permille": 101.0,
+        "quality_ok": false
+      },
+      {
+        "wheel": "B_right_rear",
+        "max_abs_mean_error_rpm": 0.030572663038686443,
+        "max_speed_100ms_std_rpm": 0.9934733668133016,
+        "max_speed_100ms_peak_to_peak_rpm": 3.3496696107488297,
+        "max_filtered_overshoot_percent": 6.707928975423178,
+        "settled_runs": 3,
+        "total_runs": 4,
+        "max_settling_s": 4.839998245239258,
+        "max_repeat_mean_difference_rpm": 0.027916209069232423,
+        "max_tail_pwm_abs_permille": 94.0,
+        "quality_ok": false
+      },
+      {
+        "wheel": "C_right_front",
+        "max_abs_mean_error_rpm": 0.03456159202631781,
+        "max_speed_100ms_std_rpm": 0.2596377630558246,
+        "max_speed_100ms_peak_to_peak_rpm": 1.1171496071402416,
+        "max_filtered_overshoot_percent": 2.318426767985026,
+        "settled_runs": 4,
+        "total_runs": 4,
+        "max_settling_s": 1.220001220703125,
+        "max_repeat_mean_difference_rpm": 0.029247220292106135,
+        "max_tail_pwm_abs_permille": 85.0,
+        "quality_ok": true
+      },
+      {
+        "wheel": "D_left_front",
+        "max_abs_mean_error_rpm": 0.009304395303441737,
+        "max_speed_100ms_std_rpm": 0.4633930182349653,
+        "max_speed_100ms_peak_to_peak_rpm": 1.8078040706326206,
+        "max_filtered_overshoot_percent": 3.521563212076823,
+        "settled_runs": 3,
+        "total_runs": 4,
+        "max_settling_s": 1.2000007629394531,
+        "max_repeat_mean_difference_rpm": 0.017279886038412684,
+        "max_tail_pwm_abs_permille": 88.0,
+        "quality_ok": false
+      }
+    ],
+    "max_four_wheel_mean_spread_rpm": 0.041206345183816495,
+    "quality_ok": false
+  },
+  {
+    "speed_rpm": 150,
+    "runs": 4,
+    "wheels": [
+      {
+        "wheel": "A_left_rear",
+        "max_abs_mean_error_rpm": 0.31635358002483827,
+        "max_speed_100ms_std_rpm": 1.7424363047191604,
+        "max_speed_100ms_peak_to_peak_rpm": 5.05072172285054,
+        "max_filtered_overshoot_percent": 1.7533976236979165,
+        "settled_runs": 4,
+        "total_runs": 4,
+        "max_settling_s": 1.1800003051757812,
+        "max_repeat_mean_difference_rpm": 0.28312885440260516,
+        "max_tail_pwm_abs_permille": 377.0,
+        "quality_ok": true
+      },
+      {
+        "wheel": "B_right_rear",
+        "max_abs_mean_error_rpm": 0.0784199997937094,
+        "max_speed_100ms_std_rpm": 1.395582129879545,
+        "max_speed_100ms_peak_to_peak_rpm": 4.625684847948776,
+        "max_filtered_overshoot_percent": 1.2381591796875,
+        "settled_runs": 4,
+        "total_runs": 4,
+        "max_settling_s": 1.1200027465820312,
+        "max_repeat_mean_difference_rpm": 0.055832418138464845,
+        "max_tail_pwm_abs_permille": 367.0,
+        "quality_ok": true
+      },
+      {
+        "wheel": "C_right_front",
+        "max_abs_mean_error_rpm": 0.03190028188893734,
+        "max_speed_100ms_std_rpm": 0.5103404522838426,
+        "max_speed_100ms_peak_to_peak_rpm": 1.5798957681057288,
+        "max_filtered_overshoot_percent": 0.5677490234375,
+        "settled_runs": 4,
+        "total_runs": 4,
+        "max_settling_s": 1.0600051879882812,
+        "max_repeat_mean_difference_rpm": 0.04254638670488475,
+        "max_tail_pwm_abs_permille": 358.0,
+        "quality_ok": true
+      },
+      {
+        "wheel": "D_left_front",
+        "max_abs_mean_error_rpm": 0.050505979887645935,
+        "max_speed_100ms_std_rpm": 0.531809045030509,
+        "max_speed_100ms_peak_to_peak_rpm": 1.7544427954063053,
+        "max_filtered_overshoot_percent": 0.6140848795572916,
+        "settled_runs": 4,
+        "total_runs": 4,
+        "max_settling_s": 1.0600013732910156,
+        "max_repeat_mean_difference_rpm": 0.02126990960761077,
+        "max_tail_pwm_abs_permille": 363.0,
+        "quality_ok": true
+      }
+    ],
+    "max_four_wheel_mean_spread_rpm": 0.3336437951391531,
+    "quality_ok": true
+  },
+  {
+    "speed_rpm": 300,
+    "runs": 4,
+    "wheels": [
+      {
+        "wheel": "A_left_rear",
+        "max_abs_mean_error_rpm": 0.07973329351489156,
+        "max_speed_100ms_std_rpm": 1.7425109089077957,
+        "max_speed_100ms_peak_to_peak_rpm": 4.03061302051367,
+        "max_filtered_overshoot_percent": 0.628204345703125,
+        "settled_runs": 4,
+        "total_runs": 4,
+        "max_settling_s": 1.2000007629394531,
+        "max_repeat_mean_difference_rpm": 0.015954621368962307,
+        "max_tail_pwm_abs_permille": 720.0,
+        "quality_ok": true
+      },
+      {
+        "wheel": "B_right_rear",
+        "max_abs_mean_error_rpm": 0.15150719804307755,
+        "max_speed_100ms_std_rpm": 1.3506789630737082,
+        "max_speed_100ms_peak_to_peak_rpm": 3.4298580971615706,
+        "max_filtered_overshoot_percent": 0.6314798990885417,
+        "settled_runs": 4,
+        "total_runs": 4,
+        "max_settling_s": 1.1800003051757812,
+        "max_repeat_mean_difference_rpm": 0.11429183211151894,
+        "max_tail_pwm_abs_permille": 714.0,
+        "quality_ok": true
+      },
+      {
+        "wheel": "C_right_front",
+        "max_abs_mean_error_rpm": 0.06378742879871879,
+        "max_speed_100ms_std_rpm": 0.7440143360123611,
+        "max_speed_100ms_peak_to_peak_rpm": 1.9131826926772533,
+        "max_filtered_overshoot_percent": 0.3897298177083333,
+        "settled_runs": 4,
+        "total_runs": 4,
+        "max_settling_s": 1.1599998474121094,
+        "max_repeat_mean_difference_rpm": 0.03726831424046395,
+        "max_tail_pwm_abs_permille": 705.0,
+        "quality_ok": true
+      },
+      {
+        "wheel": "D_left_front",
+        "max_abs_mean_error_rpm": 0.0850617167328096,
+        "max_speed_100ms_std_rpm": 0.39120021944641414,
+        "max_speed_100ms_peak_to_peak_rpm": 1.0828561686064972,
+        "max_filtered_overshoot_percent": 0.3330790201822917,
+        "settled_runs": 4,
+        "total_runs": 4,
+        "max_settling_s": 1.1599998474121094,
+        "max_repeat_mean_difference_rpm": 0.021261152954934914,
+        "max_tail_pwm_abs_permille": 712.0,
+        "quality_ok": true
+      }
+    ],
+    "max_four_wheel_mean_spread_rpm": 0.15019410851800785,
+    "quality_ok": true
+  },
+  {
+    "speed_rpm": 390,
+    "runs": 4,
+    "wheels": [
+      {
+        "wheel": "A_left_rear",
+        "max_abs_mean_error_rpm": 0.11693756167238689,
+        "max_speed_100ms_std_rpm": 0.7397754202386885,
+        "max_speed_100ms_peak_to_peak_rpm": 2.2851709789503047,
+        "max_filtered_overshoot_percent": 0.45268523387419873,
+        "settled_runs": 4,
+        "total_runs": 4,
+        "max_settling_s": 1.2399978637695312,
+        "max_repeat_mean_difference_rpm": 0.08239572435286391,
+        "max_tail_pwm_abs_permille": 928.0,
+        "quality_ok": true
+      },
+      {
+        "wheel": "B_right_rear",
+        "max_abs_mean_error_rpm": 0.09837345777441442,
+        "max_speed_100ms_std_rpm": 0.596442162775391,
+        "max_speed_100ms_peak_to_peak_rpm": 1.943565882235589,
+        "max_filtered_overshoot_percent": 0.40292593149038464,
+        "settled_runs": 4,
+        "total_runs": 4,
+        "max_settling_s": 1.220001220703125,
+        "max_repeat_mean_difference_rpm": 0.05057842646925792,
+        "max_tail_pwm_abs_permille": 919.0,
+        "quality_ok": true
+      },
+      {
+        "wheel": "C_right_front",
+        "max_abs_mean_error_rpm": 0.2326217015762495,
+        "max_speed_100ms_std_rpm": 0.41481707150906194,
+        "max_speed_100ms_peak_to_peak_rpm": 1.6476769290285915,
+        "max_filtered_overshoot_percent": 0.6156412760416666,
+        "settled_runs": 4,
+        "total_runs": 4,
+        "max_settling_s": 1.2399978637695312,
+        "max_repeat_mean_difference_rpm": 0.1648352319696187,
+        "max_tail_pwm_abs_permille": 915.0,
+        "quality_ok": true
+      },
+      {
+        "wheel": "D_left_front",
+        "max_abs_mean_error_rpm": 0.07574626698550446,
+        "max_speed_100ms_std_rpm": 0.3081875650882939,
+        "max_speed_100ms_peak_to_peak_rpm": 1.25605725378756,
+        "max_filtered_overshoot_percent": 0.24245824569310895,
+        "settled_runs": 4,
+        "total_runs": 4,
+        "max_settling_s": 1.2399978637695312,
+        "max_repeat_mean_difference_rpm": 0.06380097217015646,
+        "max_tail_pwm_abs_permille": 920.0,
+        "quality_ok": true
+      }
+    ],
+    "max_four_wheel_mean_spread_rpm": 0.1714990447367768,
+    "quality_ok": true
+  }
+]

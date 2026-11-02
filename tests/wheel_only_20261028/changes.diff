@@ -1,0 +1,1433 @@
+--- before/Core/Inc/fused_odometry.h
++++ after/Core/Inc/fused_odometry.h
+@@ -2,8 +2,9 @@
+ #define FUSED_ODOMETRY_H
+ #include "chassis_command.h"
+ #include "jy61p.h"
++#include "imu_uart_config.h"
+ enum { ODOM_IMU_USED=1U, ODOM_IMU_STALE=2U, ODOM_IMU_REJECTED=4U,
+-       ODOM_STATIONARY=8U, ODOM_REANCHORED=16U };
++       ODOM_STATIONARY=8U, ODOM_REANCHORED=16U, ODOM_IMU_DISABLED=32U };
+ typedef struct {
+   ChassisPose pose; /* Internal axes remain forward/left, CCW; boot heading=0. */
+   double distance_m, wheel_yaw_rad, yaw_rate_rad_s, gyro_bias_rad_s;
+--- before/Core/Inc/imu_uart.h
++++ after/Core/Inc/imu_uart.h
+@@ -2,6 +2,7 @@
+ #define IMU_UART_H
+ #include "control_uart.h"
+ #include "jy61p.h"
++#include "imu_uart_config.h"
+ /* USART3: default JY61P TX -> PB11, RX -> PB10 (reserved).
+    imu_uart_config.h selects alternate PC11 RX / PC10 TX (P1.25 / P1.26).
+    Passive scanning never sends calibration, reset or register-write commands. */
+--- before/Core/Inc/imu_uart_config.h
++++ after/Core/Inc/imu_uart_config.h
+@@ -1,5 +1,14 @@
+ #ifndef IMU_UART_CONFIG_H
+ #define IMU_UART_CONFIG_H
++
++/* 0: wheel-only odometry, IMU RX/scanning/fusion disabled; 1: enable JY61P.
++   Pin selection and all sensor code remain available in either build. */
++#ifndef JY61P_ENABLE
++#define JY61P_ENABLE 0
++#endif
++#if JY61P_ENABLE != 0 && JY61P_ENABLE != 1
++#error "JY61P_ENABLE must be 0 or 1"
++#endif
+ 
+ /* USART3 pin selection. Change the default below, or override in the compiler
+    defines. Rebuild/reflash after switching; only one pair is active. */
+--- before/Core/Src/app_rtos.c
++++ after/Core/Src/app_rtos.c
+@@ -134,7 +134,9 @@
+   MotorSnapshot snapshot;
+   uint8_t bytes[128];
+   uint32_t epoch;
++#if JY61P_ENABLE
+   IMU_Process();
++#endif
+   RPiLink_Service();
+   Chassis_SerialSetMotionAllowed((uint8_t)RPiLink_DebugMotionAllowed());
+   if (service_stop_seen!=g_motor_stop_generation) {
+@@ -164,9 +166,13 @@
+       if(stopped) (void)FusedOdometry_Reset(&fused_odometry,&snapshot);
+     }
+     (void)Chassis_OdometryUpdate(&odometry, &snapshot);
++#if JY61P_ENABLE
+     JY61PSample imu;
+     uint32_t imu_key=__get_PRIMASK();__disable_irq();imu=g_imu_sample;__set_PRIMASK(imu_key);
+     (void)FusedOdometry_Update(&fused_odometry,&snapshot,&imu,HAL_GetTick());
++#else
++    (void)FusedOdometry_Update(&fused_odometry,&snapshot,NULL,HAL_GetTick());
++#endif
+     /* All trig and integration run outside the interrupt mask. Publish only
+        the completed small pose; the serial task copies it under a mask. */
+     uint32_t key = __get_PRIMASK();
+--- before/Core/Src/fused_odometry.c
++++ after/Core/Src/fused_odometry.c
+@@ -10,7 +10,8 @@
+   if (!s || !m) return CHASSIS_INVALID;
+   memset(s,0,sizeof *s);
+   s->feedback.pose=(ChassisPose){0,0,0,m->time_ms,1};
+-  s->feedback.imu_age_ms=UINT32_MAX;s->feedback.flags=ODOM_IMU_STALE;
++  s->feedback.imu_age_ms=UINT32_MAX;
++  s->feedback.flags=JY61P_ENABLE?ODOM_IMU_STALE:ODOM_IMU_DISABLED;
+   for(unsigned i=0;i<4;++i) s->counts[i]=m->motor[i].total_count;
+   s->initialized=1;
+   return CHASSIS_OK;
+@@ -25,6 +26,9 @@
+                                   const JY61PSample *imu,uint32_t now)
+ {
+   if (!s || !m) return CHASSIS_INVALID;
++  /* Enforce the build setting here as well as at the application boundary:
++     even an accidental fresh/bogus sensor sample cannot alter wheel-only pose. */
++  if (!JY61P_ENABLE) imu=NULL;
+   if (!s->initialized) return FusedOdometry_Reset(s,m);
+   if (!s->feedback.pose.valid) return CHASSIS_INVALID;
+   uint32_t ms=m->time_ms-s->feedback.pose.time_ms;
+@@ -44,7 +48,7 @@
+   double dy=(d[0]-d[1]+d[2]-d[3])*0.25;
+   double wheel=(-d[0]+d[1]+d[2]-d[3])/(4.0*(double)CHASSIS_YAW_LEVER_M);
+   double angle=wheel;
+-  uint32_t flags=ODOM_IMU_STALE,age=UINT32_MAX;
++  uint32_t flags=JY61P_ENABLE?ODOM_IMU_STALE:ODOM_IMU_DISABLED,age=UINT32_MAX;
+   uint8_t good=0,gyro_good=0;
+   if (imu && (imu->valid_mask&JY61P_ANGLE)) {
+     age=now-imu->angle_ms;
+--- before/Core/Src/imu_uart.c
++++ after/Core/Src/imu_uart.c
+@@ -20,7 +20,8 @@
+ volatile uint32_t g_imu_baudrate=9600U,g_imu_detected_baud,g_imu_baud_switches;
+ volatile uint32_t g_imu_sample_age_ms=UINT32_MAX;
+ volatile uint8_t g_imu_online;
+-HAL_StatusTypeDef IMUUART_StartReceive(void) { return HAL_UART_Receive_IT(&huart3,&rx_byte,1); }
++HAL_StatusTypeDef IMUUART_StartReceive(void)
++{ return JY61P_ENABLE?HAL_UART_Receive_IT(&huart3,&rx_byte,1):HAL_OK; }
+ static void gap(void)
+ {
+   g_imu_rx_dropped+=(uint16_t)((head+RX_SIZE-tail)%RX_SIZE);
+@@ -28,7 +29,7 @@
+ }
+ void IMUUART_RxCpltCallback(UART_HandleTypeDef *h)
+ {
+-  if (h->Instance!=USART3 || h->ErrorCode!=HAL_UART_ERROR_NONE) return;
++  if (!JY61P_ENABLE || h->Instance!=USART3 || h->ErrorCode!=HAL_UART_ERROR_NONE) return;
+   ++g_imu_rx_bytes;
+   uint16_t next=(uint16_t)((head+1U)%RX_SIZE);
+   if(next==tail) { gap();++g_imu_rx_dropped; }
+@@ -37,7 +38,7 @@
+ }
+ void IMUUART_ErrorCallback(UART_HandleTypeDef *h)
+ {
+-  if(h->Instance!=USART3) return;
++  if(!JY61P_ENABLE || h->Instance!=USART3) return;
+   ++g_imu_rx_errors;gap();
+   if(h->RxState==HAL_UART_STATE_READY && IMUUART_StartReceive()!=HAL_OK) ++g_imu_rx_errors;
+ }
+@@ -70,6 +71,7 @@
+ }
+ void IMU_Process(void)
+ {
++  if(!JY61P_ENABLE) return;
+   uint8_t bytes[RX_CHUNK];uint32_t stamps[RX_CHUNK];
+   uint32_t key=__get_PRIMASK();uint8_t empty=0;
+   __disable_irq();
+--- before/Core/Src/main.c
++++ after/Core/Src/main.c
+@@ -137,7 +137,7 @@
+   VoltageMonitor_RequestSample();
+   if (UART1_StartReceive() != HAL_OK) Error_Handler();
+   if (UART2_StartReceive() != HAL_OK) Error_Handler();
+-  if (IMUUART_StartReceive() != HAL_OK) Error_Handler();
++  if (JY61P_ENABLE && IMUUART_StartReceive() != HAL_OK) Error_Handler();
+   Motor_Init();
+   MotorTelemetry_Init();
+ 
+--- before/tools/integrate_freertos.py
++++ after/tools/integrate_freertos.py
+@@ -44,7 +44,7 @@
+   VoltageMonitor_RequestSample();
+   if (UART1_StartReceive() != HAL_OK) Error_Handler();
+   if (UART2_StartReceive() != HAL_OK) Error_Handler();
+-  if (IMUUART_StartReceive() != HAL_OK) Error_Handler();
++  if (JY61P_ENABLE && IMUUART_StartReceive() != HAL_OK) Error_Handler();
+   Motor_Init();
+   MotorTelemetry_Init();
+ ''')
+--- before/JY61P融合与里程记录说明_20261027.md
++++ after/JY61P融合与里程记录说明_20261027.md
+@@ -1,92 +1,105 @@
+-# JY61P融合里程与CSV记录
+-
+-2026-10-28更新：默认恢复PB10/PB11，保留PC10/PC11宏选择。已按用户确认采用水平安装、Z轴向上、逆时针Yaw增大；在运行期间累计位姿和行程，由电脑/树莓派保存CSV。当前本地固件已编译，尚未烧录或实车验证。
+-
+-## 三路串口与接线
+-
+-| 用途 | 外设 | STM32 TX → 对端RX | STM32 RX ← 对端TX | 参数 |
+-|---|---|---|---|---|
+-| 树莓派控制 | USART1 | PA9 | PA10 | 921600、8N1 |
+-| 电脑调试/记录 | USART2 | **PD5** | **PD6** | 115200、8N1 |
+-| JY61P默认 | USART3 / AF7 | **PB10** | **PB11** | 初始9600、8N1，被动检测速率 |
+-| JY61P备用 | 同一USART3 / AF7 | **PC10（P1第26脚）** | **PC11（P1第25脚）** | 由宏选择，每次启用一组 |
+-
+-默认JY61P的TX接**PB11**；模块RX可接**PB10**备用。切换备用接口后，模块TX接PC11（图示P1第25脚），模块RX接PC10（P1第26脚）。本版不发送模块设置/校准命令。编号按用户提供的P1图纸，实物请按丝印/方向核对。各设备共地，UART信号按3.3V TTL连接，模块供电按实际型号标识。调试器VCP若用于记录，需重新接到PD5/PD6并明确确认；此前PA9/PA10或PB10/PB11的接线确认不能沿用。
+-
+-### 接口宏选择
+-
+-配置文件为`Core/Inc/imu_uart_config.h`。默认配置：
+-
+-```c
+-#define JY61P_UART_PINMAP JY61P_UART_PB10_PB11
+-```
+-
+-改用当前排针接口时，只将这行改成：
+-
+-```c
+-#define JY61P_UART_PINMAP JY61P_UART_PC10_PC11
+-```
+-
+-也可在编译器宏中定义`JY61P_UART_PINMAP=JY61P_UART_PC10_PC11`，会覆盖头文件默认值。改完重新编译、烧录。USART3、波特率和融合接口沿用，每次只初始化所选GPIO组；未支持的宏值会报编译错误。两组引脚须保留给此功能，PD8/PD9仍用于电机C方向控制。
+-
+-IOC保持PB10/PB11默认映射；切换编译宏即可使用PC10/PC11。`main.h`用户区将IMU引脚宏指向配置头文件，USART3初始化/反初始化使用同一GPIO选择；现有生成后整合工具会恢复这一适配。已用历史CubeMX真实生成文件验证适配和重复运行；本轮直接修改工程，未重新执行CubeMX生成。PC10/PC11 AF7映射此前已核对[ST数据手册](https://www.st.com.cn/resource/en/datasheet/stm32h743vi.pdf)。
+-
+-JY61P接收端每2秒在9600、115200、57600、38400、19200、4800、230400、921600中切换探测。校验正确的角度包持续到达后锁定；断流后恢复探测，不改变传感器本身的配置。接收环形缓冲保存每个字节的实际接收时间，延迟解析不会把旧包变成新包。`g_imu_online=1`表示校验有效的角度样本年龄≤250ms，`g_imu_sample_age_ms`表示年龄，无样本时为4294967295；过期即置离线且`g_imu_detected_baud=0`。在线仅表示通信数据新鲜，是否用于融合还需看CSV的IMU使用标志和姿态门限。
+-
+-## 数据解析与融合
+-
+-模块数据按维特标准11字节帧解析：`55 type data[8] sum`，sum为前10字节和的低8位。0x51为加速度（±16g），0x52为角速度（±2000°/s），0x53为姿态角（±180°）；按小端有符号16位解码。校验失败、未知包、丢字节及半帧超时均有独立处理。参考[厂家标准协议SDK](https://wit-motion.gitbook.io/witmotion-sdk/wit-standard-protocol/sdk/python_sdk-quick-start)和[官方示例](https://github.com/WITMOTION/WitStandardProtocol_JY901)。
+-
+-融合在原10ms服务任务运行，保留原轮位、编码器/输出极性和PI参数：
+-
+-1. 从四轮累计计数的增量计算车体前向、左向平移及轮计转角；先做int64减法，再换算为米。
+-2. IMU数据新鲜时，以98%去偏置Z轴角速度积分和2%轮计转角预测航向，用新角度包作时间常数0.5秒的缓慢修正；这些是待实车调参的初值，不是已标定的最优参数。
+-3. 只有角度包时，仍可缓慢修正轮计航向。只有可信低角速度、轮计不变且无驱动命令时才抑制静止漂移并学习陀螺偏置；编码器不动、角速度低于0.03rad/s的外部缓慢转动可能被这个门限忽略，需实车调参。
+-4. IMU数据超过250ms、倾斜超过30°或姿态不可用时，退回轮计。角度不合理突变会被拒绝并重新对齐；首次接入、重连、传感器角度归零均不直接把历史位置/航向拉到传感器绝对值。
+-5. 用融合后的转角进行SE(2)圆弧积分，累计中心平移路径长度`distance += hypot(dx_body,dy_body)`。
+-
+-累计行程与净位移不同：前进1米再后退1米，行程约2米、净位移约0；横移计入行程，原地转向不计中心平移行程。轮胎打滑仍会影响里程；JY61P为六轴模块，其动态航向存在积分累计误差，不能替代外部定位。厂家也说明航向误差与振动环境有关，需实测：[产品参数](https://wit-motion.cn/proztmz/37.html)。
+-
+-对外仍采用用户确认的**位置x向右、y向前；上电面向前时Yaw=0，逆时针为正**。内部保留x前/y左，发送时转换。`g_chassis_pose`现在发布融合结果，VOFA原41通道及树莓派23字节状态长度均不变；树莓派角速度在融合有效时采用融合值。原轮计计算保留用于诊断。
+-
+-## CSV记录
+-
+-在项目目录运行：
+-
+-```powershell
+-python tools/record_mileage.py --seconds 60 --output data/mileage_run01.csv
+-```
+-
+-`--seconds 0`持续记录，按Ctrl+C结束。默认自动选择唯一普通USB串口；多个适配器时用`--port`明确选择实际接PD5/PD6的设备，不固定历史编号。只有已确认VCP及新接线后才加`--allow-vcp`。输出文件使用独占创建，不覆盖已有记录。
+-
+-记录器仅发送`LOG,1`进入记录模式，结束/异常时尝试`LOG,0`恢复VOFA，不发送运动命令。初始无数据或记录中断流时，每0.5秒重试开启；连续5秒无有效CRC记录会保留已收CSV并报错退出，可用`--idle-timeout 10`调整阈值。短时采集若始终没有有效记录也会报错。串口断开时，清理命令失败不会遮蔽原始错误，已写CSV仍会刷新保存。电脑运行环境需Python及pyserial。
+-
+-调试口新增ASCII命令（仍用CRC-16/CCITT-FALSE文本帧）：
+-
+-| Payload | 行为 |
+-|---|---|
+-| `LOG,1` | 暂停调试VOFA，开启20Hz CSV；树莓派口继续正常通信 |
+-| `LOG,0` | 停止CSV并恢复VOFA |
+-| `ODOMRESET` | 仅停车且滑行速度≤0.5RPM时清零位姿、累计行程和融合锚点 |
+-
+-可用`tools.motion_command.frame()`生成完整`$payload*CRC\r\n`。原STOP/CLEAR及树莓派200ms保护保留；树莓派有效期间仍禁止调试V/R接管运动。空闲STOP心跳已避免重复刷新停车代数，防止持续丢弃调试记录命令。
+-
+-CSV记录列为：
+-
+-```text
+-host_utc,time_ms,x_right_m,y_forward_m,yaw_rad,distance_m,
+-wheel_yaw_rad,imu_age_ms,flags,valid
+-```
+-
+-串口记录行带CRC，电脑校验后写CSV。`time_ms`是本次开机的板端时间；`host_utc`为接收时间。`valid`表示数值/计数历史可用，不代表实际定位精度；`imu_age_ms=4294967295`表示无角度样本。flags位含义：bit0使用IMU，bit1轮计退化/IMU过期，bit2拒绝异常IMU，bit3静止抑制，bit4重新对齐。
+-
+-状态可在`g_odometry_feedback`查看，包含累计行程、融合位姿、轮计航向、角速度、陀螺偏置和质量标志。只有电脑/树莓派写出的CSV会掉电保留；MCU里的本次行程在复位后从0开始，不写内部Flash。传输忙时会跳过旧帧并统计`g_mileage_log_dropped`，不要把20Hz记录当作无损100Hz原始采样。
+-
+-## 验证与入口
+-
+-- 最新接口宏与后续代码证据见`tests/jy61p_config_20261028/validation.json`：222组C、29项Python检查通过；PB10/PB11与PC10/PC11均通过Keil编译，0错误0警告，最终工程/HEX为PB10/PB11默认版。历史全量验证见`tests/jy61p_fusion_20261027/`。
+-- 覆盖JY61P分包/错包、三串口隔离与被动探测、前后/横移/原地转向行程、圆弧、±180°回绕、断流重连、静止漂移、仅角度包、int64计数和时钟回绕、CSV生成到Python保存。
+-- `synthetic_csv_wire.txt`为测试生成的模拟记录，**不是实车采集**。当前没有传感器板端实测、真实拔线计时、安装轴向确认、掉帧/延迟测量或外部量距精度结论。
+-- 修改前快照为`archive/JY61P融合修改前_20261027.zip`；该版历史哈希与验证范围见`tests/jy61p_fusion_20261027/validation.json`。PC10/PC11迁移前备份为`archive/JY61P引脚迁移前_20261027.zip`，该次历史哈希与验证范围见`tests/jy61p_pinmove_20261027/validation.json`。本次修改前备份为`archive/JY61P可配置接口修改前_20261028.zip`，当前哈希和验证范围见`tests/jy61p_config_20261028/validation.json`。历史`diagnostic_report.json`不作为本版上板证据。
+-
+-源码：`jy61p.c`解析，`imu_uart.c`通信，`fused_odometry.c`融合，`mileage_log.c`记录，`app_rtos.c`调度，`tools/record_mileage.py`保存文件。
++# JY61P融合里程与CSV记录
++
++2026-10-28更新：当前默认仅用四轮编码器记录里程和位姿，关闭陀螺仪接收与融合；保留PB10/PB11默认接口、PC10/PC11宏选择及全部JY61P代码。已按用户确认采用水平安装、Z轴向上、逆时针Yaw增大；在运行期间累计位姿和行程，由电脑/树莓派保存CSV。当前本地固件已编译，尚未烧录或实车验证。
++
++## 当前纯里程计模式
++
++`Core/Inc/imu_uart_config.h`默认配置：
++
++```c
++#define JY61P_ENABLE 0
++```
++
++位置、航向和累计中心行程全部由四轮编码器计算；没有陀螺仪即可启动、控制底盘并保存CSV。USART3和所选引脚保留初始化，默认不启动JY61P接收中断、不扫描波特率，也不采用陀螺仪样本。`g_imu_online=0`、样本年龄为4294967295；CSV质量标志bit5（32，`ODOM_IMU_DISABLED`）表示主动关闭陀螺仪。树莓派与VOFA上传同一轮式位姿，现有CSV格式和停车清零命令保留。
++
++后续恢复时，将`JY61P_ENABLE`改为1（也可用编译器宏覆盖），然后重新编译、烧录；接口选择仍由`JY61P_UART_PINMAP`决定。下面的JY61P接收、融合、在线状态说明适用于启用后。纯里程计仍受轮胎打滑、尺寸/计数标定误差影响，实车精度尚未量距验证。
++
++## 三路串口与接线
++
++| 用途 | 外设 | STM32 TX → 对端RX | STM32 RX ← 对端TX | 参数 |
++|---|---|---|---|---|
++| 树莓派控制 | USART1 | PA9 | PA10 | 921600、8N1 |
++| 电脑调试/记录 | USART2 | **PD5** | **PD6** | 115200、8N1 |
++| JY61P默认预留 | USART3 / AF7 | **PB10** | **PB11** | 初始9600、8N1，被动检测速率 |
++| JY61P备用预留 | 同一USART3 / AF7 | **PC10（P1第26脚）** | **PC11（P1第25脚）** | 由宏选择，每次启用一组 |
++
++默认JY61P的TX接**PB11**；模块RX可接**PB10**备用。切换备用接口后，模块TX接PC11（图示P1第25脚），模块RX接PC10（P1第26脚）。本版不发送模块设置/校准命令。编号按用户提供的P1图纸，实物请按丝印/方向核对。各设备共地，UART信号按3.3V TTL连接，模块供电按实际型号标识。调试器VCP若用于记录，需重新接到PD5/PD6并明确确认；此前PA9/PA10或PB10/PB11的接线确认不能沿用。
++
++### 接口宏选择
++
++配置文件为`Core/Inc/imu_uart_config.h`。默认配置：
++
++```c
++#define JY61P_UART_PINMAP JY61P_UART_PB10_PB11
++```
++
++改用当前排针接口时，只将这行改成：
++
++```c
++#define JY61P_UART_PINMAP JY61P_UART_PC10_PC11
++```
++
++也可在编译器宏中定义`JY61P_UART_PINMAP=JY61P_UART_PC10_PC11`，会覆盖头文件默认值。改完重新编译、烧录。USART3、波特率和融合接口沿用，每次只初始化所选GPIO组；未支持的宏值会报编译错误。两组引脚须保留给此功能，PD8/PD9仍用于电机C方向控制。
++
++IOC保持PB10/PB11默认映射；切换编译宏即可使用PC10/PC11。`main.h`用户区将IMU引脚宏指向配置头文件，USART3初始化/反初始化使用同一GPIO选择；现有生成后整合工具会恢复这一适配。已用历史CubeMX真实生成文件验证适配和重复运行；本轮直接修改工程，未重新执行CubeMX生成。PC10/PC11 AF7映射此前已核对[ST数据手册](https://www.st.com.cn/resource/en/datasheet/stm32h743vi.pdf)。
++
++JY61P接收端每2秒在9600、115200、57600、38400、19200、4800、230400、921600中切换探测。校验正确的角度包持续到达后锁定；断流后恢复探测，不改变传感器本身的配置。接收环形缓冲保存每个字节的实际接收时间，延迟解析不会把旧包变成新包。`g_imu_online=1`表示校验有效的角度样本年龄≤250ms，`g_imu_sample_age_ms`表示年龄，无样本时为4294967295；过期即置离线且`g_imu_detected_baud=0`。在线仅表示通信数据新鲜，是否用于融合还需看CSV的IMU使用标志和姿态门限。
++
++## 数据解析与融合
++
++模块数据按维特标准11字节帧解析：`55 type data[8] sum`，sum为前10字节和的低8位。0x51为加速度（±16g），0x52为角速度（±2000°/s），0x53为姿态角（±180°）；按小端有符号16位解码。校验失败、未知包、丢字节及半帧超时均有独立处理。参考[厂家标准协议SDK](https://wit-motion.gitbook.io/witmotion-sdk/wit-standard-protocol/sdk/python_sdk-quick-start)和[官方示例](https://github.com/WITMOTION/WitStandardProtocol_JY901)。
++
++融合在原10ms服务任务运行，保留原轮位、编码器/输出极性和PI参数：
++
++1. 从四轮累计计数的增量计算车体前向、左向平移及轮计转角；先做int64减法，再换算为米。
++2. IMU数据新鲜时，以98%去偏置Z轴角速度积分和2%轮计转角预测航向，用新角度包作时间常数0.5秒的缓慢修正；这些是待实车调参的初值，不是已标定的最优参数。
++3. 只有角度包时，仍可缓慢修正轮计航向。只有可信低角速度、轮计不变且无驱动命令时才抑制静止漂移并学习陀螺偏置；编码器不动、角速度低于0.03rad/s的外部缓慢转动可能被这个门限忽略，需实车调参。
++4. IMU数据超过250ms、倾斜超过30°或姿态不可用时，退回轮计。角度不合理突变会被拒绝并重新对齐；首次接入、重连、传感器角度归零均不直接把历史位置/航向拉到传感器绝对值。
++5. 用融合后的转角进行SE(2)圆弧积分，累计中心平移路径长度`distance += hypot(dx_body,dy_body)`。
++
++累计行程与净位移不同：前进1米再后退1米，行程约2米、净位移约0；横移计入行程，原地转向不计中心平移行程。轮胎打滑仍会影响里程；JY61P为六轴模块，其动态航向存在积分累计误差，不能替代外部定位。厂家也说明航向误差与振动环境有关，需实测：[产品参数](https://wit-motion.cn/proztmz/37.html)。
++
++对外仍采用用户确认的**位置x向右、y向前；上电面向前时Yaw=0，逆时针为正**。内部保留x前/y左，发送时转换。`g_chassis_pose`现在发布融合结果，VOFA原41通道及树莓派23字节状态长度均不变；树莓派角速度在融合有效时采用融合值。原轮计计算保留用于诊断。
++
++## CSV记录
++
++在项目目录运行：
++
++```powershell
++python tools/record_mileage.py --seconds 60 --output data/mileage_run01.csv
++```
++
++`--seconds 0`持续记录，按Ctrl+C结束。默认自动选择唯一普通USB串口；多个适配器时用`--port`明确选择实际接PD5/PD6的设备，不固定历史编号。只有已确认VCP及新接线后才加`--allow-vcp`。输出文件使用独占创建，不覆盖已有记录。
++
++记录器仅发送`LOG,1`进入记录模式，结束/异常时尝试`LOG,0`恢复VOFA，不发送运动命令。初始无数据或记录中断流时，每0.5秒重试开启；连续5秒无有效CRC记录会保留已收CSV并报错退出，可用`--idle-timeout 10`调整阈值。短时采集若始终没有有效记录也会报错。串口断开时，清理命令失败不会遮蔽原始错误，已写CSV仍会刷新保存。电脑运行环境需Python及pyserial。
++
++调试口新增ASCII命令（仍用CRC-16/CCITT-FALSE文本帧）：
++
++| Payload | 行为 |
++|---|---|
++| `LOG,1` | 暂停调试VOFA，开启20Hz CSV；树莓派口继续正常通信 |
++| `LOG,0` | 停止CSV并恢复VOFA |
++| `ODOMRESET` | 仅停车且滑行速度≤0.5RPM时清零位姿、累计行程和融合锚点 |
++
++可用`tools.motion_command.frame()`生成完整`$payload*CRC\r\n`。原STOP/CLEAR及树莓派200ms保护保留；树莓派有效期间仍禁止调试V/R接管运动。空闲STOP心跳已避免重复刷新停车代数，防止持续丢弃调试记录命令。
++
++CSV记录列为：
++
++```text
++host_utc,time_ms,x_right_m,y_forward_m,yaw_rad,distance_m,
++wheel_yaw_rad,imu_age_ms,flags,valid
++```
++
++串口记录行带CRC，电脑校验后写CSV。`time_ms`是本次开机的板端时间；`host_utc`为接收时间。`valid`表示数值/计数历史可用，不代表实际定位精度；`imu_age_ms=4294967295`表示无角度样本。flags位含义：bit0使用IMU，bit1轮计退化/IMU过期，bit2拒绝异常IMU，bit3静止抑制，bit4重新对齐，bit5主动禁用IMU（当前默认为32）。
++
++状态可在`g_odometry_feedback`查看，包含累计行程、融合位姿、轮计航向、角速度、陀螺偏置和质量标志。只有电脑/树莓派写出的CSV会掉电保留；MCU里的本次行程在复位后从0开始，不写内部Flash。传输忙时会跳过旧帧并统计`g_mileage_log_dropped`，不要把20Hz记录当作无损100Hz原始采样。
++
++## 验证与入口
++
++- 当前纯里程计证据见`tests/wheel_only_20261028/validation.json`：228组C回归通过，含关闭接收/扫描、强制忽略IMU、轮式直线/横移/转向/圆弧及服务任务发布检查；Keil0错误0警告，尚未烧录。修改前快照为`archive/纯里程计修改前_20261028.zip`。
++- 上一版接口宏与后续代码证据见`tests/jy61p_config_20261028/validation.json`：222组C、29项Python检查通过；PB10/PB11与PC10/PC11均通过Keil编译，0错误0警告，最终工程/HEX为PB10/PB11默认版。历史全量验证见`tests/jy61p_fusion_20261027/`。
++- 覆盖JY61P分包/错包、三串口隔离与被动探测、前后/横移/原地转向行程、圆弧、±180°回绕、断流重连、静止漂移、仅角度包、int64计数和时钟回绕、CSV生成到Python保存。
++- `synthetic_csv_wire.txt`为测试生成的模拟记录，**不是实车采集**。当前没有传感器板端实测、真实拔线计时、安装轴向确认、掉帧/延迟测量或外部量距精度结论。
++- 修改前快照为`archive/JY61P融合修改前_20261027.zip`；该版历史哈希与验证范围见`tests/jy61p_fusion_20261027/validation.json`。PC10/PC11迁移前备份为`archive/JY61P引脚迁移前_20261027.zip`，该次历史哈希与验证范围见`tests/jy61p_pinmove_20261027/validation.json`。本次修改前备份为`archive/JY61P可配置接口修改前_20261028.zip`，当前哈希和验证范围见`tests/jy61p_config_20261028/validation.json`。历史`diagnostic_report.json`不作为本版上板证据。
++
++源码：`jy61p.c`解析，`imu_uart.c`通信，`fused_odometry.c`融合，`mileage_log.c`记录，`app_rtos.c`调度，`tools/record_mileage.py`保存文件。
+--- before/README.md
++++ after/README.md
+@@ -1,66 +1,68 @@
+-# STM32H743 / D24A 四轮控制
+-
+-2026-10-28最新：[JY61P接口选择与融合记录](JY61P融合与里程记录说明_20261027.md)。默认PB10/TX、PB11/RX，保留PC10/PC11，通过`Core/Inc/imu_uart_config.h`中的`JY61P_UART_PINMAP`切换；两组实际固件均编译通过，最终默认PB。已补齐接收时间戳、在线/样本年龄和CSV断流重试/超时保存。222组C、29项Python检查通过，Keil0错误0警告；未烧录或实机验收。以下为历史进展。
+-
+-新会话从[当前状态与下一步](当前状态与下一步.md)开始。唯一Keil入口为`MDK-ARM/TB6612.uvprojx`，CubeMX配置为`TB6612.ioc`。
+-
+-2026-10-27最新：[JY61P融合与里程记录](JY61P融合与里程记录说明_20261027.md)。USART1 PA9/PA10仍接树莓派；JY61P改用图示P1的PC10/TX（第26脚）、PC11/RX（第25脚），仍为USART3；调试迁移到USART2 PD5/PD6。融合轮式平移与IMU航向，累计中心行程，支持20Hz CRC校验CSV及电脑保存；断流退回轮计，重连不跳变，掉电不在MCU保留。安装与坐标按用户确认，舵机动作仍禁用。**仅编译/主机验证，未烧录或实车量距验证。** 下述双串口说明为前一版。
+-
+-2026-10-27[双串口通信](树莓派与调试双串口说明_20261027.md)：PA9/PA10的USART1改为树莓派921600二进制协议；新增PB10/PB11的USART3调试口，115200，承接ASCII控制及VOFA。树莓派200ms超时由1kHz中断停车；位置x右/y前，航向保留上电前向0°。servo映射PB15、mech映射PB14，按用户确认暂不使能动作，PB8闲置。183组C及19项工具检查通过，Keil0错误0警告；**本轮仅编译，未烧录或树莓派实机联调**。历史PA9/PA10调试接线和上板结果不代表本版验证。
+-
+-2026-10-26整理：IOC已完整配置PB8/TIM16_CH1，源码统一使用CubeMX生成初始化；根目录EDA资料和生成过程资料已校验归档，清理315份冗余文件，净减少18.04MiB。见[归档说明](archive/README.md)与[清理清单](archive/cleanup_manifest_20261026.json)。最新编译及回归证据为`tests/ioc_cleanup_20261026/`。
+-
+-2026-10-26新增[第三路舵机](三路舵机控制说明_20261026.md)：**PB8 / TIM16_CH1，索引2 / SERVO_THIRD**，原PB14、PB15保持原索引。三路支持独立角度/脉宽、缓动和停止，上电不动作；156组回归及7项工具检查通过，Keil0错误0警告。**本轮仅编译、未烧录或实测第三路**；本地HEX/AXF为三路待烧录版，下述10月22日上板结果仍是两路固件的历史证据。
+-
+-2026-10-22已完成[双舵机控制](双舵机控制说明_20261022.md)和[板端实机测试](双舵机实机测试_20261022.md)：PB14模拟舵机、PB15数字PWM舵机，50Hz、500～2500μs，支持独立角度/脉宽、停止及非阻塞缓动。12组新检查+原144组回归通过；用户确认VCP接线后，1400～1600μs有界测试16项通过，**AutoDebug TEST_PASSED/退出0、Keil0错误0警告，当时双路HEX已烧录**。最终两路停脉冲、底盘停车、故障寄存器与overruns0；实际机械角度/到位未测，角度及缓动API仍为主机验证。串口改为自动检测，普通USB串口优先，VCP使用前明确说明并确认，不固定端口号。
+-
+-最新[长时稳态与短脉冲测试](长时稳态与短脉冲测试_20261018.md)：150mm/s前后各20秒稳态均速约150.08/150.09mm/s，四轮均速最大差≤0.114RPM；30次短段编码器重复标准差0.348～1.169mm，但相对“速度×时间”存在43～48mm行程亏损。用户目视长短段均正常；无外部量距，实际定位精度未验收。固件/PI未改，最终停车、faults/overruns0、原限幅恢复；12项工具/分析检查通过。
+-
+-最新[地面提速测试](地面提速测试_20261018.md)：直行最高150mm/s、横移最高150mm/s、旋转最高0.5rad/s，12段完成；用户确认速度提高、各方向正常。最终停车、faults/overruns=0、原限幅恢复，固件/PI未改；0.5rad/s短段仍含加速，未验收其稳态精度。
+-
+-最新[地面方向修正与复测](地面方向修正与复测_20261018.md)：用户明确旧程序前进时实际后退，已成对修正输出/编码器方向；5秒前后单向及12段地面直行/横移/旋转完成，用户确认各方向正确、无明显异常。单点转速停车改为持续速度判据，仍保留固件保护。AutoDebug退出0，最终停车、faults/overruns=0、原限幅恢复；低速精度仍需改善，PI增益未改。
+-
+-2026-10-18 20:29新增[四轮PI低中高速实测](四轮PI低中高速实测_20261018.md)：架空完成±12/±30/±150/±300/±390RPM正反转各两轮和连续变速。中/高速通过本轮初步性能判据，低速均值接近目标但后轮持续波动仍需改进。固件与PI参数未改，AutoDebug退出0、faults=0、overruns=0，最终停车并释放COM5。原始证据及逐轮图表为`tests/pid_bench_*_20261018*`。
+-
+-此前2026-10-18 17:56串口优化固件完成COM5架空自测：AutoDebug TEST_PASSED/退出码0，Keil0错误0警告；当轮144组固件、14项Python和15项实机验收项通过。此后方向修正、地面复测及当前固件以顶部最新报告为准。落地轨迹精度和厘米级定位尚未验收。
+-
+-## 当前配置
+-
+-| 项目 | 配置 |
+-|---|---|
+-| 轮位与底盘 | A左后/B右后/C右前/D左前，65mm X型麦克纳姆轮 |
+-| 尺寸 | 轴距204mm、轮内距196mm、轮宽30.4mm、中心轮距226.4mm，旋转系数215.2mm |
+-| 编码器 | 22569计数/输出轴圈；A/B/C/D符号−1/+1/+1/−1；电气输出方向+1/+1/−1/−1，必须配对使用 |
+-| 控制 | 1kHz，Kp=700、Ki=370按10ms定义（1ms实际积分增益37），斜坡780RPM/s，目标±390RPM |
+-| 调度 | FreeRTOS控制/通信/服务优先级5/2/1；通信2ms，服务/里程计10ms |
+-| 串口 | 自动检测，115200/8N1，PA9 TX、PA10 RX、共地；TX DMA，RX中断缓冲；普通USB串口优先，VCP使用前确认 |
+-| 上传 | VOFA JustFloat，41通道50Hz；上轮结束单位RPM/‰，重启默认m/s/参考PWM计数 |
+-| 保护 | 500ms断流锁定停车、无反馈停机、时序故障停机、换向空白、上电停止 |
+-
+-## 串口验收
+-
+-文本追加真实CRLF，移动帧每50～100ms重复发送。关闭定时移动发送后再发STOP。
+-
+-| 动作 | 指令 |
+-|---|---|
+-| 四轮30 / 12 / −30RPM | `$R,4,30*0571` / `$R,4,12*4351` / `$R,4,-30*1AC7` |
+-| 前进100mm/s | `$V,100,0,0*2E8D` |
+-| 停车 / 停稳后清故障 | `$STOP*AF2E` / `$CLEAR*7D0F` |
+-
+-单轮R选择0/1/2/3对应A/B/C/D，其余轮目标置0；4选四轮，rpm=0四轮停车。重复有效目标只续期，改变目标才提交。500ms断流后锁定故障1，STOP不清故障；停稳后CLEAR清除，随后另发新移动帧。串口模式没有调试器入口的5秒截止。
+-
+-`tools/serial_control.py`可真实定时发送并在结束时STOP；`tools/motion_command.py`仅计算CRC并打印指令。完整语法、工具命令和单轮帧见[串口移动指令说明](串口移动指令说明_20261008.md)。VOFA与独立发送工具不能同时独占COM5。
+-
+-## 文件入口
+-
+-- [当前状态与下一步](当前状态与下一步.md)：新会话接续、参数、已测/未测、后续采集建议与工具路径。
+-- [长时稳态与短脉冲测试](长时稳态与短脉冲测试_20261018.md)：最新地面直行稳态、30次短段重复性、行程亏损与原始证据。
+-- [串口控制优化与验收](串口控制优化与验收_20261018.md)：最新实测结果与证据。
+-- [FreeRTOS四路控制说明](FreeRTOS四路控制与测试说明.md)：任务、模块、保护和调试入口。
+-- [四路驱动接线](四路驱动接线.md)、[VOFA通道说明](VOFA串口波形使用说明.md)。
+-- `Core`为应用与外设代码；`Drivers`、`Libs/FreeRTOS`、`Middlewares`为保留的库；`mcu_support`为故障追踪。
+-- `tests/run_tests.ps1`保留144组固件检查，Python测试共14项；最新证据为`tests/serial_control_*_20261018.*`及`MDK-ARM/diagnostic_report.json`。
+-- `data`保留原始实测数据、分析报告、当前尺寸与标定JSON，历史数据按当时单位和轮位解释。
+-- [归档说明](archive/README.md)：历史报告/旧日志/旧备份已合并归档。清理仅涉及历史原件和可再生产物，未改固件。
+-
+-CubeMX重新生成后由`tools/post_generate_rtos_dma.cmd`恢复FreeRTOS、DMA、链接布局及追踪器集成。需要重新上板时读取stm32-autodebug技能，沿用现有工具链，保留烧录保持halt→打开串口→resume顺序。地面方向闭环用`tools/autodebug_direction_retest.py`，有界地面复测用`tools/autodebug_ground_test.py`；原`autodebug_serial_test.py`为架空功能测试，不直接在地面运行。10月18日已烧录HEX的SHA256为`4c57d9a06b4a9eaef7a651de5034d82e522358515b0ea36f13a5253c5f1c61a2`，保存在双舵机修改前备份中；当前10月22日已烧录双舵机HEX为`da6d0313791763664efbfd99ab73063c9481c1498547013b86e5d437c34e2b11`。
++# STM32H743 / D24A 四轮控制
++
++2026-10-28当前：[纯里程计模式与预留IMU接口](JY61P融合与里程记录说明_20261027.md)。`JY61P_ENABLE=0`，关闭陀螺仪接收、探测与融合，位置/航向/行程完全使用四轮编码器；CSV和控制通信保留。PB10/PB11默认及PC10/PC11备选、传感器代码均保留，后续改宏为1重新编译烧录。228组C回归通过，Keil0错误0警告；本轮未烧录或实车验收。以下为历史版本。
++
++2026-10-28最新：[JY61P接口选择与融合记录](JY61P融合与里程记录说明_20261027.md)。默认PB10/TX、PB11/RX，保留PC10/PC11，通过`Core/Inc/imu_uart_config.h`中的`JY61P_UART_PINMAP`切换；两组实际固件均编译通过，最终默认PB。已补齐接收时间戳、在线/样本年龄和CSV断流重试/超时保存。222组C、29项Python检查通过，Keil0错误0警告；未烧录或实机验收。以下为历史进展。
++
++新会话从[当前状态与下一步](当前状态与下一步.md)开始。唯一Keil入口为`MDK-ARM/TB6612.uvprojx`，CubeMX配置为`TB6612.ioc`。
++
++2026-10-27最新：[JY61P融合与里程记录](JY61P融合与里程记录说明_20261027.md)。USART1 PA9/PA10仍接树莓派；JY61P改用图示P1的PC10/TX（第26脚）、PC11/RX（第25脚），仍为USART3；调试迁移到USART2 PD5/PD6。融合轮式平移与IMU航向，累计中心行程，支持20Hz CRC校验CSV及电脑保存；断流退回轮计，重连不跳变，掉电不在MCU保留。安装与坐标按用户确认，舵机动作仍禁用。**仅编译/主机验证，未烧录或实车量距验证。** 下述双串口说明为前一版。
++
++2026-10-27[双串口通信](树莓派与调试双串口说明_20261027.md)：PA9/PA10的USART1改为树莓派921600二进制协议；新增PB10/PB11的USART3调试口，115200，承接ASCII控制及VOFA。树莓派200ms超时由1kHz中断停车；位置x右/y前，航向保留上电前向0°。servo映射PB15、mech映射PB14，按用户确认暂不使能动作，PB8闲置。183组C及19项工具检查通过，Keil0错误0警告；**本轮仅编译，未烧录或树莓派实机联调**。历史PA9/PA10调试接线和上板结果不代表本版验证。
++
++2026-10-26整理：IOC已完整配置PB8/TIM16_CH1，源码统一使用CubeMX生成初始化；根目录EDA资料和生成过程资料已校验归档，清理315份冗余文件，净减少18.04MiB。见[归档说明](archive/README.md)与[清理清单](archive/cleanup_manifest_20261026.json)。最新编译及回归证据为`tests/ioc_cleanup_20261026/`。
++
++2026-10-26新增[第三路舵机](三路舵机控制说明_20261026.md)：**PB8 / TIM16_CH1，索引2 / SERVO_THIRD**，原PB14、PB15保持原索引。三路支持独立角度/脉宽、缓动和停止，上电不动作；156组回归及7项工具检查通过，Keil0错误0警告。**本轮仅编译、未烧录或实测第三路**；本地HEX/AXF为三路待烧录版，下述10月22日上板结果仍是两路固件的历史证据。
++
++2026-10-22已完成[双舵机控制](双舵机控制说明_20261022.md)和[板端实机测试](双舵机实机测试_20261022.md)：PB14模拟舵机、PB15数字PWM舵机，50Hz、500～2500μs，支持独立角度/脉宽、停止及非阻塞缓动。12组新检查+原144组回归通过；用户确认VCP接线后，1400～1600μs有界测试16项通过，**AutoDebug TEST_PASSED/退出0、Keil0错误0警告，当时双路HEX已烧录**。最终两路停脉冲、底盘停车、故障寄存器与overruns0；实际机械角度/到位未测，角度及缓动API仍为主机验证。串口改为自动检测，普通USB串口优先，VCP使用前明确说明并确认，不固定端口号。
++
++最新[长时稳态与短脉冲测试](长时稳态与短脉冲测试_20261018.md)：150mm/s前后各20秒稳态均速约150.08/150.09mm/s，四轮均速最大差≤0.114RPM；30次短段编码器重复标准差0.348～1.169mm，但相对“速度×时间”存在43～48mm行程亏损。用户目视长短段均正常；无外部量距，实际定位精度未验收。固件/PI未改，最终停车、faults/overruns0、原限幅恢复；12项工具/分析检查通过。
++
++最新[地面提速测试](地面提速测试_20261018.md)：直行最高150mm/s、横移最高150mm/s、旋转最高0.5rad/s，12段完成；用户确认速度提高、各方向正常。最终停车、faults/overruns=0、原限幅恢复，固件/PI未改；0.5rad/s短段仍含加速，未验收其稳态精度。
++
++最新[地面方向修正与复测](地面方向修正与复测_20261018.md)：用户明确旧程序前进时实际后退，已成对修正输出/编码器方向；5秒前后单向及12段地面直行/横移/旋转完成，用户确认各方向正确、无明显异常。单点转速停车改为持续速度判据，仍保留固件保护。AutoDebug退出0，最终停车、faults/overruns=0、原限幅恢复；低速精度仍需改善，PI增益未改。
++
++2026-10-18 20:29新增[四轮PI低中高速实测](四轮PI低中高速实测_20261018.md)：架空完成±12/±30/±150/±300/±390RPM正反转各两轮和连续变速。中/高速通过本轮初步性能判据，低速均值接近目标但后轮持续波动仍需改进。固件与PI参数未改，AutoDebug退出0、faults=0、overruns=0，最终停车并释放COM5。原始证据及逐轮图表为`tests/pid_bench_*_20261018*`。
++
++此前2026-10-18 17:56串口优化固件完成COM5架空自测：AutoDebug TEST_PASSED/退出码0，Keil0错误0警告；当轮144组固件、14项Python和15项实机验收项通过。此后方向修正、地面复测及当前固件以顶部最新报告为准。落地轨迹精度和厘米级定位尚未验收。
++
++## 当前配置
++
++| 项目 | 配置 |
++|---|---|
++| 轮位与底盘 | A左后/B右后/C右前/D左前，65mm X型麦克纳姆轮 |
++| 尺寸 | 轴距204mm、轮内距196mm、轮宽30.4mm、中心轮距226.4mm，旋转系数215.2mm |
++| 编码器 | 22569计数/输出轴圈；A/B/C/D符号−1/+1/+1/−1；电气输出方向+1/+1/−1/−1，必须配对使用 |
++| 控制 | 1kHz，Kp=700、Ki=370按10ms定义（1ms实际积分增益37），斜坡780RPM/s，目标±390RPM |
++| 调度 | FreeRTOS控制/通信/服务优先级5/2/1；通信2ms，服务/里程计10ms |
++| 串口 | 自动检测，115200/8N1，PA9 TX、PA10 RX、共地；TX DMA，RX中断缓冲；普通USB串口优先，VCP使用前确认 |
++| 上传 | VOFA JustFloat，41通道50Hz；上轮结束单位RPM/‰，重启默认m/s/参考PWM计数 |
++| 保护 | 500ms断流锁定停车、无反馈停机、时序故障停机、换向空白、上电停止 |
++
++## 串口验收
++
++文本追加真实CRLF，移动帧每50～100ms重复发送。关闭定时移动发送后再发STOP。
++
++| 动作 | 指令 |
++|---|---|
++| 四轮30 / 12 / −30RPM | `$R,4,30*0571` / `$R,4,12*4351` / `$R,4,-30*1AC7` |
++| 前进100mm/s | `$V,100,0,0*2E8D` |
++| 停车 / 停稳后清故障 | `$STOP*AF2E` / `$CLEAR*7D0F` |
++
++单轮R选择0/1/2/3对应A/B/C/D，其余轮目标置0；4选四轮，rpm=0四轮停车。重复有效目标只续期，改变目标才提交。500ms断流后锁定故障1，STOP不清故障；停稳后CLEAR清除，随后另发新移动帧。串口模式没有调试器入口的5秒截止。
++
++`tools/serial_control.py`可真实定时发送并在结束时STOP；`tools/motion_command.py`仅计算CRC并打印指令。完整语法、工具命令和单轮帧见[串口移动指令说明](串口移动指令说明_20261008.md)。VOFA与独立发送工具不能同时独占COM5。
++
++## 文件入口
++
++- [当前状态与下一步](当前状态与下一步.md)：新会话接续、参数、已测/未测、后续采集建议与工具路径。
++- [长时稳态与短脉冲测试](长时稳态与短脉冲测试_20261018.md)：最新地面直行稳态、30次短段重复性、行程亏损与原始证据。
++- [串口控制优化与验收](串口控制优化与验收_20261018.md)：最新实测结果与证据。
++- [FreeRTOS四路控制说明](FreeRTOS四路控制与测试说明.md)：任务、模块、保护和调试入口。
++- [四路驱动接线](四路驱动接线.md)、[VOFA通道说明](VOFA串口波形使用说明.md)。
++- `Core`为应用与外设代码；`Drivers`、`Libs/FreeRTOS`、`Middlewares`为保留的库；`mcu_support`为故障追踪。
++- `tests/run_tests.ps1`保留144组固件检查，Python测试共14项；最新证据为`tests/serial_control_*_20261018.*`及`MDK-ARM/diagnostic_report.json`。
++- `data`保留原始实测数据、分析报告、当前尺寸与标定JSON，历史数据按当时单位和轮位解释。
++- [归档说明](archive/README.md)：历史报告/旧日志/旧备份已合并归档。清理仅涉及历史原件和可再生产物，未改固件。
++
++CubeMX重新生成后由`tools/post_generate_rtos_dma.cmd`恢复FreeRTOS、DMA、链接布局及追踪器集成。需要重新上板时读取stm32-autodebug技能，沿用现有工具链，保留烧录保持halt→打开串口→resume顺序。地面方向闭环用`tools/autodebug_direction_retest.py`，有界地面复测用`tools/autodebug_ground_test.py`；原`autodebug_serial_test.py`为架空功能测试，不直接在地面运行。10月18日已烧录HEX的SHA256为`4c57d9a06b4a9eaef7a651de5034d82e522358515b0ea36f13a5253c5f1c61a2`，保存在双舵机修改前备份中；当前10月22日已烧录双舵机HEX为`da6d0313791763664efbfd99ab73063c9481c1498547013b86e5d437c34e2b11`。
+--- before/VOFA串口波形使用说明.md
++++ after/VOFA串口波形使用说明.md
+@@ -1,61 +1,63 @@
+-# VOFA串口波形使用说明
+-
+-当前固件：四路1kHz FreeRTOS控制，USART2 DMA发送，默认50Hz上传41通道JustFloat数据。I0～I35保留速度/状态/累计轮位移，I36～I40为融合X/Y/航向、位置时间和有效标志。停车置`g_telemetry_pose_enabled=0`可选36通道；`g_telemetry_motion_enabled=0`优先退回32通道。2026-10-18已烧录并完成COM5架空串口测试，接续见[当前状态](当前状态与下一步.md)；落地定位尚未验收。
+-
+-2026-10-28最新：JY61P默认PB10/PB11，保留PC10/PC11宏选择（P1第26/25脚），调试为PD5/PD6；LOG,1会切到CSV而暂停VOFA，LOG,0恢复。里程与质量标志见[JY61P融合与记录](JY61P融合与里程记录说明_20261027.md)。
+-
+-## 接线与设置
+-
+-2026-10-27起使用PD5/USART2_TX接3.3V USB-TTL模块RX，模块TX接PD6/USART2_RX，GND共地；每次检测实际端口，不固定编号。PA9/PA10已用于树莓派921600二进制通信。当前本地新固件仅编译、尚未下载；旧实机结论仍属旧版。调试口可收CRC文本并上传JustFloat，树莓派心跳有效时仅允许调试STOP/CLEAR；完整约定见[双串口说明](树莓派与调试双串口说明_20261027.md)。正常采集没有文本ACK。
+-
+-VOFA选择当前USB串口，115200、8N1、无流控，协议引擎 **JustFloat**。直接以文本查看二进制会出现乱码，需用JustFloat波形或十六进制查看，不能混入printf或FireWater文本。
+-
+-## 通道对应表
+-
+-通道从0开始。默认 `g_telemetry_units=1`，速度为m/s，PWM与积分为参考计数；停车后置0可切换RPM/‰。帧内没有单位标志，切换后应开始新记录并更新标签。
+-
+-| 数据 | A左后 | B右后 | C右前 | D左前 |
+-|---|---:|---:|---:|---:|
+-| 目标速度 | 1 | 7 | 13 | 19 |
+-| 斜坡速度 | 2 | 8 | 14 | 20 |
+-| 原始速度 | 3 | 9 | 15 | 21 |
+-| 显示滤波速度 | 4 | 10 | 16 | 22 |
+-| 实际PWM | 5 | 11 | 17 | 23 |
+-| 积分 | 6 | 12 | 18 | 24 |
+-| 累计编码器位移（固定米） | 32 | 33 | 34 | 35 |
+-
+-| 通道 | 内容 |
+-|---:|---|
+-| 0 | 控制器运行时间，秒 |
+-| 25 | 故障位：1指令超时、2无反馈、4控制时序；0正常，可按位组合 |
+-| 26 | 故障通道位图，bit0～3对应A～D |
+-| 27 | 模式：0停止、1速度闭环、2开环诊断 |
+-| 28 | 电源电压V，无有效及时样本时发0 |
+-| 29 | 电压有效标志：1有效、0无效/过期；不能判断采样线是否连接 |
+-| 30 | 正反转诊断状态：1正转、2停顿、3反转、4完成、5中止 |
+-| 31 | 五秒闭环状态：1运行、2完成、3取消、4故障、5拒绝 |
+-| 36 / 37 | 编码器位置X / Y，固定局部坐标，米 |
+-| 38 | 编码器航向，弧度，逆时针正，约−π～+π |
+-| 39 | 位置快照时间，秒；位置100Hz计算，可能比I0早约10ms |
+-| 40 | 位置数据有效：计数/时间历史有效且与电机快照相差≤100ms；不是精度验收标志 |
+-
+-`m/s = RPM × π × 0.065 / 60`；参考PWM计数=实际‰×16.8。正值按底盘前进定义。2026-10-18起轮位按上表，通道编号和帧格式不变；旧CSV仍按采集当时的轮位和单位解释，历史数据与报告在 `data`。
+-
+-I32～I35为同一反馈快照的64位累计计数换算：`total_count×π×0.065/22569`，上传float32，单位始终是米。停止、清故障不清零，停机滑行继续计数；初始化/复位后归零。使用同一次启动的起止值相减；I0回退时不能跨复位相减。这是名义轮径对应的轮周位移，不是地面实际位移或底盘X/Y位置。
+-
+-四轮RPM采集时停车设units=0、motion=1、pose=1，开始新记录，先记录约2秒静止，再周期发送`$R,4,30*0571`并追加CRLF，结束关定时移动发送再发STOP，继续记录至少2秒至位移稳定。也可使用原5秒调试入口，见[控制说明](FreeRTOS四路控制与测试说明.md)。停稳后置`g_chassis_pose_reset_request=1`请求位置归零，检查`g_chassis_pose_reset_result=0`；切换帧长、单位或归零均应开始新记录，X/Y/航向单位不受units影响。
+-
+-PI实际反馈是最近最多5ms计数平均速度，在Keil中看 `g_motor_feedback.motor[i].control_rpm`；原始速度槽是1ms瞬时速度，显示滤波只用于观察。新增距离直接来自累计计数，避免积分50Hz抽样速度；帧内不上传控制平均速度或64位整数的原始比特。
+-
+-## DMA状态与限制
+-
+-- TX：DMA1 Stream0，Normal模式。数据复制到256字节、32字节对齐的AXI SRAM缓冲区，清理Cache后开始DMA；RX继续中断接收。
+-- `UART1_SendAsync`忙时返回HAL_BUSY，丢弃新帧；100ms发送超时采用非阻塞中止，结束前不复用缓冲区。
+-- Watch观察 `g_uart1_tx_frames`约50帧/秒，`g_uart1_tx_errors`和`g_uart1_tx_timeouts`应为0；`g_uart1_tx_active`周期性为1表示正在发送。
+-- `g_telemetry_frames`表示HAL接受帧数；`g_telemetry_dropped`为忙丢帧数，不能用接受帧数代替电脑成功收帧数。
+-- 默认41通道一帧168字节，帧尾`00 00 80 7F`。50Hz需84000bit/s，占115200/8N1带宽72.9%，单帧约14.58ms；可选36通道为148字节/64.2%，32通道为132字节/57.3%。DMA不会增加物理带宽。
+-- 上传仍为50Hz，不能观察每个1ms控制周期；JustFloat没有CRC及帧序号，长期接收可靠性需实测。
+-
+-电压采样须将D24A J6.1接PA4并共地。此前用户确认未接线，该批电压通道不能用于供电分析。本版没有电流检测及过流保护。
+-
+-首次测试先按README做空闲10秒及逐路±30、±60RPM五秒测试，记录目标、实际速度、PWM、故障和RTOS时序。发送异常先核对协议、串口参数、共地及发送统计。
++# VOFA串口波形使用说明
++
++2026-10-28当前使用纯四轮编码器里程计：IMU默认关闭、接口保留，I36～I40上传轮式X/Y/航向及位置时间和有效标志。41通道格式及CSV切换保留。详见[JY61P与里程记录说明](JY61P融合与里程记录说明_20261027.md)。
++
++当前固件：四路1kHz FreeRTOS控制，USART2 DMA发送，默认50Hz上传41通道JustFloat数据。I0～I35保留速度/状态/累计轮位移，I36～I40为融合X/Y/航向、位置时间和有效标志。停车置`g_telemetry_pose_enabled=0`可选36通道；`g_telemetry_motion_enabled=0`优先退回32通道。2026-10-18已烧录并完成COM5架空串口测试，接续见[当前状态](当前状态与下一步.md)；落地定位尚未验收。
++
++2026-10-28最新：JY61P默认PB10/PB11，保留PC10/PC11宏选择（P1第26/25脚），调试为PD5/PD6；LOG,1会切到CSV而暂停VOFA，LOG,0恢复。里程与质量标志见[JY61P融合与记录](JY61P融合与里程记录说明_20261027.md)。
++
++## 接线与设置
++
++2026-10-27起使用PD5/USART2_TX接3.3V USB-TTL模块RX，模块TX接PD6/USART2_RX，GND共地；每次检测实际端口，不固定编号。PA9/PA10已用于树莓派921600二进制通信。当前本地新固件仅编译、尚未下载；旧实机结论仍属旧版。调试口可收CRC文本并上传JustFloat，树莓派心跳有效时仅允许调试STOP/CLEAR；完整约定见[双串口说明](树莓派与调试双串口说明_20261027.md)。正常采集没有文本ACK。
++
++VOFA选择当前USB串口，115200、8N1、无流控，协议引擎 **JustFloat**。直接以文本查看二进制会出现乱码，需用JustFloat波形或十六进制查看，不能混入printf或FireWater文本。
++
++## 通道对应表
++
++通道从0开始。默认 `g_telemetry_units=1`，速度为m/s，PWM与积分为参考计数；停车后置0可切换RPM/‰。帧内没有单位标志，切换后应开始新记录并更新标签。
++
++| 数据 | A左后 | B右后 | C右前 | D左前 |
++|---|---:|---:|---:|---:|
++| 目标速度 | 1 | 7 | 13 | 19 |
++| 斜坡速度 | 2 | 8 | 14 | 20 |
++| 原始速度 | 3 | 9 | 15 | 21 |
++| 显示滤波速度 | 4 | 10 | 16 | 22 |
++| 实际PWM | 5 | 11 | 17 | 23 |
++| 积分 | 6 | 12 | 18 | 24 |
++| 累计编码器位移（固定米） | 32 | 33 | 34 | 35 |
++
++| 通道 | 内容 |
++|---:|---|
++| 0 | 控制器运行时间，秒 |
++| 25 | 故障位：1指令超时、2无反馈、4控制时序；0正常，可按位组合 |
++| 26 | 故障通道位图，bit0～3对应A～D |
++| 27 | 模式：0停止、1速度闭环、2开环诊断 |
++| 28 | 电源电压V，无有效及时样本时发0 |
++| 29 | 电压有效标志：1有效、0无效/过期；不能判断采样线是否连接 |
++| 30 | 正反转诊断状态：1正转、2停顿、3反转、4完成、5中止 |
++| 31 | 五秒闭环状态：1运行、2完成、3取消、4故障、5拒绝 |
++| 36 / 37 | 编码器位置X / Y，固定局部坐标，米 |
++| 38 | 编码器航向，弧度，逆时针正，约−π～+π |
++| 39 | 位置快照时间，秒；位置100Hz计算，可能比I0早约10ms |
++| 40 | 位置数据有效：计数/时间历史有效且与电机快照相差≤100ms；不是精度验收标志 |
++
++`m/s = RPM × π × 0.065 / 60`；参考PWM计数=实际‰×16.8。正值按底盘前进定义。2026-10-18起轮位按上表，通道编号和帧格式不变；旧CSV仍按采集当时的轮位和单位解释，历史数据与报告在 `data`。
++
++I32～I35为同一反馈快照的64位累计计数换算：`total_count×π×0.065/22569`，上传float32，单位始终是米。停止、清故障不清零，停机滑行继续计数；初始化/复位后归零。使用同一次启动的起止值相减；I0回退时不能跨复位相减。这是名义轮径对应的轮周位移，不是地面实际位移或底盘X/Y位置。
++
++四轮RPM采集时停车设units=0、motion=1、pose=1，开始新记录，先记录约2秒静止，再周期发送`$R,4,30*0571`并追加CRLF，结束关定时移动发送再发STOP，继续记录至少2秒至位移稳定。也可使用原5秒调试入口，见[控制说明](FreeRTOS四路控制与测试说明.md)。停稳后置`g_chassis_pose_reset_request=1`请求位置归零，检查`g_chassis_pose_reset_result=0`；切换帧长、单位或归零均应开始新记录，X/Y/航向单位不受units影响。
++
++PI实际反馈是最近最多5ms计数平均速度，在Keil中看 `g_motor_feedback.motor[i].control_rpm`；原始速度槽是1ms瞬时速度，显示滤波只用于观察。新增距离直接来自累计计数，避免积分50Hz抽样速度；帧内不上传控制平均速度或64位整数的原始比特。
++
++## DMA状态与限制
++
++- TX：DMA1 Stream0，Normal模式。数据复制到256字节、32字节对齐的AXI SRAM缓冲区，清理Cache后开始DMA；RX继续中断接收。
++- `UART1_SendAsync`忙时返回HAL_BUSY，丢弃新帧；100ms发送超时采用非阻塞中止，结束前不复用缓冲区。
++- Watch观察 `g_uart1_tx_frames`约50帧/秒，`g_uart1_tx_errors`和`g_uart1_tx_timeouts`应为0；`g_uart1_tx_active`周期性为1表示正在发送。
++- `g_telemetry_frames`表示HAL接受帧数；`g_telemetry_dropped`为忙丢帧数，不能用接受帧数代替电脑成功收帧数。
++- 默认41通道一帧168字节，帧尾`00 00 80 7F`。50Hz需84000bit/s，占115200/8N1带宽72.9%，单帧约14.58ms；可选36通道为148字节/64.2%，32通道为132字节/57.3%。DMA不会增加物理带宽。
++- 上传仍为50Hz，不能观察每个1ms控制周期；JustFloat没有CRC及帧序号，长期接收可靠性需实测。
++
++电压采样须将D24A J6.1接PA4并共地。此前用户确认未接线，该批电压通道不能用于供电分析。本版没有电流检测及过流保护。
++
++首次测试先按README做空闲10秒及逐路±30、±60RPM五秒测试，记录目标、实际速度、PWM、故障和RTOS时序。发送异常先核对协议、串口参数、共地及发送统计。
+--- before/串口通信协议与数据结构说明_20261026.md
++++ after/串口通信协议与数据结构说明_20261026.md
+@@ -1,271 +1,273 @@
+-# 调试串口通信协议与数据结构说明
+-
+-更新日期：2026-10-27。适用工程：STM32H743 / TB6612 四轮底盘。
+-
+-本文依据当前源码说明通信接口、控制指令和遥测数据结构，供上位机程序开发与串口联调使用。历史报告中的端口编号不作为当前连接条件。
+-
+-本说明描述迁移后的USART2调试协议。PA9/PA10的USART1已改为921600二进制树莓派专口，格式、200ms保护及坐标见[双串口说明](树莓派与调试双串口说明_20261027.md)。树莓派心跳有效期间拒绝调试V/R运动，STOP/CLEAR保留；以下500ms保护指调试控制。
+-
+-JY61P融合版：IMU默认PB10/TX、PB11/RX（USART3），`imu_uart_config.h`宏可选PC10/PC11（P1第26/25脚），调试已改PD5/PD6；新增LOG开关、ODOMRESET和融合里程CSV，见[JY61P融合与记录](JY61P融合与里程记录说明_20261027.md)。VOFA位姿通道现发布融合结果。
+-
+-## 1. 通信概况
+-
+-| 项目 | 当前配置 |
+-|---|---|
+-| MCU串口 | USART2，全双工 |
+-| 波特率 | 115200 bit/s |
+-| 数据格式 | 8位数据、无校验、1位停止位，即8N1 |
+-| 硬件流控 | 无 |
+-| STM32发送引脚 | PD5 / USART2_TX |
+-| STM32接收引脚 | PD6 / USART2_RX |
+-| 电平 | 3.3V TTL，与上位机串口模块共地 |
+-| 下行：上位机→STM32 | ASCII文本指令，CRC-16校验 |
+-| 上行：STM32→上位机 | VOFA JustFloat二进制遥测，默认41通道、50Hz |
+-
+-接线：
+-
+-```text
+-上位机串口模块 TX ─────→ STM32 PD6 / RX
+-上位机串口模块 RX ←───── STM32 PD5  / TX
+-上位机串口模块 GND ───── STM32 GND
+-```
+-
+-端口每次自动检测，优先普通USB转串口适配器；需要使用调试器虚拟串口（VCP）时，先明确说明并确认应用UART接线及使用选择。不固定端口号；能够打开VCP并不代表它已接通应用UART。
+-
+-## 2. 软件通信链路
+-
+-```mermaid
+-flowchart LR
+-    HOST[上位机] -->|ASCII控制帧| RX[USART2逐字节接收中断]
+-    RX --> RING[256字节环形缓冲]
+-    RING --> SERVICE[10ms服务任务]
+-    SERVICE --> PARSER[拼帧、CRC与参数校验]
+-    PARSER --> MOTOR[四轮控制接口]
+-    MOTOR --> SNAP[电机状态与里程计快照]
+-    SNAP --> PACK[50Hz遥测打包]
+-    PACK --> DMA[USART2 TX DMA]
+-    DMA -->|JustFloat状态帧| HOST
+-```
+-
+-- 接收采用单字节中断，环形缓冲实际可用255字节；服务任务每10ms最多读取128字节，支持半帧跨批次接收和多帧连续接收。
+-- 发送使用DMA1 Stream1。通信任务每2ms运行一次，由遥测模块按20ms周期组织上传。
+-- 四轮闭环控制独立以1kHz运行，串口中断不执行运动学和PI计算。
+-
+-## 3. 下行控制帧
+-
+-### 3.1 通用格式
+-
+-```text
+-$<命令及参数>*<4位十六进制CRC>\r\n
+-```
+-
+-| 部分 | 编码 / 长度 | 说明 |
+-|---|---|---|
+-| `$` | ASCII，1字节 | 帧起始标志 |
+-| 命令及参数 | ASCII，变长 | 大写命令，逗号分隔，数值使用整数 |
+-| `*` | ASCII，1字节 | 正文和CRC的分隔符 |
+-| CRC | ASCII，4字节 | 十六进制字符，字母大小写均可 |
+-| CRLF | `0D 0A`，2字节 | 推荐行尾；固件也接受单独LF |
+-
+-完整帧最长64字节，包括起始符、CRC和行尾。文中的`\r\n`代表实际回车换行字节，不能发送反斜杠和字母r、n。
+-
+-CRC参数：
+-
+-| 项目 | 值 |
+-|---|---|
+-| 算法 | CRC-16/CCITT-FALSE |
+-| 多项式 | `0x1021` |
+-| 初始值 | `0xFFFF` |
+-| 输入 / 输出反射 | 均为false |
+-| 最终异或 | `0x0000` |
+-| 校验范围 | 仅`$`与`*`之间的ASCII字节 |
+-| 标准向量 | `123456789` → `0x29B1` |
+-
+-### 3.2 指令定义
+-
+-| 命令 | 帧结构 | 功能 |
+-|---|---|---|
+-| `V` | `$V,vx,vy,wz*CCCC\r\n` | 设置底盘平移和旋转速度 |
+-| `R` | `$R,ch,rpm*CCCC\r\n` | 设置单轮或四轮目标转速 |
+-| `STOP` | `$STOP*CCCC\r\n` | 四轮停车，保留已锁定故障 |
+-| `CLEAR` | `$CLEAR*CCCC\r\n` | 满足停稳条件时清故障，清除后仍停车 |
+-
+-`V`参数及正方向：
+-
+-| 参数 | 单位 | 正方向 | 限制 |
+-|---|---|---|---|
+-| `vx` | mm/s | 车体前方 | 与`vy`的合速度≤150mm/s |
+-| `vy` | mm/s | 车体左方 | `vx² + vy² ≤ 150²` |
+-| `wz` | mrad/s | 逆时针 | 绝对值≤500mrad/s，即0.5rad/s |
+-
+-`R`参数：
+-
+-| `ch` | 对应轮位 |
+-|---|---|
+-| 0 | A，左后 |
+-| 1 | B，右后 |
+-| 2 | C，右前 |
+-| 3 | D，左前 |
+-| 4 | 四轮同时设置 |
+-
+-`rpm`为整数，范围−390～+390。选择单轮时，其余三轮目标置0。`rpm=0`或`V,0,0,0`均使四轮停车。
+-
+-### 3.3 可用指令示例
+-
+-下表文本均需追加实际CRLF：
+-
+-| 动作 | 指令文本 |
+-|---|---|
+-| 前进100mm/s | `$V,100,0,0*2E8D` |
+-| 后退100mm/s | `$V,-100,0,0*4165` |
+-| 左移100mm/s | `$V,0,100,0*794F` |
+-| 右移100mm/s | `$V,0,-100,0*5DC7` |
+-| 逆时针200mrad/s | `$V,0,0,200*AFF5` |
+-| A轮30RPM | `$R,0,30*CF80` |
+-| 四轮30RPM | `$R,4,30*0571` |
+-| 停车 | `$STOP*AF2E` |
+-| 停稳后清故障 | `$CLEAR*7D0F` |
+-
+-Python生成完整帧的最小示例，只构造字节，不打开串口：
+-
+-```python
+-import binascii
+-
+-def make_frame(payload: str) -> bytes:
+-    data = payload.encode("ascii")
+-    crc = binascii.crc_hqx(data, 0xFFFF)
+-    return b"$" + data + f"*{crc:04X}\r\n".encode("ascii")
+-
+-forward = make_frame("V,100,0,0")
+-stop = make_frame("STOP")
+-```
+-
+-工程现有[指令生成工具](tools/motion_command.py)还会校验速度范围；[发送工具](tools/serial_control.py)可按限定时长发送，并在运动发送退出时发送STOP。发送工具仍保留历史端口默认值，调用时应显式传入本次检测出的端口，不直接依赖该默认值。
+-
+-### 3.4 续期、停止和异常处理
+-
+-- 非零移动指令建议每50～100ms重发；500ms没有有效更新或续期，四轮停车并锁定通信超时故障。
+-- 重复的有效目标只续期，不重复提交新目标；目标改变时才更新。无效CRC、非法参数等不续期。
+-- 串口运行没有调试器调速入口的5秒截止，但始终受500ms看门狗约束。
+-- 半帧从`$`起100ms未完成即丢弃；遇到新`$`重新同步，超长帧丢弃。
+-- UART错误或环形缓冲溢出会丢弃不连续数据，重置拼帧，避免缺字节前后的数据拼成指令。
+-- STOP/CLEAR丢弃当次积压命令。先停止定时发送，再发STOP；不要把CLEAR和新的移动帧拼接成一次启动握手。
+-- CLEAR要求空闲、四轮目标和PWM均为0，四轮控制速度与滤波速度绝对值均≤3RPM。清除后需要另发新移动帧才能启动。
+-- 串口控制与调试器调速、诊断客户端互斥，不能直接抢占正在运行的其他控制入口。
+-
+-## 4. 上行遥测帧
+-
+-### 4.1 默认二进制布局
+-
+-```text
+-┌──────────────────────────────────────┬─────────────────┐
+-│ 41个float32，小端排列，共164字节      │ 固定帧尾4字节   │
+-│ 通道0、通道1、……、通道40             │ 00 00 80 7F     │
+-└──────────────────────────────────────┴─────────────────┘
+-```
+-
+-默认帧长为`41 × 4 + 4 = 168`字节，上传周期20ms，即50Hz。没有额外帧头、长度字段、帧序号、单位字段或CRC。
+-
+-**所有字段均为IEEE 754小端float32，包括故障码、运行模式和有效标志；不能把这些字段的原始4字节直接当作整数读取。**
+-
+-| 字节偏移（含首尾） | 内容 |
+-|---|---|
+-| 0～3 | 通道0：时间 |
+-| 4～99 | 通道1～24：四轮速度、PWM及积分量 |
+-| 100～127 | 通道25～31：故障、模式、电压与测试状态 |
+-| 128～143 | 通道32～35：四轮累计行程 |
+-| 144～163 | 通道36～40：位姿及有效性 |
+-| 164～167 | 固定帧尾`00 00 80 7F` |
+-
+-### 4.2 通道定义
+-
+-| 通道 | 内容 | 默认单位 / 含义 |
+-|---|---|---|
+-| 0 | 电机控制时间 | s |
+-| 1～6 | A左后轮，6个字段 | 字段顺序见下表 |
+-| 7～12 | B右后轮，6个字段 | 同上 |
+-| 13～18 | C右前轮，6个字段 | 同上 |
+-| 19～24 | D左前轮，6个字段 | 同上 |
+-| 25 | `faults` | 故障位掩码，以float32承载 |
+-| 26 | `fault_channels` | 故障轮位掩码，以float32承载 |
+-| 27 | `mode` | 0空闲，1速度闭环，2开环 |
+-| 28 | 电源电压 | V |
+-| 29 | 电压有效标志 | 0无效，1有效 |
+-| 30 | 手动诊断测试状态 | 对应`g_test_state` |
+-| 31 | 调速测试状态 | 对应`g_tuning_state` |
+-| 32 | A轮累计编码器行程 | m，有符号 |
+-| 33 | B轮累计编码器行程 | m，有符号 |
+-| 34 | C轮累计编码器行程 | m，有符号 |
+-| 35 | D轮累计编码器行程 | m，有符号 |
+-| 36 | 局部坐标X | m |
+-| 37 | 局部坐标Y | m |
+-| 38 | 航向角 | rad |
+-| 39 | 位姿采样时间 | s |
+-| 40 | 位姿有效标志 | 0无效，1有效 |
+-
+-每轮6个字段按以下顺序排列。A/B/C/D的起始通道分别为1/7/13/19：
+-
+-| 轮内偏移 | 字段 | 默认`units=1` | `units=0` |
+-|---|---|---|---|
+-| +0 | 目标速度 | m/s | RPM |
+-| +1 | 斜坡目标速度 | m/s | RPM |
+-| +2 | 原始速度 | m/s | RPM |
+-| +3 | 滤波速度 | m/s | RPM |
+-| +4 | 已提交PWM | 参考计数 | ‰ |
+-| +5 | 积分量 | 参考计数 | 旧版积分显示量，‰ |
+-
+-故障位定义为：`1`=指令超时，`2`=无编码器反馈，`4`=控制时序异常，可以按位组合。
+-
+-### 4.3 上传配置与解析
+-
+-| 变量 | 默认值 | 作用 |
+-|---|---|---|
+-| `g_telemetry_enabled` | 1 | 启用正常遥测 |
+-| `g_telemetry_units` | 1 | 1为m/s与参考计数，0为RPM/‰显示 |
+-| `g_telemetry_motion_enabled` | 1 | 启用四轮行程；置0时上传32通道 |
+-| `g_telemetry_pose_enabled` | 1 | 行程启用时，1上传41通道，0上传36通道 |
+-
+-32/36/41通道分别对应132/148/168字节。上位机必须与固件约定当前通道数和单位；应在停车后切换并开始新的记录，不能只凭帧内数据自动识别单位。
+-
+-Python解析默认模式下的一帧完整数据：
+-
+-```python
+-import math
+-import struct
+-
+-def decode_telemetry(frame: bytes) -> tuple:
+-    if len(frame) != 168 or frame[-4:] != b"\x00\x00\x80\x7f":
+-        raise ValueError("Invalid 41-channel JustFloat frame")
+-    values = struct.unpack("<41f", frame[:164])
+-    if not all(math.isfinite(value) for value in values):
+-        raise ValueError("Non-finite telemetry value")
+-    return values
+-```
+-
+-这里的输入必须是已重组的一帧完整数据。串口一次读取可能得到半帧或多帧，实际接收程序应先缓存字节，结合约定帧长和固定帧尾处理拆包与重同步。
+-
+-正常遥测为二进制流。AutoDebug在明确请求后可发送ASCII通过/失败令牌，应使用单独的诊断采集或能区分诊断文本的解析器。固件还提供FireWater文本发送函数，但不应与正常JustFloat流随意混用。
+-
+-## 5. 收发行为与范围
+-
+-- 当前协议没有逐条控制命令的独立ACK帧；上位机可通过遥测中的目标、模式、故障和实际反馈观察执行结果。
+-- STM32发送DMA忙时丢弃新遥测帧，不覆盖在途缓冲；发送持续100ms未结束时启动非阻塞中止恢复，因此上位机不能假定每个上传周期都必然收到数据。
+-- 上传本身不会续期电机看门狗；需要由上位机持续下发有效移动命令。
+-- 一个端口由一个上位机程序独占打开，可由同一程序同时收遥测和发指令。
+-- 轮周行程和X/Y/航向均为编码器估计，包含停车滑行计数，不代表实际落地定位精度。位姿以重置时的局部坐标为基准，采样时间可能落后于电机字段约10ms。
+-- 当前串口仅支持底盘`V/R/STOP/CLEAR`指令。三路舵机通过`Servo_*()`接口或调试邮箱控制，尚无串口角度/脉宽指令，遥测帧也未加入舵机字段。
+-
+-## 6. 源码入口
+-
+-| 文件 | 职责 |
+-|---|---|
+-| [usart.c](Core/Src/usart.c) | USART2、PD5/PD6、TX DMA及中断初始化 |
+-| [control_uart.c](Core/Src/control_uart.c) | RX中断环形缓冲、连续性编号、TX DMA与异常恢复 |
+-| [chassis_serial.c](Core/Src/chassis_serial.c) | 跨批次拼帧、命令分派、续期、控制权和停止优先级 |
+-| [chassis_command.c](Core/Src/chassis_command.c) | V/STOP解析、CRC算法、麦克纳姆轮速换算和里程计 |
+-| [motor_telemetry.c](Core/Src/motor_telemetry.c) | 状态快照、通道赋值、50Hz上传和诊断令牌 |
+-| [motor_telemetry.h](Core/Inc/motor_telemetry.h) | 通道数、单位和上传开关说明 |
+-| [vofa.c](Core/Src/vofa.c) | JustFloat小端浮点封装、帧尾和FireWater接口 |
+-| [app_rtos.c](Core/Src/app_rtos.c) | 10ms服务任务与2ms通信任务的调度 |
+-
+-本文件为当前源码的通信说明，不新增命令或改变固件行为。硬件实测范围以工程现有验收报告为准。
++# 调试串口通信协议与数据结构说明
++
++2026-10-28当前默认纯轮式里程计，`JY61P_ENABLE=0`。陀螺仪接口保留，树莓派位姿/角速度使用编码器；CSV质量flags新增bit5=32表示主动关闭IMU。树莓派23字节状态结构及其原flags含义保持，CSV质量flags为独立字段。详见[JY61P与里程记录说明](JY61P融合与里程记录说明_20261027.md)。
++
++更新日期：2026-10-27。适用工程：STM32H743 / TB6612 四轮底盘。
++
++本文依据当前源码说明通信接口、控制指令和遥测数据结构，供上位机程序开发与串口联调使用。历史报告中的端口编号不作为当前连接条件。
++
++本说明描述迁移后的USART2调试协议。PA9/PA10的USART1已改为921600二进制树莓派专口，格式、200ms保护及坐标见[双串口说明](树莓派与调试双串口说明_20261027.md)。树莓派心跳有效期间拒绝调试V/R运动，STOP/CLEAR保留；以下500ms保护指调试控制。
++
++JY61P融合版：IMU默认PB10/TX、PB11/RX（USART3），`imu_uart_config.h`宏可选PC10/PC11（P1第26/25脚），调试已改PD5/PD6；新增LOG开关、ODOMRESET和融合里程CSV，见[JY61P融合与记录](JY61P融合与里程记录说明_20261027.md)。VOFA位姿通道现发布融合结果。
++
++## 1. 通信概况
++
++| 项目 | 当前配置 |
++|---|---|
++| MCU串口 | USART2，全双工 |
++| 波特率 | 115200 bit/s |
++| 数据格式 | 8位数据、无校验、1位停止位，即8N1 |
++| 硬件流控 | 无 |
++| STM32发送引脚 | PD5 / USART2_TX |
++| STM32接收引脚 | PD6 / USART2_RX |
++| 电平 | 3.3V TTL，与上位机串口模块共地 |
++| 下行：上位机→STM32 | ASCII文本指令，CRC-16校验 |
++| 上行：STM32→上位机 | VOFA JustFloat二进制遥测，默认41通道、50Hz |
++
++接线：
++
++```text
++上位机串口模块 TX ─────→ STM32 PD6 / RX
++上位机串口模块 RX ←───── STM32 PD5  / TX
++上位机串口模块 GND ───── STM32 GND
++```
++
++端口每次自动检测，优先普通USB转串口适配器；需要使用调试器虚拟串口（VCP）时，先明确说明并确认应用UART接线及使用选择。不固定端口号；能够打开VCP并不代表它已接通应用UART。
++
++## 2. 软件通信链路
++
++```mermaid
++flowchart LR
++    HOST[上位机] -->|ASCII控制帧| RX[USART2逐字节接收中断]
++    RX --> RING[256字节环形缓冲]
++    RING --> SERVICE[10ms服务任务]
++    SERVICE --> PARSER[拼帧、CRC与参数校验]
++    PARSER --> MOTOR[四轮控制接口]
++    MOTOR --> SNAP[电机状态与里程计快照]
++    SNAP --> PACK[50Hz遥测打包]
++    PACK --> DMA[USART2 TX DMA]
++    DMA -->|JustFloat状态帧| HOST
++```
++
++- 接收采用单字节中断，环形缓冲实际可用255字节；服务任务每10ms最多读取128字节，支持半帧跨批次接收和多帧连续接收。
++- 发送使用DMA1 Stream1。通信任务每2ms运行一次，由遥测模块按20ms周期组织上传。
++- 四轮闭环控制独立以1kHz运行，串口中断不执行运动学和PI计算。
++
++## 3. 下行控制帧
++
++### 3.1 通用格式
++
++```text
++$<命令及参数>*<4位十六进制CRC>\r\n
++```
++
++| 部分 | 编码 / 长度 | 说明 |
++|---|---|---|
++| `$` | ASCII，1字节 | 帧起始标志 |
++| 命令及参数 | ASCII，变长 | 大写命令，逗号分隔，数值使用整数 |
++| `*` | ASCII，1字节 | 正文和CRC的分隔符 |
++| CRC | ASCII，4字节 | 十六进制字符，字母大小写均可 |
++| CRLF | `0D 0A`，2字节 | 推荐行尾；固件也接受单独LF |
++
++完整帧最长64字节，包括起始符、CRC和行尾。文中的`\r\n`代表实际回车换行字节，不能发送反斜杠和字母r、n。
++
++CRC参数：
++
++| 项目 | 值 |
++|---|---|
++| 算法 | CRC-16/CCITT-FALSE |
++| 多项式 | `0x1021` |
++| 初始值 | `0xFFFF` |
++| 输入 / 输出反射 | 均为false |
++| 最终异或 | `0x0000` |
++| 校验范围 | 仅`$`与`*`之间的ASCII字节 |
++| 标准向量 | `123456789` → `0x29B1` |
++
++### 3.2 指令定义
++
++| 命令 | 帧结构 | 功能 |
++|---|---|---|
++| `V` | `$V,vx,vy,wz*CCCC\r\n` | 设置底盘平移和旋转速度 |
++| `R` | `$R,ch,rpm*CCCC\r\n` | 设置单轮或四轮目标转速 |
++| `STOP` | `$STOP*CCCC\r\n` | 四轮停车，保留已锁定故障 |
++| `CLEAR` | `$CLEAR*CCCC\r\n` | 满足停稳条件时清故障，清除后仍停车 |
++
++`V`参数及正方向：
++
++| 参数 | 单位 | 正方向 | 限制 |
++|---|---|---|---|
++| `vx` | mm/s | 车体前方 | 与`vy`的合速度≤150mm/s |
++| `vy` | mm/s | 车体左方 | `vx² + vy² ≤ 150²` |
++| `wz` | mrad/s | 逆时针 | 绝对值≤500mrad/s，即0.5rad/s |
++
++`R`参数：
++
++| `ch` | 对应轮位 |
++|---|---|
++| 0 | A，左后 |
++| 1 | B，右后 |
++| 2 | C，右前 |
++| 3 | D，左前 |
++| 4 | 四轮同时设置 |
++
++`rpm`为整数，范围−390～+390。选择单轮时，其余三轮目标置0。`rpm=0`或`V,0,0,0`均使四轮停车。
++
++### 3.3 可用指令示例
++
++下表文本均需追加实际CRLF：
++
++| 动作 | 指令文本 |
++|---|---|
++| 前进100mm/s | `$V,100,0,0*2E8D` |
++| 后退100mm/s | `$V,-100,0,0*4165` |
++| 左移100mm/s | `$V,0,100,0*794F` |
++| 右移100mm/s | `$V,0,-100,0*5DC7` |
++| 逆时针200mrad/s | `$V,0,0,200*AFF5` |
++| A轮30RPM | `$R,0,30*CF80` |
++| 四轮30RPM | `$R,4,30*0571` |
++| 停车 | `$STOP*AF2E` |
++| 停稳后清故障 | `$CLEAR*7D0F` |
++
++Python生成完整帧的最小示例，只构造字节，不打开串口：
++
++```python
++import binascii
++
++def make_frame(payload: str) -> bytes:
++    data = payload.encode("ascii")
++    crc = binascii.crc_hqx(data, 0xFFFF)
++    return b"$" + data + f"*{crc:04X}\r\n".encode("ascii")
++
++forward = make_frame("V,100,0,0")
++stop = make_frame("STOP")
++```
++
++工程现有[指令生成工具](tools/motion_command.py)还会校验速度范围；[发送工具](tools/serial_control.py)可按限定时长发送，并在运动发送退出时发送STOP。发送工具仍保留历史端口默认值，调用时应显式传入本次检测出的端口，不直接依赖该默认值。
++
++### 3.4 续期、停止和异常处理
++
++- 非零移动指令建议每50～100ms重发；500ms没有有效更新或续期，四轮停车并锁定通信超时故障。
++- 重复的有效目标只续期，不重复提交新目标；目标改变时才更新。无效CRC、非法参数等不续期。
++- 串口运行没有调试器调速入口的5秒截止，但始终受500ms看门狗约束。
++- 半帧从`$`起100ms未完成即丢弃；遇到新`$`重新同步，超长帧丢弃。
++- UART错误或环形缓冲溢出会丢弃不连续数据，重置拼帧，避免缺字节前后的数据拼成指令。
++- STOP/CLEAR丢弃当次积压命令。先停止定时发送，再发STOP；不要把CLEAR和新的移动帧拼接成一次启动握手。
++- CLEAR要求空闲、四轮目标和PWM均为0，四轮控制速度与滤波速度绝对值均≤3RPM。清除后需要另发新移动帧才能启动。
++- 串口控制与调试器调速、诊断客户端互斥，不能直接抢占正在运行的其他控制入口。
++
++## 4. 上行遥测帧
++
++### 4.1 默认二进制布局
++
++```text
++┌──────────────────────────────────────┬─────────────────┐
++│ 41个float32，小端排列，共164字节      │ 固定帧尾4字节   │
++│ 通道0、通道1、……、通道40             │ 00 00 80 7F     │
++└──────────────────────────────────────┴─────────────────┘
++```
++
++默认帧长为`41 × 4 + 4 = 168`字节，上传周期20ms，即50Hz。没有额外帧头、长度字段、帧序号、单位字段或CRC。
++
++**所有字段均为IEEE 754小端float32，包括故障码、运行模式和有效标志；不能把这些字段的原始4字节直接当作整数读取。**
++
++| 字节偏移（含首尾） | 内容 |
++|---|---|
++| 0～3 | 通道0：时间 |
++| 4～99 | 通道1～24：四轮速度、PWM及积分量 |
++| 100～127 | 通道25～31：故障、模式、电压与测试状态 |
++| 128～143 | 通道32～35：四轮累计行程 |
++| 144～163 | 通道36～40：位姿及有效性 |
++| 164～167 | 固定帧尾`00 00 80 7F` |
++
++### 4.2 通道定义
++
++| 通道 | 内容 | 默认单位 / 含义 |
++|---|---|---|
++| 0 | 电机控制时间 | s |
++| 1～6 | A左后轮，6个字段 | 字段顺序见下表 |
++| 7～12 | B右后轮，6个字段 | 同上 |
++| 13～18 | C右前轮，6个字段 | 同上 |
++| 19～24 | D左前轮，6个字段 | 同上 |
++| 25 | `faults` | 故障位掩码，以float32承载 |
++| 26 | `fault_channels` | 故障轮位掩码，以float32承载 |
++| 27 | `mode` | 0空闲，1速度闭环，2开环 |
++| 28 | 电源电压 | V |
++| 29 | 电压有效标志 | 0无效，1有效 |
++| 30 | 手动诊断测试状态 | 对应`g_test_state` |
++| 31 | 调速测试状态 | 对应`g_tuning_state` |
++| 32 | A轮累计编码器行程 | m，有符号 |
++| 33 | B轮累计编码器行程 | m，有符号 |
++| 34 | C轮累计编码器行程 | m，有符号 |
++| 35 | D轮累计编码器行程 | m，有符号 |
++| 36 | 局部坐标X | m |
++| 37 | 局部坐标Y | m |
++| 38 | 航向角 | rad |
++| 39 | 位姿采样时间 | s |
++| 40 | 位姿有效标志 | 0无效，1有效 |
++
++每轮6个字段按以下顺序排列。A/B/C/D的起始通道分别为1/7/13/19：
++
++| 轮内偏移 | 字段 | 默认`units=1` | `units=0` |
++|---|---|---|---|
++| +0 | 目标速度 | m/s | RPM |
++| +1 | 斜坡目标速度 | m/s | RPM |
++| +2 | 原始速度 | m/s | RPM |
++| +3 | 滤波速度 | m/s | RPM |
++| +4 | 已提交PWM | 参考计数 | ‰ |
++| +5 | 积分量 | 参考计数 | 旧版积分显示量，‰ |
++
++故障位定义为：`1`=指令超时，`2`=无编码器反馈，`4`=控制时序异常，可以按位组合。
++
++### 4.3 上传配置与解析
++
++| 变量 | 默认值 | 作用 |
++|---|---|---|
++| `g_telemetry_enabled` | 1 | 启用正常遥测 |
++| `g_telemetry_units` | 1 | 1为m/s与参考计数，0为RPM/‰显示 |
++| `g_telemetry_motion_enabled` | 1 | 启用四轮行程；置0时上传32通道 |
++| `g_telemetry_pose_enabled` | 1 | 行程启用时，1上传41通道，0上传36通道 |
++
++32/36/41通道分别对应132/148/168字节。上位机必须与固件约定当前通道数和单位；应在停车后切换并开始新的记录，不能只凭帧内数据自动识别单位。
++
++Python解析默认模式下的一帧完整数据：
++
++```python
++import math
++import struct
++
++def decode_telemetry(frame: bytes) -> tuple:
++    if len(frame) != 168 or frame[-4:] != b"\x00\x00\x80\x7f":
++        raise ValueError("Invalid 41-channel JustFloat frame")
++    values = struct.unpack("<41f", frame[:164])
++    if not all(math.isfinite(value) for value in values):
++        raise ValueError("Non-finite telemetry value")
++    return values
++```
++
++这里的输入必须是已重组的一帧完整数据。串口一次读取可能得到半帧或多帧，实际接收程序应先缓存字节，结合约定帧长和固定帧尾处理拆包与重同步。
++
++正常遥测为二进制流。AutoDebug在明确请求后可发送ASCII通过/失败令牌，应使用单独的诊断采集或能区分诊断文本的解析器。固件还提供FireWater文本发送函数，但不应与正常JustFloat流随意混用。
++
++## 5. 收发行为与范围
++
++- 当前协议没有逐条控制命令的独立ACK帧；上位机可通过遥测中的目标、模式、故障和实际反馈观察执行结果。
++- STM32发送DMA忙时丢弃新遥测帧，不覆盖在途缓冲；发送持续100ms未结束时启动非阻塞中止恢复，因此上位机不能假定每个上传周期都必然收到数据。
++- 上传本身不会续期电机看门狗；需要由上位机持续下发有效移动命令。
++- 一个端口由一个上位机程序独占打开，可由同一程序同时收遥测和发指令。
++- 轮周行程和X/Y/航向均为编码器估计，包含停车滑行计数，不代表实际落地定位精度。位姿以重置时的局部坐标为基准，采样时间可能落后于电机字段约10ms。
++- 当前串口仅支持底盘`V/R/STOP/CLEAR`指令。三路舵机通过`Servo_*()`接口或调试邮箱控制，尚无串口角度/脉宽指令，遥测帧也未加入舵机字段。
++
++## 6. 源码入口
++
++| 文件 | 职责 |
++|---|---|
++| [usart.c](Core/Src/usart.c) | USART2、PD5/PD6、TX DMA及中断初始化 |
++| [control_uart.c](Core/Src/control_uart.c) | RX中断环形缓冲、连续性编号、TX DMA与异常恢复 |
++| [chassis_serial.c](Core/Src/chassis_serial.c) | 跨批次拼帧、命令分派、续期、控制权和停止优先级 |
++| [chassis_command.c](Core/Src/chassis_command.c) | V/STOP解析、CRC算法、麦克纳姆轮速换算和里程计 |
++| [motor_telemetry.c](Core/Src/motor_telemetry.c) | 状态快照、通道赋值、50Hz上传和诊断令牌 |
++| [motor_telemetry.h](Core/Inc/motor_telemetry.h) | 通道数、单位和上传开关说明 |
++| [vofa.c](Core/Src/vofa.c) | JustFloat小端浮点封装、帧尾和FireWater接口 |
++| [app_rtos.c](Core/Src/app_rtos.c) | 10ms服务任务与2ms通信任务的调度 |
++
++本文件为当前源码的通信说明，不新增命令或改变固件行为。硬件实测范围以工程现有验收报告为准。
+--- before/当前状态与下一步.md
++++ after/当前状态与下一步.md
+@@ -1,113 +1,115 @@
+-# 当前状态与下一步
+-
+-2026-10-28最新：JY61P USART3默认恢复PB10/TX、PB11/RX，PC10/TX（P1第26脚）、PC11/RX（第25脚）保留，通过`Core/Inc/imu_uart_config.h`的`JY61P_UART_PINMAP`选择，每次启用一组。IOC为PB默认，GPIO时钟/初始化/反初始化随宏选择，树莓派PA9/PA10与调试PD5/PD6保留。接收时间戳防止积压旧包误判在线；新增`g_imu_online`和`g_imu_sample_age_ms`，过期立即清除检测速率。CSV记录中断流会重试，默认5秒无有效记录则保留文件并报错。222组C、29项Python检查通过，两组实际Keil固件均0错误0警告，最终默认PB10/PB11；**未烧录、未实机JY61P或外部量距验证**。说明见[JY61P融合与记录](JY61P融合与里程记录说明_20261027.md)，证据`tests/jy61p_config_20261028/validation.json`，备份`archive/JY61P可配置接口修改前_20261028.zip`。以下为历史版本。
+-
+-2026-10-27最新JY61P融合版：已按P1排针图改用PC10/USART3_TX（第26脚）、PC11/USART3_RX（第25脚），旧PB10/PB11释放；直接同步IOC、GPIO初始化及工具，初始9600并被动探测其他常见波特率；不发送传感器设置命令。调试改为PD5/USART2_TX、PD6/USART2_RX，115200；PA9/PA10的树莓派USART1仍为921600二进制协议、200ms保护。用户确认水平、Z向上、逆时针Yaw增大，选择本次运行累计、由上位机保存CSV，不做Flash掉电保存。四轮计数负责平移，IMU角速度和角度修正航向；数据过期退回轮计、重连不突跳，静止抑制需可信低角速度。g_chassis_pose发布融合位姿，g_odometry_feedback含累计中心行程及质量标志；原轮位、极性、PI、三路舵机API不变，协议舵机动作仍禁用。坐标仍为x右/y前、开机向前Yaw0°。记录工具`tools/record_mileage.py`仅发LOG开关，20Hz CRC文本记录保存CSV；ODOMRESET仅停车可用。说明见[JY61P融合与记录](JY61P融合与里程记录说明_20261027.md)，原融合证据`tests/jy61p_fusion_20261027/`，本次引脚迁移证据`tests/jy61p_pinmove_20261027/`。**本轮仅编译和主机验证，未烧录、未真实JY61P通信或外部量距验收；当前板上版本未知。** 修改前快照`archive/JY61P融合修改前_20261027.zip`，下述为历史版本与实测证据。
+-
+-2026-10-27最新通信版本：依据用户提供的`工创赛/stm32_protocol.md`，USART1 PA9/TX、PA10/RX改为树莓派专用921600/8N1二进制协议，新增USART3 PB10/TX、PB11/RX 115200调试口，原ASCII及41通道VOFA、崩溃文本均迁移至调试口。200ms树莓派超时由1kHz控制ISR独立停车，首次/超时/外部停车后需新STOP握手。用户确认位置x右/y前，发送时为(-内部y,内部x)；yaw仍为上电前向0°、逆时针正。servo对应PB15数字舵机、mech对应PB14模拟舵机；用户确认暂不使能动作，PB8闲置。没有爪到位/电流采样，flags/current填0表示未提供反馈。保留150mm/s、500mrad/s和现有轮位/极性/PI；183组C、19项Python工具检查通过，Keil0错误0警告，AutoDebug仅编译退出0。**本轮未烧录、未树莓派真实联调；板上固件不能据此视为已更新。** 最新接线及启动顺序见[双串口说明](树莓派与调试双串口说明_20261027.md)，证据`tests/rpi_serial_20261027/`。修改前Core源码、Keil工程/固件、工具及关键说明快照见`archive/树莓派串口修改前_20261027.zip`（不含共用库和mcu_support）。下述10月26日三路舵机版本及10月22日双舵机实测为历史证据。
+-
+-2026-10-26软件接续：用户允许选择空闲PWM引脚，已新增第三路舵机 **PB8/TIM16_CH1（AF1），索引2 / SERVO_THIRD**；默认沿用50Hz、500/1500/2500μs对应逻辑0/90/180°，型号和机械行程未标定。原PB14/PB15索引和底盘控制保留；IOC已补齐TIM16内部时钟、PWM通道及PB8下拉，CubeMX加载、保存和生成验证通过。TIM16统一使用tim.c中的生成句柄及初始化，已移除servo.c重复初始化，初始脉宽0、上电无动作。最新156组C回归、7项工具检查通过，stm32-autodebug仅编译退出0、Keil0错误0警告；**尚未烧录或实测第三路**。当前本地HEX/AXF已更新为三路待烧录版，板上状态不能据此视为更新；10月22日双路HEX在`archive/第三路舵机修改前_20261026.zip`中保留，原诊断报告仍为历史双路实测。见[三路舵机控制说明](三路舵机控制说明_20261026.md)，最新证据`tests/ioc_cleanup_20261026/`，首次实现证据`tests/third_servo_20261026/`。本轮只修改固件与说明，连接板原理图/PCB未改。
+-
+-2026-10-26项目整理：根目录EDA调试资料与`analysis/servo_circuit_review_20261025/`已归入`archive/EDA调试资料_20261026.zip`；CubeMX中间快照和本轮修改前源码归入`archive/CubeMX过程资料_20261026.zip`，保留原相对路径及逐文件SHA256。已清理可重新生成的测试EXE、编译对象/依赖、分项重复输出和Python缓存；源码、测试夹具、原始数据、实机证据、当前HEX/AXF/MAP及编译报告保留。明细见`archive/cleanup_manifest_20261026.json`。
+-
+-2026-10-25原理图补充：已按用户要求仅修改“驱动连接板_绘图前备份”的Schematic1/P1，删除重复STBY跳线H15/R9，由用户在D24A端插跳线帽；双舵机H6/H7=信号/VSERVO/GND，保留R7/R8=10k下拉和C3/C4供电滤波，保留H14供电入口，不强制新增独立电源模块。保存、关闭重开及连接回读完成，PCB/固件未改。当前规则检查16项错误、55项警告，尚未展开详情或完整ERC；3V3配电口供电来源、实际舵机输入电平及峰值电流仍需核实。详见[舵机电路检查与精简](舵机电路检查与精简_20261025.md)。以下保留固件和实机接续状态。
+-
+-供新会话接续，更新日期2026-10-22。工程根目录`C:\Users\whw\Desktop\32\TB6612`。最新已完成双舵机控制及板端输出验收，AutoDebug退出0；底盘最新运动实测仍为2026-10-18地面150mm/s前后各20秒稳态及30次短脉冲测试。物理方向正确，PI增益未改，实际定位精度尚未量距验收。
+-
+-## 最新结论
+-
+-2026-10-22双舵机：PB14/TIM12_CH1为模拟舵机（索引0），PB15/TIM12_CH2为数字PWM舵机（索引1）。按用户确认的STM32示例使用50Hz、500/1500/2500μs对应逻辑0/90/180°，独立标定；支持角度/脉宽、停止、非阻塞缓动和调试邮箱，上电无自动动作。12组舵机+原144组回归通过。随后用户要求上板，确认使用已连通的ST-Link VCP，完成16项板端检查、1054条SWD取样、617帧UART采集，**最终AutoDebug TEST_PASSED/进程退出0、Keil0错误0警告**。实机脉宽限定1400～1600μs，验证两路更新/停脉冲/相位与8次非法请求拒绝；最终CCR0/0、引脚低、底盘停车、CPU运行、CFSR/HFSR/overruns0、串口释放。未测实际轴角/到位/负载；角度和缓动API仍为主机验证。首轮测试脚本导出哈希缺少Path导入导致外层退出1，修复后6项工具检查通过并完整重跑退出0，首轮证据保留。见[双舵机实机测试](双舵机实机测试_20261022.md)、[调用说明](双舵机控制说明_20261022.md)。最终证据`tests/servo_board_retest_20261022.*`、`servo_closed_loop_retest_20261022.log`；当前`MDK-ARM/diagnostic_report.json`为本轮上板通过。当前HEX已烧录，SHA256 `da6d0313791763664efbfd99ab73063c9481c1498547013b86e5d437c34e2b11`。仅编译阶段快照保留在`archive/双舵机上板测试前_20261022.zip`。
+-
+-串口新规则已写入全局stm32-autodebug技能并通过校验：每次自动枚举，普通USB串口优先；需要VCP时明确说明并询问，不固定端口号。工程`serial.port=null`，本次VCP已获用户明确授权并实际收发通过，历史COM编号仅供追溯，不能作为下一次必须存在的端口。
+-
+-最新长时/短程实测（2026-10-18 21:52～21:59）：用户确认≥5米路线、约3米线缆余量，只能目视。150mm/s前进、后退各20秒，排除最初3秒后的编码器均速+150.083/−150.089mm/s，100ms速度标准差1.264/1.527mm/s；四轮均速最大差0.114/0.053RPM，全段含停车行程+2.961/−2.959m。随后0.5/1/2秒前后各5次共30段，停稳编码器行程均值分别约31～32/103～104/252～254mm；组内样本标准差0.348～1.169mm，**相对150×时间存在43～48mm行程亏损，编码器重复性不能当作实际定位精度。** 用户确认长短段均正常、无明显异常。两组退出0、最终停车、faults/overruns0，CPU运行、CFSR/HFSR0，原1000‰限幅恢复，COM5释放。临时300‰，PWM峰值137‰，短段一个106.34RPM原始尖峰仅记录。固件/PI未改，没有新编译烧录。12项工具/分析检查及原始证据核对通过。详见[长时稳态与短脉冲测试](长时稳态与短脉冲测试_20261018.md)，证据`tests/ground_steady20_20261018.*`、`ground_rapid_pulses_20261018.*`和`ground_dynamics_*20261018*`。本轮仅直行，未覆盖长时横移/旋转、分钟级热稳定或外部量距。
+-
+-最新提速实测（2026-10-18 21:43）：完成12段直行125/150mm/s、横移100/150mm/s、旋转0.3/0.5rad/s测试，用户现场确认速度明显提高、各方向正常、无明显异常。150mm/s直行末段编码器估计148.8/149.1mm/s，横移147.3/149.5mm/s；0.3rad/s旋转接近目标，0.5rad/s只运行1.2秒、末段仍含加速，不作为稳态精度通过。脚本退出0，最终停车、faults/overruns=0、CPU运行、四轮原1000‰限幅恢复、COM5释放。临时限幅300‰，PWM峰值151‰，1个106.34RPM单点尖峰仅记录。固件/PI未改，7项工具检查通过。详见[地面提速测试](地面提速测试_20261018.md)，证据`tests/ground_faster_*20261018*`，入口`tools/autodebug_ground_test.py --stage faster`；平移150mm/s、旋转0.5rad/s已达当前V协议上限。
+-
+-最新地面进展（2026-10-18 21:33）：用户明确纠正旧现象为“程序前进时车后退，后退时车前进”，不是单个指令内部先倒退。已将四轮输出与编码器符号成对反转，修正版AutoDebug TEST_PASSED/退出0、Keil0错误0警告。先单独前进50mm/s 5秒，再单独后退5秒及12段直行/横移/旋转矩阵，用户现场确认前后、左右和旋转方向均正确，无明显异常。**方向已修正；低速精度仍有波动，未验收厘米级定位。**主机不再因一个原始RPM>90停车，改为约100ms计数/滤波速度>120RPM持续150ms，保留极端原始520RPM及原固件保护；矩阵4个尖峰仅记录、全程完成。最终停车、faults/overruns=0、CPU运行，四轮原1000‰限幅恢复，COM5释放。详见[地面方向修正与复测](地面方向修正与复测_20261018.md)，新证据`tests/direction_fix_*_20261018*`。
+-
+-此前21:10地面报告保留了旧方向定义与横移单点保护中止，用户已纠正其中对“先后退再前进”的理解，不作为当前方向结论。原始`tests/ground_*_20261018*`未改写，供追溯。
+-
+-本轮新增进展（2026-10-18 20:29）：用户确认四轮架空固定，完成±12/±30、±150、±300/±390RPM各两轮正反转，以及7段连续变速/换向。AutoDebug TEST_PASSED/退出0、编译0错误0警告、faults=0、overruns=0。**中/高速通过本轮初步性能判据；低速均值接近目标但持续稳定性不足，A左后/B右后更明显，不能把健康自检通过当成全部PI性能通过。**完整结果见[四轮PI低中高速实测](四轮PI低中高速实测_20261018.md)，新证据为`tests/pid_bench_*_20261018*`。最初无设备，用户连接供电后ST-Link和COM5恢复，现已完成实测。
+-
+-此前2026-10-18 17:56已完成Keil编译、烧录及真实串口运动验收：**AutoDebug TEST_PASSED，进程退出0，0错误0警告**。当轮144组固件回归、14项Python检查、15项架空实机验收项通过；20:29在同一固件上补充上述分档实测。
+-
+-架空分档结束状态：四轮目标/斜坡/PWM/原始RPM均为0、faults=0、overruns=0；COM5已释放。架空分档原配置1000‰全程保留，PWM绝对峰值929‰；41通道50Hz上传启用，单位保留RPM/‰。此后地面测试结束状态见顶部最新结论，限幅已恢复。板子重启后单位默认m/s/参考PWM计数。固件HEX哈希与17:56版本相同。
+-
+-## 硬件、参数与约定
+-
+-| 项目 | 当前值 |
+-|---|---|
+-| MCU / 工程 | STM32H743VITx；`MDK-ARM/TB6612.uvprojx`，唯一Keil入口；CubeMX为`TB6612.ioc` |
+-| 轮位 | A=左后，B=右后，C=右前，D=左前；串口channel 0/1/2/3对应A/B/C/D，4为四轮 |
+-| 几何 | 65mm麦克纳姆轮、X型；轴距204mm，轮内距196mm，轮宽30.4mm，中心轮距226.4mm，旋转系数215.2mm |
+-| 极性 | 编码器A/B/C/D=−1/+1/+1/−1；电气输出=+1/+1/−1/−1，地面物理前向已由用户确认，必须成对使用 |
+-| 计数与闭环 | 22569计数/输出轴圈；控制1kHz，最近最多5ms计数平均作为PI反馈 |
+-| PI / 斜坡 | Kp=700，Ki=370按10ms定义（1ms实际积分增益37）；780RPM/s；目标上限±390RPM |
+-| 定位 | 四轮里程计+JY61P航向融合，100Hz；运行里程与位姿支持CSV，无到点闭环导航，外部量距精度尚未验收 |
+-| 树莓派串口 | USART1 PA9 TX / PA10 RX，921600/8N1，二进制v1.0，200ms保护，3.3V TTL共地 |
+-| 调试串口 | USART2 PD5 TX / PD6 RX，115200/8N1，ASCII、VOFA或CSV；普通USB串口优先，VCP需确认新接线 |
+-| JY61P串口 | USART3默认PB10 TX / PB11 RX；宏可选PC10 TX（P1第26脚）/ PC11 RX（第25脚），初始9600、被动扫描，3.3V TTL共地 |
+-| 调试 | ST-Link UID `005300515000000556305941`；pyOCD `stm32h743xx`，SWD 200kHz |
+-
+-早期架空修复只证明编码器与输出同号，没有证明车头物理前向。当前地面修正将输出改为+1/+1/−1/−1，反馈同时改为−1/+1/+1/−1；不得只改其中一组，也不得把早期架空组合直接恢复。原B/C连接异常、ST-Link DP error及PA9/PA10串口接线问题属于历史排查记录，不应直接当作当前仍存在的故障。
+-
+-## 串口人工验收入口
+-
+-ASCII发送，每条追加实际CRLF字节（0D 0A）。V和R移动指令必须每50～100ms重发，不能只发一次；停止定时发送后再发STOP。一个程序独占本次自动检测选中的串口，可用VOFA同时收波形和定时发文本。
+-
+-| 动作 | 追加CRLF前的完整文本 |
+-|---|---|
+-| A / B单轮30RPM | `$R,0,30*CF80` / `$R,1,30*B934` |
+-| C / D单轮30RPM | `$R,2,30*22E8` / `$R,3,30*545C` |
+-| 四轮30 / 12 / −30RPM | `$R,4,30*0571` / `$R,4,12*4351` / `$R,4,-30*1AC7` |
+-| 前进 / 后退100mm/s | `$V,100,0,0*2E8D` / `$V,-100,0,0*4165` |
+-| 左移 / 右移100mm/s | `$V,0,100,0*794F` / `$V,0,-100,0*5DC7` |
+-| 逆时针 / 顺时针200mrad/s | `$V,0,0,200*AFF5` / `$V,0,0,-200*267F` |
+-| 停车 / 停稳后清故障 | `$STOP*AF2E` / `$CLEAR*7D0F` |
+-
+-R为直接轮速，整数±390RPM；选单轮时其余三轮目标置0，rpm=0使四轮停车。V单位为整数mm/s、mrad/s，平移合速度≤150mm/s，角速度绝对值≤500mrad/s。CRC-16/CCITT-FALSE覆盖`$`与`*`之间的ASCII。
+-
+-重复有效V/R只续期，改变目标才提交；500ms无有效更新/续期四轮停车并锁定故障1。STOP不清故障。停稳后CLEAR才可清除，要求空闲、目标/PWM全0且控制/滤波速度绝对值≤3RPM；清除后仍停车，需另发新移动帧。无效帧不续期。STOP/CLEAR丢弃当时积压命令，勿将CLEAR与移动帧拼接作为启动握手。
+-
+-发送工具（会真实控制电机，默认限定时长、结束及Ctrl+C时发STOP）：
+-
+-```powershell
+-& 'C:\Users\whw\.codex\skills\stm32-autodebug\.venv\Scripts\python.exe' tools/serial_control.py --port '<本次自动检测端口>' --rpm 30 --channel 4 --seconds 3
+-```
+-
+-`tools/motion_command.py`仅生成指令。原Keil入口继续可用：`g_tuning_mode=0`，设置`g_tuning_channel`和`g_tuning_rpm`，最后增加`g_tuning_request_seq`；同通道运行中可调RPM，首次启动起5秒结束，0停车。串口运行没有5秒截止，仍受500ms看门狗约束。运行时不要暂停CPU。
+-
+-## 上轮已测与未测
+-
+-最新分档实测：80个分档轮次（20段×4轮）末2秒计数均值与100ms速度标准差都满足本轮初步判据；61/80具有足够的持续稳定观察段，未满足者均在12/30RPM。150/300/390RPM最差均值误差分别0.316/0.152/0.233RPM，稳定时间约0.98～1.24秒，包含目标斜坡及显示滤波。第一轮+30RPM A均值30.021RPM，但显示速度27.008～32.367RPM，不能只看均值。低速波动原因尚未隔离，本轮没有调整PI。详细逐轮数据见最新报告。
+-
+-实测通过：四轮分别30→12→−30→0RPM、四轮同步30RPM、六方向轮速映射、连续前进指令6秒、错误CRC不续期、超时锁定、STOP保留故障、停车CLEAR及新指令重新启动。6秒阶段只提交1次目标、95次续期。四轮同步30RPM末段编码器均值约29.47/29.35/29.45/29.39RPM。
+-
+-这些是架空短时动态检查，未使用外部转速计，也未证明地面运动方向、带载表现、落地轨迹或厘米级定位。低速仍有瞬态差异，例如+200mrad/s旋转短段名义轮速约±12.65RPM，A轮末段约−18.08RPM，其他轮约+14.36/+12.70/−12.77RPM。暂不凭架空结果进一步提高PI。
+-
+-建议后续顺序：保留已确认的物理方向及当前保护，继续处理低速起步/波动和编码器尖峰，尤其30mm/s横移。新矩阵右移30mm/s末段最大轮速误差仍2.324RPM，不能把方向正确当作低速精度通过。最新短脉冲有43～48mm相对名义行程亏损；若用户下一步要求定距，应考虑有加减速规划的位移外环与停车位移处理，不凭重复性直接加固定补偿或改大PI。需要外部距离/角度对照里程计，编码器估计不是定位真值。历史旧尺寸171mm/241.4mm不用于当前运动学。
+-
+-## 代码入口与验证方法
+-
+-`Core/Src/app_rtos.c`组织三个静态任务：1kHz控制（优先级5）、2ms通信（优先级2）、10ms服务（优先级1，统一RX/调试客户端和里程计）。`motor_driver/control/pi/encoder/output`负责电机；`chassis_command.c`负责V校验、X型映射及里程计；`chassis_serial.c`负责跨块接收、V/R/STOP/CLEAR、续期和所有权；`control_uart.c`负责RX中断环形缓冲与TX DMA；`motor_telemetry.c`负责41通道。
+-
+-软件回归：`tests/run_tests.ps1`；Python工具：`python -m unittest discover -s tests -p 'test_*.py'`（CSV测试需有NumPy等依赖的运行时）。本机通用Python位于`C:\Users\whw\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe`。
+-
+-用户需要重新上板时，读取`C:\Users\whw\.codex\skills\stm32-autodebug\SKILL.md`，沿用技能引擎维持烧录→halt→开串口→resume；方向修正闭环入口`tools/autodebug_direction_retest.py`，地面有界采集入口`tools/autodebug_ground_test.py`。`tools/autodebug_serial_test.py`和`autodebug_pid_test.py`是架空测试，不直接用于地面。不要手拼烧录流程或将SWD写目标当作串口实测；暂时的探针/串口失败先查链路，不凭猜测改固件。`autodebug.config.yaml`、现有基础工具与`MDK-ARM/.autodebug/`历史/状态均保留。
+-
+-## 交付证据与文件整理
+-
+-- 最新长时/短程报告：[长时稳态与短脉冲测试](长时稳态与短脉冲测试_20261018.md)。长段原始`tests/ground_steady20_20261018.json/.csv/.bin`，短段原始`tests/ground_rapid_pulses_20261018.json/.csv/.bin`，分析`tests/ground_dynamics_analysis_20261018.json/.png/.svg`，独立最终诊断及SHA256交付清单同前缀。入口`tools/autodebug_ground_dynamics_test.py`要求已确认≥5米路线，`--stage steady|rapid --runway-m 5`；该入口会真实移动，不能因文件描述而自行发起下一轮。
+-- 最新提速报告：[地面提速测试](地面提速测试_20261018.md)。`tests/ground_faster_20261018.json/.csv/.bin`为原始12段采集，摘要`ground_faster_summary_20261018.json`，最终停车诊断`ground_faster_final_diagnostics_20261018.json`。本轮没有重新编译/烧录，未用旧完整闭环报告替代提速证据。
+-- 最新方向修正报告：[地面方向修正与复测](地面方向修正与复测_20261018.md)。`tests/direction_fix_forward_long_20261018.*`和`reverse_long`为5秒单向测试，`direction_fix_ground_matrix`为12段完整矩阵，均退出0。最新停车诊断`tests/direction_fix_final_diagnostics_20261018.json`，当前标定`data/ground_direction_calibration_20261018.json`。完整固件回归144组、地面工具6项检查通过。
+-- 此前地面报告：[地面测试与横移异常](地面测试与横移异常_20261018.md)。保留首次链路失败、旧方向试探及单点保护中止证据，用户后续已纠正方向理解，不作为当前结论。
+-- 最新PI分档报告：[四轮PI低中高速实测](四轮PI低中高速实测_20261018.md)；原始`tests/pid_bench_board_20261018.json/.csv/.bin`，CSV8914帧含24帧复位前残留。最新诊断副本`tests/pid_bench_board_20261018.diagnostic.json`，17:56旧诊断已另存`.previous_diagnostic.json`。新工具8项离线检查通过。
+-- 此前串口功能报告：[串口控制优化与验收](串口控制优化与验收_20261018.md)。
+-- 此前串口功能证据：`tests/serial_control_board_20261018.json/.csv/.bin`，CSV2379帧，其中复位前残留24帧，当轮2355帧；JSON4306次轮询含重复读取。
+-- 闭环报告：`MDK-ARM/diagnostic_report.json`；清单：`tests/serial_control_manifest_20261018.json`。清单是验收时的快照，整理后的文档哈希以清理清单为准，固件与工具源码未变。
+-- 2026-10-18已烧录方向修正版HEX：SHA256 `4c57d9a06b4a9eaef7a651de5034d82e522358515b0ea36f13a5253c5f1c61a2`，现保存在`archive/双舵机控制修改前_20261022.zip`内的`TB6612.hex`。10月22日双路已上板HEX保存在`archive/第三路舵机修改前_20261026.zip`；当前`MDK-ARM/TB6612/TB6612.hex`为10月26日三路待烧录版，不能视为已上板。10月18日方向修正前备份仍为`archive/地面方向修正前_20261018.zip`。
+-- 旧报告、历史日志、旧反汇编、旧备份合并为`archive/历史资料汇总_20261018.zip`，内部保留原相对路径；历史参数/轮位不替代本页。最近一次修改前备份另保留`archive/串口控制优化前_20261018.zip`。
+-- 可重新生成的测试EXE、对象/依赖文件、重复分项输出及Python缓存已清理；测试源码、夹具、库、原始data数据、最新HEX/AXF/MAP、工程配置和AutoDebug历史保留。明细见`archive/cleanup_manifest_20261018.json`。
+-
+-新会话可直接说：**“阅读当前状态与下一步.md和长时稳态与短脉冲测试报告，保留已验证的四轮物理方向与保护，处理短程行程亏损及低速反馈波动，并用外部测量验证实际精度。”**
++# 当前状态与下一步
++
++2026-10-28当前纯里程计版：按用户要求暂时停用陀螺仪，`Core/Inc/imu_uart_config.h`默认`JY61P_ENABLE=0`。不启动JY61P接收、不扫描波特率、不做IMU航向修正；位姿/航向/累计行程完全来自四轮编码器。USART3及PB10/PB11默认、PC10/PC11备选接口和解析/融合代码保留，改宏为1可重新启用。CSV质量标志新增bit5=32（主动关闭IMU），年龄为UINT32_MAX；树莓派/调试/CSV、停车清零均保留。228组C回归通过，Keil0错误0警告；**未烧录或实车量距验证**。当前证据`tests/wheel_only_20261028/validation.json`，修改前备份`archive/纯里程计修改前_20261028.zip`。下述融合版及实测记录为历史。
++
++2026-10-28最新：JY61P USART3默认恢复PB10/TX、PB11/RX，PC10/TX（P1第26脚）、PC11/RX（第25脚）保留，通过`Core/Inc/imu_uart_config.h`的`JY61P_UART_PINMAP`选择，每次启用一组。IOC为PB默认，GPIO时钟/初始化/反初始化随宏选择，树莓派PA9/PA10与调试PD5/PD6保留。接收时间戳防止积压旧包误判在线；新增`g_imu_online`和`g_imu_sample_age_ms`，过期立即清除检测速率。CSV记录中断流会重试，默认5秒无有效记录则保留文件并报错。222组C、29项Python检查通过，两组实际Keil固件均0错误0警告，最终默认PB10/PB11；**未烧录、未实机JY61P或外部量距验证**。说明见[JY61P融合与记录](JY61P融合与里程记录说明_20261027.md)，证据`tests/jy61p_config_20261028/validation.json`，备份`archive/JY61P可配置接口修改前_20261028.zip`。以下为历史版本。
++
++2026-10-27最新JY61P融合版：已按P1排针图改用PC10/USART3_TX（第26脚）、PC11/USART3_RX（第25脚），旧PB10/PB11释放；直接同步IOC、GPIO初始化及工具，初始9600并被动探测其他常见波特率；不发送传感器设置命令。调试改为PD5/USART2_TX、PD6/USART2_RX，115200；PA9/PA10的树莓派USART1仍为921600二进制协议、200ms保护。用户确认水平、Z向上、逆时针Yaw增大，选择本次运行累计、由上位机保存CSV，不做Flash掉电保存。四轮计数负责平移，IMU角速度和角度修正航向；数据过期退回轮计、重连不突跳，静止抑制需可信低角速度。g_chassis_pose发布融合位姿，g_odometry_feedback含累计中心行程及质量标志；原轮位、极性、PI、三路舵机API不变，协议舵机动作仍禁用。坐标仍为x右/y前、开机向前Yaw0°。记录工具`tools/record_mileage.py`仅发LOG开关，20Hz CRC文本记录保存CSV；ODOMRESET仅停车可用。说明见[JY61P融合与记录](JY61P融合与里程记录说明_20261027.md)，原融合证据`tests/jy61p_fusion_20261027/`，本次引脚迁移证据`tests/jy61p_pinmove_20261027/`。**本轮仅编译和主机验证，未烧录、未真实JY61P通信或外部量距验收；当前板上版本未知。** 修改前快照`archive/JY61P融合修改前_20261027.zip`，下述为历史版本与实测证据。
++
++2026-10-27最新通信版本：依据用户提供的`工创赛/stm32_protocol.md`，USART1 PA9/TX、PA10/RX改为树莓派专用921600/8N1二进制协议，新增USART3 PB10/TX、PB11/RX 115200调试口，原ASCII及41通道VOFA、崩溃文本均迁移至调试口。200ms树莓派超时由1kHz控制ISR独立停车，首次/超时/外部停车后需新STOP握手。用户确认位置x右/y前，发送时为(-内部y,内部x)；yaw仍为上电前向0°、逆时针正。servo对应PB15数字舵机、mech对应PB14模拟舵机；用户确认暂不使能动作，PB8闲置。没有爪到位/电流采样，flags/current填0表示未提供反馈。保留150mm/s、500mrad/s和现有轮位/极性/PI；183组C、19项Python工具检查通过，Keil0错误0警告，AutoDebug仅编译退出0。**本轮未烧录、未树莓派真实联调；板上固件不能据此视为已更新。** 最新接线及启动顺序见[双串口说明](树莓派与调试双串口说明_20261027.md)，证据`tests/rpi_serial_20261027/`。修改前Core源码、Keil工程/固件、工具及关键说明快照见`archive/树莓派串口修改前_20261027.zip`（不含共用库和mcu_support）。下述10月26日三路舵机版本及10月22日双舵机实测为历史证据。
++
++2026-10-26软件接续：用户允许选择空闲PWM引脚，已新增第三路舵机 **PB8/TIM16_CH1（AF1），索引2 / SERVO_THIRD**；默认沿用50Hz、500/1500/2500μs对应逻辑0/90/180°，型号和机械行程未标定。原PB14/PB15索引和底盘控制保留；IOC已补齐TIM16内部时钟、PWM通道及PB8下拉，CubeMX加载、保存和生成验证通过。TIM16统一使用tim.c中的生成句柄及初始化，已移除servo.c重复初始化，初始脉宽0、上电无动作。最新156组C回归、7项工具检查通过，stm32-autodebug仅编译退出0、Keil0错误0警告；**尚未烧录或实测第三路**。当前本地HEX/AXF已更新为三路待烧录版，板上状态不能据此视为更新；10月22日双路HEX在`archive/第三路舵机修改前_20261026.zip`中保留，原诊断报告仍为历史双路实测。见[三路舵机控制说明](三路舵机控制说明_20261026.md)，最新证据`tests/ioc_cleanup_20261026/`，首次实现证据`tests/third_servo_20261026/`。本轮只修改固件与说明，连接板原理图/PCB未改。
++
++2026-10-26项目整理：根目录EDA调试资料与`analysis/servo_circuit_review_20261025/`已归入`archive/EDA调试资料_20261026.zip`；CubeMX中间快照和本轮修改前源码归入`archive/CubeMX过程资料_20261026.zip`，保留原相对路径及逐文件SHA256。已清理可重新生成的测试EXE、编译对象/依赖、分项重复输出和Python缓存；源码、测试夹具、原始数据、实机证据、当前HEX/AXF/MAP及编译报告保留。明细见`archive/cleanup_manifest_20261026.json`。
++
++2026-10-25原理图补充：已按用户要求仅修改“驱动连接板_绘图前备份”的Schematic1/P1，删除重复STBY跳线H15/R9，由用户在D24A端插跳线帽；双舵机H6/H7=信号/VSERVO/GND，保留R7/R8=10k下拉和C3/C4供电滤波，保留H14供电入口，不强制新增独立电源模块。保存、关闭重开及连接回读完成，PCB/固件未改。当前规则检查16项错误、55项警告，尚未展开详情或完整ERC；3V3配电口供电来源、实际舵机输入电平及峰值电流仍需核实。详见[舵机电路检查与精简](舵机电路检查与精简_20261025.md)。以下保留固件和实机接续状态。
++
++供新会话接续，更新日期2026-10-22。工程根目录`C:\Users\whw\Desktop\32\TB6612`。最新已完成双舵机控制及板端输出验收，AutoDebug退出0；底盘最新运动实测仍为2026-10-18地面150mm/s前后各20秒稳态及30次短脉冲测试。物理方向正确，PI增益未改，实际定位精度尚未量距验收。
++
++## 最新结论
++
++2026-10-22双舵机：PB14/TIM12_CH1为模拟舵机（索引0），PB15/TIM12_CH2为数字PWM舵机（索引1）。按用户确认的STM32示例使用50Hz、500/1500/2500μs对应逻辑0/90/180°，独立标定；支持角度/脉宽、停止、非阻塞缓动和调试邮箱，上电无自动动作。12组舵机+原144组回归通过。随后用户要求上板，确认使用已连通的ST-Link VCP，完成16项板端检查、1054条SWD取样、617帧UART采集，**最终AutoDebug TEST_PASSED/进程退出0、Keil0错误0警告**。实机脉宽限定1400～1600μs，验证两路更新/停脉冲/相位与8次非法请求拒绝；最终CCR0/0、引脚低、底盘停车、CPU运行、CFSR/HFSR/overruns0、串口释放。未测实际轴角/到位/负载；角度和缓动API仍为主机验证。首轮测试脚本导出哈希缺少Path导入导致外层退出1，修复后6项工具检查通过并完整重跑退出0，首轮证据保留。见[双舵机实机测试](双舵机实机测试_20261022.md)、[调用说明](双舵机控制说明_20261022.md)。最终证据`tests/servo_board_retest_20261022.*`、`servo_closed_loop_retest_20261022.log`；当前`MDK-ARM/diagnostic_report.json`为本轮上板通过。当前HEX已烧录，SHA256 `da6d0313791763664efbfd99ab73063c9481c1498547013b86e5d437c34e2b11`。仅编译阶段快照保留在`archive/双舵机上板测试前_20261022.zip`。
++
++串口新规则已写入全局stm32-autodebug技能并通过校验：每次自动枚举，普通USB串口优先；需要VCP时明确说明并询问，不固定端口号。工程`serial.port=null`，本次VCP已获用户明确授权并实际收发通过，历史COM编号仅供追溯，不能作为下一次必须存在的端口。
++
++最新长时/短程实测（2026-10-18 21:52～21:59）：用户确认≥5米路线、约3米线缆余量，只能目视。150mm/s前进、后退各20秒，排除最初3秒后的编码器均速+150.083/−150.089mm/s，100ms速度标准差1.264/1.527mm/s；四轮均速最大差0.114/0.053RPM，全段含停车行程+2.961/−2.959m。随后0.5/1/2秒前后各5次共30段，停稳编码器行程均值分别约31～32/103～104/252～254mm；组内样本标准差0.348～1.169mm，**相对150×时间存在43～48mm行程亏损，编码器重复性不能当作实际定位精度。** 用户确认长短段均正常、无明显异常。两组退出0、最终停车、faults/overruns0，CPU运行、CFSR/HFSR0，原1000‰限幅恢复，COM5释放。临时300‰，PWM峰值137‰，短段一个106.34RPM原始尖峰仅记录。固件/PI未改，没有新编译烧录。12项工具/分析检查及原始证据核对通过。详见[长时稳态与短脉冲测试](长时稳态与短脉冲测试_20261018.md)，证据`tests/ground_steady20_20261018.*`、`ground_rapid_pulses_20261018.*`和`ground_dynamics_*20261018*`。本轮仅直行，未覆盖长时横移/旋转、分钟级热稳定或外部量距。
++
++最新提速实测（2026-10-18 21:43）：完成12段直行125/150mm/s、横移100/150mm/s、旋转0.3/0.5rad/s测试，用户现场确认速度明显提高、各方向正常、无明显异常。150mm/s直行末段编码器估计148.8/149.1mm/s，横移147.3/149.5mm/s；0.3rad/s旋转接近目标，0.5rad/s只运行1.2秒、末段仍含加速，不作为稳态精度通过。脚本退出0，最终停车、faults/overruns=0、CPU运行、四轮原1000‰限幅恢复、COM5释放。临时限幅300‰，PWM峰值151‰，1个106.34RPM单点尖峰仅记录。固件/PI未改，7项工具检查通过。详见[地面提速测试](地面提速测试_20261018.md)，证据`tests/ground_faster_*20261018*`，入口`tools/autodebug_ground_test.py --stage faster`；平移150mm/s、旋转0.5rad/s已达当前V协议上限。
++
++最新地面进展（2026-10-18 21:33）：用户明确纠正旧现象为“程序前进时车后退，后退时车前进”，不是单个指令内部先倒退。已将四轮输出与编码器符号成对反转，修正版AutoDebug TEST_PASSED/退出0、Keil0错误0警告。先单独前进50mm/s 5秒，再单独后退5秒及12段直行/横移/旋转矩阵，用户现场确认前后、左右和旋转方向均正确，无明显异常。**方向已修正；低速精度仍有波动，未验收厘米级定位。**主机不再因一个原始RPM>90停车，改为约100ms计数/滤波速度>120RPM持续150ms，保留极端原始520RPM及原固件保护；矩阵4个尖峰仅记录、全程完成。最终停车、faults/overruns=0、CPU运行，四轮原1000‰限幅恢复，COM5释放。详见[地面方向修正与复测](地面方向修正与复测_20261018.md)，新证据`tests/direction_fix_*_20261018*`。
++
++此前21:10地面报告保留了旧方向定义与横移单点保护中止，用户已纠正其中对“先后退再前进”的理解，不作为当前方向结论。原始`tests/ground_*_20261018*`未改写，供追溯。
++
++本轮新增进展（2026-10-18 20:29）：用户确认四轮架空固定，完成±12/±30、±150、±300/±390RPM各两轮正反转，以及7段连续变速/换向。AutoDebug TEST_PASSED/退出0、编译0错误0警告、faults=0、overruns=0。**中/高速通过本轮初步性能判据；低速均值接近目标但持续稳定性不足，A左后/B右后更明显，不能把健康自检通过当成全部PI性能通过。**完整结果见[四轮PI低中高速实测](四轮PI低中高速实测_20261018.md)，新证据为`tests/pid_bench_*_20261018*`。最初无设备，用户连接供电后ST-Link和COM5恢复，现已完成实测。
++
++此前2026-10-18 17:56已完成Keil编译、烧录及真实串口运动验收：**AutoDebug TEST_PASSED，进程退出0，0错误0警告**。当轮144组固件回归、14项Python检查、15项架空实机验收项通过；20:29在同一固件上补充上述分档实测。
++
++架空分档结束状态：四轮目标/斜坡/PWM/原始RPM均为0、faults=0、overruns=0；COM5已释放。架空分档原配置1000‰全程保留，PWM绝对峰值929‰；41通道50Hz上传启用，单位保留RPM/‰。此后地面测试结束状态见顶部最新结论，限幅已恢复。板子重启后单位默认m/s/参考PWM计数。固件HEX哈希与17:56版本相同。
++
++## 硬件、参数与约定
++
++| 项目 | 当前值 |
++|---|---|
++| MCU / 工程 | STM32H743VITx；`MDK-ARM/TB6612.uvprojx`，唯一Keil入口；CubeMX为`TB6612.ioc` |
++| 轮位 | A=左后，B=右后，C=右前，D=左前；串口channel 0/1/2/3对应A/B/C/D，4为四轮 |
++| 几何 | 65mm麦克纳姆轮、X型；轴距204mm，轮内距196mm，轮宽30.4mm，中心轮距226.4mm，旋转系数215.2mm |
++| 极性 | 编码器A/B/C/D=−1/+1/+1/−1；电气输出=+1/+1/−1/−1，地面物理前向已由用户确认，必须成对使用 |
++| 计数与闭环 | 22569计数/输出轴圈；控制1kHz，最近最多5ms计数平均作为PI反馈 |
++| PI / 斜坡 | Kp=700，Ki=370按10ms定义（1ms实际积分增益37）；780RPM/s；目标上限±390RPM |
++| 定位 | 默认四轮编码器里程计，100Hz；JY61P接收/融合关闭且接口保留，运行里程与位姿支持CSV，无到点闭环导航，外部量距精度尚未验收 |
++| 树莓派串口 | USART1 PA9 TX / PA10 RX，921600/8N1，二进制v1.0，200ms保护，3.3V TTL共地 |
++| 调试串口 | USART2 PD5 TX / PD6 RX，115200/8N1，ASCII、VOFA或CSV；普通USB串口优先，VCP需确认新接线 |
++| JY61P串口 | USART3默认PB10 TX / PB11 RX；宏可选PC10 TX（P1第26脚）/ PC11 RX（第25脚），初始9600、被动扫描，3.3V TTL共地 |
++| 调试 | ST-Link UID `005300515000000556305941`；pyOCD `stm32h743xx`，SWD 200kHz |
++
++早期架空修复只证明编码器与输出同号，没有证明车头物理前向。当前地面修正将输出改为+1/+1/−1/−1，反馈同时改为−1/+1/+1/−1；不得只改其中一组，也不得把早期架空组合直接恢复。原B/C连接异常、ST-Link DP error及PA9/PA10串口接线问题属于历史排查记录，不应直接当作当前仍存在的故障。
++
++## 串口人工验收入口
++
++ASCII发送，每条追加实际CRLF字节（0D 0A）。V和R移动指令必须每50～100ms重发，不能只发一次；停止定时发送后再发STOP。一个程序独占本次自动检测选中的串口，可用VOFA同时收波形和定时发文本。
++
++| 动作 | 追加CRLF前的完整文本 |
++|---|---|
++| A / B单轮30RPM | `$R,0,30*CF80` / `$R,1,30*B934` |
++| C / D单轮30RPM | `$R,2,30*22E8` / `$R,3,30*545C` |
++| 四轮30 / 12 / −30RPM | `$R,4,30*0571` / `$R,4,12*4351` / `$R,4,-30*1AC7` |
++| 前进 / 后退100mm/s | `$V,100,0,0*2E8D` / `$V,-100,0,0*4165` |
++| 左移 / 右移100mm/s | `$V,0,100,0*794F` / `$V,0,-100,0*5DC7` |
++| 逆时针 / 顺时针200mrad/s | `$V,0,0,200*AFF5` / `$V,0,0,-200*267F` |
++| 停车 / 停稳后清故障 | `$STOP*AF2E` / `$CLEAR*7D0F` |
++
++R为直接轮速，整数±390RPM；选单轮时其余三轮目标置0，rpm=0使四轮停车。V单位为整数mm/s、mrad/s，平移合速度≤150mm/s，角速度绝对值≤500mrad/s。CRC-16/CCITT-FALSE覆盖`$`与`*`之间的ASCII。
++
++重复有效V/R只续期，改变目标才提交；500ms无有效更新/续期四轮停车并锁定故障1。STOP不清故障。停稳后CLEAR才可清除，要求空闲、目标/PWM全0且控制/滤波速度绝对值≤3RPM；清除后仍停车，需另发新移动帧。无效帧不续期。STOP/CLEAR丢弃当时积压命令，勿将CLEAR与移动帧拼接作为启动握手。
++
++发送工具（会真实控制电机，默认限定时长、结束及Ctrl+C时发STOP）：
++
++```powershell
++& 'C:\Users\whw\.codex\skills\stm32-autodebug\.venv\Scripts\python.exe' tools/serial_control.py --port '<本次自动检测端口>' --rpm 30 --channel 4 --seconds 3
++```
++
++`tools/motion_command.py`仅生成指令。原Keil入口继续可用：`g_tuning_mode=0`，设置`g_tuning_channel`和`g_tuning_rpm`，最后增加`g_tuning_request_seq`；同通道运行中可调RPM，首次启动起5秒结束，0停车。串口运行没有5秒截止，仍受500ms看门狗约束。运行时不要暂停CPU。
++
++## 上轮已测与未测
++
++最新分档实测：80个分档轮次（20段×4轮）末2秒计数均值与100ms速度标准差都满足本轮初步判据；61/80具有足够的持续稳定观察段，未满足者均在12/30RPM。150/300/390RPM最差均值误差分别0.316/0.152/0.233RPM，稳定时间约0.98～1.24秒，包含目标斜坡及显示滤波。第一轮+30RPM A均值30.021RPM，但显示速度27.008～32.367RPM，不能只看均值。低速波动原因尚未隔离，本轮没有调整PI。详细逐轮数据见最新报告。
++
++实测通过：四轮分别30→12→−30→0RPM、四轮同步30RPM、六方向轮速映射、连续前进指令6秒、错误CRC不续期、超时锁定、STOP保留故障、停车CLEAR及新指令重新启动。6秒阶段只提交1次目标、95次续期。四轮同步30RPM末段编码器均值约29.47/29.35/29.45/29.39RPM。
++
++这些是架空短时动态检查，未使用外部转速计，也未证明地面运动方向、带载表现、落地轨迹或厘米级定位。低速仍有瞬态差异，例如+200mrad/s旋转短段名义轮速约±12.65RPM，A轮末段约−18.08RPM，其他轮约+14.36/+12.70/−12.77RPM。暂不凭架空结果进一步提高PI。
++
++建议后续顺序：保留已确认的物理方向及当前保护，继续处理低速起步/波动和编码器尖峰，尤其30mm/s横移。新矩阵右移30mm/s末段最大轮速误差仍2.324RPM，不能把方向正确当作低速精度通过。最新短脉冲有43～48mm相对名义行程亏损；若用户下一步要求定距，应考虑有加减速规划的位移外环与停车位移处理，不凭重复性直接加固定补偿或改大PI。需要外部距离/角度对照里程计，编码器估计不是定位真值。历史旧尺寸171mm/241.4mm不用于当前运动学。
++
++## 代码入口与验证方法
++
++`Core/Src/app_rtos.c`组织三个静态任务：1kHz控制（优先级5）、2ms通信（优先级2）、10ms服务（优先级1，统一RX/调试客户端和里程计）。`motor_driver/control/pi/encoder/output`负责电机；`chassis_command.c`负责V校验、X型映射及里程计；`chassis_serial.c`负责跨块接收、V/R/STOP/CLEAR、续期和所有权；`control_uart.c`负责RX中断环形缓冲与TX DMA；`motor_telemetry.c`负责41通道。
++
++软件回归：`tests/run_tests.ps1`；Python工具：`python -m unittest discover -s tests -p 'test_*.py'`（CSV测试需有NumPy等依赖的运行时）。本机通用Python位于`C:\Users\whw\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe`。
++
++用户需要重新上板时，读取`C:\Users\whw\.codex\skills\stm32-autodebug\SKILL.md`，沿用技能引擎维持烧录→halt→开串口→resume；方向修正闭环入口`tools/autodebug_direction_retest.py`，地面有界采集入口`tools/autodebug_ground_test.py`。`tools/autodebug_serial_test.py`和`autodebug_pid_test.py`是架空测试，不直接用于地面。不要手拼烧录流程或将SWD写目标当作串口实测；暂时的探针/串口失败先查链路，不凭猜测改固件。`autodebug.config.yaml`、现有基础工具与`MDK-ARM/.autodebug/`历史/状态均保留。
++
++## 交付证据与文件整理
++
++- 最新长时/短程报告：[长时稳态与短脉冲测试](长时稳态与短脉冲测试_20261018.md)。长段原始`tests/ground_steady20_20261018.json/.csv/.bin`，短段原始`tests/ground_rapid_pulses_20261018.json/.csv/.bin`，分析`tests/ground_dynamics_analysis_20261018.json/.png/.svg`，独立最终诊断及SHA256交付清单同前缀。入口`tools/autodebug_ground_dynamics_test.py`要求已确认≥5米路线，`--stage steady|rapid --runway-m 5`；该入口会真实移动，不能因文件描述而自行发起下一轮。
++- 最新提速报告：[地面提速测试](地面提速测试_20261018.md)。`tests/ground_faster_20261018.json/.csv/.bin`为原始12段采集，摘要`ground_faster_summary_20261018.json`，最终停车诊断`ground_faster_final_diagnostics_20261018.json`。本轮没有重新编译/烧录，未用旧完整闭环报告替代提速证据。
++- 最新方向修正报告：[地面方向修正与复测](地面方向修正与复测_20261018.md)。`tests/direction_fix_forward_long_20261018.*`和`reverse_long`为5秒单向测试，`direction_fix_ground_matrix`为12段完整矩阵，均退出0。最新停车诊断`tests/direction_fix_final_diagnostics_20261018.json`，当前标定`data/ground_direction_calibration_20261018.json`。完整固件回归144组、地面工具6项检查通过。
++- 此前地面报告：[地面测试与横移异常](地面测试与横移异常_20261018.md)。保留首次链路失败、旧方向试探及单点保护中止证据，用户后续已纠正方向理解，不作为当前结论。
++- 最新PI分档报告：[四轮PI低中高速实测](四轮PI低中高速实测_20261018.md)；原始`tests/pid_bench_board_20261018.json/.csv/.bin`，CSV8914帧含24帧复位前残留。最新诊断副本`tests/pid_bench_board_20261018.diagnostic.json`，17:56旧诊断已另存`.previous_diagnostic.json`。新工具8项离线检查通过。
++- 此前串口功能报告：[串口控制优化与验收](串口控制优化与验收_20261018.md)。
++- 此前串口功能证据：`tests/serial_control_board_20261018.json/.csv/.bin`，CSV2379帧，其中复位前残留24帧，当轮2355帧；JSON4306次轮询含重复读取。
++- 闭环报告：`MDK-ARM/diagnostic_report.json`；清单：`tests/serial_control_manifest_20261018.json`。清单是验收时的快照，整理后的文档哈希以清理清单为准，固件与工具源码未变。
++- 2026-10-18已烧录方向修正版HEX：SHA256 `4c57d9a06b4a9eaef7a651de5034d82e522358515b0ea36f13a5253c5f1c61a2`，现保存在`archive/双舵机控制修改前_20261022.zip`内的`TB6612.hex`。10月22日双路已上板HEX保存在`archive/第三路舵机修改前_20261026.zip`；当前`MDK-ARM/TB6612/TB6612.hex`为10月26日三路待烧录版，不能视为已上板。10月18日方向修正前备份仍为`archive/地面方向修正前_20261018.zip`。
++- 旧报告、历史日志、旧反汇编、旧备份合并为`archive/历史资料汇总_20261018.zip`，内部保留原相对路径；历史参数/轮位不替代本页。最近一次修改前备份另保留`archive/串口控制优化前_20261018.zip`。
++- 可重新生成的测试EXE、对象/依赖文件、重复分项输出及Python缓存已清理；测试源码、夹具、库、原始data数据、最新HEX/AXF/MAP、工程配置和AutoDebug历史保留。明细见`archive/cleanup_manifest_20261018.json`。
++
++新会话可直接说：**“阅读当前状态与下一步.md和长时稳态与短脉冲测试报告，保留已验证的四轮物理方向与保护，处理短程行程亏损及低速反馈波动，并用外部测量验证实际精度。”**
+--- before/tests/run_tests.ps1
++++ after/tests/run_tests.ps1
+@@ -37,14 +37,18 @@
+   if ($LASTEXITCODE -ne 0) { throw 'JY61P parser compilation failed' }
+   & ./tests/test_jy61p.exe
+   if ($LASTEXITCODE -ne 0) { throw 'JY61P parser tests failed' }
+-  & gcc -std=c11 -O2 -Wall -Wextra -Werror -ICore/Inc tests/test_fused_odometry.c Core/Src/fused_odometry.c -lm -o tests/test_fused_odometry.exe
++  & gcc -std=c11 -O2 -Wall -Wextra -Werror -DJY61P_ENABLE=1 -ICore/Inc tests/test_fused_odometry.c Core/Src/fused_odometry.c -lm -o tests/test_fused_odometry.exe
+   if ($LASTEXITCODE -ne 0) { throw 'Fusion compilation failed' }
+   & ./tests/test_fused_odometry.exe
+   if ($LASTEXITCODE -ne 0) { throw 'Fusion tests failed' }
+-  & gcc -std=c11 -O2 -Wall -Wextra -Werror -DUART_HOST_TEST -ICore/Inc -Itests tests/test_imu_uart.c Core/Src/control_uart.c Core/Src/debug_uart.c Core/Src/imu_uart.c Core/Src/jy61p.c -lm -o tests/test_imu_uart.exe
++  & gcc -std=c11 -O2 -Wall -Wextra -Werror -DJY61P_ENABLE=1 -DUART_HOST_TEST -ICore/Inc -Itests tests/test_imu_uart.c Core/Src/control_uart.c Core/Src/debug_uart.c Core/Src/imu_uart.c Core/Src/jy61p.c -lm -o tests/test_imu_uart.exe
+   if ($LASTEXITCODE -ne 0) { throw 'IMU UART compilation failed' }
+   & ./tests/test_imu_uart.exe
+   if ($LASTEXITCODE -ne 0) { throw 'IMU UART tests failed' }
++  & gcc -std=c11 -O2 -Wall -Wextra -Werror -DJY61P_ENABLE=0 -DUART_HOST_TEST -ICore/Inc -Itests tests/test_wheel_only.c Core/Src/fused_odometry.c Core/Src/imu_uart.c Core/Src/jy61p.c -lm -o tests/test_wheel_only.exe
++  if ($LASTEXITCODE -ne 0) { throw 'Wheel-only compilation failed' }
++  & ./tests/test_wheel_only.exe
++  if ($LASTEXITCODE -ne 0) { throw 'Wheel-only tests failed' }
+   & gcc -std=c11 -O2 -Wall -Wextra -Werror -DUART_HOST_TEST -ICore/Inc -Itests tests/test_mileage_log.c Core/Src/mileage_log.c -o tests/test_mileage_log.exe
+   if ($LASTEXITCODE -ne 0) { throw 'Mileage log compilation failed' }
+   & ./tests/test_mileage_log.exe
+--- before/tests/check_project.ps1
++++ after/tests/check_project.ps1
+@@ -72,6 +72,8 @@
+ $imuConfig = Get-Content (Join-Path $root 'Core/Inc/imu_uart_config.h') -Raw
+ Require-Match $mainHeader '#include "imu_uart_config.h"' 'Main header must load pinmap selection'
+ Require-Match $imuConfig '#ifndef JY61P_UART_PINMAP' 'Compiler must be able to override JY61P pinmap'
++Require-Match $imuConfig '#ifndef JY61P_ENABLE' 'IMU enable must be compiler-overridable'
++Require-Match $main 'JY61P_ENABLE\s*&&\s*IMUUART_StartReceive' 'IMU receive startup must honor the enable switch'
+ Require-Match $imuConfig '#elif JY61P_UART_PINMAP == JY61P_UART_PC10_PC11' 'PC10/PC11 alternate supported'
+ $imuMsp = [regex]::Match($uartSource, 'else if\(uartHandle->Instance==USART3\)[\s\S]*?/\* USER CODE END USART3_MspInit 1 \*/').Value
+ Require-Match $imuMsp 'JY61P_UART_GPIO_CLK_ENABLE\s*\(' 'JY61P selected GPIO clock enabled'

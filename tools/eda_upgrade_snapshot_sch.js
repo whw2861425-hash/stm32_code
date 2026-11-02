@@ -1,0 +1,1 @@
+const cs=await eda.sch_PrimitiveComponent.getAll();const pins={};for(const c of cs.filter(c=>c.getState_Designator())){pins[c.getState_Designator()]=await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(c.getState_PrimitiveId());}return {components:cs,pins,wires:await eda.sch_PrimitiveWire.getAll(),drc:await eda.sch_Drc.check(false,false,true)};

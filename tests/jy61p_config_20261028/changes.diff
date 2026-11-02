@@ -1,0 +1,3960 @@
+--- before/TB6612.ioc
++++ after/TB6612.ioc
+@@ -1,501 +1,501 @@
+-#MicroXplorer Configuration settings - do not modify
+-ADC1.Channel-18\#ChannelRegularConversion=ADC_CHANNEL_18
+-ADC1.ClockPrescaler=ADC_CLOCK_ASYNC_DIV2
+-ADC1.ConversionDataManagement=ADC_CONVERSIONDATA_DR
+-ADC1.ExternalTrigConv=ADC_SOFTWARE_START
+-ADC1.ExternalTrigConvEdge=ADC_EXTERNALTRIGCONVEDGE_NONE
+-ADC1.IPParameters=Rank-18\#ChannelRegularConversion,master,Channel-18\#ChannelRegularConversion,SamplingTime-18\#ChannelRegularConversion,OffsetNumber-18\#ChannelRegularConversion,OffsetSignedSaturation-18\#ChannelRegularConversion,NbrOfConversionFlag,ConversionDataManagement,ExternalTrigConv,ExternalTrigConvEdge,Resolution,ClockPrescaler
+-ADC1.NbrOfConversionFlag=1
+-ADC1.OffsetNumber-18\#ChannelRegularConversion=ADC_OFFSET_NONE
+-ADC1.OffsetSignedSaturation-18\#ChannelRegularConversion=DISABLE
+-ADC1.Rank-18\#ChannelRegularConversion=1
+-ADC1.Resolution=ADC_RESOLUTION_16B
+-ADC1.SamplingTime-18\#ChannelRegularConversion=ADC_SAMPLETIME_64CYCLES_5
+-ADC1.master=1
+-CAD.formats=
+-CAD.pinconfig=
+-CAD.provider=
+-CORTEX_M7.CPU_DCache=Enabled
+-CORTEX_M7.CPU_ICache=Enabled
+-CORTEX_M7.IPParameters=default_mode_Activation,CPU_ICache,CPU_DCache
+-CORTEX_M7.default_mode_Activation=1
+-Dma.Request0=USART1_TX
+-Dma.Request1=USART2_TX
+-Dma.RequestsNb=2
+-Dma.USART1_TX.0.Direction=DMA_MEMORY_TO_PERIPH
+-Dma.USART1_TX.0.EventEnable=DISABLE
+-Dma.USART1_TX.0.FIFOMode=DMA_FIFOMODE_DISABLE
+-Dma.USART1_TX.0.Instance=DMA1_Stream0
+-Dma.USART1_TX.0.MemDataAlignment=DMA_MDATAALIGN_BYTE
+-Dma.USART1_TX.0.MemInc=DMA_MINC_ENABLE
+-Dma.USART1_TX.0.Mode=DMA_NORMAL
+-Dma.USART1_TX.0.PeriphDataAlignment=DMA_PDATAALIGN_BYTE
+-Dma.USART1_TX.0.PeriphInc=DMA_PINC_DISABLE
+-Dma.USART1_TX.0.Polarity=HAL_DMAMUX_REQ_GEN_RISING
+-Dma.USART1_TX.0.Priority=DMA_PRIORITY_MEDIUM
+-Dma.USART1_TX.0.RequestNumber=1
+-Dma.USART1_TX.0.RequestParameters=Instance,Direction,PeriphInc,MemInc,PeriphDataAlignment,MemDataAlignment,Mode,Priority,FIFOMode,SignalID,Polarity,RequestNumber,SyncSignalID,SyncPolarity,SyncEnable,EventEnable,SyncRequestNumber
+-Dma.USART1_TX.0.SignalID=NONE
+-Dma.USART1_TX.0.SyncEnable=DISABLE
+-Dma.USART1_TX.0.SyncPolarity=HAL_DMAMUX_SYNC_NO_EVENT
+-Dma.USART1_TX.0.SyncRequestNumber=1
+-Dma.USART1_TX.0.SyncSignalID=NONE
+-Dma.USART2_TX.1.Direction=DMA_MEMORY_TO_PERIPH
+-Dma.USART2_TX.1.EventEnable=DISABLE
+-Dma.USART2_TX.1.FIFOMode=DMA_FIFOMODE_DISABLE
+-Dma.USART2_TX.1.Instance=DMA1_Stream1
+-Dma.USART2_TX.1.MemDataAlignment=DMA_MDATAALIGN_BYTE
+-Dma.USART2_TX.1.MemInc=DMA_MINC_ENABLE
+-Dma.USART2_TX.1.Mode=DMA_NORMAL
+-Dma.USART2_TX.1.PeriphDataAlignment=DMA_PDATAALIGN_BYTE
+-Dma.USART2_TX.1.PeriphInc=DMA_PINC_DISABLE
+-Dma.USART2_TX.1.Polarity=HAL_DMAMUX_REQ_GEN_RISING
+-Dma.USART2_TX.1.Priority=DMA_PRIORITY_MEDIUM
+-Dma.USART2_TX.1.RequestNumber=1
+-Dma.USART2_TX.1.RequestParameters=Instance,Direction,PeriphInc,MemInc,PeriphDataAlignment,MemDataAlignment,Mode,Priority,FIFOMode,SignalID,Polarity,RequestNumber,SyncSignalID,SyncPolarity,SyncEnable,EventEnable,SyncRequestNumber
+-Dma.USART2_TX.1.SignalID=NONE
+-Dma.USART2_TX.1.SyncEnable=DISABLE
+-Dma.USART2_TX.1.SyncPolarity=HAL_DMAMUX_SYNC_NO_EVENT
+-Dma.USART2_TX.1.SyncRequestNumber=1
+-Dma.USART2_TX.1.SyncSignalID=NONE
+-FREERTOS.IPParameters=MEMORY_ALLOCATION,Tasks01,configCHECK_FOR_STACK_OVERFLOW,configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY,configMAX_PRIORITIES,configMINIMAL_STACK_SIZE,configTICK_RATE_HZ,configTOTAL_HEAP_SIZE,configUSE_PORT_OPTIMISED_TASK_SELECTION,configUSE_PREEMPTION,configUSE_TIMERS
+-FREERTOS.MEMORY_ALLOCATION=2
+-FREERTOS.Tasks01=defaultTask,24,256,StartDefaultTask,Default,NULL,Static,defaultTaskStack,defaultTaskTCB
+-FREERTOS.configCHECK_FOR_STACK_OVERFLOW=2
+-FREERTOS.configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY=5
+-FREERTOS.configMAX_PRIORITIES=56
+-FREERTOS.configMINIMAL_STACK_SIZE=256
+-FREERTOS.configTICK_RATE_HZ=1000
+-FREERTOS.configTOTAL_HEAP_SIZE=4096
+-FREERTOS.configUSE_PORT_OPTIMISED_TASK_SELECTION=0
+-FREERTOS.configUSE_PREEMPTION=1
+-FREERTOS.configUSE_TIMERS=1
+-File.Version=6
+-GPIO.groupedBy=Group By Peripherals
+-KeepUserPlacement=false
+-MMTAppRegionsCount=0
+-MMTConfigApplied=false
+-MMTSectionSuffix=
+-Mcu.CPN=STM32H743VIT6
+-Mcu.Family=STM32H7
+-Mcu.IP0=ADC1
+-Mcu.IP1=CORTEX_M7
+-Mcu.IP10=TIM12
+-Mcu.IP11=TIM16
+-Mcu.IP12=TIM3
+-Mcu.IP13=TIM4
+-Mcu.IP14=TIM5
+-Mcu.IP15=TIM6
+-Mcu.IP16=TIM8
+-Mcu.IP17=USART1
+-Mcu.IP18=USART2
+-Mcu.IP19=USART3
+-Mcu.IP2=DEBUG
+-Mcu.IP3=DMA
+-Mcu.IP4=FREERTOS
+-Mcu.IP5=MEMORYMAP
+-Mcu.IP6=NVIC
+-Mcu.IP7=RCC
+-Mcu.IP8=SYS
+-Mcu.IP9=TIM1
+-Mcu.IPNb=20
+-Mcu.Name=STM32H743VITx
+-Mcu.Package=LQFP100
+-Mcu.Pin0=PH0-OSC_IN (PH0)
+-Mcu.Pin1=PH1-OSC_OUT (PH1)
+-Mcu.Pin10=PA4
+-Mcu.Pin11=PA6
+-Mcu.Pin12=PA7
+-Mcu.Pin13=PB0
+-Mcu.Pin14=PE9
+-Mcu.Pin15=PE11
+-Mcu.Pin16=PB14
+-Mcu.Pin17=PB15
+-Mcu.Pin18=PD8
+-Mcu.Pin19=PD9
+-Mcu.Pin2=PC0
+-Mcu.Pin20=PD10
+-Mcu.Pin21=PD11
+-Mcu.Pin22=PC6
+-Mcu.Pin23=PC7
+-Mcu.Pin24=PA9
+-Mcu.Pin25=PA10
+-Mcu.Pin26=PA13 (JTMS/SWDIO)
+-Mcu.Pin27=PA14 (JTCK/SWCLK)
+-Mcu.Pin28=PD5
+-Mcu.Pin29=PD6
+-Mcu.Pin3=PC1
+-Mcu.Pin30=PB6
+-Mcu.Pin31=PB7
+-Mcu.Pin32=PB8
+-Mcu.Pin33=VP_FREERTOS_VS_CMSIS_V2
+-Mcu.Pin34=VP_SYS_VS_tim7
+-Mcu.Pin35=VP_TIM6_VS_ClockSourceINT
+-Mcu.Pin36=VP_TIM16_VS_ClockSourceINT
+-Mcu.Pin37=VP_MEMORYMAP_VS_MEMORYMAP
+-Mcu.Pin38=PC10
+-Mcu.Pin39=PC11
+-Mcu.Pin4=PC2_C
+-Mcu.Pin5=PC3_C
+-Mcu.Pin6=PA0
+-Mcu.Pin7=PA1
+-Mcu.Pin8=PA2
+-Mcu.Pin9=PA3
+-Mcu.PinsNb=40
+-Mcu.ThirdPartyNb=0
+-Mcu.UserConstants=
+-Mcu.UserName=STM32H743VITx
+-MxCube.Version=6.17.0
+-MxDb.Version=DB.6.0.170
+-NVIC.ADC_IRQn=true\:5\:0\:false\:false\:true\:true\:true\:true\:true
+-NVIC.BusFault_IRQn=true\:0\:0\:false\:false\:true\:false\:false\:false\:false
+-NVIC.DMA1_Stream0_IRQn=true\:5\:0\:false\:false\:true\:true\:true\:true\:true
+-NVIC.DMA1_Stream1_IRQn=true\:5\:0\:false\:false\:true\:true\:true\:true\:true
+-NVIC.DebugMonitor_IRQn=true\:0\:0\:false\:false\:true\:false\:false\:false\:false
+-NVIC.ForceEnableDMAVector=true
+-NVIC.HardFault_IRQn=true\:0\:0\:false\:false\:true\:false\:false\:false\:false
+-NVIC.MemoryManagement_IRQn=true\:0\:0\:false\:false\:true\:false\:false\:false\:false
+-NVIC.NonMaskableInt_IRQn=true\:0\:0\:false\:false\:true\:false\:false\:false\:false
+-NVIC.PendSV_IRQn=true\:15\:0\:false\:false\:false\:true\:false\:false\:false
+-NVIC.PriorityGroup=NVIC_PRIORITYGROUP_4
+-NVIC.SVCall_IRQn=true\:0\:0\:false\:false\:false\:false\:false\:false\:false
+-NVIC.SavedPendsvIrqHandlerGenerated=true
+-NVIC.SavedSvcallIrqHandlerGenerated=true
+-NVIC.SavedSystickIrqHandlerGenerated=true
+-NVIC.SysTick_IRQn=true\:15\:0\:false\:false\:false\:true\:false\:true\:false
+-NVIC.TIM6_DAC_IRQn=true\:5\:0\:false\:false\:true\:true\:true\:true\:true
+-NVIC.TIM7_IRQn=true\:15\:0\:false\:false\:true\:false\:true\:true\:true
+-NVIC.TimeBase=TIM7_IRQn
+-NVIC.TimeBaseIP=TIM7
+-NVIC.USART1_IRQn=true\:5\:0\:false\:false\:true\:true\:true\:true\:true
+-NVIC.USART2_IRQn=true\:5\:0\:false\:false\:true\:true\:true\:true\:true
+-NVIC.USART3_IRQn=true\:5\:0\:false\:false\:true\:true\:true\:true\:true
+-NVIC.UsageFault_IRQn=true\:0\:0\:false\:false\:true\:false\:false\:false\:false
+-PA0.GPIOParameters=GPIO_PuPd
+-PA0.GPIO_PuPd=GPIO_PULLDOWN
+-PA0.Signal=S_TIM5_CH1
+-PA1.GPIOParameters=GPIO_PuPd
+-PA1.GPIO_PuPd=GPIO_PULLDOWN
+-PA1.Signal=S_TIM5_CH2
+-PA10.GPIOParameters=GPIO_PuPd,GPIO_Label
+-PA10.GPIO_Label=UART1_RX
+-PA10.GPIO_PuPd=GPIO_PULLUP
+-PA10.Mode=Asynchronous
+-PA10.Signal=USART1_RX
+-PA13\ (JTMS/SWDIO).Mode=Serial_Wire
+-PA13\ (JTMS/SWDIO).Signal=DEBUG_JTMS-SWDIO
+-PA14\ (JTCK/SWCLK).Mode=Serial_Wire
+-PA14\ (JTCK/SWCLK).Signal=DEBUG_JTCK-SWCLK
+-PA2.GPIOParameters=GPIO_PuPd
+-PA2.GPIO_PuPd=GPIO_PULLDOWN
+-PA2.Signal=S_TIM5_CH3
+-PA3.GPIOParameters=GPIO_PuPd
+-PA3.GPIO_PuPd=GPIO_PULLDOWN
+-PA3.Signal=S_TIM5_CH4
+-PA4.GPIOParameters=GPIO_Label
+-PA4.GPIO_Label=D24A_VOLTAGE_ADC
+-PA4.Signal=ADCx_INP18
+-PA6.Signal=S_TIM3_CH1
+-PA7.Signal=S_TIM3_CH2
+-PA9.GPIOParameters=GPIO_PuPd,GPIO_Label
+-PA9.GPIO_Label=UART1_TX
+-PA9.GPIO_PuPd=GPIO_PULLUP
+-PA9.Mode=Asynchronous
+-PA9.Signal=USART1_TX
+-PB0.Locked=true
+-PB0.Signal=GPIO_Analog
+-PB14.GPIOParameters=GPIO_PuPd,GPIO_Label
+-PB14.GPIO_Label=SERVO1_PWM
+-PB14.GPIO_PuPd=GPIO_PULLDOWN
+-PB14.Signal=S_TIM12_CH1
+-PB15.GPIOParameters=GPIO_PuPd,GPIO_Label
+-PB15.GPIO_Label=SERVO2_PWM
+-PB15.GPIO_PuPd=GPIO_PULLDOWN
+-PB15.Signal=S_TIM12_CH2
+-PB6.Signal=S_TIM4_CH1
+-PB7.Signal=S_TIM4_CH2
+-PB8.GPIOParameters=GPIO_PuPd,GPIO_Label
+-PB8.GPIO_Label=SERVO3_PWM
+-PB8.GPIO_PuPd=GPIO_PULLDOWN
+-PB8.Locked=true
+-PB8.Signal=S_TIM16_CH1
+-PC0.GPIOParameters=GPIO_PuPd,GPIO_Label
+-PC0.GPIO_Label=MOTOR_AIN1
+-PC0.GPIO_PuPd=GPIO_PULLDOWN
+-PC0.Locked=true
+-PC0.Signal=GPIO_Output
+-PC1.GPIOParameters=GPIO_PuPd,GPIO_Label
+-PC1.GPIO_Label=MOTOR_AIN2
+-PC1.GPIO_PuPd=GPIO_PULLDOWN
+-PC1.Locked=true
+-PC1.Signal=GPIO_Output
+-PC10.GPIOParameters=GPIO_PuPd,GPIO_Label
+-PC10.GPIO_Label=IMU_TX
+-PC10.GPIO_PuPd=GPIO_PULLUP
+-PC10.Locked=true
+-PC10.Mode=Asynchronous
+-PC10.Signal=USART3_TX
+-PC11.GPIOParameters=GPIO_PuPd,GPIO_Label
+-PC11.GPIO_Label=IMU_RX
+-PC11.GPIO_PuPd=GPIO_PULLUP
+-PC11.Locked=true
+-PC11.Mode=Asynchronous
+-PC11.Signal=USART3_RX
+-PC2_C.GPIOParameters=GPIO_PuPd,GPIO_Label
+-PC2_C.GPIO_Label=MOTOR_BIN1
+-PC2_C.GPIO_PuPd=GPIO_PULLDOWN
+-PC2_C.Locked=true
+-PC2_C.Signal=GPIO_Output
+-PC3_C.GPIOParameters=GPIO_PuPd,GPIO_Label
+-PC3_C.GPIO_Label=MOTOR_BIN2
+-PC3_C.GPIO_PuPd=GPIO_PULLDOWN
+-PC3_C.Locked=true
+-PC3_C.Signal=GPIO_Output
+-PC6.Signal=S_TIM8_CH1
+-PC7.Signal=S_TIM8_CH2
+-PD10.GPIOParameters=GPIO_PuPd,GPIO_Label
+-PD10.GPIO_Label=MOTOR_DIN1
+-PD10.GPIO_PuPd=GPIO_PULLDOWN
+-PD10.Locked=true
+-PD10.Signal=GPIO_Output
+-PD11.GPIOParameters=GPIO_PuPd,GPIO_Label
+-PD11.GPIO_Label=MOTOR_DIN2
+-PD11.GPIO_PuPd=GPIO_PULLDOWN
+-PD11.Locked=true
+-PD11.Signal=GPIO_Output
+-PD5.GPIOParameters=GPIO_PuPd,GPIO_Label
+-PD5.GPIO_Label=DEBUG_TX
+-PD5.GPIO_PuPd=GPIO_PULLUP
+-PD5.Locked=true
+-PD5.Mode=Asynchronous
+-PD5.Signal=USART2_TX
+-PD6.GPIOParameters=GPIO_PuPd,GPIO_Label
+-PD6.GPIO_Label=DEBUG_RX
+-PD6.GPIO_PuPd=GPIO_PULLUP
+-PD6.Locked=true
+-PD6.Mode=Asynchronous
+-PD6.Signal=USART2_RX
+-PD8.GPIOParameters=GPIO_PuPd,GPIO_Label
+-PD8.GPIO_Label=MOTOR_CIN1
+-PD8.GPIO_PuPd=GPIO_PULLDOWN
+-PD8.Locked=true
+-PD8.Signal=GPIO_Output
+-PD9.GPIOParameters=GPIO_PuPd,GPIO_Label
+-PD9.GPIO_Label=MOTOR_CIN2
+-PD9.GPIO_PuPd=GPIO_PULLDOWN
+-PD9.Locked=true
+-PD9.Signal=GPIO_Output
+-PE11.Signal=S_TIM1_CH2
+-PE9.Signal=S_TIM1_CH1
+-PH0-OSC_IN\ (PH0).Mode=HSE-External-Oscillator
+-PH0-OSC_IN\ (PH0).Signal=RCC_OSC_IN
+-PH1-OSC_OUT\ (PH1).Mode=HSE-External-Oscillator
+-PH1-OSC_OUT\ (PH1).Signal=RCC_OSC_OUT
+-PinOutPanel.RotationAngle=0
+-ProjectManager.AskForMigrate=true
+-ProjectManager.BackupPrevious=false
+-ProjectManager.CompilerLinker=GCC
+-ProjectManager.CompilerOptimize=6
+-ProjectManager.ComputerToolchain=false
+-ProjectManager.CoupleFile=true
+-ProjectManager.CustomerFirmwarePackage=
+-ProjectManager.DefaultFWLocation=true
+-ProjectManager.DeletePrevious=true
+-ProjectManager.DeviceId=STM32H743VITx
+-ProjectManager.FirmwarePackage=STM32Cube FW_H7 V1.13.0
+-ProjectManager.FreePins=false
+-ProjectManager.FreePinsContext=
+-ProjectManager.HalAssertFull=false
+-ProjectManager.HeapSize=0x200
+-ProjectManager.KeepUserCode=true
+-ProjectManager.LastFirmware=true
+-ProjectManager.LibraryCopy=1
+-ProjectManager.MainLocation=Core/Src
+-ProjectManager.NoMain=false
+-ProjectManager.PreviousToolchain=
+-ProjectManager.ProjectBuild=false
+-ProjectManager.ProjectFileName=TB6612.ioc
+-ProjectManager.ProjectName=TB6612
+-ProjectManager.ProjectStructure=
+-ProjectManager.RegisterCallBack=
+-ProjectManager.StackSize=0x1000
+-ProjectManager.TargetToolchain=MDK-ARM V5.32
+-ProjectManager.ToolChainLocation=
+-ProjectManager.UAScriptAfterPath=C\:/Users/whw/Desktop/32/TB6612/tools/post_generate_rtos_dma.cmd
+-ProjectManager.UAScriptBeforePath=
+-ProjectManager.UnderRoot=false
+-ProjectManager.functionlistsort=1-SystemClock_Config-RCC-false-HAL-false,2-MX_GPIO_Init-GPIO-false-HAL-true,3-MX_DMA_Init-DMA-false-HAL-true,4-MX_TIM1_Init-TIM1-false-HAL-true,5-MX_TIM3_Init-TIM3-false-HAL-true,6-MX_TIM4_Init-TIM4-false-HAL-true,7-MX_TIM5_Init-TIM5-false-HAL-true,8-MX_TIM8_Init-TIM8-false-HAL-true,9-MX_TIM12_Init-TIM12-false-HAL-true,10-MX_USART1_UART_Init-USART1-false-HAL-true,11-MX_ADC1_Init-ADC1-false-HAL-true,12-MX_TIM6_Init-TIM6-false-HAL-true,13-MX_TIM16_Init-TIM16-false-HAL-true,14-MX_USART3_UART_Init-USART3-false-HAL-true,15-MX_USART2_UART_Init-USART2-false-HAL-true,0-MX_CORTEX_M7_Init-CORTEX_M7-false-HAL-true
+-RCC.ADCCLockSelection=RCC_ADCCLKSOURCE_CLKP
+-RCC.ADCFreq_Value=64000000
+-RCC.AHB12Freq_Value=200000000
+-RCC.AHB4Freq_Value=200000000
+-RCC.APB1Freq_Value=100000000
+-RCC.APB2Freq_Value=100000000
+-RCC.APB3Freq_Value=100000000
+-RCC.APB4Freq_Value=100000000
+-RCC.AXIClockFreq_Value=200000000
+-RCC.CECFreq_Value=32000
+-RCC.CKPERFreq_Value=64000000
+-RCC.CKPERSourceSelection=RCC_CLKPSOURCE_HSI
+-RCC.CortexFreq_Value=400000000
+-RCC.CpuClockFreq_Value=400000000
+-RCC.D1CPREFreq_Value=400000000
+-RCC.D1PPRE=RCC_APB3_DIV2
+-RCC.D2PPRE1=RCC_APB1_DIV2
+-RCC.D2PPRE2=RCC_APB2_DIV2
+-RCC.D3PPRE=RCC_APB4_DIV2
+-RCC.DFSDMACLkFreq_Value=400000000
+-RCC.DFSDMFreq_Value=100000000
+-RCC.DIVM1=4
+-RCC.DIVN1=50
+-RCC.DIVP1Freq_Value=400000000
+-RCC.DIVP2Freq_Value=129000000
+-RCC.DIVP3Freq_Value=129000000
+-RCC.DIVQ1Freq_Value=400000000
+-RCC.DIVQ2Freq_Value=129000000
+-RCC.DIVQ3Freq_Value=129000000
+-RCC.DIVR1Freq_Value=400000000
+-RCC.DIVR2Freq_Value=129000000
+-RCC.DIVR3Freq_Value=129000000
+-RCC.FDCANFreq_Value=400000000
+-RCC.FMCFreq_Value=200000000
+-RCC.FamilyName=M
+-RCC.HCLK3ClockFreq_Value=200000000
+-RCC.HCLKFreq_Value=200000000
+-RCC.HPRE=RCC_HCLK_DIV2
+-RCC.HRTIMFreq_Value=200000000
+-RCC.I2C123Freq_Value=100000000
+-RCC.I2C4Freq_Value=100000000
+-RCC.IPParameters=ADCCLockSelection,ADCFreq_Value,AHB12Freq_Value,AHB4Freq_Value,APB1Freq_Value,APB2Freq_Value,APB3Freq_Value,APB4Freq_Value,AXIClockFreq_Value,CECFreq_Value,CKPERFreq_Value,CKPERSourceSelection,CortexFreq_Value,CpuClockFreq_Value,D1CPREFreq_Value,D1PPRE,D2PPRE1,D2PPRE2,D3PPRE,DFSDMACLkFreq_Value,DFSDMFreq_Value,DIVM1,DIVN1,DIVP1Freq_Value,DIVP2Freq_Value,DIVP3Freq_Value,DIVQ1Freq_Value,DIVQ2Freq_Value,DIVQ3Freq_Value,DIVR1Freq_Value,DIVR2Freq_Value,DIVR3Freq_Value,FDCANFreq_Value,FMCFreq_Value,FamilyName,HCLK3ClockFreq_Value,HCLKFreq_Value,HPRE,HRTIMFreq_Value,I2C123Freq_Value,I2C4Freq_Value,LPTIM1Freq_Value,LPTIM2Freq_Value,LPTIM345Freq_Value,LPUART1Freq_Value,LTDCFreq_Value,MCO1PinFreq_Value,MCO2PinFreq_Value,PLLFRACN,QSPIFreq_Value,RNGFreq_Value,RTCFreq_Value,SAI1Freq_Value,SAI23Freq_Value,SAI4AFreq_Value,SAI4BFreq_Value,SDMMCFreq_Value,SPDIFRXFreq_Value,SPI123Freq_Value,SPI45Freq_Value,SPI6Freq_Value,SWPMI1Freq_Value,SYSCLKFreq_VALUE,SYSCLKSource,Tim1OutputFreq_Value,Tim2OutputFreq_Value,TraceFreq_Value,USART16Freq_Value,USART234578Freq_Value,USBFreq_Value,VCO1OutputFreq_Value,VCO2OutputFreq_Value,VCO3OutputFreq_Value,VCOInput1Freq_Value,VCOInput2Freq_Value,VCOInput3Freq_Value
+-RCC.LPTIM1Freq_Value=100000000
+-RCC.LPTIM2Freq_Value=100000000
+-RCC.LPTIM345Freq_Value=100000000
+-RCC.LPUART1Freq_Value=100000000
+-RCC.LTDCFreq_Value=129000000
+-RCC.MCO1PinFreq_Value=64000000
+-RCC.MCO2PinFreq_Value=400000000
+-RCC.PLLFRACN=0
+-RCC.QSPIFreq_Value=200000000
+-RCC.RNGFreq_Value=48000000
+-RCC.RTCFreq_Value=32000
+-RCC.SAI1Freq_Value=400000000
+-RCC.SAI23Freq_Value=400000000
+-RCC.SAI4AFreq_Value=400000000
+-RCC.SAI4BFreq_Value=400000000
+-RCC.SDMMCFreq_Value=400000000
+-RCC.SPDIFRXFreq_Value=400000000
+-RCC.SPI123Freq_Value=400000000
+-RCC.SPI45Freq_Value=100000000
+-RCC.SPI6Freq_Value=100000000
+-RCC.SWPMI1Freq_Value=100000000
+-RCC.SYSCLKFreq_VALUE=400000000
+-RCC.SYSCLKSource=RCC_SYSCLKSOURCE_PLLCLK
+-RCC.Tim1OutputFreq_Value=200000000
+-RCC.Tim2OutputFreq_Value=200000000
+-RCC.TraceFreq_Value=400000000
+-RCC.USART16Freq_Value=100000000
+-RCC.USART234578Freq_Value=100000000
+-RCC.USBFreq_Value=400000000
+-RCC.VCO1OutputFreq_Value=800000000
+-RCC.VCO2OutputFreq_Value=258000000
+-RCC.VCO3OutputFreq_Value=258000000
+-RCC.VCOInput1Freq_Value=16000000
+-RCC.VCOInput2Freq_Value=2000000
+-RCC.VCOInput3Freq_Value=2000000
+-SH.ADCx_INP18.0=ADC1_INP18,IN18-Single-Ended
+-SH.ADCx_INP18.ConfNb=1
+-SH.S_TIM12_CH1.0=TIM12_CH1,PWM Generation1 CH1
+-SH.S_TIM12_CH1.ConfNb=1
+-SH.S_TIM12_CH2.0=TIM12_CH2,PWM Generation2 CH2
+-SH.S_TIM12_CH2.ConfNb=1
+-SH.S_TIM16_CH1.0=TIM16_CH1,PWM Generation1 CH1
+-SH.S_TIM16_CH1.ConfNb=1
+-SH.S_TIM1_CH1.0=TIM1_CH1,Encoder_Interface
+-SH.S_TIM1_CH1.ConfNb=1
+-SH.S_TIM1_CH2.0=TIM1_CH2,Encoder_Interface
+-SH.S_TIM1_CH2.ConfNb=1
+-SH.S_TIM3_CH1.0=TIM3_CH1,Encoder_Interface
+-SH.S_TIM3_CH1.ConfNb=1
+-SH.S_TIM3_CH2.0=TIM3_CH2,Encoder_Interface
+-SH.S_TIM3_CH2.ConfNb=1
+-SH.S_TIM4_CH1.0=TIM4_CH1,Encoder_Interface
+-SH.S_TIM4_CH1.ConfNb=1
+-SH.S_TIM4_CH2.0=TIM4_CH2,Encoder_Interface
+-SH.S_TIM4_CH2.ConfNb=1
+-SH.S_TIM5_CH1.0=TIM5_CH1,PWM Generation1 CH1
+-SH.S_TIM5_CH1.ConfNb=1
+-SH.S_TIM5_CH2.0=TIM5_CH2,PWM Generation2 CH2
+-SH.S_TIM5_CH2.ConfNb=1
+-SH.S_TIM5_CH3.0=TIM5_CH3,PWM Generation3 CH3
+-SH.S_TIM5_CH3.ConfNb=1
+-SH.S_TIM5_CH4.0=TIM5_CH4,PWM Generation4 CH4
+-SH.S_TIM5_CH4.ConfNb=1
+-SH.S_TIM8_CH1.0=TIM8_CH1,Encoder_Interface
+-SH.S_TIM8_CH1.ConfNb=1
+-SH.S_TIM8_CH2.0=TIM8_CH2,Encoder_Interface
+-SH.S_TIM8_CH2.ConfNb=1
+-TIM1.EncoderMode=TIM_ENCODERMODE_TI1
+-TIM1.IC1Filter=0
+-TIM1.IC2Filter=0
+-TIM1.IPParameters=EncoderMode,Period,IC1Filter,IC2Filter
+-TIM1.Period=65535
+-TIM12.AutoReloadPreload=TIM_AUTORELOAD_PRELOAD_ENABLE
+-TIM12.Channel-PWM\ Generation1\ CH1=TIM_CHANNEL_1
+-TIM12.Channel-PWM\ Generation2\ CH2=TIM_CHANNEL_2
+-TIM12.IPParameters=Channel-PWM Generation1 CH1,Channel-PWM Generation2 CH2,Prescaler,Period,AutoReloadPreload,Pulse-PWM Generation1 CH1,Pulse-PWM Generation2 CH2
+-TIM12.Period=19999
+-TIM12.Prescaler=199
+-TIM12.Pulse-PWM\ Generation1\ CH1=0
+-TIM12.Pulse-PWM\ Generation2\ CH2=0
+-TIM16.AutoReloadPreload=TIM_AUTORELOAD_PRELOAD_ENABLE
+-TIM16.Channel=TIM_CHANNEL_1
+-TIM16.Channel-PWM\ Generation1\ CH1=TIM_CHANNEL_1
+-TIM16.IPParameters=Channel-PWM Generation1 CH1,Prescaler,Period,AutoReloadPreload,Pulse-PWM Generation1 CH1,Channel
+-TIM16.Period=19999
+-TIM16.Prescaler=199
+-TIM16.Pulse-PWM\ Generation1\ CH1=0
+-TIM3.EncoderMode=TIM_ENCODERMODE_TI1
+-TIM3.IC1Filter=0
+-TIM3.IC2Filter=0
+-TIM3.IPParameters=EncoderMode,Period,IC1Filter,IC2Filter
+-TIM3.Period=65535
+-TIM4.EncoderMode=TIM_ENCODERMODE_TI1
+-TIM4.IC1Filter=0
+-TIM4.IC2Filter=0
+-TIM4.IPParameters=EncoderMode,Period,IC1Filter,IC2Filter
+-TIM4.Period=65535
+-TIM5.Channel-PWM\ Generation1\ CH1=TIM_CHANNEL_1
+-TIM5.Channel-PWM\ Generation2\ CH2=TIM_CHANNEL_2
+-TIM5.Channel-PWM\ Generation3\ CH3=TIM_CHANNEL_3
+-TIM5.Channel-PWM\ Generation4\ CH4=TIM_CHANNEL_4
+-TIM5.IPParameters=Channel-PWM Generation1 CH1,Channel-PWM Generation2 CH2,Channel-PWM Generation3 CH3,Channel-PWM Generation4 CH4,Period
+-TIM5.Period=9999
+-TIM6.IPParameters=Prescaler,Period
+-TIM6.Period=999
+-TIM6.Prescaler=199
+-TIM8.EncoderMode=TIM_ENCODERMODE_TI1
+-TIM8.IC1Filter=0
+-TIM8.IC2Filter=0
+-TIM8.IPParameters=EncoderMode,Period,IC1Filter,IC2Filter
+-TIM8.Period=65535
+-USART1.BaudRate=921600
+-USART1.IPParameters=VirtualMode-Asynchronous,BaudRate
+-USART1.VirtualMode-Asynchronous=VM_ASYNC
+-USART2.BaudRate=115200
+-USART2.IPParameters=VirtualMode-Asynchronous,BaudRate
+-USART2.VirtualMode-Asynchronous=VM_ASYNC
+-USART3.BaudRate=9600
+-USART3.IPParameters=VirtualMode-Asynchronous,BaudRate
+-USART3.VirtualMode-Asynchronous=VM_ASYNC
+-VP_FREERTOS_VS_CMSIS_V2.Mode=CMSIS_V2
+-VP_FREERTOS_VS_CMSIS_V2.Signal=FREERTOS_VS_CMSIS_V2
+-VP_MEMORYMAP_VS_MEMORYMAP.Mode=CurAppReg
+-VP_MEMORYMAP_VS_MEMORYMAP.Signal=MEMORYMAP_VS_MEMORYMAP
+-VP_SYS_VS_tim7.Mode=TIM7
+-VP_SYS_VS_tim7.Signal=SYS_VS_tim7
+-VP_TIM16_VS_ClockSourceINT.Mode=Enable_Timer
+-VP_TIM16_VS_ClockSourceINT.Signal=TIM16_VS_ClockSourceINT
+-VP_TIM6_VS_ClockSourceINT.Mode=Enable_Timer
+-VP_TIM6_VS_ClockSourceINT.Signal=TIM6_VS_ClockSourceINT
+-board=custom
+-rtos.0.ip=FREERTOS
++#MicroXplorer Configuration settings - do not modify
++ADC1.Channel-18\#ChannelRegularConversion=ADC_CHANNEL_18
++ADC1.ClockPrescaler=ADC_CLOCK_ASYNC_DIV2
++ADC1.ConversionDataManagement=ADC_CONVERSIONDATA_DR
++ADC1.ExternalTrigConv=ADC_SOFTWARE_START
++ADC1.ExternalTrigConvEdge=ADC_EXTERNALTRIGCONVEDGE_NONE
++ADC1.IPParameters=Rank-18\#ChannelRegularConversion,master,Channel-18\#ChannelRegularConversion,SamplingTime-18\#ChannelRegularConversion,OffsetNumber-18\#ChannelRegularConversion,OffsetSignedSaturation-18\#ChannelRegularConversion,NbrOfConversionFlag,ConversionDataManagement,ExternalTrigConv,ExternalTrigConvEdge,Resolution,ClockPrescaler
++ADC1.NbrOfConversionFlag=1
++ADC1.OffsetNumber-18\#ChannelRegularConversion=ADC_OFFSET_NONE
++ADC1.OffsetSignedSaturation-18\#ChannelRegularConversion=DISABLE
++ADC1.Rank-18\#ChannelRegularConversion=1
++ADC1.Resolution=ADC_RESOLUTION_16B
++ADC1.SamplingTime-18\#ChannelRegularConversion=ADC_SAMPLETIME_64CYCLES_5
++ADC1.master=1
++CAD.formats=
++CAD.pinconfig=
++CAD.provider=
++CORTEX_M7.CPU_DCache=Enabled
++CORTEX_M7.CPU_ICache=Enabled
++CORTEX_M7.IPParameters=default_mode_Activation,CPU_ICache,CPU_DCache
++CORTEX_M7.default_mode_Activation=1
++Dma.Request0=USART1_TX
++Dma.Request1=USART2_TX
++Dma.RequestsNb=2
++Dma.USART1_TX.0.Direction=DMA_MEMORY_TO_PERIPH
++Dma.USART1_TX.0.EventEnable=DISABLE
++Dma.USART1_TX.0.FIFOMode=DMA_FIFOMODE_DISABLE
++Dma.USART1_TX.0.Instance=DMA1_Stream0
++Dma.USART1_TX.0.MemDataAlignment=DMA_MDATAALIGN_BYTE
++Dma.USART1_TX.0.MemInc=DMA_MINC_ENABLE
++Dma.USART1_TX.0.Mode=DMA_NORMAL
++Dma.USART1_TX.0.PeriphDataAlignment=DMA_PDATAALIGN_BYTE
++Dma.USART1_TX.0.PeriphInc=DMA_PINC_DISABLE
++Dma.USART1_TX.0.Polarity=HAL_DMAMUX_REQ_GEN_RISING
++Dma.USART1_TX.0.Priority=DMA_PRIORITY_MEDIUM
++Dma.USART1_TX.0.RequestNumber=1
++Dma.USART1_TX.0.RequestParameters=Instance,Direction,PeriphInc,MemInc,PeriphDataAlignment,MemDataAlignment,Mode,Priority,FIFOMode,SignalID,Polarity,RequestNumber,SyncSignalID,SyncPolarity,SyncEnable,EventEnable,SyncRequestNumber
++Dma.USART1_TX.0.SignalID=NONE
++Dma.USART1_TX.0.SyncEnable=DISABLE
++Dma.USART1_TX.0.SyncPolarity=HAL_DMAMUX_SYNC_NO_EVENT
++Dma.USART1_TX.0.SyncRequestNumber=1
++Dma.USART1_TX.0.SyncSignalID=NONE
++Dma.USART2_TX.1.Direction=DMA_MEMORY_TO_PERIPH
++Dma.USART2_TX.1.EventEnable=DISABLE
++Dma.USART2_TX.1.FIFOMode=DMA_FIFOMODE_DISABLE
++Dma.USART2_TX.1.Instance=DMA1_Stream1
++Dma.USART2_TX.1.MemDataAlignment=DMA_MDATAALIGN_BYTE
++Dma.USART2_TX.1.MemInc=DMA_MINC_ENABLE
++Dma.USART2_TX.1.Mode=DMA_NORMAL
++Dma.USART2_TX.1.PeriphDataAlignment=DMA_PDATAALIGN_BYTE
++Dma.USART2_TX.1.PeriphInc=DMA_PINC_DISABLE
++Dma.USART2_TX.1.Polarity=HAL_DMAMUX_REQ_GEN_RISING
++Dma.USART2_TX.1.Priority=DMA_PRIORITY_MEDIUM
++Dma.USART2_TX.1.RequestNumber=1
++Dma.USART2_TX.1.RequestParameters=Instance,Direction,PeriphInc,MemInc,PeriphDataAlignment,MemDataAlignment,Mode,Priority,FIFOMode,SignalID,Polarity,RequestNumber,SyncSignalID,SyncPolarity,SyncEnable,EventEnable,SyncRequestNumber
++Dma.USART2_TX.1.SignalID=NONE
++Dma.USART2_TX.1.SyncEnable=DISABLE
++Dma.USART2_TX.1.SyncPolarity=HAL_DMAMUX_SYNC_NO_EVENT
++Dma.USART2_TX.1.SyncRequestNumber=1
++Dma.USART2_TX.1.SyncSignalID=NONE
++FREERTOS.IPParameters=MEMORY_ALLOCATION,Tasks01,configCHECK_FOR_STACK_OVERFLOW,configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY,configMAX_PRIORITIES,configMINIMAL_STACK_SIZE,configTICK_RATE_HZ,configTOTAL_HEAP_SIZE,configUSE_PORT_OPTIMISED_TASK_SELECTION,configUSE_PREEMPTION,configUSE_TIMERS
++FREERTOS.MEMORY_ALLOCATION=2
++FREERTOS.Tasks01=defaultTask,24,256,StartDefaultTask,Default,NULL,Static,defaultTaskStack,defaultTaskTCB
++FREERTOS.configCHECK_FOR_STACK_OVERFLOW=2
++FREERTOS.configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY=5
++FREERTOS.configMAX_PRIORITIES=56
++FREERTOS.configMINIMAL_STACK_SIZE=256
++FREERTOS.configTICK_RATE_HZ=1000
++FREERTOS.configTOTAL_HEAP_SIZE=4096
++FREERTOS.configUSE_PORT_OPTIMISED_TASK_SELECTION=0
++FREERTOS.configUSE_PREEMPTION=1
++FREERTOS.configUSE_TIMERS=1
++File.Version=6
++GPIO.groupedBy=Group By Peripherals
++KeepUserPlacement=false
++MMTAppRegionsCount=0
++MMTConfigApplied=false
++MMTSectionSuffix=
++Mcu.CPN=STM32H743VIT6
++Mcu.Family=STM32H7
++Mcu.IP0=ADC1
++Mcu.IP1=CORTEX_M7
++Mcu.IP10=TIM12
++Mcu.IP11=TIM16
++Mcu.IP12=TIM3
++Mcu.IP13=TIM4
++Mcu.IP14=TIM5
++Mcu.IP15=TIM6
++Mcu.IP16=TIM8
++Mcu.IP17=USART1
++Mcu.IP18=USART2
++Mcu.IP19=USART3
++Mcu.IP2=DEBUG
++Mcu.IP3=DMA
++Mcu.IP4=FREERTOS
++Mcu.IP5=MEMORYMAP
++Mcu.IP6=NVIC
++Mcu.IP7=RCC
++Mcu.IP8=SYS
++Mcu.IP9=TIM1
++Mcu.IPNb=20
++Mcu.Name=STM32H743VITx
++Mcu.Package=LQFP100
++Mcu.Pin0=PH0-OSC_IN (PH0)
++Mcu.Pin1=PH1-OSC_OUT (PH1)
++Mcu.Pin10=PA4
++Mcu.Pin11=PA6
++Mcu.Pin12=PA7
++Mcu.Pin13=PB0
++Mcu.Pin14=PE9
++Mcu.Pin15=PE11
++Mcu.Pin16=PB14
++Mcu.Pin17=PB15
++Mcu.Pin18=PD8
++Mcu.Pin19=PD9
++Mcu.Pin2=PC0
++Mcu.Pin20=PD10
++Mcu.Pin21=PD11
++Mcu.Pin22=PC6
++Mcu.Pin23=PC7
++Mcu.Pin24=PA9
++Mcu.Pin25=PA10
++Mcu.Pin26=PA13 (JTMS/SWDIO)
++Mcu.Pin27=PA14 (JTCK/SWCLK)
++Mcu.Pin28=PD5
++Mcu.Pin29=PD6
++Mcu.Pin3=PC1
++Mcu.Pin30=PB6
++Mcu.Pin31=PB7
++Mcu.Pin32=PB8
++Mcu.Pin33=VP_FREERTOS_VS_CMSIS_V2
++Mcu.Pin34=VP_SYS_VS_tim7
++Mcu.Pin35=VP_TIM6_VS_ClockSourceINT
++Mcu.Pin36=VP_TIM16_VS_ClockSourceINT
++Mcu.Pin37=VP_MEMORYMAP_VS_MEMORYMAP
++Mcu.Pin38=PB10
++Mcu.Pin39=PB11
++Mcu.Pin4=PC2_C
++Mcu.Pin5=PC3_C
++Mcu.Pin6=PA0
++Mcu.Pin7=PA1
++Mcu.Pin8=PA2
++Mcu.Pin9=PA3
++Mcu.PinsNb=40
++Mcu.ThirdPartyNb=0
++Mcu.UserConstants=
++Mcu.UserName=STM32H743VITx
++MxCube.Version=6.17.0
++MxDb.Version=DB.6.0.170
++NVIC.ADC_IRQn=true\:5\:0\:false\:false\:true\:true\:true\:true\:true
++NVIC.BusFault_IRQn=true\:0\:0\:false\:false\:true\:false\:false\:false\:false
++NVIC.DMA1_Stream0_IRQn=true\:5\:0\:false\:false\:true\:true\:true\:true\:true
++NVIC.DMA1_Stream1_IRQn=true\:5\:0\:false\:false\:true\:true\:true\:true\:true
++NVIC.DebugMonitor_IRQn=true\:0\:0\:false\:false\:true\:false\:false\:false\:false
++NVIC.ForceEnableDMAVector=true
++NVIC.HardFault_IRQn=true\:0\:0\:false\:false\:true\:false\:false\:false\:false
++NVIC.MemoryManagement_IRQn=true\:0\:0\:false\:false\:true\:false\:false\:false\:false
++NVIC.NonMaskableInt_IRQn=true\:0\:0\:false\:false\:true\:false\:false\:false\:false
++NVIC.PendSV_IRQn=true\:15\:0\:false\:false\:false\:true\:false\:false\:false
++NVIC.PriorityGroup=NVIC_PRIORITYGROUP_4
++NVIC.SVCall_IRQn=true\:0\:0\:false\:false\:false\:false\:false\:false\:false
++NVIC.SavedPendsvIrqHandlerGenerated=true
++NVIC.SavedSvcallIrqHandlerGenerated=true
++NVIC.SavedSystickIrqHandlerGenerated=true
++NVIC.SysTick_IRQn=true\:15\:0\:false\:false\:false\:true\:false\:true\:false
++NVIC.TIM6_DAC_IRQn=true\:5\:0\:false\:false\:true\:true\:true\:true\:true
++NVIC.TIM7_IRQn=true\:15\:0\:false\:false\:true\:false\:true\:true\:true
++NVIC.TimeBase=TIM7_IRQn
++NVIC.TimeBaseIP=TIM7
++NVIC.USART1_IRQn=true\:5\:0\:false\:false\:true\:true\:true\:true\:true
++NVIC.USART2_IRQn=true\:5\:0\:false\:false\:true\:true\:true\:true\:true
++NVIC.USART3_IRQn=true\:5\:0\:false\:false\:true\:true\:true\:true\:true
++NVIC.UsageFault_IRQn=true\:0\:0\:false\:false\:true\:false\:false\:false\:false
++PA0.GPIOParameters=GPIO_PuPd
++PA0.GPIO_PuPd=GPIO_PULLDOWN
++PA0.Signal=S_TIM5_CH1
++PA1.GPIOParameters=GPIO_PuPd
++PA1.GPIO_PuPd=GPIO_PULLDOWN
++PA1.Signal=S_TIM5_CH2
++PA10.GPIOParameters=GPIO_PuPd,GPIO_Label
++PA10.GPIO_Label=UART1_RX
++PA10.GPIO_PuPd=GPIO_PULLUP
++PA10.Mode=Asynchronous
++PA10.Signal=USART1_RX
++PA13\ (JTMS/SWDIO).Mode=Serial_Wire
++PA13\ (JTMS/SWDIO).Signal=DEBUG_JTMS-SWDIO
++PA14\ (JTCK/SWCLK).Mode=Serial_Wire
++PA14\ (JTCK/SWCLK).Signal=DEBUG_JTCK-SWCLK
++PA2.GPIOParameters=GPIO_PuPd
++PA2.GPIO_PuPd=GPIO_PULLDOWN
++PA2.Signal=S_TIM5_CH3
++PA3.GPIOParameters=GPIO_PuPd
++PA3.GPIO_PuPd=GPIO_PULLDOWN
++PA3.Signal=S_TIM5_CH4
++PA4.GPIOParameters=GPIO_Label
++PA4.GPIO_Label=D24A_VOLTAGE_ADC
++PA4.Signal=ADCx_INP18
++PA6.Signal=S_TIM3_CH1
++PA7.Signal=S_TIM3_CH2
++PA9.GPIOParameters=GPIO_PuPd,GPIO_Label
++PA9.GPIO_Label=UART1_TX
++PA9.GPIO_PuPd=GPIO_PULLUP
++PA9.Mode=Asynchronous
++PA9.Signal=USART1_TX
++PB0.Locked=true
++PB0.Signal=GPIO_Analog
++PB10.GPIOParameters=GPIO_PuPd,GPIO_Label
++PB10.GPIO_Label=IMU_TX
++PB10.GPIO_PuPd=GPIO_PULLUP
++PB10.Locked=true
++PB10.Mode=Asynchronous
++PB10.Signal=USART3_TX
++PB11.GPIOParameters=GPIO_PuPd,GPIO_Label
++PB11.GPIO_Label=IMU_RX
++PB11.GPIO_PuPd=GPIO_PULLUP
++PB11.Locked=true
++PB11.Mode=Asynchronous
++PB11.Signal=USART3_RX
++PB14.GPIOParameters=GPIO_PuPd,GPIO_Label
++PB14.GPIO_Label=SERVO1_PWM
++PB14.GPIO_PuPd=GPIO_PULLDOWN
++PB14.Signal=S_TIM12_CH1
++PB15.GPIOParameters=GPIO_PuPd,GPIO_Label
++PB15.GPIO_Label=SERVO2_PWM
++PB15.GPIO_PuPd=GPIO_PULLDOWN
++PB15.Signal=S_TIM12_CH2
++PB6.Signal=S_TIM4_CH1
++PB7.Signal=S_TIM4_CH2
++PB8.GPIOParameters=GPIO_PuPd,GPIO_Label
++PB8.GPIO_Label=SERVO3_PWM
++PB8.GPIO_PuPd=GPIO_PULLDOWN
++PB8.Locked=true
++PB8.Signal=S_TIM16_CH1
++PC0.GPIOParameters=GPIO_PuPd,GPIO_Label
++PC0.GPIO_Label=MOTOR_AIN1
++PC0.GPIO_PuPd=GPIO_PULLDOWN
++PC0.Locked=true
++PC0.Signal=GPIO_Output
++PC1.GPIOParameters=GPIO_PuPd,GPIO_Label
++PC1.GPIO_Label=MOTOR_AIN2
++PC1.GPIO_PuPd=GPIO_PULLDOWN
++PC1.Locked=true
++PC1.Signal=GPIO_Output
++PC2_C.GPIOParameters=GPIO_PuPd,GPIO_Label
++PC2_C.GPIO_Label=MOTOR_BIN1
++PC2_C.GPIO_PuPd=GPIO_PULLDOWN
++PC2_C.Locked=true
++PC2_C.Signal=GPIO_Output
++PC3_C.GPIOParameters=GPIO_PuPd,GPIO_Label
++PC3_C.GPIO_Label=MOTOR_BIN2
++PC3_C.GPIO_PuPd=GPIO_PULLDOWN
++PC3_C.Locked=true
++PC3_C.Signal=GPIO_Output
++PC6.Signal=S_TIM8_CH1
++PC7.Signal=S_TIM8_CH2
++PD10.GPIOParameters=GPIO_PuPd,GPIO_Label
++PD10.GPIO_Label=MOTOR_DIN1
++PD10.GPIO_PuPd=GPIO_PULLDOWN
++PD10.Locked=true
++PD10.Signal=GPIO_Output
++PD11.GPIOParameters=GPIO_PuPd,GPIO_Label
++PD11.GPIO_Label=MOTOR_DIN2
++PD11.GPIO_PuPd=GPIO_PULLDOWN
++PD11.Locked=true
++PD11.Signal=GPIO_Output
++PD5.GPIOParameters=GPIO_PuPd,GPIO_Label
++PD5.GPIO_Label=DEBUG_TX
++PD5.GPIO_PuPd=GPIO_PULLUP
++PD5.Locked=true
++PD5.Mode=Asynchronous
++PD5.Signal=USART2_TX
++PD6.GPIOParameters=GPIO_PuPd,GPIO_Label
++PD6.GPIO_Label=DEBUG_RX
++PD6.GPIO_PuPd=GPIO_PULLUP
++PD6.Locked=true
++PD6.Mode=Asynchronous
++PD6.Signal=USART2_RX
++PD8.GPIOParameters=GPIO_PuPd,GPIO_Label
++PD8.GPIO_Label=MOTOR_CIN1
++PD8.GPIO_PuPd=GPIO_PULLDOWN
++PD8.Locked=true
++PD8.Signal=GPIO_Output
++PD9.GPIOParameters=GPIO_PuPd,GPIO_Label
++PD9.GPIO_Label=MOTOR_CIN2
++PD9.GPIO_PuPd=GPIO_PULLDOWN
++PD9.Locked=true
++PD9.Signal=GPIO_Output
++PE11.Signal=S_TIM1_CH2
++PE9.Signal=S_TIM1_CH1
++PH0-OSC_IN\ (PH0).Mode=HSE-External-Oscillator
++PH0-OSC_IN\ (PH0).Signal=RCC_OSC_IN
++PH1-OSC_OUT\ (PH1).Mode=HSE-External-Oscillator
++PH1-OSC_OUT\ (PH1).Signal=RCC_OSC_OUT
++PinOutPanel.RotationAngle=0
++ProjectManager.AskForMigrate=true
++ProjectManager.BackupPrevious=false
++ProjectManager.CompilerLinker=GCC
++ProjectManager.CompilerOptimize=6
++ProjectManager.ComputerToolchain=false
++ProjectManager.CoupleFile=true
++ProjectManager.CustomerFirmwarePackage=
++ProjectManager.DefaultFWLocation=true
++ProjectManager.DeletePrevious=true
++ProjectManager.DeviceId=STM32H743VITx
++ProjectManager.FirmwarePackage=STM32Cube FW_H7 V1.13.0
++ProjectManager.FreePins=false
++ProjectManager.FreePinsContext=
++ProjectManager.HalAssertFull=false
++ProjectManager.HeapSize=0x200
++ProjectManager.KeepUserCode=true
++ProjectManager.LastFirmware=true
++ProjectManager.LibraryCopy=1
++ProjectManager.MainLocation=Core/Src
++ProjectManager.NoMain=false
++ProjectManager.PreviousToolchain=
++ProjectManager.ProjectBuild=false
++ProjectManager.ProjectFileName=TB6612.ioc
++ProjectManager.ProjectName=TB6612
++ProjectManager.ProjectStructure=
++ProjectManager.RegisterCallBack=
++ProjectManager.StackSize=0x1000
++ProjectManager.TargetToolchain=MDK-ARM V5.32
++ProjectManager.ToolChainLocation=
++ProjectManager.UAScriptAfterPath=C\:/Users/whw/Desktop/32/TB6612/tools/post_generate_rtos_dma.cmd
++ProjectManager.UAScriptBeforePath=
++ProjectManager.UnderRoot=false
++ProjectManager.functionlistsort=1-SystemClock_Config-RCC-false-HAL-false,2-MX_GPIO_Init-GPIO-false-HAL-true,3-MX_DMA_Init-DMA-false-HAL-true,4-MX_TIM1_Init-TIM1-false-HAL-true,5-MX_TIM3_Init-TIM3-false-HAL-true,6-MX_TIM4_Init-TIM4-false-HAL-true,7-MX_TIM5_Init-TIM5-false-HAL-true,8-MX_TIM8_Init-TIM8-false-HAL-true,9-MX_TIM12_Init-TIM12-false-HAL-true,10-MX_USART1_UART_Init-USART1-false-HAL-true,11-MX_ADC1_Init-ADC1-false-HAL-true,12-MX_TIM6_Init-TIM6-false-HAL-true,13-MX_TIM16_Init-TIM16-false-HAL-true,14-MX_USART3_UART_Init-USART3-false-HAL-true,15-MX_USART2_UART_Init-USART2-false-HAL-true,0-MX_CORTEX_M7_Init-CORTEX_M7-false-HAL-true
++RCC.ADCCLockSelection=RCC_ADCCLKSOURCE_CLKP
++RCC.ADCFreq_Value=64000000
++RCC.AHB12Freq_Value=200000000
++RCC.AHB4Freq_Value=200000000
++RCC.APB1Freq_Value=100000000
++RCC.APB2Freq_Value=100000000
++RCC.APB3Freq_Value=100000000
++RCC.APB4Freq_Value=100000000
++RCC.AXIClockFreq_Value=200000000
++RCC.CECFreq_Value=32000
++RCC.CKPERFreq_Value=64000000
++RCC.CKPERSourceSelection=RCC_CLKPSOURCE_HSI
++RCC.CortexFreq_Value=400000000
++RCC.CpuClockFreq_Value=400000000
++RCC.D1CPREFreq_Value=400000000
++RCC.D1PPRE=RCC_APB3_DIV2
++RCC.D2PPRE1=RCC_APB1_DIV2
++RCC.D2PPRE2=RCC_APB2_DIV2
++RCC.D3PPRE=RCC_APB4_DIV2
++RCC.DFSDMACLkFreq_Value=400000000
++RCC.DFSDMFreq_Value=100000000
++RCC.DIVM1=4
++RCC.DIVN1=50
++RCC.DIVP1Freq_Value=400000000
++RCC.DIVP2Freq_Value=129000000
++RCC.DIVP3Freq_Value=129000000
++RCC.DIVQ1Freq_Value=400000000
++RCC.DIVQ2Freq_Value=129000000
++RCC.DIVQ3Freq_Value=129000000
++RCC.DIVR1Freq_Value=400000000
++RCC.DIVR2Freq_Value=129000000
++RCC.DIVR3Freq_Value=129000000
++RCC.FDCANFreq_Value=400000000
++RCC.FMCFreq_Value=200000000
++RCC.FamilyName=M
++RCC.HCLK3ClockFreq_Value=200000000
++RCC.HCLKFreq_Value=200000000
++RCC.HPRE=RCC_HCLK_DIV2
++RCC.HRTIMFreq_Value=200000000
++RCC.I2C123Freq_Value=100000000
++RCC.I2C4Freq_Value=100000000
++RCC.IPParameters=ADCCLockSelection,ADCFreq_Value,AHB12Freq_Value,AHB4Freq_Value,APB1Freq_Value,APB2Freq_Value,APB3Freq_Value,APB4Freq_Value,AXIClockFreq_Value,CECFreq_Value,CKPERFreq_Value,CKPERSourceSelection,CortexFreq_Value,CpuClockFreq_Value,D1CPREFreq_Value,D1PPRE,D2PPRE1,D2PPRE2,D3PPRE,DFSDMACLkFreq_Value,DFSDMFreq_Value,DIVM1,DIVN1,DIVP1Freq_Value,DIVP2Freq_Value,DIVP3Freq_Value,DIVQ1Freq_Value,DIVQ2Freq_Value,DIVQ3Freq_Value,DIVR1Freq_Value,DIVR2Freq_Value,DIVR3Freq_Value,FDCANFreq_Value,FMCFreq_Value,FamilyName,HCLK3ClockFreq_Value,HCLKFreq_Value,HPRE,HRTIMFreq_Value,I2C123Freq_Value,I2C4Freq_Value,LPTIM1Freq_Value,LPTIM2Freq_Value,LPTIM345Freq_Value,LPUART1Freq_Value,LTDCFreq_Value,MCO1PinFreq_Value,MCO2PinFreq_Value,PLLFRACN,QSPIFreq_Value,RNGFreq_Value,RTCFreq_Value,SAI1Freq_Value,SAI23Freq_Value,SAI4AFreq_Value,SAI4BFreq_Value,SDMMCFreq_Value,SPDIFRXFreq_Value,SPI123Freq_Value,SPI45Freq_Value,SPI6Freq_Value,SWPMI1Freq_Value,SYSCLKFreq_VALUE,SYSCLKSource,Tim1OutputFreq_Value,Tim2OutputFreq_Value,TraceFreq_Value,USART16Freq_Value,USART234578Freq_Value,USBFreq_Value,VCO1OutputFreq_Value,VCO2OutputFreq_Value,VCO3OutputFreq_Value,VCOInput1Freq_Value,VCOInput2Freq_Value,VCOInput3Freq_Value
++RCC.LPTIM1Freq_Value=100000000
++RCC.LPTIM2Freq_Value=100000000
++RCC.LPTIM345Freq_Value=100000000
++RCC.LPUART1Freq_Value=100000000
++RCC.LTDCFreq_Value=129000000
++RCC.MCO1PinFreq_Value=64000000
++RCC.MCO2PinFreq_Value=400000000
++RCC.PLLFRACN=0
++RCC.QSPIFreq_Value=200000000
++RCC.RNGFreq_Value=48000000
++RCC.RTCFreq_Value=32000
++RCC.SAI1Freq_Value=400000000
++RCC.SAI23Freq_Value=400000000
++RCC.SAI4AFreq_Value=400000000
++RCC.SAI4BFreq_Value=400000000
++RCC.SDMMCFreq_Value=400000000
++RCC.SPDIFRXFreq_Value=400000000
++RCC.SPI123Freq_Value=400000000
++RCC.SPI45Freq_Value=100000000
++RCC.SPI6Freq_Value=100000000
++RCC.SWPMI1Freq_Value=100000000
++RCC.SYSCLKFreq_VALUE=400000000
++RCC.SYSCLKSource=RCC_SYSCLKSOURCE_PLLCLK
++RCC.Tim1OutputFreq_Value=200000000
++RCC.Tim2OutputFreq_Value=200000000
++RCC.TraceFreq_Value=400000000
++RCC.USART16Freq_Value=100000000
++RCC.USART234578Freq_Value=100000000
++RCC.USBFreq_Value=400000000
++RCC.VCO1OutputFreq_Value=800000000
++RCC.VCO2OutputFreq_Value=258000000
++RCC.VCO3OutputFreq_Value=258000000
++RCC.VCOInput1Freq_Value=16000000
++RCC.VCOInput2Freq_Value=2000000
++RCC.VCOInput3Freq_Value=2000000
++SH.ADCx_INP18.0=ADC1_INP18,IN18-Single-Ended
++SH.ADCx_INP18.ConfNb=1
++SH.S_TIM12_CH1.0=TIM12_CH1,PWM Generation1 CH1
++SH.S_TIM12_CH1.ConfNb=1
++SH.S_TIM12_CH2.0=TIM12_CH2,PWM Generation2 CH2
++SH.S_TIM12_CH2.ConfNb=1
++SH.S_TIM16_CH1.0=TIM16_CH1,PWM Generation1 CH1
++SH.S_TIM16_CH1.ConfNb=1
++SH.S_TIM1_CH1.0=TIM1_CH1,Encoder_Interface
++SH.S_TIM1_CH1.ConfNb=1
++SH.S_TIM1_CH2.0=TIM1_CH2,Encoder_Interface
++SH.S_TIM1_CH2.ConfNb=1
++SH.S_TIM3_CH1.0=TIM3_CH1,Encoder_Interface
++SH.S_TIM3_CH1.ConfNb=1
++SH.S_TIM3_CH2.0=TIM3_CH2,Encoder_Interface
++SH.S_TIM3_CH2.ConfNb=1
++SH.S_TIM4_CH1.0=TIM4_CH1,Encoder_Interface
++SH.S_TIM4_CH1.ConfNb=1
++SH.S_TIM4_CH2.0=TIM4_CH2,Encoder_Interface
++SH.S_TIM4_CH2.ConfNb=1
++SH.S_TIM5_CH1.0=TIM5_CH1,PWM Generation1 CH1
++SH.S_TIM5_CH1.ConfNb=1
++SH.S_TIM5_CH2.0=TIM5_CH2,PWM Generation2 CH2
++SH.S_TIM5_CH2.ConfNb=1
++SH.S_TIM5_CH3.0=TIM5_CH3,PWM Generation3 CH3
++SH.S_TIM5_CH3.ConfNb=1
++SH.S_TIM5_CH4.0=TIM5_CH4,PWM Generation4 CH4
++SH.S_TIM5_CH4.ConfNb=1
++SH.S_TIM8_CH1.0=TIM8_CH1,Encoder_Interface
++SH.S_TIM8_CH1.ConfNb=1
++SH.S_TIM8_CH2.0=TIM8_CH2,Encoder_Interface
++SH.S_TIM8_CH2.ConfNb=1
++TIM1.EncoderMode=TIM_ENCODERMODE_TI1
++TIM1.IC1Filter=0
++TIM1.IC2Filter=0
++TIM1.IPParameters=EncoderMode,Period,IC1Filter,IC2Filter
++TIM1.Period=65535
++TIM12.AutoReloadPreload=TIM_AUTORELOAD_PRELOAD_ENABLE
++TIM12.Channel-PWM\ Generation1\ CH1=TIM_CHANNEL_1
++TIM12.Channel-PWM\ Generation2\ CH2=TIM_CHANNEL_2
++TIM12.IPParameters=Channel-PWM Generation1 CH1,Channel-PWM Generation2 CH2,Prescaler,Period,AutoReloadPreload,Pulse-PWM Generation1 CH1,Pulse-PWM Generation2 CH2
++TIM12.Period=19999
++TIM12.Prescaler=199
++TIM12.Pulse-PWM\ Generation1\ CH1=0
++TIM12.Pulse-PWM\ Generation2\ CH2=0
++TIM16.AutoReloadPreload=TIM_AUTORELOAD_PRELOAD_ENABLE
++TIM16.Channel=TIM_CHANNEL_1
++TIM16.Channel-PWM\ Generation1\ CH1=TIM_CHANNEL_1
++TIM16.IPParameters=Channel-PWM Generation1 CH1,Prescaler,Period,AutoReloadPreload,Pulse-PWM Generation1 CH1,Channel
++TIM16.Period=19999
++TIM16.Prescaler=199
++TIM16.Pulse-PWM\ Generation1\ CH1=0
++TIM3.EncoderMode=TIM_ENCODERMODE_TI1
++TIM3.IC1Filter=0
++TIM3.IC2Filter=0
++TIM3.IPParameters=EncoderMode,Period,IC1Filter,IC2Filter
++TIM3.Period=65535
++TIM4.EncoderMode=TIM_ENCODERMODE_TI1
++TIM4.IC1Filter=0
++TIM4.IC2Filter=0
++TIM4.IPParameters=EncoderMode,Period,IC1Filter,IC2Filter
++TIM4.Period=65535
++TIM5.Channel-PWM\ Generation1\ CH1=TIM_CHANNEL_1
++TIM5.Channel-PWM\ Generation2\ CH2=TIM_CHANNEL_2
++TIM5.Channel-PWM\ Generation3\ CH3=TIM_CHANNEL_3
++TIM5.Channel-PWM\ Generation4\ CH4=TIM_CHANNEL_4
++TIM5.IPParameters=Channel-PWM Generation1 CH1,Channel-PWM Generation2 CH2,Channel-PWM Generation3 CH3,Channel-PWM Generation4 CH4,Period
++TIM5.Period=9999
++TIM6.IPParameters=Prescaler,Period
++TIM6.Period=999
++TIM6.Prescaler=199
++TIM8.EncoderMode=TIM_ENCODERMODE_TI1
++TIM8.IC1Filter=0
++TIM8.IC2Filter=0
++TIM8.IPParameters=EncoderMode,Period,IC1Filter,IC2Filter
++TIM8.Period=65535
++USART1.BaudRate=921600
++USART1.IPParameters=VirtualMode-Asynchronous,BaudRate
++USART1.VirtualMode-Asynchronous=VM_ASYNC
++USART2.BaudRate=115200
++USART2.IPParameters=VirtualMode-Asynchronous,BaudRate
++USART2.VirtualMode-Asynchronous=VM_ASYNC
++USART3.BaudRate=9600
++USART3.IPParameters=VirtualMode-Asynchronous,BaudRate
++USART3.VirtualMode-Asynchronous=VM_ASYNC
++VP_FREERTOS_VS_CMSIS_V2.Mode=CMSIS_V2
++VP_FREERTOS_VS_CMSIS_V2.Signal=FREERTOS_VS_CMSIS_V2
++VP_MEMORYMAP_VS_MEMORYMAP.Mode=CurAppReg
++VP_MEMORYMAP_VS_MEMORYMAP.Signal=MEMORYMAP_VS_MEMORYMAP
++VP_SYS_VS_tim7.Mode=TIM7
++VP_SYS_VS_tim7.Signal=SYS_VS_tim7
++VP_TIM16_VS_ClockSourceINT.Mode=Enable_Timer
++VP_TIM16_VS_ClockSourceINT.Signal=TIM16_VS_ClockSourceINT
++VP_TIM6_VS_ClockSourceINT.Mode=Enable_Timer
++VP_TIM6_VS_ClockSourceINT.Signal=TIM6_VS_ClockSourceINT
++board=custom
++rtos.0.ip=FREERTOS
+--- before/Core/Inc/debug_uart.h
++++ after/Core/Inc/debug_uart.h
+@@ -1,51 +1,51 @@
+-#ifndef DEBUG_UART_H
+-#define DEBUG_UART_H
+-
+-#ifdef __cplusplus
+-extern "C" {
+-#endif
+-
+-#ifdef UART_HOST_TEST
+-#include "mock_uart_hal.h"
+-#else
+-#include "main.h"
+-#endif
+-
+-#define UART2_TX_CAPACITY 256U
+-
+-extern volatile uint32_t g_uart2_rx_bytes;
+-extern volatile uint32_t g_uart2_rx_dropped;
+-extern volatile uint32_t g_uart2_rx_errors;
+-extern volatile uint32_t g_uart2_rx_gap_epoch;
+-extern volatile uint32_t g_uart2_last_error;
+-extern volatile uint8_t g_uart2_last_rx_byte;
+-extern volatile uint32_t g_uart2_tx_frames, g_uart2_tx_bytes;
+-extern volatile uint32_t g_uart2_tx_busy, g_uart2_tx_errors, g_uart2_tx_timeouts;
+-extern volatile uint8_t g_uart2_tx_active;
+-
+-/* Debug USART2 PD5 TX / PD6 RX, 115200; JY61P owns USART3 PC10/PC11 (P1 26/25). */
+-HAL_StatusTypeDef UART2_StartReceive(void);
+-uint16_t UART2_Read(uint8_t *buffer, uint16_t capacity);
+-/* Copies bytes and continuity epoch together under a bounded interrupt mask.
+-   RX overflow/errors discard buffered bytes; parser must reset on epoch change.
+-   Also retries an unarmed receiver after a HAL receive-start failure. */
+-uint16_t UART2_ReadStream(uint8_t *buffer, uint16_t capacity, uint32_t *epoch);
+-/* Explicit stop/clear discards queued commands; returns the new gap epoch. */
+-uint32_t UART2_DiscardReceive(void);
+-HAL_StatusTypeDef UART2_Send(const uint8_t *data, uint16_t length,
+-                           uint32_t timeout_ms);
+-/* Task callers only. DMA TX copies data and cleans cache before returning;
+-   HAL_BUSY drops the
+-   new packet, never overwrites the in-flight packet or waits for completion. */
+-HAL_StatusTypeDef UART2_SendAsync(const uint8_t *data, uint16_t length);
+-void UART2_Process(void); /* Communication task: nonblocking stalled DMA abort. */
+-
+-void UART2_TxCpltCallback(UART_HandleTypeDef *huart);
+-void UART2_AbortTransmitCpltCallback(UART_HandleTypeDef *huart);
+-void UART2_RxCpltCallback(UART_HandleTypeDef *huart);
+-void UART2_ErrorCallback(UART_HandleTypeDef *huart);
+-
+-#ifdef __cplusplus
+-}
+-#endif
+-#endif
++#ifndef DEBUG_UART_H
++#define DEBUG_UART_H
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++#ifdef UART_HOST_TEST
++#include "mock_uart_hal.h"
++#else
++#include "main.h"
++#endif
++
++#define UART2_TX_CAPACITY 256U
++
++extern volatile uint32_t g_uart2_rx_bytes;
++extern volatile uint32_t g_uart2_rx_dropped;
++extern volatile uint32_t g_uart2_rx_errors;
++extern volatile uint32_t g_uart2_rx_gap_epoch;
++extern volatile uint32_t g_uart2_last_error;
++extern volatile uint8_t g_uart2_last_rx_byte;
++extern volatile uint32_t g_uart2_tx_frames, g_uart2_tx_bytes;
++extern volatile uint32_t g_uart2_tx_busy, g_uart2_tx_errors, g_uart2_tx_timeouts;
++extern volatile uint8_t g_uart2_tx_active;
++
++/* Debug USART2 PD5 TX / PD6 RX, 115200; JY61P USART3 pins in imu_uart_config.h. */
++HAL_StatusTypeDef UART2_StartReceive(void);
++uint16_t UART2_Read(uint8_t *buffer, uint16_t capacity);
++/* Copies bytes and continuity epoch together under a bounded interrupt mask.
++   RX overflow/errors discard buffered bytes; parser must reset on epoch change.
++   Also retries an unarmed receiver after a HAL receive-start failure. */
++uint16_t UART2_ReadStream(uint8_t *buffer, uint16_t capacity, uint32_t *epoch);
++/* Explicit stop/clear discards queued commands; returns the new gap epoch. */
++uint32_t UART2_DiscardReceive(void);
++HAL_StatusTypeDef UART2_Send(const uint8_t *data, uint16_t length,
++                           uint32_t timeout_ms);
++/* Task callers only. DMA TX copies data and cleans cache before returning;
++   HAL_BUSY drops the
++   new packet, never overwrites the in-flight packet or waits for completion. */
++HAL_StatusTypeDef UART2_SendAsync(const uint8_t *data, uint16_t length);
++void UART2_Process(void); /* Communication task: nonblocking stalled DMA abort. */
++
++void UART2_TxCpltCallback(UART_HandleTypeDef *huart);
++void UART2_AbortTransmitCpltCallback(UART_HandleTypeDef *huart);
++void UART2_RxCpltCallback(UART_HandleTypeDef *huart);
++void UART2_ErrorCallback(UART_HandleTypeDef *huart);
++
++#ifdef __cplusplus
++}
++#endif
++#endif
+--- before/Core/Inc/imu_uart.h
++++ after/Core/Inc/imu_uart.h
+@@ -2,12 +2,15 @@
+ #define IMU_UART_H
+ #include "control_uart.h"
+ #include "jy61p.h"
+-/* JY61P TX -> PC11 / USART3_RX (P1.25); PC10 / USART3_TX (P1.26) reserved.
++/* USART3: default JY61P TX -> PB11, RX -> PB10 (reserved).
++   imu_uart_config.h selects alternate PC11 RX / PC10 TX (P1.25 / P1.26).
+    Passive scanning never sends calibration, reset or register-write commands. */
+ extern volatile JY61PSample g_imu_sample;
+ extern JY61PParser g_jy61p_parser;
+ extern volatile uint32_t g_imu_rx_bytes,g_imu_rx_dropped,g_imu_rx_errors;
+ extern volatile uint32_t g_imu_baudrate,g_imu_detected_baud,g_imu_baud_switches;
++extern volatile uint32_t g_imu_sample_age_ms;
++extern volatile uint8_t g_imu_online;
+ HAL_StatusTypeDef IMUUART_StartReceive(void);
+ void IMUUART_RxCpltCallback(UART_HandleTypeDef *uart);
+ void IMUUART_ErrorCallback(UART_HandleTypeDef *uart);
+--- before/Core/Inc/main.h
++++ after/Core/Inc/main.h
+@@ -95,11 +95,22 @@
+ #define DEBUG_RX_GPIO_Port GPIOD
+ 
+ #define IMU_TX_Pin GPIO_PIN_10
+-#define IMU_TX_GPIO_Port GPIOC
++#define IMU_TX_GPIO_Port GPIOB
+ #define IMU_RX_Pin GPIO_PIN_11
+-#define IMU_RX_GPIO_Port GPIOC
++#define IMU_RX_GPIO_Port GPIOB
+ 
+ /* USER CODE BEGIN Private defines */
++/* JY61P PINMAP BEGIN */
++#include "imu_uart_config.h"
++#undef IMU_TX_Pin
++#undef IMU_RX_Pin
++#undef IMU_TX_GPIO_Port
++#undef IMU_RX_GPIO_Port
++#define IMU_TX_Pin JY61P_UART_TX_PIN
++#define IMU_RX_Pin JY61P_UART_RX_PIN
++#define IMU_TX_GPIO_Port JY61P_UART_GPIO_PORT
++#define IMU_RX_GPIO_Port JY61P_UART_GPIO_PORT
++/* JY61P PINMAP END */
+ 
+ /* USER CODE END Private defines */
+ 
+--- before/Core/Src/imu_uart.c
++++ after/Core/Src/imu_uart.c
+@@ -3,7 +3,12 @@
+ #include "usart.h"
+ #endif
+ #define RX_SIZE 512U
++#define RX_CHUNK 64U
++#define RX_BUDGET 256U
+ static volatile uint8_t ring[RX_SIZE];
++/* Timestamp each received byte, so queued packets cannot become "fresh" merely
++   because a delayed service pass parses them. Not on the 2 KiB service stack. */
++static volatile uint32_t received_ms[RX_SIZE];
+ static volatile uint16_t head,tail;
+ static volatile uint32_t epoch;
+ static uint8_t rx_byte,scan_index;
+@@ -13,6 +18,8 @@
+ JY61PParser g_jy61p_parser;
+ volatile uint32_t g_imu_rx_bytes,g_imu_rx_dropped,g_imu_rx_errors;
+ volatile uint32_t g_imu_baudrate=9600U,g_imu_detected_baud,g_imu_baud_switches;
++volatile uint32_t g_imu_sample_age_ms=UINT32_MAX;
++volatile uint8_t g_imu_online;
+ HAL_StatusTypeDef IMUUART_StartReceive(void) { return HAL_UART_Receive_IT(&huart3,&rx_byte,1); }
+ static void gap(void)
+ {
+@@ -25,7 +32,7 @@
+   ++g_imu_rx_bytes;
+   uint16_t next=(uint16_t)((head+1U)%RX_SIZE);
+   if(next==tail) { gap();++g_imu_rx_dropped; }
+-  else { ring[head]=rx_byte;head=next; }
++  else { ring[head]=rx_byte;received_ms[head]=HAL_GetTick();head=next; }
+   if(IMUUART_StartReceive()!=HAL_OK) { ++g_imu_rx_errors;gap(); }
+ }
+ void IMUUART_ErrorCallback(UART_HandleTypeDef *h)
+@@ -40,6 +47,7 @@
+   uint32_t key=__get_PRIMASK();__disable_irq();gap();seen_epoch=epoch;__set_PRIMASK(key);
+   g_imu_sample=g_jy61p_parser.sample;
+   scan_index=0;g_imu_baudrate=9600;g_imu_detected_baud=0;g_imu_baud_switches=0;
++  g_imu_online=0;g_imu_sample_age_ms=UINT32_MAX;
+   last_switch=HAL_GetTick();
+ }
+ static void set_baud(uint32_t baud)
+@@ -62,21 +70,55 @@
+ }
+ void IMU_Process(void)
+ {
+-  uint8_t bytes[256];uint16_t n=0;uint32_t now=HAL_GetTick(),key=__get_PRIMASK();
++  uint8_t bytes[RX_CHUNK];uint32_t stamps[RX_CHUNK];
++  uint32_t key=__get_PRIMASK();uint8_t empty=0;
+   __disable_irq();
+   if(huart3.RxState==HAL_UART_STATE_READY && IMUUART_StartReceive()!=HAL_OK) {++g_imu_rx_errors;gap();}
+-  uint32_t current_epoch=epoch;
+-  while(n<sizeof bytes && tail!=head) {bytes[n++]=ring[tail];tail=(uint16_t)((tail+1U)%RX_SIZE);}
+   __set_PRIMASK(key);
+-  if(current_epoch!=seen_epoch) {JY61P_ResetStream(&g_jy61p_parser);seen_epoch=current_epoch;}
+-  JY61P_Poll(&g_jy61p_parser,now);
+-  if(n) JY61P_Feed(&g_jy61p_parser,bytes,n,now);
++  for(unsigned consumed=0;consumed<RX_BUDGET;) {
++    uint16_t n=0;
++    key=__get_PRIMASK();__disable_irq();
++    uint32_t current_epoch=epoch;
++    while(n<RX_CHUNK && tail!=head) {
++      bytes[n]=ring[tail];stamps[n++]=received_ms[tail];
++      tail=(uint16_t)((tail+1U)%RX_SIZE);
++    }
++    empty=(uint8_t)(tail==head);
++    __set_PRIMASK(key);
++    if(current_epoch!=seen_epoch) {JY61P_ResetStream(&g_jy61p_parser);seen_epoch=current_epoch;}
++    for(unsigned at=0;at<n;) {
++      unsigned end=at+1U;
++      while(end<n && stamps[end]==stamps[at]) ++end;
++      JY61P_Feed(&g_jy61p_parser,bytes+at,end-at,stamps[at]);at=end;
++    }
++    consumed+=n;
++    if(empty) break;
++  }
++  uint32_t now=HAL_GetTick();
++  /* Poll wall time only after draining the ring, preserving timestamp order
++     if the bounded budget leaves older bytes for the next service pass. */
++  if(empty) JY61P_Poll(&g_jy61p_parser,now);
++  key=__get_PRIMASK();__disable_irq();
++  if(epoch!=seen_epoch) {JY61P_ResetStream(&g_jy61p_parser);seen_epoch=epoch;}
++  __set_PRIMASK(key);
+   if((g_jy61p_parser.sample.valid_mask&JY61P_ANGLE) &&
+      (uint32_t)(now-g_jy61p_parser.sample.angle_ms)<=JY61P_STALE_MS) {
+     g_imu_detected_baud=g_imu_baudrate;last_switch=now;
+-  } else if((uint32_t)(now-last_switch)>=2000U) {
+-    scan_index=(uint8_t)((scan_index+1U)%(sizeof baudrates/sizeof baudrates[0]));
+-    set_baud(baudrates[scan_index]);last_switch=now;g_imu_detected_baud=0;++g_imu_baud_switches;
++  } else {
++    g_imu_detected_baud=0;
++    if((uint32_t)(now-last_switch)>=2000U) {
++      scan_index=(uint8_t)((scan_index+1U)%(sizeof baudrates/sizeof baudrates[0]));
++      set_baud(baudrates[scan_index]);last_switch=now;++g_imu_baud_switches;
++    }
+   }
+-  key=__get_PRIMASK();__disable_irq();g_imu_sample=g_jy61p_parser.sample;__set_PRIMASK(key);
++  key=__get_PRIMASK();__disable_irq();
++  /* An RX error can interrupt parsing or baud selection. Never publish a
++     packet from that interrupted epoch as a valid live sample. */
++  if(epoch!=seen_epoch) {JY61P_ResetStream(&g_jy61p_parser);seen_epoch=epoch;}
++  g_imu_sample=g_jy61p_parser.sample;
++  g_imu_sample_age_ms=(g_imu_sample.valid_mask&JY61P_ANGLE)?
++      (uint32_t)(HAL_GetTick()-g_imu_sample.angle_ms):UINT32_MAX;
++  g_imu_online=(uint8_t)(g_imu_sample_age_ms<=JY61P_STALE_MS);
++  if(!g_imu_online) g_imu_detected_baud=0;
++  __set_PRIMASK(key);
+ }
+--- before/Core/Src/usart.c
++++ after/Core/Src/usart.c
+@@ -1,396 +1,396 @@
+-/* USER CODE BEGIN Header */
+-/**
+-  ******************************************************************************
+-  * @file    usart.c
+-  * @brief   This file provides code for the configuration
+-  *          of the USART instances.
+-  ******************************************************************************
+-  * @attention
+-  *
+-  * Copyright (c) 2026 STMicroelectronics.
+-  * All rights reserved.
+-  *
+-  * This software is licensed under terms that can be found in the LICENSE file
+-  * in the root directory of this software component.
+-  * If no LICENSE file comes with this software, it is provided AS-IS.
+-  *
+-  ******************************************************************************
+-  */
+-/* USER CODE END Header */
+-/* Includes ------------------------------------------------------------------*/
+-#include "usart.h"
+-
+-/* USER CODE BEGIN 0 */
+-
+-/* USER CODE END 0 */
+-
+-UART_HandleTypeDef huart1;
+-UART_HandleTypeDef huart2;
+-UART_HandleTypeDef huart3;
+-DMA_HandleTypeDef hdma_usart1_tx;
+-DMA_HandleTypeDef hdma_usart2_tx;
+-
+-/* USART1 init function */
+-
+-void MX_USART1_UART_Init(void)
+-{
+-
+-  /* USER CODE BEGIN USART1_Init 0 */
+-
+-  /* USER CODE END USART1_Init 0 */
+-
+-  /* USER CODE BEGIN USART1_Init 1 */
+-
+-  /* USER CODE END USART1_Init 1 */
+-  huart1.Instance = USART1;
+-  huart1.Init.BaudRate = 921600;
+-  huart1.Init.WordLength = UART_WORDLENGTH_8B;
+-  huart1.Init.StopBits = UART_STOPBITS_1;
+-  huart1.Init.Parity = UART_PARITY_NONE;
+-  huart1.Init.Mode = UART_MODE_TX_RX;
+-  huart1.Init.HwFlowCtl = UART_HWCONTROL_NONE;
+-  huart1.Init.OverSampling = UART_OVERSAMPLING_16;
+-  huart1.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
+-  huart1.Init.ClockPrescaler = UART_PRESCALER_DIV1;
+-  huart1.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_NO_INIT;
+-  if (HAL_UART_Init(&huart1) != HAL_OK)
+-  {
+-    Error_Handler();
+-  }
+-  if (HAL_UARTEx_SetTxFifoThreshold(&huart1, UART_TXFIFO_THRESHOLD_1_8) != HAL_OK)
+-  {
+-    Error_Handler();
+-  }
+-  if (HAL_UARTEx_SetRxFifoThreshold(&huart1, UART_RXFIFO_THRESHOLD_1_8) != HAL_OK)
+-  {
+-    Error_Handler();
+-  }
+-  if (HAL_UARTEx_DisableFifoMode(&huart1) != HAL_OK)
+-  {
+-    Error_Handler();
+-  }
+-  /* USER CODE BEGIN USART1_Init 2 */
+-
+-  /* USER CODE END USART1_Init 2 */
+-
+-}
+-/* USART2 init function */
+-
+-void MX_USART2_UART_Init(void)
+-{
+-
+-  /* USER CODE BEGIN USART2_Init 0 */
+-
+-  /* USER CODE END USART2_Init 0 */
+-
+-  /* USER CODE BEGIN USART2_Init 1 */
+-
+-  /* USER CODE END USART2_Init 1 */
+-  huart2.Instance = USART2;
+-  huart2.Init.BaudRate = 115200;
+-  huart2.Init.WordLength = UART_WORDLENGTH_8B;
+-  huart2.Init.StopBits = UART_STOPBITS_1;
+-  huart2.Init.Parity = UART_PARITY_NONE;
+-  huart2.Init.Mode = UART_MODE_TX_RX;
+-  huart2.Init.HwFlowCtl = UART_HWCONTROL_NONE;
+-  huart2.Init.OverSampling = UART_OVERSAMPLING_16;
+-  huart2.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
+-  huart2.Init.ClockPrescaler = UART_PRESCALER_DIV1;
+-  huart2.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_NO_INIT;
+-  if (HAL_UART_Init(&huart2) != HAL_OK)
+-  {
+-    Error_Handler();
+-  }
+-  if (HAL_UARTEx_SetTxFifoThreshold(&huart2, UART_TXFIFO_THRESHOLD_1_8) != HAL_OK)
+-  {
+-    Error_Handler();
+-  }
+-  if (HAL_UARTEx_SetRxFifoThreshold(&huart2, UART_RXFIFO_THRESHOLD_1_8) != HAL_OK)
+-  {
+-    Error_Handler();
+-  }
+-  if (HAL_UARTEx_DisableFifoMode(&huart2) != HAL_OK)
+-  {
+-    Error_Handler();
+-  }
+-  /* USER CODE BEGIN USART2_Init 2 */
+-
+-  /* USER CODE END USART2_Init 2 */
+-
+-}
+-/* USART3 init function */
+-
+-void MX_USART3_UART_Init(void)
+-{
+-
+-  /* USER CODE BEGIN USART3_Init 0 */
+-
+-  /* USER CODE END USART3_Init 0 */
+-
+-  /* USER CODE BEGIN USART3_Init 1 */
+-
+-  /* USER CODE END USART3_Init 1 */
+-  huart3.Instance = USART3;
+-  huart3.Init.BaudRate = 9600;
+-  huart3.Init.WordLength = UART_WORDLENGTH_8B;
+-  huart3.Init.StopBits = UART_STOPBITS_1;
+-  huart3.Init.Parity = UART_PARITY_NONE;
+-  huart3.Init.Mode = UART_MODE_TX_RX;
+-  huart3.Init.HwFlowCtl = UART_HWCONTROL_NONE;
+-  huart3.Init.OverSampling = UART_OVERSAMPLING_16;
+-  huart3.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
+-  huart3.Init.ClockPrescaler = UART_PRESCALER_DIV1;
+-  huart3.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_NO_INIT;
+-  if (HAL_UART_Init(&huart3) != HAL_OK)
+-  {
+-    Error_Handler();
+-  }
+-  if (HAL_UARTEx_SetTxFifoThreshold(&huart3, UART_TXFIFO_THRESHOLD_1_8) != HAL_OK)
+-  {
+-    Error_Handler();
+-  }
+-  if (HAL_UARTEx_SetRxFifoThreshold(&huart3, UART_RXFIFO_THRESHOLD_1_8) != HAL_OK)
+-  {
+-    Error_Handler();
+-  }
+-  if (HAL_UARTEx_DisableFifoMode(&huart3) != HAL_OK)
+-  {
+-    Error_Handler();
+-  }
+-  /* USER CODE BEGIN USART3_Init 2 */
+-
+-  /* USER CODE END USART3_Init 2 */
+-
+-}
+-
+-void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle)
+-{
+-
+-  GPIO_InitTypeDef GPIO_InitStruct = {0};
+-  RCC_PeriphCLKInitTypeDef PeriphClkInitStruct = {0};
+-  if(uartHandle->Instance==USART1)
+-  {
+-  /* USER CODE BEGIN USART1_MspInit 0 */
+-
+-  /* USER CODE END USART1_MspInit 0 */
+-
+-  /** Initializes the peripherals clock
+-  */
+-    PeriphClkInitStruct.PeriphClockSelection = RCC_PERIPHCLK_USART1;
+-    PeriphClkInitStruct.Usart16ClockSelection = RCC_USART16CLKSOURCE_D2PCLK2;
+-    if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
+-    {
+-      Error_Handler();
+-    }
+-
+-    /* USART1 clock enable */
+-    __HAL_RCC_USART1_CLK_ENABLE();
+-
+-    __HAL_RCC_GPIOA_CLK_ENABLE();
+-    /**USART1 GPIO Configuration
+-    PA9     ------> USART1_TX
+-    PA10     ------> USART1_RX
+-    */
+-    GPIO_InitStruct.Pin = UART1_TX_Pin|UART1_RX_Pin;
+-    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+-    GPIO_InitStruct.Pull = GPIO_PULLUP;
+-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+-    GPIO_InitStruct.Alternate = GPIO_AF7_USART1;
+-    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+-
+-    /* USART1 DMA Init */
+-    /* USART1_TX Init */
+-    hdma_usart1_tx.Instance = DMA1_Stream0;
+-    hdma_usart1_tx.Init.Request = DMA_REQUEST_USART1_TX;
+-    hdma_usart1_tx.Init.Direction = DMA_MEMORY_TO_PERIPH;
+-    hdma_usart1_tx.Init.PeriphInc = DMA_PINC_DISABLE;
+-    hdma_usart1_tx.Init.MemInc = DMA_MINC_ENABLE;
+-    hdma_usart1_tx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+-    hdma_usart1_tx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+-    hdma_usart1_tx.Init.Mode = DMA_NORMAL;
+-    hdma_usart1_tx.Init.Priority = DMA_PRIORITY_MEDIUM;
+-    hdma_usart1_tx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+-    if (HAL_DMA_Init(&hdma_usart1_tx) != HAL_OK)
+-    {
+-      Error_Handler();
+-    }
+-
+-    __HAL_LINKDMA(uartHandle,hdmatx,hdma_usart1_tx);
+-
+-    /* USART1 interrupt Init */
+-    HAL_NVIC_SetPriority(USART1_IRQn, 5, 0);
+-    HAL_NVIC_EnableIRQ(USART1_IRQn);
+-  /* USER CODE BEGIN USART1_MspInit 1 */
+-
+-  /* USER CODE END USART1_MspInit 1 */
+-  }
+-  else if(uartHandle->Instance==USART2)
+-  {
+-  /* USER CODE BEGIN USART2_MspInit 0 */
+-
+-  /* USER CODE END USART2_MspInit 0 */
+-
+-  /** Initializes the peripherals clock
+-  */
+-    PeriphClkInitStruct.PeriphClockSelection = RCC_PERIPHCLK_USART2;
+-    PeriphClkInitStruct.Usart234578ClockSelection = RCC_USART234578CLKSOURCE_D2PCLK1;
+-    if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
+-    {
+-      Error_Handler();
+-    }
+-
+-    /* USART2 clock enable */
+-    __HAL_RCC_USART2_CLK_ENABLE();
+-
+-    __HAL_RCC_GPIOD_CLK_ENABLE();
+-    /**USART2 GPIO Configuration
+-    PD5     ------> USART2_TX
+-    PD6     ------> USART2_RX
+-    */
+-    GPIO_InitStruct.Pin = DEBUG_TX_Pin|DEBUG_RX_Pin;
+-    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+-    GPIO_InitStruct.Pull = GPIO_PULLUP;
+-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+-    GPIO_InitStruct.Alternate = GPIO_AF7_USART2;
+-    HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
+-
+-    /* USART2 DMA Init */
+-    /* USART2_TX Init */
+-    hdma_usart2_tx.Instance = DMA1_Stream1;
+-    hdma_usart2_tx.Init.Request = DMA_REQUEST_USART2_TX;
+-    hdma_usart2_tx.Init.Direction = DMA_MEMORY_TO_PERIPH;
+-    hdma_usart2_tx.Init.PeriphInc = DMA_PINC_DISABLE;
+-    hdma_usart2_tx.Init.MemInc = DMA_MINC_ENABLE;
+-    hdma_usart2_tx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+-    hdma_usart2_tx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+-    hdma_usart2_tx.Init.Mode = DMA_NORMAL;
+-    hdma_usart2_tx.Init.Priority = DMA_PRIORITY_MEDIUM;
+-    hdma_usart2_tx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+-    if (HAL_DMA_Init(&hdma_usart2_tx) != HAL_OK)
+-    {
+-      Error_Handler();
+-    }
+-
+-    __HAL_LINKDMA(uartHandle,hdmatx,hdma_usart2_tx);
+-
+-    /* USART2 interrupt Init */
+-    HAL_NVIC_SetPriority(USART2_IRQn, 5, 0);
+-    HAL_NVIC_EnableIRQ(USART2_IRQn);
+-  /* USER CODE BEGIN USART2_MspInit 1 */
+-
+-  /* USER CODE END USART2_MspInit 1 */
+-  }
+-  else if(uartHandle->Instance==USART3)
+-  {
+-  /* USER CODE BEGIN USART3_MspInit 0 */
+-
+-  /* USER CODE END USART3_MspInit 0 */
+-
+-  /** Initializes the peripherals clock
+-  */
+-    PeriphClkInitStruct.PeriphClockSelection = RCC_PERIPHCLK_USART3;
+-    PeriphClkInitStruct.Usart234578ClockSelection = RCC_USART234578CLKSOURCE_D2PCLK1;
+-    if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
+-    {
+-      Error_Handler();
+-    }
+-
+-    /* USART3 clock enable */
+-    __HAL_RCC_USART3_CLK_ENABLE();
+-
+-    __HAL_RCC_GPIOC_CLK_ENABLE();
+-    /**USART3 GPIO Configuration
+-    PC10     ------> USART3_TX
+-    PC11     ------> USART3_RX
+-    */
+-    GPIO_InitStruct.Pin = IMU_TX_Pin|IMU_RX_Pin;
+-    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+-    GPIO_InitStruct.Pull = GPIO_PULLUP;
+-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+-    GPIO_InitStruct.Alternate = GPIO_AF7_USART3;
+-    HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+-
+-    /* USART3 interrupt Init */
+-    HAL_NVIC_SetPriority(USART3_IRQn, 5, 0);
+-    HAL_NVIC_EnableIRQ(USART3_IRQn);
+-  /* USER CODE BEGIN USART3_MspInit 1 */
+-
+-  /* USER CODE END USART3_MspInit 1 */
+-  }
+-}
+-
+-void HAL_UART_MspDeInit(UART_HandleTypeDef* uartHandle)
+-{
+-
+-  if(uartHandle->Instance==USART1)
+-  {
+-  /* USER CODE BEGIN USART1_MspDeInit 0 */
+-
+-  /* USER CODE END USART1_MspDeInit 0 */
+-    /* Peripheral clock disable */
+-    __HAL_RCC_USART1_CLK_DISABLE();
+-
+-    /**USART1 GPIO Configuration
+-    PA9     ------> USART1_TX
+-    PA10     ------> USART1_RX
+-    */
+-    HAL_GPIO_DeInit(GPIOA, UART1_TX_Pin|UART1_RX_Pin);
+-
+-    /* USART1 DMA DeInit */
+-    HAL_DMA_DeInit(uartHandle->hdmatx);
+-
+-    /* USART1 interrupt Deinit */
+-    HAL_NVIC_DisableIRQ(USART1_IRQn);
+-  /* USER CODE BEGIN USART1_MspDeInit 1 */
+-
+-  /* USER CODE END USART1_MspDeInit 1 */
+-  }
+-  else if(uartHandle->Instance==USART2)
+-  {
+-  /* USER CODE BEGIN USART2_MspDeInit 0 */
+-
+-  /* USER CODE END USART2_MspDeInit 0 */
+-    /* Peripheral clock disable */
+-    __HAL_RCC_USART2_CLK_DISABLE();
+-
+-    /**USART2 GPIO Configuration
+-    PD5     ------> USART2_TX
+-    PD6     ------> USART2_RX
+-    */
+-    HAL_GPIO_DeInit(GPIOD, DEBUG_TX_Pin|DEBUG_RX_Pin);
+-
+-    /* USART2 DMA DeInit */
+-    HAL_DMA_DeInit(uartHandle->hdmatx);
+-
+-    /* USART2 interrupt Deinit */
+-    HAL_NVIC_DisableIRQ(USART2_IRQn);
+-  /* USER CODE BEGIN USART2_MspDeInit 1 */
+-
+-  /* USER CODE END USART2_MspDeInit 1 */
+-  }
+-  else if(uartHandle->Instance==USART3)
+-  {
+-  /* USER CODE BEGIN USART3_MspDeInit 0 */
+-
+-  /* USER CODE END USART3_MspDeInit 0 */
+-    /* Peripheral clock disable */
+-    __HAL_RCC_USART3_CLK_DISABLE();
+-
+-    /**USART3 GPIO Configuration
+-    PC10     ------> USART3_TX
+-    PC11     ------> USART3_RX
+-    */
+-    HAL_GPIO_DeInit(GPIOC, IMU_TX_Pin|IMU_RX_Pin);
+-
+-    /* USART3 interrupt Deinit */
+-    HAL_NVIC_DisableIRQ(USART3_IRQn);
+-  /* USER CODE BEGIN USART3_MspDeInit 1 */
+-
+-  /* USER CODE END USART3_MspDeInit 1 */
+-  }
+-}
+-
+-/* USER CODE BEGIN 1 */
+-
+-/* USER CODE END 1 */
+-
++/* USER CODE BEGIN Header */
++/**
++  ******************************************************************************
++  * @file    usart.c
++  * @brief   This file provides code for the configuration
++  *          of the USART instances.
++  ******************************************************************************
++  * @attention
++  *
++  * Copyright (c) 2026 STMicroelectronics.
++  * All rights reserved.
++  *
++  * This software is licensed under terms that can be found in the LICENSE file
++  * in the root directory of this software component.
++  * If no LICENSE file comes with this software, it is provided AS-IS.
++  *
++  ******************************************************************************
++  */
++/* USER CODE END Header */
++/* Includes ------------------------------------------------------------------*/
++#include "usart.h"
++
++/* USER CODE BEGIN 0 */
++
++/* USER CODE END 0 */
++
++UART_HandleTypeDef huart1;
++UART_HandleTypeDef huart2;
++UART_HandleTypeDef huart3;
++DMA_HandleTypeDef hdma_usart1_tx;
++DMA_HandleTypeDef hdma_usart2_tx;
++
++/* USART1 init function */
++
++void MX_USART1_UART_Init(void)
++{
++
++  /* USER CODE BEGIN USART1_Init 0 */
++
++  /* USER CODE END USART1_Init 0 */
++
++  /* USER CODE BEGIN USART1_Init 1 */
++
++  /* USER CODE END USART1_Init 1 */
++  huart1.Instance = USART1;
++  huart1.Init.BaudRate = 921600;
++  huart1.Init.WordLength = UART_WORDLENGTH_8B;
++  huart1.Init.StopBits = UART_STOPBITS_1;
++  huart1.Init.Parity = UART_PARITY_NONE;
++  huart1.Init.Mode = UART_MODE_TX_RX;
++  huart1.Init.HwFlowCtl = UART_HWCONTROL_NONE;
++  huart1.Init.OverSampling = UART_OVERSAMPLING_16;
++  huart1.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
++  huart1.Init.ClockPrescaler = UART_PRESCALER_DIV1;
++  huart1.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_NO_INIT;
++  if (HAL_UART_Init(&huart1) != HAL_OK)
++  {
++    Error_Handler();
++  }
++  if (HAL_UARTEx_SetTxFifoThreshold(&huart1, UART_TXFIFO_THRESHOLD_1_8) != HAL_OK)
++  {
++    Error_Handler();
++  }
++  if (HAL_UARTEx_SetRxFifoThreshold(&huart1, UART_RXFIFO_THRESHOLD_1_8) != HAL_OK)
++  {
++    Error_Handler();
++  }
++  if (HAL_UARTEx_DisableFifoMode(&huart1) != HAL_OK)
++  {
++    Error_Handler();
++  }
++  /* USER CODE BEGIN USART1_Init 2 */
++
++  /* USER CODE END USART1_Init 2 */
++
++}
++/* USART2 init function */
++
++void MX_USART2_UART_Init(void)
++{
++
++  /* USER CODE BEGIN USART2_Init 0 */
++
++  /* USER CODE END USART2_Init 0 */
++
++  /* USER CODE BEGIN USART2_Init 1 */
++
++  /* USER CODE END USART2_Init 1 */
++  huart2.Instance = USART2;
++  huart2.Init.BaudRate = 115200;
++  huart2.Init.WordLength = UART_WORDLENGTH_8B;
++  huart2.Init.StopBits = UART_STOPBITS_1;
++  huart2.Init.Parity = UART_PARITY_NONE;
++  huart2.Init.Mode = UART_MODE_TX_RX;
++  huart2.Init.HwFlowCtl = UART_HWCONTROL_NONE;
++  huart2.Init.OverSampling = UART_OVERSAMPLING_16;
++  huart2.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
++  huart2.Init.ClockPrescaler = UART_PRESCALER_DIV1;
++  huart2.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_NO_INIT;
++  if (HAL_UART_Init(&huart2) != HAL_OK)
++  {
++    Error_Handler();
++  }
++  if (HAL_UARTEx_SetTxFifoThreshold(&huart2, UART_TXFIFO_THRESHOLD_1_8) != HAL_OK)
++  {
++    Error_Handler();
++  }
++  if (HAL_UARTEx_SetRxFifoThreshold(&huart2, UART_RXFIFO_THRESHOLD_1_8) != HAL_OK)
++  {
++    Error_Handler();
++  }
++  if (HAL_UARTEx_DisableFifoMode(&huart2) != HAL_OK)
++  {
++    Error_Handler();
++  }
++  /* USER CODE BEGIN USART2_Init 2 */
++
++  /* USER CODE END USART2_Init 2 */
++
++}
++/* USART3 init function */
++
++void MX_USART3_UART_Init(void)
++{
++
++  /* USER CODE BEGIN USART3_Init 0 */
++
++  /* USER CODE END USART3_Init 0 */
++
++  /* USER CODE BEGIN USART3_Init 1 */
++
++  /* USER CODE END USART3_Init 1 */
++  huart3.Instance = USART3;
++  huart3.Init.BaudRate = 9600;
++  huart3.Init.WordLength = UART_WORDLENGTH_8B;
++  huart3.Init.StopBits = UART_STOPBITS_1;
++  huart3.Init.Parity = UART_PARITY_NONE;
++  huart3.Init.Mode = UART_MODE_TX_RX;
++  huart3.Init.HwFlowCtl = UART_HWCONTROL_NONE;
++  huart3.Init.OverSampling = UART_OVERSAMPLING_16;
++  huart3.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
++  huart3.Init.ClockPrescaler = UART_PRESCALER_DIV1;
++  huart3.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_NO_INIT;
++  if (HAL_UART_Init(&huart3) != HAL_OK)
++  {
++    Error_Handler();
++  }
++  if (HAL_UARTEx_SetTxFifoThreshold(&huart3, UART_TXFIFO_THRESHOLD_1_8) != HAL_OK)
++  {
++    Error_Handler();
++  }
++  if (HAL_UARTEx_SetRxFifoThreshold(&huart3, UART_RXFIFO_THRESHOLD_1_8) != HAL_OK)
++  {
++    Error_Handler();
++  }
++  if (HAL_UARTEx_DisableFifoMode(&huart3) != HAL_OK)
++  {
++    Error_Handler();
++  }
++  /* USER CODE BEGIN USART3_Init 2 */
++
++  /* USER CODE END USART3_Init 2 */
++
++}
++
++void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle)
++{
++
++  GPIO_InitTypeDef GPIO_InitStruct = {0};
++  RCC_PeriphCLKInitTypeDef PeriphClkInitStruct = {0};
++  if(uartHandle->Instance==USART1)
++  {
++  /* USER CODE BEGIN USART1_MspInit 0 */
++
++  /* USER CODE END USART1_MspInit 0 */
++
++  /** Initializes the peripherals clock
++  */
++    PeriphClkInitStruct.PeriphClockSelection = RCC_PERIPHCLK_USART1;
++    PeriphClkInitStruct.Usart16ClockSelection = RCC_USART16CLKSOURCE_D2PCLK2;
++    if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
++    {
++      Error_Handler();
++    }
++
++    /* USART1 clock enable */
++    __HAL_RCC_USART1_CLK_ENABLE();
++
++    __HAL_RCC_GPIOA_CLK_ENABLE();
++    /**USART1 GPIO Configuration
++    PA9     ------> USART1_TX
++    PA10     ------> USART1_RX
++    */
++    GPIO_InitStruct.Pin = UART1_TX_Pin|UART1_RX_Pin;
++    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
++    GPIO_InitStruct.Pull = GPIO_PULLUP;
++    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
++    GPIO_InitStruct.Alternate = GPIO_AF7_USART1;
++    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
++
++    /* USART1 DMA Init */
++    /* USART1_TX Init */
++    hdma_usart1_tx.Instance = DMA1_Stream0;
++    hdma_usart1_tx.Init.Request = DMA_REQUEST_USART1_TX;
++    hdma_usart1_tx.Init.Direction = DMA_MEMORY_TO_PERIPH;
++    hdma_usart1_tx.Init.PeriphInc = DMA_PINC_DISABLE;
++    hdma_usart1_tx.Init.MemInc = DMA_MINC_ENABLE;
++    hdma_usart1_tx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
++    hdma_usart1_tx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
++    hdma_usart1_tx.Init.Mode = DMA_NORMAL;
++    hdma_usart1_tx.Init.Priority = DMA_PRIORITY_MEDIUM;
++    hdma_usart1_tx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
++    if (HAL_DMA_Init(&hdma_usart1_tx) != HAL_OK)
++    {
++      Error_Handler();
++    }
++
++    __HAL_LINKDMA(uartHandle,hdmatx,hdma_usart1_tx);
++
++    /* USART1 interrupt Init */
++    HAL_NVIC_SetPriority(USART1_IRQn, 5, 0);
++    HAL_NVIC_EnableIRQ(USART1_IRQn);
++  /* USER CODE BEGIN USART1_MspInit 1 */
++
++  /* USER CODE END USART1_MspInit 1 */
++  }
++  else if(uartHandle->Instance==USART2)
++  {
++  /* USER CODE BEGIN USART2_MspInit 0 */
++
++  /* USER CODE END USART2_MspInit 0 */
++
++  /** Initializes the peripherals clock
++  */
++    PeriphClkInitStruct.PeriphClockSelection = RCC_PERIPHCLK_USART2;
++    PeriphClkInitStruct.Usart234578ClockSelection = RCC_USART234578CLKSOURCE_D2PCLK1;
++    if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
++    {
++      Error_Handler();
++    }
++
++    /* USART2 clock enable */
++    __HAL_RCC_USART2_CLK_ENABLE();
++
++    __HAL_RCC_GPIOD_CLK_ENABLE();
++    /**USART2 GPIO Configuration
++    PD5     ------> USART2_TX
++    PD6     ------> USART2_RX
++    */
++    GPIO_InitStruct.Pin = DEBUG_TX_Pin|DEBUG_RX_Pin;
++    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
++    GPIO_InitStruct.Pull = GPIO_PULLUP;
++    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
++    GPIO_InitStruct.Alternate = GPIO_AF7_USART2;
++    HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
++
++    /* USART2 DMA Init */
++    /* USART2_TX Init */
++    hdma_usart2_tx.Instance = DMA1_Stream1;
++    hdma_usart2_tx.Init.Request = DMA_REQUEST_USART2_TX;
++    hdma_usart2_tx.Init.Direction = DMA_MEMORY_TO_PERIPH;
++    hdma_usart2_tx.Init.PeriphInc = DMA_PINC_DISABLE;
++    hdma_usart2_tx.Init.MemInc = DMA_MINC_ENABLE;
++    hdma_usart2_tx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
++    hdma_usart2_tx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
++    hdma_usart2_tx.Init.Mode = DMA_NORMAL;
++    hdma_usart2_tx.Init.Priority = DMA_PRIORITY_MEDIUM;
++    hdma_usart2_tx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
++    if (HAL_DMA_Init(&hdma_usart2_tx) != HAL_OK)
++    {
++      Error_Handler();
++    }
++
++    __HAL_LINKDMA(uartHandle,hdmatx,hdma_usart2_tx);
++
++    /* USART2 interrupt Init */
++    HAL_NVIC_SetPriority(USART2_IRQn, 5, 0);
++    HAL_NVIC_EnableIRQ(USART2_IRQn);
++  /* USER CODE BEGIN USART2_MspInit 1 */
++
++  /* USER CODE END USART2_MspInit 1 */
++  }
++  else if(uartHandle->Instance==USART3)
++  {
++  /* USER CODE BEGIN USART3_MspInit 0 */
++
++  /* USER CODE END USART3_MspInit 0 */
++
++  /** Initializes the peripherals clock
++  */
++    PeriphClkInitStruct.PeriphClockSelection = RCC_PERIPHCLK_USART3;
++    PeriphClkInitStruct.Usart234578ClockSelection = RCC_USART234578CLKSOURCE_D2PCLK1;
++    if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
++    {
++      Error_Handler();
++    }
++
++    /* USART3 clock enable */
++    __HAL_RCC_USART3_CLK_ENABLE();
++
++    JY61P_UART_GPIO_CLK_ENABLE();
++    /**USART3 GPIO Configuration
++    PB10 (default) / PC10 (alternate) --> USART3_TX
++    PB11 (default) / PC11 (alternate) --> USART3_RX
++    */
++    GPIO_InitStruct.Pin = IMU_TX_Pin|IMU_RX_Pin;
++    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
++    GPIO_InitStruct.Pull = GPIO_PULLUP;
++    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
++    GPIO_InitStruct.Alternate = GPIO_AF7_USART3;
++    HAL_GPIO_Init(IMU_TX_GPIO_Port, &GPIO_InitStruct);
++
++    /* USART3 interrupt Init */
++    HAL_NVIC_SetPriority(USART3_IRQn, 5, 0);
++    HAL_NVIC_EnableIRQ(USART3_IRQn);
++  /* USER CODE BEGIN USART3_MspInit 1 */
++
++  /* USER CODE END USART3_MspInit 1 */
++  }
++}
++
++void HAL_UART_MspDeInit(UART_HandleTypeDef* uartHandle)
++{
++
++  if(uartHandle->Instance==USART1)
++  {
++  /* USER CODE BEGIN USART1_MspDeInit 0 */
++
++  /* USER CODE END USART1_MspDeInit 0 */
++    /* Peripheral clock disable */
++    __HAL_RCC_USART1_CLK_DISABLE();
++
++    /**USART1 GPIO Configuration
++    PA9     ------> USART1_TX
++    PA10     ------> USART1_RX
++    */
++    HAL_GPIO_DeInit(GPIOA, UART1_TX_Pin|UART1_RX_Pin);
++
++    /* USART1 DMA DeInit */
++    HAL_DMA_DeInit(uartHandle->hdmatx);
++
++    /* USART1 interrupt Deinit */
++    HAL_NVIC_DisableIRQ(USART1_IRQn);
++  /* USER CODE BEGIN USART1_MspDeInit 1 */
++
++  /* USER CODE END USART1_MspDeInit 1 */
++  }
++  else if(uartHandle->Instance==USART2)
++  {
++  /* USER CODE BEGIN USART2_MspDeInit 0 */
++
++  /* USER CODE END USART2_MspDeInit 0 */
++    /* Peripheral clock disable */
++    __HAL_RCC_USART2_CLK_DISABLE();
++
++    /**USART2 GPIO Configuration
++    PD5     ------> USART2_TX
++    PD6     ------> USART2_RX
++    */
++    HAL_GPIO_DeInit(GPIOD, DEBUG_TX_Pin|DEBUG_RX_Pin);
++
++    /* USART2 DMA DeInit */
++    HAL_DMA_DeInit(uartHandle->hdmatx);
++
++    /* USART2 interrupt Deinit */
++    HAL_NVIC_DisableIRQ(USART2_IRQn);
++  /* USER CODE BEGIN USART2_MspDeInit 1 */
++
++  /* USER CODE END USART2_MspDeInit 1 */
++  }
++  else if(uartHandle->Instance==USART3)
++  {
++  /* USER CODE BEGIN USART3_MspDeInit 0 */
++
++  /* USER CODE END USART3_MspDeInit 0 */
++    /* Peripheral clock disable */
++    __HAL_RCC_USART3_CLK_DISABLE();
++
++    /**USART3 GPIO Configuration
++    PB10 (default) / PC10 (alternate) --> USART3_TX
++    PB11 (default) / PC11 (alternate) --> USART3_RX
++    */
++    HAL_GPIO_DeInit(IMU_TX_GPIO_Port, IMU_TX_Pin|IMU_RX_Pin);
++
++    /* USART3 interrupt Deinit */
++    HAL_NVIC_DisableIRQ(USART3_IRQn);
++  /* USER CODE BEGIN USART3_MspDeInit 1 */
++
++  /* USER CODE END USART3_MspDeInit 1 */
++  }
++}
++
++/* USER CODE BEGIN 1 */
++
++/* USER CODE END 1 */
++
+--- before/tools/configure_rpi_uart.py
++++ after/tools/configure_rpi_uart.py
+@@ -1,4 +1,6 @@
+-"""IOC: Pi USART1, debug USART2 PD5/6, JY61P USART3 PC10/11 (P1 26/25)."""
++"""IOC baseline: Pi USART1, debug USART2 PD5/6, JY61P USART3 PB10/11.
++The firmware header imu_uart_config.h also supports PC10/11 without changing IOC.
++"""
+ from pathlib import Path
+ import re
+ import sys
+@@ -12,16 +14,16 @@
+     if item not in ips: ips.append(item)
+ # Release the former IMU pair only when it still belongs to USART3.
+ # A later GPIO/peripheral assignment must never be silently removed.
+-for old_pin,role in [('PB10','TX'),('PB11','RX')]:
++for old_pin,role in [('PC10','TX'),('PC11','RX')]:
+     if d.get(old_pin+'.Signal') == 'USART3_'+role:
+         pins=[pin for pin in pins if pin != old_pin]
+         for key in list(d):
+             if key.startswith(old_pin+'.'): del d[key]
+-for pin,role in [('PC10','TX'),('PC11','RX'),('PD5','TX'),('PD6','RX')]:
+-    expected=('USART3_' if pin.startswith('PC') else 'USART2_')+role
++for pin,role in [('PB10','TX'),('PB11','RX'),('PD5','TX'),('PD6','RX')]:
++    expected=('USART3_' if pin.startswith('PB') else 'USART2_')+role
+     if d.get(pin+'.Signal',expected) != expected:
+         raise SystemExit(f'{pin} already assigned to {d[pin+".Signal"]}; refusing UART conflict')
+-for item in ['PC10','PC11','PD5','PD6']:
++for item in ['PB10','PB11','PD5','PD6']:
+     if item not in pins: pins.append(item)
+ for k in list(d):
+     if re.fullmatch(r'Mcu.IP\d+|Mcu.Pin\d+',k): del d[k]
+@@ -32,7 +34,7 @@
+     d[f'USART{index}.BaudRate']=str(baud)
+     d[f'USART{index}.VirtualMode-Asynchronous']='VM_ASYNC'
+     d[f'USART{index}.IPParameters']='VirtualMode-Asynchronous,BaudRate'
+-for pin,role,index,label in [('PC10','TX',3,'IMU'),('PC11','RX',3,'IMU'),('PD5','TX',2,'DEBUG'),('PD6','RX',2,'DEBUG')]:
++for pin,role,index,label in [('PB10','TX',3,'IMU'),('PB11','RX',3,'IMU'),('PD5','TX',2,'DEBUG'),('PD6','RX',2,'DEBUG')]:
+     d[pin+'.Mode']='Asynchronous'
+     d[pin+'.Signal']=f'USART{index}_'+role
+     d[pin+'.GPIOParameters']='GPIO_PuPd,GPIO_Label'
+--- before/tools/integrate_freertos.py
++++ after/tools/integrate_freertos.py
+@@ -9,6 +9,8 @@
+ import xml.etree.ElementTree as ET
+ 
+ root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
++from apply_imu_pinmap import apply as apply_imu_pinmap
++apply_imu_pinmap(root)
+ def edit(relative, transform):
+     path = root / relative
+     value = transform(path.read_text(encoding='utf-8-sig'))
+--- before/tools/record_mileage.py
++++ after/tools/record_mileage.py
+@@ -6,6 +6,7 @@
+ import math
+ from pathlib import Path
+ import time
++import sys
+ from motion_command import frame
+ from serial_control import choose_port
+ 
+@@ -34,11 +35,13 @@
+     except (ValueError,UnicodeError):
+         return None
+ 
+-def capture(port,destination,seconds=0,*,clock=time.monotonic,utc=None):
++def capture(port,destination,seconds=0,*,clock=time.monotonic,utc=None,idle_timeout=5):
+     if not math.isfinite(seconds) or seconds<0:
+         raise ValueError('Seconds must be nonnegative; zero means until Ctrl+C')
++    if not math.isfinite(idle_timeout) or idle_timeout<=0:
++        raise ValueError('Idle timeout must be positive')
+     writer=csv.writer(destination);writer.writerow(('host_utc',)+FIELDS)
+-    started=last_enable=clock();count=0
++    started=last_enable=last_record=clock();count=0
+     utc=utc or (lambda:datetime.now(timezone.utc).isoformat())
+     try:
+         wire=frame('LOG,1')
+@@ -46,26 +49,41 @@
+         port.flush()
+         while not seconds or clock()-started<seconds:
+             now=clock()
+-            if not count and now-last_enable>=0.5:
++            if now-last_record>=0.5 and now-last_enable>=0.5:
+                 if port.write(wire)!=len(wire):raise IOError('Short LOG retry write')
+                 port.flush();last_enable=now
+-            if not count and now-started>=5:
+-                raise TimeoutError('No mileage record: check USART2 wiring, baudrate and firmware')
+-            values=decode_record(port.readline())
++            if now-last_record>=idle_timeout:
++                raise TimeoutError('Mileage stream timeout: check USART2 wiring, baudrate and firmware')
++            values=decode_record(port.readline(257))
+             if values is not None:
+-                writer.writerow((utc(),*values));count+=1
++                writer.writerow((utc(),*values));count+=1;last_record=clock()
+                 if count%20==0:destination.flush()
++        if not count:raise TimeoutError('No valid mileage records received')
+     finally:
+-        port.write(frame('LOG,0'));port.flush();destination.flush()
++        # Preserve the primary read/timeout error when unplugging also prevents
++        # LOG,0 from being sent. Flush all rows even if serial cleanup fails.
++        primary_error=sys.exc_info()[0] is not None
++        cleanup_error=None
++        try:
++            wire=frame('LOG,0')
++            if port.write(wire)!=len(wire):raise IOError('Short LOG disable write')
++            port.flush()
++        except Exception as error:cleanup_error=error
++        try:destination.flush()
++        except Exception as error:
++            if cleanup_error is None:cleanup_error=error
++        if cleanup_error is not None and not primary_error:raise cleanup_error
+     return count
+ 
+ def main():
+     p=argparse.ArgumentParser(description=__doc__)
+     p.add_argument('--port');p.add_argument('--allow-vcp',action='store_true')
+     p.add_argument('--seconds',type=float,default=0)
++    p.add_argument('--idle-timeout',type=float,default=5,help='Maximum seconds without a valid CRC record')
+     p.add_argument('--output',default='data/mileage_capture.csv')
+     a=p.parse_args()
+     if not math.isfinite(a.seconds) or a.seconds<0:p.error('Invalid seconds')
++    if not math.isfinite(a.idle_timeout) or a.idle_timeout<=0:p.error('Invalid idle timeout')
+     root=Path(__file__).resolve().parents[1];output=(root/a.output).resolve()
+     if not output.is_relative_to(root):p.error('Output must be inside this project')
+     import serial
+@@ -77,7 +95,7 @@
+         with output.open('x',newline='',encoding='utf-8-sig') as dest:
+             with serial.Serial(device,115200,timeout=.1,write_timeout=.5) as port:
+                 print(f'Recording USART2 PD5/PD6: {device} -> {output}',flush=True)
+-                try:capture(port,dest,a.seconds)
++                try:capture(port,dest,a.seconds,idle_timeout=a.idle_timeout)
+                 except KeyboardInterrupt:pass
+     except (OSError,TimeoutError) as e:p.exit(1,str(e)+'\n')
+     print(f'Saved: {output}')
+--- before/JY61P融合与里程记录说明_20261027.md
++++ after/JY61P融合与里程记录说明_20261027.md
+@@ -1,75 +1,92 @@
+-# JY61P融合里程与CSV记录
+-
+-2026-10-27。已按用户确认采用水平安装、Z轴向上、逆时针Yaw增大；在运行期间累计位姿和行程，由电脑/树莓派保存CSV。当前本地固件已编译，尚未烧录或实车验证。
+-
+-## 三路串口与接线
+-
+-| 用途 | 外设 | STM32 TX → 对端RX | STM32 RX ← 对端TX | 参数 |
+-|---|---|---|---|---|
+-| 树莓派控制 | USART1 | PA9 | PA10 | 921600、8N1 |
+-| 电脑调试/记录 | USART2 | **PD5** | **PD6** | 115200、8N1 |
+-| JY61P | USART3 / AF7 | **PC10（P1第26脚）** | **PC11（P1第25脚）** | 初始9600、8N1，被动检测速率 |
+-
+-JY61P的TX接**PC11（图示P1第25脚）**；模块RX可接**PC10（P1第26脚）**备用，本版不发送模块设置/校准命令。编号按用户提供的P1图纸，实物请按丝印/方向核对。各设备共地，UART信号按3.3V TTL连接，模块供电按实际型号标识。调试器VCP若用于记录，需重新接到PD5/PD6并明确确认；此前PA9/PA10或PB10/PB11的接线确认不能沿用。
+-
+-2026-10-27按用户提供的排针图迁移：PB10/PB11已从IOC释放，改用空闲PC10/PC11，仍为USART3；PD8/PD9保留电机C方向控制。已直接同步当前工程的IOC、GPIO时钟/复用初始化与反初始化、引脚宏和配置工具。PC10/PC11的USART3 AF7映射核对了本机CubeMX器件数据库及[ST数据手册](https://www.st.com.cn/resource/en/datasheet/stm32h743vi.pdf)。融合、波特率扫描与CSV协议沿用上一版。
+-
+-JY61P接收端每2秒在9600、115200、57600、38400、19200、4800、230400、921600中切换探测。校验正确的角度包持续到达后锁定；断流后恢复探测，不改变传感器本身的配置。`g_imu_detected_baud`是最近锁定速率，还必须确认角度样本年龄≤250ms及CSV的IMU使用标志；不能用“串口已打开”证明当前通信成功。
+-
+-## 数据解析与融合
+-
+-模块数据按维特标准11字节帧解析：`55 type data[8] sum`，sum为前10字节和的低8位。0x51为加速度（±16g），0x52为角速度（±2000°/s），0x53为姿态角（±180°）；按小端有符号16位解码。校验失败、未知包、丢字节及半帧超时均有独立处理。参考[厂家标准协议SDK](https://wit-motion.gitbook.io/witmotion-sdk/wit-standard-protocol/sdk/python_sdk-quick-start)和[官方示例](https://github.com/WITMOTION/WitStandardProtocol_JY901)。
+-
+-融合在原10ms服务任务运行，保留原轮位、编码器/输出极性和PI参数：
+-
+-1. 从四轮累计计数的增量计算车体前向、左向平移及轮计转角；先做int64减法，再换算为米。
+-2. IMU数据新鲜时，以98%去偏置Z轴角速度积分和2%轮计转角预测航向，用新角度包作时间常数0.5秒的缓慢修正；这些是待实车调参的初值，不是已标定的最优参数。
+-3. 只有角度包时，仍可缓慢修正轮计航向。只有可信低角速度、轮计不变且无驱动命令时才抑制静止漂移并学习陀螺偏置；编码器不动、角速度低于0.03rad/s的外部缓慢转动可能被这个门限忽略，需实车调参。
+-4. IMU数据超过250ms、倾斜超过30°或姿态不可用时，退回轮计。角度不合理突变会被拒绝并重新对齐；首次接入、重连、传感器角度归零均不直接把历史位置/航向拉到传感器绝对值。
+-5. 用融合后的转角进行SE(2)圆弧积分，累计中心平移路径长度`distance += hypot(dx_body,dy_body)`。
+-
+-累计行程与净位移不同：前进1米再后退1米，行程约2米、净位移约0；横移计入行程，原地转向不计中心平移行程。轮胎打滑仍会影响里程；JY61P为六轴模块，其动态航向存在积分累计误差，不能替代外部定位。厂家也说明航向误差与振动环境有关，需实测：[产品参数](https://wit-motion.cn/proztmz/37.html)。
+-
+-对外仍采用用户确认的**位置x向右、y向前；上电面向前时Yaw=0，逆时针为正**。内部保留x前/y左，发送时转换。`g_chassis_pose`现在发布融合结果，VOFA原41通道及树莓派23字节状态长度均不变；树莓派角速度在融合有效时采用融合值。原轮计计算保留用于诊断。
+-
+-## CSV记录
+-
+-在项目目录运行：
+-
+-```powershell
+-python tools/record_mileage.py --seconds 60 --output data/mileage_run01.csv
+-```
+-
+-`--seconds 0`持续记录，按Ctrl+C结束。默认自动选择唯一普通USB串口；多个适配器时用`--port`明确选择实际接PD5/PD6的设备，不固定历史编号。只有已确认VCP及新接线后才加`--allow-vcp`。输出文件使用独占创建，不覆盖已有记录。
+-
+-记录器仅发送`LOG,1`进入记录模式，结束/异常时尝试`LOG,0`恢复VOFA，不发送运动命令。首次无数据时会重试开启；5秒无有效记录会报错。电脑运行环境需Python及pyserial。
+-
+-调试口新增ASCII命令（仍用CRC-16/CCITT-FALSE文本帧）：
+-
+-| Payload | 行为 |
+-|---|---|
+-| `LOG,1` | 暂停调试VOFA，开启20Hz CSV；树莓派口继续正常通信 |
+-| `LOG,0` | 停止CSV并恢复VOFA |
+-| `ODOMRESET` | 仅停车且滑行速度≤0.5RPM时清零位姿、累计行程和融合锚点 |
+-
+-可用`tools.motion_command.frame()`生成完整`$payload*CRC\r\n`。原STOP/CLEAR及树莓派200ms保护保留；树莓派有效期间仍禁止调试V/R接管运动。空闲STOP心跳已避免重复刷新停车代数，防止持续丢弃调试记录命令。
+-
+-CSV记录列为：
+-
+-```text
+-host_utc,time_ms,x_right_m,y_forward_m,yaw_rad,distance_m,
+-wheel_yaw_rad,imu_age_ms,flags,valid
+-```
+-
+-串口记录行带CRC，电脑校验后写CSV。`time_ms`是本次开机的板端时间；`host_utc`为接收时间。`valid`表示数值/计数历史可用，不代表实际定位精度；`imu_age_ms=4294967295`表示无角度样本。flags位含义：bit0使用IMU，bit1轮计退化/IMU过期，bit2拒绝异常IMU，bit3静止抑制，bit4重新对齐。
+-
+-状态可在`g_odometry_feedback`查看，包含累计行程、融合位姿、轮计航向、角速度、陀螺偏置和质量标志。只有电脑/树莓派写出的CSV会掉电保留；MCU里的本次行程在复位后从0开始，不写内部Flash。传输忙时会跳过旧帧并统计`g_mileage_log_dropped`，不要把20Hz记录当作无损100Hz原始采样。
+-
+-## 验证与入口
+-
+-- 全量C回归与相关Python测试见`tests/jy61p_fusion_20261027/`；固件通过stm32-autodebug仅编译，Keil0错误0警告。
+-- 覆盖JY61P分包/错包、三串口隔离与被动探测、前后/横移/原地转向行程、圆弧、±180°回绕、断流重连、静止漂移、仅角度包、int64计数和时钟回绕、CSV生成到Python保存。
+-- `synthetic_csv_wire.txt`为测试生成的模拟记录，**不是实车采集**。当前没有传感器板端实测、真实拔线计时、安装轴向确认、掉帧/延迟测量或外部量距精度结论。
+-- 修改前快照为`archive/JY61P融合修改前_20261027.zip`；该版历史哈希与验证范围见`tests/jy61p_fusion_20261027/validation.json`。PC10/PC11迁移前备份为`archive/JY61P引脚迁移前_20261027.zip`，本版哈希与验证范围见`tests/jy61p_pinmove_20261027/validation.json`。历史`diagnostic_report.json`不作为本版上板证据。
+-
+-源码：`jy61p.c`解析，`imu_uart.c`通信，`fused_odometry.c`融合，`mileage_log.c`记录，`app_rtos.c`调度，`tools/record_mileage.py`保存文件。
++# JY61P融合里程与CSV记录
++
++2026-10-28更新：默认恢复PB10/PB11，保留PC10/PC11宏选择。已按用户确认采用水平安装、Z轴向上、逆时针Yaw增大；在运行期间累计位姿和行程，由电脑/树莓派保存CSV。当前本地固件已编译，尚未烧录或实车验证。
++
++## 三路串口与接线
++
++| 用途 | 外设 | STM32 TX → 对端RX | STM32 RX ← 对端TX | 参数 |
++|---|---|---|---|---|
++| 树莓派控制 | USART1 | PA9 | PA10 | 921600、8N1 |
++| 电脑调试/记录 | USART2 | **PD5** | **PD6** | 115200、8N1 |
++| JY61P默认 | USART3 / AF7 | **PB10** | **PB11** | 初始9600、8N1，被动检测速率 |
++| JY61P备用 | 同一USART3 / AF7 | **PC10（P1第26脚）** | **PC11（P1第25脚）** | 由宏选择，每次启用一组 |
++
++默认JY61P的TX接**PB11**；模块RX可接**PB10**备用。切换备用接口后，模块TX接PC11（图示P1第25脚），模块RX接PC10（P1第26脚）。本版不发送模块设置/校准命令。编号按用户提供的P1图纸，实物请按丝印/方向核对。各设备共地，UART信号按3.3V TTL连接，模块供电按实际型号标识。调试器VCP若用于记录，需重新接到PD5/PD6并明确确认；此前PA9/PA10或PB10/PB11的接线确认不能沿用。
++
++### 接口宏选择
++
++配置文件为`Core/Inc/imu_uart_config.h`。默认配置：
++
++```c
++#define JY61P_UART_PINMAP JY61P_UART_PB10_PB11
++```
++
++改用当前排针接口时，只将这行改成：
++
++```c
++#define JY61P_UART_PINMAP JY61P_UART_PC10_PC11
++```
++
++也可在编译器宏中定义`JY61P_UART_PINMAP=JY61P_UART_PC10_PC11`，会覆盖头文件默认值。改完重新编译、烧录。USART3、波特率和融合接口沿用，每次只初始化所选GPIO组；未支持的宏值会报编译错误。两组引脚须保留给此功能，PD8/PD9仍用于电机C方向控制。
++
++IOC保持PB10/PB11默认映射；切换编译宏即可使用PC10/PC11。`main.h`用户区将IMU引脚宏指向配置头文件，USART3初始化/反初始化使用同一GPIO选择；现有生成后整合工具会恢复这一适配。已用历史CubeMX真实生成文件验证适配和重复运行；本轮直接修改工程，未重新执行CubeMX生成。PC10/PC11 AF7映射此前已核对[ST数据手册](https://www.st.com.cn/resource/en/datasheet/stm32h743vi.pdf)。
++
++JY61P接收端每2秒在9600、115200、57600、38400、19200、4800、230400、921600中切换探测。校验正确的角度包持续到达后锁定；断流后恢复探测，不改变传感器本身的配置。接收环形缓冲保存每个字节的实际接收时间，延迟解析不会把旧包变成新包。`g_imu_online=1`表示校验有效的角度样本年龄≤250ms，`g_imu_sample_age_ms`表示年龄，无样本时为4294967295；过期即置离线且`g_imu_detected_baud=0`。在线仅表示通信数据新鲜，是否用于融合还需看CSV的IMU使用标志和姿态门限。
++
++## 数据解析与融合
++
++模块数据按维特标准11字节帧解析：`55 type data[8] sum`，sum为前10字节和的低8位。0x51为加速度（±16g），0x52为角速度（±2000°/s），0x53为姿态角（±180°）；按小端有符号16位解码。校验失败、未知包、丢字节及半帧超时均有独立处理。参考[厂家标准协议SDK](https://wit-motion.gitbook.io/witmotion-sdk/wit-standard-protocol/sdk/python_sdk-quick-start)和[官方示例](https://github.com/WITMOTION/WitStandardProtocol_JY901)。
++
++融合在原10ms服务任务运行，保留原轮位、编码器/输出极性和PI参数：
++
++1. 从四轮累计计数的增量计算车体前向、左向平移及轮计转角；先做int64减法，再换算为米。
++2. IMU数据新鲜时，以98%去偏置Z轴角速度积分和2%轮计转角预测航向，用新角度包作时间常数0.5秒的缓慢修正；这些是待实车调参的初值，不是已标定的最优参数。
++3. 只有角度包时，仍可缓慢修正轮计航向。只有可信低角速度、轮计不变且无驱动命令时才抑制静止漂移并学习陀螺偏置；编码器不动、角速度低于0.03rad/s的外部缓慢转动可能被这个门限忽略，需实车调参。
++4. IMU数据超过250ms、倾斜超过30°或姿态不可用时，退回轮计。角度不合理突变会被拒绝并重新对齐；首次接入、重连、传感器角度归零均不直接把历史位置/航向拉到传感器绝对值。
++5. 用融合后的转角进行SE(2)圆弧积分，累计中心平移路径长度`distance += hypot(dx_body,dy_body)`。
++
++累计行程与净位移不同：前进1米再后退1米，行程约2米、净位移约0；横移计入行程，原地转向不计中心平移行程。轮胎打滑仍会影响里程；JY61P为六轴模块，其动态航向存在积分累计误差，不能替代外部定位。厂家也说明航向误差与振动环境有关，需实测：[产品参数](https://wit-motion.cn/proztmz/37.html)。
++
++对外仍采用用户确认的**位置x向右、y向前；上电面向前时Yaw=0，逆时针为正**。内部保留x前/y左，发送时转换。`g_chassis_pose`现在发布融合结果，VOFA原41通道及树莓派23字节状态长度均不变；树莓派角速度在融合有效时采用融合值。原轮计计算保留用于诊断。
++
++## CSV记录
++
++在项目目录运行：
++
++```powershell
++python tools/record_mileage.py --seconds 60 --output data/mileage_run01.csv
++```
++
++`--seconds 0`持续记录，按Ctrl+C结束。默认自动选择唯一普通USB串口；多个适配器时用`--port`明确选择实际接PD5/PD6的设备，不固定历史编号。只有已确认VCP及新接线后才加`--allow-vcp`。输出文件使用独占创建，不覆盖已有记录。
++
++记录器仅发送`LOG,1`进入记录模式，结束/异常时尝试`LOG,0`恢复VOFA，不发送运动命令。初始无数据或记录中断流时，每0.5秒重试开启；连续5秒无有效CRC记录会保留已收CSV并报错退出，可用`--idle-timeout 10`调整阈值。短时采集若始终没有有效记录也会报错。串口断开时，清理命令失败不会遮蔽原始错误，已写CSV仍会刷新保存。电脑运行环境需Python及pyserial。
++
++调试口新增ASCII命令（仍用CRC-16/CCITT-FALSE文本帧）：
++
++| Payload | 行为 |
++|---|---|
++| `LOG,1` | 暂停调试VOFA，开启20Hz CSV；树莓派口继续正常通信 |
++| `LOG,0` | 停止CSV并恢复VOFA |
++| `ODOMRESET` | 仅停车且滑行速度≤0.5RPM时清零位姿、累计行程和融合锚点 |
++
++可用`tools.motion_command.frame()`生成完整`$payload*CRC\r\n`。原STOP/CLEAR及树莓派200ms保护保留；树莓派有效期间仍禁止调试V/R接管运动。空闲STOP心跳已避免重复刷新停车代数，防止持续丢弃调试记录命令。
++
++CSV记录列为：
++
++```text
++host_utc,time_ms,x_right_m,y_forward_m,yaw_rad,distance_m,
++wheel_yaw_rad,imu_age_ms,flags,valid
++```
++
++串口记录行带CRC，电脑校验后写CSV。`time_ms`是本次开机的板端时间；`host_utc`为接收时间。`valid`表示数值/计数历史可用，不代表实际定位精度；`imu_age_ms=4294967295`表示无角度样本。flags位含义：bit0使用IMU，bit1轮计退化/IMU过期，bit2拒绝异常IMU，bit3静止抑制，bit4重新对齐。
++
++状态可在`g_odometry_feedback`查看，包含累计行程、融合位姿、轮计航向、角速度、陀螺偏置和质量标志。只有电脑/树莓派写出的CSV会掉电保留；MCU里的本次行程在复位后从0开始，不写内部Flash。传输忙时会跳过旧帧并统计`g_mileage_log_dropped`，不要把20Hz记录当作无损100Hz原始采样。
++
++## 验证与入口
++
++- 最新接口宏与后续代码证据见`tests/jy61p_config_20261028/validation.json`：222组C、29项Python检查通过；PB10/PB11与PC10/PC11均通过Keil编译，0错误0警告，最终工程/HEX为PB10/PB11默认版。历史全量验证见`tests/jy61p_fusion_20261027/`。
++- 覆盖JY61P分包/错包、三串口隔离与被动探测、前后/横移/原地转向行程、圆弧、±180°回绕、断流重连、静止漂移、仅角度包、int64计数和时钟回绕、CSV生成到Python保存。
++- `synthetic_csv_wire.txt`为测试生成的模拟记录，**不是实车采集**。当前没有传感器板端实测、真实拔线计时、安装轴向确认、掉帧/延迟测量或外部量距精度结论。
++- 修改前快照为`archive/JY61P融合修改前_20261027.zip`；该版历史哈希与验证范围见`tests/jy61p_fusion_20261027/validation.json`。PC10/PC11迁移前备份为`archive/JY61P引脚迁移前_20261027.zip`，该次历史哈希与验证范围见`tests/jy61p_pinmove_20261027/validation.json`。本次修改前备份为`archive/JY61P可配置接口修改前_20261028.zip`，当前哈希和验证范围见`tests/jy61p_config_20261028/validation.json`。历史`diagnostic_report.json`不作为本版上板证据。
++
++源码：`jy61p.c`解析，`imu_uart.c`通信，`fused_odometry.c`融合，`mileage_log.c`记录，`app_rtos.c`调度，`tools/record_mileage.py`保存文件。
+--- before/README.md
++++ after/README.md
+@@ -1,64 +1,66 @@
+-# STM32H743 / D24A 四轮控制
+-
+-新会话从[当前状态与下一步](当前状态与下一步.md)开始。唯一Keil入口为`MDK-ARM/TB6612.uvprojx`，CubeMX配置为`TB6612.ioc`。
+-
+-2026-10-27最新：[JY61P融合与里程记录](JY61P融合与里程记录说明_20261027.md)。USART1 PA9/PA10仍接树莓派；JY61P改用图示P1的PC10/TX（第26脚）、PC11/RX（第25脚），仍为USART3；调试迁移到USART2 PD5/PD6。融合轮式平移与IMU航向，累计中心行程，支持20Hz CRC校验CSV及电脑保存；断流退回轮计，重连不跳变，掉电不在MCU保留。安装与坐标按用户确认，舵机动作仍禁用。**仅编译/主机验证，未烧录或实车量距验证。** 下述双串口说明为前一版。
+-
+-2026-10-27[双串口通信](树莓派与调试双串口说明_20261027.md)：PA9/PA10的USART1改为树莓派921600二进制协议；新增PB10/PB11的USART3调试口，115200，承接ASCII控制及VOFA。树莓派200ms超时由1kHz中断停车；位置x右/y前，航向保留上电前向0°。servo映射PB15、mech映射PB14，按用户确认暂不使能动作，PB8闲置。183组C及19项工具检查通过，Keil0错误0警告；**本轮仅编译，未烧录或树莓派实机联调**。历史PA9/PA10调试接线和上板结果不代表本版验证。
+-
+-2026-10-26整理：IOC已完整配置PB8/TIM16_CH1，源码统一使用CubeMX生成初始化；根目录EDA资料和生成过程资料已校验归档，清理315份冗余文件，净减少18.04MiB。见[归档说明](archive/README.md)与[清理清单](archive/cleanup_manifest_20261026.json)。最新编译及回归证据为`tests/ioc_cleanup_20261026/`。
+-
+-2026-10-26新增[第三路舵机](三路舵机控制说明_20261026.md)：**PB8 / TIM16_CH1，索引2 / SERVO_THIRD**，原PB14、PB15保持原索引。三路支持独立角度/脉宽、缓动和停止，上电不动作；156组回归及7项工具检查通过，Keil0错误0警告。**本轮仅编译、未烧录或实测第三路**；本地HEX/AXF为三路待烧录版，下述10月22日上板结果仍是两路固件的历史证据。
+-
+-2026-10-22已完成[双舵机控制](双舵机控制说明_20261022.md)和[板端实机测试](双舵机实机测试_20261022.md)：PB14模拟舵机、PB15数字PWM舵机，50Hz、500～2500μs，支持独立角度/脉宽、停止及非阻塞缓动。12组新检查+原144组回归通过；用户确认VCP接线后，1400～1600μs有界测试16项通过，**AutoDebug TEST_PASSED/退出0、Keil0错误0警告，当时双路HEX已烧录**。最终两路停脉冲、底盘停车、故障寄存器与overruns0；实际机械角度/到位未测，角度及缓动API仍为主机验证。串口改为自动检测，普通USB串口优先，VCP使用前明确说明并确认，不固定端口号。
+-
+-最新[长时稳态与短脉冲测试](长时稳态与短脉冲测试_20261018.md)：150mm/s前后各20秒稳态均速约150.08/150.09mm/s，四轮均速最大差≤0.114RPM；30次短段编码器重复标准差0.348～1.169mm，但相对“速度×时间”存在43～48mm行程亏损。用户目视长短段均正常；无外部量距，实际定位精度未验收。固件/PI未改，最终停车、faults/overruns0、原限幅恢复；12项工具/分析检查通过。
+-
+-最新[地面提速测试](地面提速测试_20261018.md)：直行最高150mm/s、横移最高150mm/s、旋转最高0.5rad/s，12段完成；用户确认速度提高、各方向正常。最终停车、faults/overruns=0、原限幅恢复，固件/PI未改；0.5rad/s短段仍含加速，未验收其稳态精度。
+-
+-最新[地面方向修正与复测](地面方向修正与复测_20261018.md)：用户明确旧程序前进时实际后退，已成对修正输出/编码器方向；5秒前后单向及12段地面直行/横移/旋转完成，用户确认各方向正确、无明显异常。单点转速停车改为持续速度判据，仍保留固件保护。AutoDebug退出0，最终停车、faults/overruns=0、原限幅恢复；低速精度仍需改善，PI增益未改。
+-
+-2026-10-18 20:29新增[四轮PI低中高速实测](四轮PI低中高速实测_20261018.md)：架空完成±12/±30/±150/±300/±390RPM正反转各两轮和连续变速。中/高速通过本轮初步性能判据，低速均值接近目标但后轮持续波动仍需改进。固件与PI参数未改，AutoDebug退出0、faults=0、overruns=0，最终停车并释放COM5。原始证据及逐轮图表为`tests/pid_bench_*_20261018*`。
+-
+-此前2026-10-18 17:56串口优化固件完成COM5架空自测：AutoDebug TEST_PASSED/退出码0，Keil0错误0警告；当轮144组固件、14项Python和15项实机验收项通过。此后方向修正、地面复测及当前固件以顶部最新报告为准。落地轨迹精度和厘米级定位尚未验收。
+-
+-## 当前配置
+-
+-| 项目 | 配置 |
+-|---|---|
+-| 轮位与底盘 | A左后/B右后/C右前/D左前，65mm X型麦克纳姆轮 |
+-| 尺寸 | 轴距204mm、轮内距196mm、轮宽30.4mm、中心轮距226.4mm，旋转系数215.2mm |
+-| 编码器 | 22569计数/输出轴圈；A/B/C/D符号−1/+1/+1/−1；电气输出方向+1/+1/−1/−1，必须配对使用 |
+-| 控制 | 1kHz，Kp=700、Ki=370按10ms定义（1ms实际积分增益37），斜坡780RPM/s，目标±390RPM |
+-| 调度 | FreeRTOS控制/通信/服务优先级5/2/1；通信2ms，服务/里程计10ms |
+-| 串口 | 自动检测，115200/8N1，PA9 TX、PA10 RX、共地；TX DMA，RX中断缓冲；普通USB串口优先，VCP使用前确认 |
+-| 上传 | VOFA JustFloat，41通道50Hz；上轮结束单位RPM/‰，重启默认m/s/参考PWM计数 |
+-| 保护 | 500ms断流锁定停车、无反馈停机、时序故障停机、换向空白、上电停止 |
+-
+-## 串口验收
+-
+-文本追加真实CRLF，移动帧每50～100ms重复发送。关闭定时移动发送后再发STOP。
+-
+-| 动作 | 指令 |
+-|---|---|
+-| 四轮30 / 12 / −30RPM | `$R,4,30*0571` / `$R,4,12*4351` / `$R,4,-30*1AC7` |
+-| 前进100mm/s | `$V,100,0,0*2E8D` |
+-| 停车 / 停稳后清故障 | `$STOP*AF2E` / `$CLEAR*7D0F` |
+-
+-单轮R选择0/1/2/3对应A/B/C/D，其余轮目标置0；4选四轮，rpm=0四轮停车。重复有效目标只续期，改变目标才提交。500ms断流后锁定故障1，STOP不清故障；停稳后CLEAR清除，随后另发新移动帧。串口模式没有调试器入口的5秒截止。
+-
+-`tools/serial_control.py`可真实定时发送并在结束时STOP；`tools/motion_command.py`仅计算CRC并打印指令。完整语法、工具命令和单轮帧见[串口移动指令说明](串口移动指令说明_20261008.md)。VOFA与独立发送工具不能同时独占COM5。
+-
+-## 文件入口
+-
+-- [当前状态与下一步](当前状态与下一步.md)：新会话接续、参数、已测/未测、后续采集建议与工具路径。
+-- [长时稳态与短脉冲测试](长时稳态与短脉冲测试_20261018.md)：最新地面直行稳态、30次短段重复性、行程亏损与原始证据。
+-- [串口控制优化与验收](串口控制优化与验收_20261018.md)：最新实测结果与证据。
+-- [FreeRTOS四路控制说明](FreeRTOS四路控制与测试说明.md)：任务、模块、保护和调试入口。
+-- [四路驱动接线](四路驱动接线.md)、[VOFA通道说明](VOFA串口波形使用说明.md)。
+-- `Core`为应用与外设代码；`Drivers`、`Libs/FreeRTOS`、`Middlewares`为保留的库；`mcu_support`为故障追踪。
+-- `tests/run_tests.ps1`保留144组固件检查，Python测试共14项；最新证据为`tests/serial_control_*_20261018.*`及`MDK-ARM/diagnostic_report.json`。
+-- `data`保留原始实测数据、分析报告、当前尺寸与标定JSON，历史数据按当时单位和轮位解释。
+-- [归档说明](archive/README.md)：历史报告/旧日志/旧备份已合并归档。清理仅涉及历史原件和可再生产物，未改固件。
+-
+-CubeMX重新生成后由`tools/post_generate_rtos_dma.cmd`恢复FreeRTOS、DMA、链接布局及追踪器集成。需要重新上板时读取stm32-autodebug技能，沿用现有工具链，保留烧录保持halt→打开串口→resume顺序。地面方向闭环用`tools/autodebug_direction_retest.py`，有界地面复测用`tools/autodebug_ground_test.py`；原`autodebug_serial_test.py`为架空功能测试，不直接在地面运行。10月18日已烧录HEX的SHA256为`4c57d9a06b4a9eaef7a651de5034d82e522358515b0ea36f13a5253c5f1c61a2`，保存在双舵机修改前备份中；当前10月22日已烧录双舵机HEX为`da6d0313791763664efbfd99ab73063c9481c1498547013b86e5d437c34e2b11`。
++# STM32H743 / D24A 四轮控制
++
++2026-10-28最新：[JY61P接口选择与融合记录](JY61P融合与里程记录说明_20261027.md)。默认PB10/TX、PB11/RX，保留PC10/PC11，通过`Core/Inc/imu_uart_config.h`中的`JY61P_UART_PINMAP`切换；两组实际固件均编译通过，最终默认PB。已补齐接收时间戳、在线/样本年龄和CSV断流重试/超时保存。222组C、29项Python检查通过，Keil0错误0警告；未烧录或实机验收。以下为历史进展。
++
++新会话从[当前状态与下一步](当前状态与下一步.md)开始。唯一Keil入口为`MDK-ARM/TB6612.uvprojx`，CubeMX配置为`TB6612.ioc`。
++
++2026-10-27最新：[JY61P融合与里程记录](JY61P融合与里程记录说明_20261027.md)。USART1 PA9/PA10仍接树莓派；JY61P改用图示P1的PC10/TX（第26脚）、PC11/RX（第25脚），仍为USART3；调试迁移到USART2 PD5/PD6。融合轮式平移与IMU航向，累计中心行程，支持20Hz CRC校验CSV及电脑保存；断流退回轮计，重连不跳变，掉电不在MCU保留。安装与坐标按用户确认，舵机动作仍禁用。**仅编译/主机验证，未烧录或实车量距验证。** 下述双串口说明为前一版。
++
++2026-10-27[双串口通信](树莓派与调试双串口说明_20261027.md)：PA9/PA10的USART1改为树莓派921600二进制协议；新增PB10/PB11的USART3调试口，115200，承接ASCII控制及VOFA。树莓派200ms超时由1kHz中断停车；位置x右/y前，航向保留上电前向0°。servo映射PB15、mech映射PB14，按用户确认暂不使能动作，PB8闲置。183组C及19项工具检查通过，Keil0错误0警告；**本轮仅编译，未烧录或树莓派实机联调**。历史PA9/PA10调试接线和上板结果不代表本版验证。
++
++2026-10-26整理：IOC已完整配置PB8/TIM16_CH1，源码统一使用CubeMX生成初始化；根目录EDA资料和生成过程资料已校验归档，清理315份冗余文件，净减少18.04MiB。见[归档说明](archive/README.md)与[清理清单](archive/cleanup_manifest_20261026.json)。最新编译及回归证据为`tests/ioc_cleanup_20261026/`。
++
++2026-10-26新增[第三路舵机](三路舵机控制说明_20261026.md)：**PB8 / TIM16_CH1，索引2 / SERVO_THIRD**，原PB14、PB15保持原索引。三路支持独立角度/脉宽、缓动和停止，上电不动作；156组回归及7项工具检查通过，Keil0错误0警告。**本轮仅编译、未烧录或实测第三路**；本地HEX/AXF为三路待烧录版，下述10月22日上板结果仍是两路固件的历史证据。
++
++2026-10-22已完成[双舵机控制](双舵机控制说明_20261022.md)和[板端实机测试](双舵机实机测试_20261022.md)：PB14模拟舵机、PB15数字PWM舵机，50Hz、500～2500μs，支持独立角度/脉宽、停止及非阻塞缓动。12组新检查+原144组回归通过；用户确认VCP接线后，1400～1600μs有界测试16项通过，**AutoDebug TEST_PASSED/退出0、Keil0错误0警告，当时双路HEX已烧录**。最终两路停脉冲、底盘停车、故障寄存器与overruns0；实际机械角度/到位未测，角度及缓动API仍为主机验证。串口改为自动检测，普通USB串口优先，VCP使用前明确说明并确认，不固定端口号。
++
++最新[长时稳态与短脉冲测试](长时稳态与短脉冲测试_20261018.md)：150mm/s前后各20秒稳态均速约150.08/150.09mm/s，四轮均速最大差≤0.114RPM；30次短段编码器重复标准差0.348～1.169mm，但相对“速度×时间”存在43～48mm行程亏损。用户目视长短段均正常；无外部量距，实际定位精度未验收。固件/PI未改，最终停车、faults/overruns0、原限幅恢复；12项工具/分析检查通过。
++
++最新[地面提速测试](地面提速测试_20261018.md)：直行最高150mm/s、横移最高150mm/s、旋转最高0.5rad/s，12段完成；用户确认速度提高、各方向正常。最终停车、faults/overruns=0、原限幅恢复，固件/PI未改；0.5rad/s短段仍含加速，未验收其稳态精度。
++
++最新[地面方向修正与复测](地面方向修正与复测_20261018.md)：用户明确旧程序前进时实际后退，已成对修正输出/编码器方向；5秒前后单向及12段地面直行/横移/旋转完成，用户确认各方向正确、无明显异常。单点转速停车改为持续速度判据，仍保留固件保护。AutoDebug退出0，最终停车、faults/overruns=0、原限幅恢复；低速精度仍需改善，PI增益未改。
++
++2026-10-18 20:29新增[四轮PI低中高速实测](四轮PI低中高速实测_20261018.md)：架空完成±12/±30/±150/±300/±390RPM正反转各两轮和连续变速。中/高速通过本轮初步性能判据，低速均值接近目标但后轮持续波动仍需改进。固件与PI参数未改，AutoDebug退出0、faults=0、overruns=0，最终停车并释放COM5。原始证据及逐轮图表为`tests/pid_bench_*_20261018*`。
++
++此前2026-10-18 17:56串口优化固件完成COM5架空自测：AutoDebug TEST_PASSED/退出码0，Keil0错误0警告；当轮144组固件、14项Python和15项实机验收项通过。此后方向修正、地面复测及当前固件以顶部最新报告为准。落地轨迹精度和厘米级定位尚未验收。
++
++## 当前配置
++
++| 项目 | 配置 |
++|---|---|
++| 轮位与底盘 | A左后/B右后/C右前/D左前，65mm X型麦克纳姆轮 |
++| 尺寸 | 轴距204mm、轮内距196mm、轮宽30.4mm、中心轮距226.4mm，旋转系数215.2mm |
++| 编码器 | 22569计数/输出轴圈；A/B/C/D符号−1/+1/+1/−1；电气输出方向+1/+1/−1/−1，必须配对使用 |
++| 控制 | 1kHz，Kp=700、Ki=370按10ms定义（1ms实际积分增益37），斜坡780RPM/s，目标±390RPM |
++| 调度 | FreeRTOS控制/通信/服务优先级5/2/1；通信2ms，服务/里程计10ms |
++| 串口 | 自动检测，115200/8N1，PA9 TX、PA10 RX、共地；TX DMA，RX中断缓冲；普通USB串口优先，VCP使用前确认 |
++| 上传 | VOFA JustFloat，41通道50Hz；上轮结束单位RPM/‰，重启默认m/s/参考PWM计数 |
++| 保护 | 500ms断流锁定停车、无反馈停机、时序故障停机、换向空白、上电停止 |
++
++## 串口验收
++
++文本追加真实CRLF，移动帧每50～100ms重复发送。关闭定时移动发送后再发STOP。
++
++| 动作 | 指令 |
++|---|---|
++| 四轮30 / 12 / −30RPM | `$R,4,30*0571` / `$R,4,12*4351` / `$R,4,-30*1AC7` |
++| 前进100mm/s | `$V,100,0,0*2E8D` |
++| 停车 / 停稳后清故障 | `$STOP*AF2E` / `$CLEAR*7D0F` |
++
++单轮R选择0/1/2/3对应A/B/C/D，其余轮目标置0；4选四轮，rpm=0四轮停车。重复有效目标只续期，改变目标才提交。500ms断流后锁定故障1，STOP不清故障；停稳后CLEAR清除，随后另发新移动帧。串口模式没有调试器入口的5秒截止。
++
++`tools/serial_control.py`可真实定时发送并在结束时STOP；`tools/motion_command.py`仅计算CRC并打印指令。完整语法、工具命令和单轮帧见[串口移动指令说明](串口移动指令说明_20261008.md)。VOFA与独立发送工具不能同时独占COM5。
++
++## 文件入口
++
++- [当前状态与下一步](当前状态与下一步.md)：新会话接续、参数、已测/未测、后续采集建议与工具路径。
++- [长时稳态与短脉冲测试](长时稳态与短脉冲测试_20261018.md)：最新地面直行稳态、30次短段重复性、行程亏损与原始证据。
++- [串口控制优化与验收](串口控制优化与验收_20261018.md)：最新实测结果与证据。
++- [FreeRTOS四路控制说明](FreeRTOS四路控制与测试说明.md)：任务、模块、保护和调试入口。
++- [四路驱动接线](四路驱动接线.md)、[VOFA通道说明](VOFA串口波形使用说明.md)。
++- `Core`为应用与外设代码；`Drivers`、`Libs/FreeRTOS`、`Middlewares`为保留的库；`mcu_support`为故障追踪。
++- `tests/run_tests.ps1`保留144组固件检查，Python测试共14项；最新证据为`tests/serial_control_*_20261018.*`及`MDK-ARM/diagnostic_report.json`。
++- `data`保留原始实测数据、分析报告、当前尺寸与标定JSON，历史数据按当时单位和轮位解释。
++- [归档说明](archive/README.md)：历史报告/旧日志/旧备份已合并归档。清理仅涉及历史原件和可再生产物，未改固件。
++
++CubeMX重新生成后由`tools/post_generate_rtos_dma.cmd`恢复FreeRTOS、DMA、链接布局及追踪器集成。需要重新上板时读取stm32-autodebug技能，沿用现有工具链，保留烧录保持halt→打开串口→resume顺序。地面方向闭环用`tools/autodebug_direction_retest.py`，有界地面复测用`tools/autodebug_ground_test.py`；原`autodebug_serial_test.py`为架空功能测试，不直接在地面运行。10月18日已烧录HEX的SHA256为`4c57d9a06b4a9eaef7a651de5034d82e522358515b0ea36f13a5253c5f1c61a2`，保存在双舵机修改前备份中；当前10月22日已烧录双舵机HEX为`da6d0313791763664efbfd99ab73063c9481c1498547013b86e5d437c34e2b11`。
+--- before/VOFA串口波形使用说明.md
++++ after/VOFA串口波形使用说明.md
+@@ -1,61 +1,61 @@
+-# VOFA串口波形使用说明
+-
+-当前固件：四路1kHz FreeRTOS控制，USART2 DMA发送，默认50Hz上传41通道JustFloat数据。I0～I35保留速度/状态/累计轮位移，I36～I40为融合X/Y/航向、位置时间和有效标志。停车置`g_telemetry_pose_enabled=0`可选36通道；`g_telemetry_motion_enabled=0`优先退回32通道。2026-10-18已烧录并完成COM5架空串口测试，接续见[当前状态](当前状态与下一步.md)；落地定位尚未验收。
+-
+-2026-10-27最新：JY61P已改用PC10/PC11（P1第26/25脚），调试为PD5/PD6；LOG,1会切到CSV而暂停VOFA，LOG,0恢复。里程与质量标志见[JY61P融合与记录](JY61P融合与里程记录说明_20261027.md)。
+-
+-## 接线与设置
+-
+-2026-10-27起使用PD5/USART2_TX接3.3V USB-TTL模块RX，模块TX接PD6/USART2_RX，GND共地；每次检测实际端口，不固定编号。PA9/PA10已用于树莓派921600二进制通信。当前本地新固件仅编译、尚未下载；旧实机结论仍属旧版。调试口可收CRC文本并上传JustFloat，树莓派心跳有效时仅允许调试STOP/CLEAR；完整约定见[双串口说明](树莓派与调试双串口说明_20261027.md)。正常采集没有文本ACK。
+-
+-VOFA选择当前USB串口，115200、8N1、无流控，协议引擎 **JustFloat**。直接以文本查看二进制会出现乱码，需用JustFloat波形或十六进制查看，不能混入printf或FireWater文本。
+-
+-## 通道对应表
+-
+-通道从0开始。默认 `g_telemetry_units=1`，速度为m/s，PWM与积分为参考计数；停车后置0可切换RPM/‰。帧内没有单位标志，切换后应开始新记录并更新标签。
+-
+-| 数据 | A左后 | B右后 | C右前 | D左前 |
+-|---|---:|---:|---:|---:|
+-| 目标速度 | 1 | 7 | 13 | 19 |
+-| 斜坡速度 | 2 | 8 | 14 | 20 |
+-| 原始速度 | 3 | 9 | 15 | 21 |
+-| 显示滤波速度 | 4 | 10 | 16 | 22 |
+-| 实际PWM | 5 | 11 | 17 | 23 |
+-| 积分 | 6 | 12 | 18 | 24 |
+-| 累计编码器位移（固定米） | 32 | 33 | 34 | 35 |
+-
+-| 通道 | 内容 |
+-|---:|---|
+-| 0 | 控制器运行时间，秒 |
+-| 25 | 故障位：1指令超时、2无反馈、4控制时序；0正常，可按位组合 |
+-| 26 | 故障通道位图，bit0～3对应A～D |
+-| 27 | 模式：0停止、1速度闭环、2开环诊断 |
+-| 28 | 电源电压V，无有效及时样本时发0 |
+-| 29 | 电压有效标志：1有效、0无效/过期；不能判断采样线是否连接 |
+-| 30 | 正反转诊断状态：1正转、2停顿、3反转、4完成、5中止 |
+-| 31 | 五秒闭环状态：1运行、2完成、3取消、4故障、5拒绝 |
+-| 36 / 37 | 编码器位置X / Y，固定局部坐标，米 |
+-| 38 | 编码器航向，弧度，逆时针正，约−π～+π |
+-| 39 | 位置快照时间，秒；位置100Hz计算，可能比I0早约10ms |
+-| 40 | 位置数据有效：计数/时间历史有效且与电机快照相差≤100ms；不是精度验收标志 |
+-
+-`m/s = RPM × π × 0.065 / 60`；参考PWM计数=实际‰×16.8。正值按底盘前进定义。2026-10-18起轮位按上表，通道编号和帧格式不变；旧CSV仍按采集当时的轮位和单位解释，历史数据与报告在 `data`。
+-
+-I32～I35为同一反馈快照的64位累计计数换算：`total_count×π×0.065/22569`，上传float32，单位始终是米。停止、清故障不清零，停机滑行继续计数；初始化/复位后归零。使用同一次启动的起止值相减；I0回退时不能跨复位相减。这是名义轮径对应的轮周位移，不是地面实际位移或底盘X/Y位置。
+-
+-四轮RPM采集时停车设units=0、motion=1、pose=1，开始新记录，先记录约2秒静止，再周期发送`$R,4,30*0571`并追加CRLF，结束关定时移动发送再发STOP，继续记录至少2秒至位移稳定。也可使用原5秒调试入口，见[控制说明](FreeRTOS四路控制与测试说明.md)。停稳后置`g_chassis_pose_reset_request=1`请求位置归零，检查`g_chassis_pose_reset_result=0`；切换帧长、单位或归零均应开始新记录，X/Y/航向单位不受units影响。
+-
+-PI实际反馈是最近最多5ms计数平均速度，在Keil中看 `g_motor_feedback.motor[i].control_rpm`；原始速度槽是1ms瞬时速度，显示滤波只用于观察。新增距离直接来自累计计数，避免积分50Hz抽样速度；帧内不上传控制平均速度或64位整数的原始比特。
+-
+-## DMA状态与限制
+-
+-- TX：DMA1 Stream0，Normal模式。数据复制到256字节、32字节对齐的AXI SRAM缓冲区，清理Cache后开始DMA；RX继续中断接收。
+-- `UART1_SendAsync`忙时返回HAL_BUSY，丢弃新帧；100ms发送超时采用非阻塞中止，结束前不复用缓冲区。
+-- Watch观察 `g_uart1_tx_frames`约50帧/秒，`g_uart1_tx_errors`和`g_uart1_tx_timeouts`应为0；`g_uart1_tx_active`周期性为1表示正在发送。
+-- `g_telemetry_frames`表示HAL接受帧数；`g_telemetry_dropped`为忙丢帧数，不能用接受帧数代替电脑成功收帧数。
+-- 默认41通道一帧168字节，帧尾`00 00 80 7F`。50Hz需84000bit/s，占115200/8N1带宽72.9%，单帧约14.58ms；可选36通道为148字节/64.2%，32通道为132字节/57.3%。DMA不会增加物理带宽。
+-- 上传仍为50Hz，不能观察每个1ms控制周期；JustFloat没有CRC及帧序号，长期接收可靠性需实测。
+-
+-电压采样须将D24A J6.1接PA4并共地。此前用户确认未接线，该批电压通道不能用于供电分析。本版没有电流检测及过流保护。
+-
+-首次测试先按README做空闲10秒及逐路±30、±60RPM五秒测试，记录目标、实际速度、PWM、故障和RTOS时序。发送异常先核对协议、串口参数、共地及发送统计。
++# VOFA串口波形使用说明
++
++当前固件：四路1kHz FreeRTOS控制，USART2 DMA发送，默认50Hz上传41通道JustFloat数据。I0～I35保留速度/状态/累计轮位移，I36～I40为融合X/Y/航向、位置时间和有效标志。停车置`g_telemetry_pose_enabled=0`可选36通道；`g_telemetry_motion_enabled=0`优先退回32通道。2026-10-18已烧录并完成COM5架空串口测试，接续见[当前状态](当前状态与下一步.md)；落地定位尚未验收。
++
++2026-10-28最新：JY61P默认PB10/PB11，保留PC10/PC11宏选择（P1第26/25脚），调试为PD5/PD6；LOG,1会切到CSV而暂停VOFA，LOG,0恢复。里程与质量标志见[JY61P融合与记录](JY61P融合与里程记录说明_20261027.md)。
++
++## 接线与设置
++
++2026-10-27起使用PD5/USART2_TX接3.3V USB-TTL模块RX，模块TX接PD6/USART2_RX，GND共地；每次检测实际端口，不固定编号。PA9/PA10已用于树莓派921600二进制通信。当前本地新固件仅编译、尚未下载；旧实机结论仍属旧版。调试口可收CRC文本并上传JustFloat，树莓派心跳有效时仅允许调试STOP/CLEAR；完整约定见[双串口说明](树莓派与调试双串口说明_20261027.md)。正常采集没有文本ACK。
++
++VOFA选择当前USB串口，115200、8N1、无流控，协议引擎 **JustFloat**。直接以文本查看二进制会出现乱码，需用JustFloat波形或十六进制查看，不能混入printf或FireWater文本。
++
++## 通道对应表
++
++通道从0开始。默认 `g_telemetry_units=1`，速度为m/s，PWM与积分为参考计数；停车后置0可切换RPM/‰。帧内没有单位标志，切换后应开始新记录并更新标签。
++
++| 数据 | A左后 | B右后 | C右前 | D左前 |
++|---|---:|---:|---:|---:|
++| 目标速度 | 1 | 7 | 13 | 19 |
++| 斜坡速度 | 2 | 8 | 14 | 20 |
++| 原始速度 | 3 | 9 | 15 | 21 |
++| 显示滤波速度 | 4 | 10 | 16 | 22 |
++| 实际PWM | 5 | 11 | 17 | 23 |
++| 积分 | 6 | 12 | 18 | 24 |
++| 累计编码器位移（固定米） | 32 | 33 | 34 | 35 |
++
++| 通道 | 内容 |
++|---:|---|
++| 0 | 控制器运行时间，秒 |
++| 25 | 故障位：1指令超时、2无反馈、4控制时序；0正常，可按位组合 |
++| 26 | 故障通道位图，bit0～3对应A～D |
++| 27 | 模式：0停止、1速度闭环、2开环诊断 |
++| 28 | 电源电压V，无有效及时样本时发0 |
++| 29 | 电压有效标志：1有效、0无效/过期；不能判断采样线是否连接 |
++| 30 | 正反转诊断状态：1正转、2停顿、3反转、4完成、5中止 |
++| 31 | 五秒闭环状态：1运行、2完成、3取消、4故障、5拒绝 |
++| 36 / 37 | 编码器位置X / Y，固定局部坐标，米 |
++| 38 | 编码器航向，弧度，逆时针正，约−π～+π |
++| 39 | 位置快照时间，秒；位置100Hz计算，可能比I0早约10ms |
++| 40 | 位置数据有效：计数/时间历史有效且与电机快照相差≤100ms；不是精度验收标志 |
++
++`m/s = RPM × π × 0.065 / 60`；参考PWM计数=实际‰×16.8。正值按底盘前进定义。2026-10-18起轮位按上表，通道编号和帧格式不变；旧CSV仍按采集当时的轮位和单位解释，历史数据与报告在 `data`。
++
++I32～I35为同一反馈快照的64位累计计数换算：`total_count×π×0.065/22569`，上传float32，单位始终是米。停止、清故障不清零，停机滑行继续计数；初始化/复位后归零。使用同一次启动的起止值相减；I0回退时不能跨复位相减。这是名义轮径对应的轮周位移，不是地面实际位移或底盘X/Y位置。
++
++四轮RPM采集时停车设units=0、motion=1、pose=1，开始新记录，先记录约2秒静止，再周期发送`$R,4,30*0571`并追加CRLF，结束关定时移动发送再发STOP，继续记录至少2秒至位移稳定。也可使用原5秒调试入口，见[控制说明](FreeRTOS四路控制与测试说明.md)。停稳后置`g_chassis_pose_reset_request=1`请求位置归零，检查`g_chassis_pose_reset_result=0`；切换帧长、单位或归零均应开始新记录，X/Y/航向单位不受units影响。
++
++PI实际反馈是最近最多5ms计数平均速度，在Keil中看 `g_motor_feedback.motor[i].control_rpm`；原始速度槽是1ms瞬时速度，显示滤波只用于观察。新增距离直接来自累计计数，避免积分50Hz抽样速度；帧内不上传控制平均速度或64位整数的原始比特。
++
++## DMA状态与限制
++
++- TX：DMA1 Stream0，Normal模式。数据复制到256字节、32字节对齐的AXI SRAM缓冲区，清理Cache后开始DMA；RX继续中断接收。
++- `UART1_SendAsync`忙时返回HAL_BUSY，丢弃新帧；100ms发送超时采用非阻塞中止，结束前不复用缓冲区。
++- Watch观察 `g_uart1_tx_frames`约50帧/秒，`g_uart1_tx_errors`和`g_uart1_tx_timeouts`应为0；`g_uart1_tx_active`周期性为1表示正在发送。
++- `g_telemetry_frames`表示HAL接受帧数；`g_telemetry_dropped`为忙丢帧数，不能用接受帧数代替电脑成功收帧数。
++- 默认41通道一帧168字节，帧尾`00 00 80 7F`。50Hz需84000bit/s，占115200/8N1带宽72.9%，单帧约14.58ms；可选36通道为148字节/64.2%，32通道为132字节/57.3%。DMA不会增加物理带宽。
++- 上传仍为50Hz，不能观察每个1ms控制周期；JustFloat没有CRC及帧序号，长期接收可靠性需实测。
++
++电压采样须将D24A J6.1接PA4并共地。此前用户确认未接线，该批电压通道不能用于供电分析。本版没有电流检测及过流保护。
++
++首次测试先按README做空闲10秒及逐路±30、±60RPM五秒测试，记录目标、实际速度、PWM、故障和RTOS时序。发送异常先核对协议、串口参数、共地及发送统计。
+--- before/串口通信协议与数据结构说明_20261026.md
++++ after/串口通信协议与数据结构说明_20261026.md
+@@ -1,271 +1,271 @@
+-# 调试串口通信协议与数据结构说明
+-
+-更新日期：2026-10-27。适用工程：STM32H743 / TB6612 四轮底盘。
+-
+-本文依据当前源码说明通信接口、控制指令和遥测数据结构，供上位机程序开发与串口联调使用。历史报告中的端口编号不作为当前连接条件。
+-
+-本说明描述迁移后的USART2调试协议。PA9/PA10的USART1已改为921600二进制树莓派专口，格式、200ms保护及坐标见[双串口说明](树莓派与调试双串口说明_20261027.md)。树莓派心跳有效期间拒绝调试V/R运动，STOP/CLEAR保留；以下500ms保护指调试控制。
+-
+-JY61P融合版：PC10/PC11现为IMU串口（P1第26/25脚），调试已改PD5/PD6；新增LOG开关、ODOMRESET和融合里程CSV，见[JY61P融合与记录](JY61P融合与里程记录说明_20261027.md)。VOFA位姿通道现发布融合结果。
+-
+-## 1. 通信概况
+-
+-| 项目 | 当前配置 |
+-|---|---|
+-| MCU串口 | USART2，全双工 |
+-| 波特率 | 115200 bit/s |
+-| 数据格式 | 8位数据、无校验、1位停止位，即8N1 |
+-| 硬件流控 | 无 |
+-| STM32发送引脚 | PD5 / USART2_TX |
+-| STM32接收引脚 | PD6 / USART2_RX |
+-| 电平 | 3.3V TTL，与上位机串口模块共地 |
+-| 下行：上位机→STM32 | ASCII文本指令，CRC-16校验 |
+-| 上行：STM32→上位机 | VOFA JustFloat二进制遥测，默认41通道、50Hz |
+-
+-接线：
+-
+-```text
+-上位机串口模块 TX ─────→ STM32 PD6 / RX
+-上位机串口模块 RX ←───── STM32 PD5  / TX
+-上位机串口模块 GND ───── STM32 GND
+-```
+-
+-端口每次自动检测，优先普通USB转串口适配器；需要使用调试器虚拟串口（VCP）时，先明确说明并确认应用UART接线及使用选择。不固定端口号；能够打开VCP并不代表它已接通应用UART。
+-
+-## 2. 软件通信链路
+-
+-```mermaid
+-flowchart LR
+-    HOST[上位机] -->|ASCII控制帧| RX[USART2逐字节接收中断]
+-    RX --> RING[256字节环形缓冲]
+-    RING --> SERVICE[10ms服务任务]
+-    SERVICE --> PARSER[拼帧、CRC与参数校验]
+-    PARSER --> MOTOR[四轮控制接口]
+-    MOTOR --> SNAP[电机状态与里程计快照]
+-    SNAP --> PACK[50Hz遥测打包]
+-    PACK --> DMA[USART2 TX DMA]
+-    DMA -->|JustFloat状态帧| HOST
+-```
+-
+-- 接收采用单字节中断，环形缓冲实际可用255字节；服务任务每10ms最多读取128字节，支持半帧跨批次接收和多帧连续接收。
+-- 发送使用DMA1 Stream1。通信任务每2ms运行一次，由遥测模块按20ms周期组织上传。
+-- 四轮闭环控制独立以1kHz运行，串口中断不执行运动学和PI计算。
+-
+-## 3. 下行控制帧
+-
+-### 3.1 通用格式
+-
+-```text
+-$<命令及参数>*<4位十六进制CRC>\r\n
+-```
+-
+-| 部分 | 编码 / 长度 | 说明 |
+-|---|---|---|
+-| `$` | ASCII，1字节 | 帧起始标志 |
+-| 命令及参数 | ASCII，变长 | 大写命令，逗号分隔，数值使用整数 |
+-| `*` | ASCII，1字节 | 正文和CRC的分隔符 |
+-| CRC | ASCII，4字节 | 十六进制字符，字母大小写均可 |
+-| CRLF | `0D 0A`，2字节 | 推荐行尾；固件也接受单独LF |
+-
+-完整帧最长64字节，包括起始符、CRC和行尾。文中的`\r\n`代表实际回车换行字节，不能发送反斜杠和字母r、n。
+-
+-CRC参数：
+-
+-| 项目 | 值 |
+-|---|---|
+-| 算法 | CRC-16/CCITT-FALSE |
+-| 多项式 | `0x1021` |
+-| 初始值 | `0xFFFF` |
+-| 输入 / 输出反射 | 均为false |
+-| 最终异或 | `0x0000` |
+-| 校验范围 | 仅`$`与`*`之间的ASCII字节 |
+-| 标准向量 | `123456789` → `0x29B1` |
+-
+-### 3.2 指令定义
+-
+-| 命令 | 帧结构 | 功能 |
+-|---|---|---|
+-| `V` | `$V,vx,vy,wz*CCCC\r\n` | 设置底盘平移和旋转速度 |
+-| `R` | `$R,ch,rpm*CCCC\r\n` | 设置单轮或四轮目标转速 |
+-| `STOP` | `$STOP*CCCC\r\n` | 四轮停车，保留已锁定故障 |
+-| `CLEAR` | `$CLEAR*CCCC\r\n` | 满足停稳条件时清故障，清除后仍停车 |
+-
+-`V`参数及正方向：
+-
+-| 参数 | 单位 | 正方向 | 限制 |
+-|---|---|---|---|
+-| `vx` | mm/s | 车体前方 | 与`vy`的合速度≤150mm/s |
+-| `vy` | mm/s | 车体左方 | `vx² + vy² ≤ 150²` |
+-| `wz` | mrad/s | 逆时针 | 绝对值≤500mrad/s，即0.5rad/s |
+-
+-`R`参数：
+-
+-| `ch` | 对应轮位 |
+-|---|---|
+-| 0 | A，左后 |
+-| 1 | B，右后 |
+-| 2 | C，右前 |
+-| 3 | D，左前 |
+-| 4 | 四轮同时设置 |
+-
+-`rpm`为整数，范围−390～+390。选择单轮时，其余三轮目标置0。`rpm=0`或`V,0,0,0`均使四轮停车。
+-
+-### 3.3 可用指令示例
+-
+-下表文本均需追加实际CRLF：
+-
+-| 动作 | 指令文本 |
+-|---|---|
+-| 前进100mm/s | `$V,100,0,0*2E8D` |
+-| 后退100mm/s | `$V,-100,0,0*4165` |
+-| 左移100mm/s | `$V,0,100,0*794F` |
+-| 右移100mm/s | `$V,0,-100,0*5DC7` |
+-| 逆时针200mrad/s | `$V,0,0,200*AFF5` |
+-| A轮30RPM | `$R,0,30*CF80` |
+-| 四轮30RPM | `$R,4,30*0571` |
+-| 停车 | `$STOP*AF2E` |
+-| 停稳后清故障 | `$CLEAR*7D0F` |
+-
+-Python生成完整帧的最小示例，只构造字节，不打开串口：
+-
+-```python
+-import binascii
+-
+-def make_frame(payload: str) -> bytes:
+-    data = payload.encode("ascii")
+-    crc = binascii.crc_hqx(data, 0xFFFF)
+-    return b"$" + data + f"*{crc:04X}\r\n".encode("ascii")
+-
+-forward = make_frame("V,100,0,0")
+-stop = make_frame("STOP")
+-```
+-
+-工程现有[指令生成工具](tools/motion_command.py)还会校验速度范围；[发送工具](tools/serial_control.py)可按限定时长发送，并在运动发送退出时发送STOP。发送工具仍保留历史端口默认值，调用时应显式传入本次检测出的端口，不直接依赖该默认值。
+-
+-### 3.4 续期、停止和异常处理
+-
+-- 非零移动指令建议每50～100ms重发；500ms没有有效更新或续期，四轮停车并锁定通信超时故障。
+-- 重复的有效目标只续期，不重复提交新目标；目标改变时才更新。无效CRC、非法参数等不续期。
+-- 串口运行没有调试器调速入口的5秒截止，但始终受500ms看门狗约束。
+-- 半帧从`$`起100ms未完成即丢弃；遇到新`$`重新同步，超长帧丢弃。
+-- UART错误或环形缓冲溢出会丢弃不连续数据，重置拼帧，避免缺字节前后的数据拼成指令。
+-- STOP/CLEAR丢弃当次积压命令。先停止定时发送，再发STOP；不要把CLEAR和新的移动帧拼接成一次启动握手。
+-- CLEAR要求空闲、四轮目标和PWM均为0，四轮控制速度与滤波速度绝对值均≤3RPM。清除后需要另发新移动帧才能启动。
+-- 串口控制与调试器调速、诊断客户端互斥，不能直接抢占正在运行的其他控制入口。
+-
+-## 4. 上行遥测帧
+-
+-### 4.1 默认二进制布局
+-
+-```text
+-┌──────────────────────────────────────┬─────────────────┐
+-│ 41个float32，小端排列，共164字节      │ 固定帧尾4字节   │
+-│ 通道0、通道1、……、通道40             │ 00 00 80 7F     │
+-└──────────────────────────────────────┴─────────────────┘
+-```
+-
+-默认帧长为`41 × 4 + 4 = 168`字节，上传周期20ms，即50Hz。没有额外帧头、长度字段、帧序号、单位字段或CRC。
+-
+-**所有字段均为IEEE 754小端float32，包括故障码、运行模式和有效标志；不能把这些字段的原始4字节直接当作整数读取。**
+-
+-| 字节偏移（含首尾） | 内容 |
+-|---|---|
+-| 0～3 | 通道0：时间 |
+-| 4～99 | 通道1～24：四轮速度、PWM及积分量 |
+-| 100～127 | 通道25～31：故障、模式、电压与测试状态 |
+-| 128～143 | 通道32～35：四轮累计行程 |
+-| 144～163 | 通道36～40：位姿及有效性 |
+-| 164～167 | 固定帧尾`00 00 80 7F` |
+-
+-### 4.2 通道定义
+-
+-| 通道 | 内容 | 默认单位 / 含义 |
+-|---|---|---|
+-| 0 | 电机控制时间 | s |
+-| 1～6 | A左后轮，6个字段 | 字段顺序见下表 |
+-| 7～12 | B右后轮，6个字段 | 同上 |
+-| 13～18 | C右前轮，6个字段 | 同上 |
+-| 19～24 | D左前轮，6个字段 | 同上 |
+-| 25 | `faults` | 故障位掩码，以float32承载 |
+-| 26 | `fault_channels` | 故障轮位掩码，以float32承载 |
+-| 27 | `mode` | 0空闲，1速度闭环，2开环 |
+-| 28 | 电源电压 | V |
+-| 29 | 电压有效标志 | 0无效，1有效 |
+-| 30 | 手动诊断测试状态 | 对应`g_test_state` |
+-| 31 | 调速测试状态 | 对应`g_tuning_state` |
+-| 32 | A轮累计编码器行程 | m，有符号 |
+-| 33 | B轮累计编码器行程 | m，有符号 |
+-| 34 | C轮累计编码器行程 | m，有符号 |
+-| 35 | D轮累计编码器行程 | m，有符号 |
+-| 36 | 局部坐标X | m |
+-| 37 | 局部坐标Y | m |
+-| 38 | 航向角 | rad |
+-| 39 | 位姿采样时间 | s |
+-| 40 | 位姿有效标志 | 0无效，1有效 |
+-
+-每轮6个字段按以下顺序排列。A/B/C/D的起始通道分别为1/7/13/19：
+-
+-| 轮内偏移 | 字段 | 默认`units=1` | `units=0` |
+-|---|---|---|---|
+-| +0 | 目标速度 | m/s | RPM |
+-| +1 | 斜坡目标速度 | m/s | RPM |
+-| +2 | 原始速度 | m/s | RPM |
+-| +3 | 滤波速度 | m/s | RPM |
+-| +4 | 已提交PWM | 参考计数 | ‰ |
+-| +5 | 积分量 | 参考计数 | 旧版积分显示量，‰ |
+-
+-故障位定义为：`1`=指令超时，`2`=无编码器反馈，`4`=控制时序异常，可以按位组合。
+-
+-### 4.3 上传配置与解析
+-
+-| 变量 | 默认值 | 作用 |
+-|---|---|---|
+-| `g_telemetry_enabled` | 1 | 启用正常遥测 |
+-| `g_telemetry_units` | 1 | 1为m/s与参考计数，0为RPM/‰显示 |
+-| `g_telemetry_motion_enabled` | 1 | 启用四轮行程；置0时上传32通道 |
+-| `g_telemetry_pose_enabled` | 1 | 行程启用时，1上传41通道，0上传36通道 |
+-
+-32/36/41通道分别对应132/148/168字节。上位机必须与固件约定当前通道数和单位；应在停车后切换并开始新的记录，不能只凭帧内数据自动识别单位。
+-
+-Python解析默认模式下的一帧完整数据：
+-
+-```python
+-import math
+-import struct
+-
+-def decode_telemetry(frame: bytes) -> tuple:
+-    if len(frame) != 168 or frame[-4:] != b"\x00\x00\x80\x7f":
+-        raise ValueError("Invalid 41-channel JustFloat frame")
+-    values = struct.unpack("<41f", frame[:164])
+-    if not all(math.isfinite(value) for value in values):
+-        raise ValueError("Non-finite telemetry value")
+-    return values
+-```
+-
+-这里的输入必须是已重组的一帧完整数据。串口一次读取可能得到半帧或多帧，实际接收程序应先缓存字节，结合约定帧长和固定帧尾处理拆包与重同步。
+-
+-正常遥测为二进制流。AutoDebug在明确请求后可发送ASCII通过/失败令牌，应使用单独的诊断采集或能区分诊断文本的解析器。固件还提供FireWater文本发送函数，但不应与正常JustFloat流随意混用。
+-
+-## 5. 收发行为与范围
+-
+-- 当前协议没有逐条控制命令的独立ACK帧；上位机可通过遥测中的目标、模式、故障和实际反馈观察执行结果。
+-- STM32发送DMA忙时丢弃新遥测帧，不覆盖在途缓冲；发送持续100ms未结束时启动非阻塞中止恢复，因此上位机不能假定每个上传周期都必然收到数据。
+-- 上传本身不会续期电机看门狗；需要由上位机持续下发有效移动命令。
+-- 一个端口由一个上位机程序独占打开，可由同一程序同时收遥测和发指令。
+-- 轮周行程和X/Y/航向均为编码器估计，包含停车滑行计数，不代表实际落地定位精度。位姿以重置时的局部坐标为基准，采样时间可能落后于电机字段约10ms。
+-- 当前串口仅支持底盘`V/R/STOP/CLEAR`指令。三路舵机通过`Servo_*()`接口或调试邮箱控制，尚无串口角度/脉宽指令，遥测帧也未加入舵机字段。
+-
+-## 6. 源码入口
+-
+-| 文件 | 职责 |
+-|---|---|
+-| [usart.c](Core/Src/usart.c) | USART2、PD5/PD6、TX DMA及中断初始化 |
+-| [control_uart.c](Core/Src/control_uart.c) | RX中断环形缓冲、连续性编号、TX DMA与异常恢复 |
+-| [chassis_serial.c](Core/Src/chassis_serial.c) | 跨批次拼帧、命令分派、续期、控制权和停止优先级 |
+-| [chassis_command.c](Core/Src/chassis_command.c) | V/STOP解析、CRC算法、麦克纳姆轮速换算和里程计 |
+-| [motor_telemetry.c](Core/Src/motor_telemetry.c) | 状态快照、通道赋值、50Hz上传和诊断令牌 |
+-| [motor_telemetry.h](Core/Inc/motor_telemetry.h) | 通道数、单位和上传开关说明 |
+-| [vofa.c](Core/Src/vofa.c) | JustFloat小端浮点封装、帧尾和FireWater接口 |
+-| [app_rtos.c](Core/Src/app_rtos.c) | 10ms服务任务与2ms通信任务的调度 |
+-
+-本文件为当前源码的通信说明，不新增命令或改变固件行为。硬件实测范围以工程现有验收报告为准。
++# 调试串口通信协议与数据结构说明
++
++更新日期：2026-10-27。适用工程：STM32H743 / TB6612 四轮底盘。
++
++本文依据当前源码说明通信接口、控制指令和遥测数据结构，供上位机程序开发与串口联调使用。历史报告中的端口编号不作为当前连接条件。
++
++本说明描述迁移后的USART2调试协议。PA9/PA10的USART1已改为921600二进制树莓派专口，格式、200ms保护及坐标见[双串口说明](树莓派与调试双串口说明_20261027.md)。树莓派心跳有效期间拒绝调试V/R运动，STOP/CLEAR保留；以下500ms保护指调试控制。
++
++JY61P融合版：IMU默认PB10/TX、PB11/RX（USART3），`imu_uart_config.h`宏可选PC10/PC11（P1第26/25脚），调试已改PD5/PD6；新增LOG开关、ODOMRESET和融合里程CSV，见[JY61P融合与记录](JY61P融合与里程记录说明_20261027.md)。VOFA位姿通道现发布融合结果。
++
++## 1. 通信概况
++
++| 项目 | 当前配置 |
++|---|---|
++| MCU串口 | USART2，全双工 |
++| 波特率 | 115200 bit/s |
++| 数据格式 | 8位数据、无校验、1位停止位，即8N1 |
++| 硬件流控 | 无 |
++| STM32发送引脚 | PD5 / USART2_TX |
++| STM32接收引脚 | PD6 / USART2_RX |
++| 电平 | 3.3V TTL，与上位机串口模块共地 |
++| 下行：上位机→STM32 | ASCII文本指令，CRC-16校验 |
++| 上行：STM32→上位机 | VOFA JustFloat二进制遥测，默认41通道、50Hz |
++
++接线：
++
++```text
++上位机串口模块 TX ─────→ STM32 PD6 / RX
++上位机串口模块 RX ←───── STM32 PD5  / TX
++上位机串口模块 GND ───── STM32 GND
++```
++
++端口每次自动检测，优先普通USB转串口适配器；需要使用调试器虚拟串口（VCP）时，先明确说明并确认应用UART接线及使用选择。不固定端口号；能够打开VCP并不代表它已接通应用UART。
++
++## 2. 软件通信链路
++
++```mermaid
++flowchart LR
++    HOST[上位机] -->|ASCII控制帧| RX[USART2逐字节接收中断]
++    RX --> RING[256字节环形缓冲]
++    RING --> SERVICE[10ms服务任务]
++    SERVICE --> PARSER[拼帧、CRC与参数校验]
++    PARSER --> MOTOR[四轮控制接口]
++    MOTOR --> SNAP[电机状态与里程计快照]
++    SNAP --> PACK[50Hz遥测打包]
++    PACK --> DMA[USART2 TX DMA]
++    DMA -->|JustFloat状态帧| HOST
++```
++
++- 接收采用单字节中断，环形缓冲实际可用255字节；服务任务每10ms最多读取128字节，支持半帧跨批次接收和多帧连续接收。
++- 发送使用DMA1 Stream1。通信任务每2ms运行一次，由遥测模块按20ms周期组织上传。
++- 四轮闭环控制独立以1kHz运行，串口中断不执行运动学和PI计算。
++
++## 3. 下行控制帧
++
++### 3.1 通用格式
++
++```text
++$<命令及参数>*<4位十六进制CRC>\r\n
++```
++
++| 部分 | 编码 / 长度 | 说明 |
++|---|---|---|
++| `$` | ASCII，1字节 | 帧起始标志 |
++| 命令及参数 | ASCII，变长 | 大写命令，逗号分隔，数值使用整数 |
++| `*` | ASCII，1字节 | 正文和CRC的分隔符 |
++| CRC | ASCII，4字节 | 十六进制字符，字母大小写均可 |
++| CRLF | `0D 0A`，2字节 | 推荐行尾；固件也接受单独LF |
++
++完整帧最长64字节，包括起始符、CRC和行尾。文中的`\r\n`代表实际回车换行字节，不能发送反斜杠和字母r、n。
++
++CRC参数：
++
++| 项目 | 值 |
++|---|---|
++| 算法 | CRC-16/CCITT-FALSE |
++| 多项式 | `0x1021` |
++| 初始值 | `0xFFFF` |
++| 输入 / 输出反射 | 均为false |
++| 最终异或 | `0x0000` |
++| 校验范围 | 仅`$`与`*`之间的ASCII字节 |
++| 标准向量 | `123456789` → `0x29B1` |
++
++### 3.2 指令定义
++
++| 命令 | 帧结构 | 功能 |
++|---|---|---|
++| `V` | `$V,vx,vy,wz*CCCC\r\n` | 设置底盘平移和旋转速度 |
++| `R` | `$R,ch,rpm*CCCC\r\n` | 设置单轮或四轮目标转速 |
++| `STOP` | `$STOP*CCCC\r\n` | 四轮停车，保留已锁定故障 |
++| `CLEAR` | `$CLEAR*CCCC\r\n` | 满足停稳条件时清故障，清除后仍停车 |
++
++`V`参数及正方向：
++
++| 参数 | 单位 | 正方向 | 限制 |
++|---|---|---|---|
++| `vx` | mm/s | 车体前方 | 与`vy`的合速度≤150mm/s |
++| `vy` | mm/s | 车体左方 | `vx² + vy² ≤ 150²` |
++| `wz` | mrad/s | 逆时针 | 绝对值≤500mrad/s，即0.5rad/s |
++
++`R`参数：
++
++| `ch` | 对应轮位 |
++|---|---|
++| 0 | A，左后 |
++| 1 | B，右后 |
++| 2 | C，右前 |
++| 3 | D，左前 |
++| 4 | 四轮同时设置 |
++
++`rpm`为整数，范围−390～+390。选择单轮时，其余三轮目标置0。`rpm=0`或`V,0,0,0`均使四轮停车。
++
++### 3.3 可用指令示例
++
++下表文本均需追加实际CRLF：
++
++| 动作 | 指令文本 |
++|---|---|
++| 前进100mm/s | `$V,100,0,0*2E8D` |
++| 后退100mm/s | `$V,-100,0,0*4165` |
++| 左移100mm/s | `$V,0,100,0*794F` |
++| 右移100mm/s | `$V,0,-100,0*5DC7` |
++| 逆时针200mrad/s | `$V,0,0,200*AFF5` |
++| A轮30RPM | `$R,0,30*CF80` |
++| 四轮30RPM | `$R,4,30*0571` |
++| 停车 | `$STOP*AF2E` |
++| 停稳后清故障 | `$CLEAR*7D0F` |
++
++Python生成完整帧的最小示例，只构造字节，不打开串口：
++
++```python
++import binascii
++
++def make_frame(payload: str) -> bytes:
++    data = payload.encode("ascii")
++    crc = binascii.crc_hqx(data, 0xFFFF)
++    return b"$" + data + f"*{crc:04X}\r\n".encode("ascii")
++
++forward = make_frame("V,100,0,0")
++stop = make_frame("STOP")
++```
++
++工程现有[指令生成工具](tools/motion_command.py)还会校验速度范围；[发送工具](tools/serial_control.py)可按限定时长发送，并在运动发送退出时发送STOP。发送工具仍保留历史端口默认值，调用时应显式传入本次检测出的端口，不直接依赖该默认值。
++
++### 3.4 续期、停止和异常处理
++
++- 非零移动指令建议每50～100ms重发；500ms没有有效更新或续期，四轮停车并锁定通信超时故障。
++- 重复的有效目标只续期，不重复提交新目标；目标改变时才更新。无效CRC、非法参数等不续期。
++- 串口运行没有调试器调速入口的5秒截止，但始终受500ms看门狗约束。
++- 半帧从`$`起100ms未完成即丢弃；遇到新`$`重新同步，超长帧丢弃。
++- UART错误或环形缓冲溢出会丢弃不连续数据，重置拼帧，避免缺字节前后的数据拼成指令。
++- STOP/CLEAR丢弃当次积压命令。先停止定时发送，再发STOP；不要把CLEAR和新的移动帧拼接成一次启动握手。
++- CLEAR要求空闲、四轮目标和PWM均为0，四轮控制速度与滤波速度绝对值均≤3RPM。清除后需要另发新移动帧才能启动。
++- 串口控制与调试器调速、诊断客户端互斥，不能直接抢占正在运行的其他控制入口。
++
++## 4. 上行遥测帧
++
++### 4.1 默认二进制布局
++
++```text
++┌──────────────────────────────────────┬─────────────────┐
++│ 41个float32，小端排列，共164字节      │ 固定帧尾4字节   │
++│ 通道0、通道1、……、通道40             │ 00 00 80 7F     │
++└──────────────────────────────────────┴─────────────────┘
++```
++
++默认帧长为`41 × 4 + 4 = 168`字节，上传周期20ms，即50Hz。没有额外帧头、长度字段、帧序号、单位字段或CRC。
++
++**所有字段均为IEEE 754小端float32，包括故障码、运行模式和有效标志；不能把这些字段的原始4字节直接当作整数读取。**
++
++| 字节偏移（含首尾） | 内容 |
++|---|---|
++| 0～3 | 通道0：时间 |
++| 4～99 | 通道1～24：四轮速度、PWM及积分量 |
++| 100～127 | 通道25～31：故障、模式、电压与测试状态 |
++| 128～143 | 通道32～35：四轮累计行程 |
++| 144～163 | 通道36～40：位姿及有效性 |
++| 164～167 | 固定帧尾`00 00 80 7F` |
++
++### 4.2 通道定义
++
++| 通道 | 内容 | 默认单位 / 含义 |
++|---|---|---|
++| 0 | 电机控制时间 | s |
++| 1～6 | A左后轮，6个字段 | 字段顺序见下表 |
++| 7～12 | B右后轮，6个字段 | 同上 |
++| 13～18 | C右前轮，6个字段 | 同上 |
++| 19～24 | D左前轮，6个字段 | 同上 |
++| 25 | `faults` | 故障位掩码，以float32承载 |
++| 26 | `fault_channels` | 故障轮位掩码，以float32承载 |
++| 27 | `mode` | 0空闲，1速度闭环，2开环 |
++| 28 | 电源电压 | V |
++| 29 | 电压有效标志 | 0无效，1有效 |
++| 30 | 手动诊断测试状态 | 对应`g_test_state` |
++| 31 | 调速测试状态 | 对应`g_tuning_state` |
++| 32 | A轮累计编码器行程 | m，有符号 |
++| 33 | B轮累计编码器行程 | m，有符号 |
++| 34 | C轮累计编码器行程 | m，有符号 |
++| 35 | D轮累计编码器行程 | m，有符号 |
++| 36 | 局部坐标X | m |
++| 37 | 局部坐标Y | m |
++| 38 | 航向角 | rad |
++| 39 | 位姿采样时间 | s |
++| 40 | 位姿有效标志 | 0无效，1有效 |
++
++每轮6个字段按以下顺序排列。A/B/C/D的起始通道分别为1/7/13/19：
++
++| 轮内偏移 | 字段 | 默认`units=1` | `units=0` |
++|---|---|---|---|
++| +0 | 目标速度 | m/s | RPM |
++| +1 | 斜坡目标速度 | m/s | RPM |
++| +2 | 原始速度 | m/s | RPM |
++| +3 | 滤波速度 | m/s | RPM |
++| +4 | 已提交PWM | 参考计数 | ‰ |
++| +5 | 积分量 | 参考计数 | 旧版积分显示量，‰ |
++
++故障位定义为：`1`=指令超时，`2`=无编码器反馈，`4`=控制时序异常，可以按位组合。
++
++### 4.3 上传配置与解析
++
++| 变量 | 默认值 | 作用 |
++|---|---|---|
++| `g_telemetry_enabled` | 1 | 启用正常遥测 |
++| `g_telemetry_units` | 1 | 1为m/s与参考计数，0为RPM/‰显示 |
++| `g_telemetry_motion_enabled` | 1 | 启用四轮行程；置0时上传32通道 |
++| `g_telemetry_pose_enabled` | 1 | 行程启用时，1上传41通道，0上传36通道 |
++
++32/36/41通道分别对应132/148/168字节。上位机必须与固件约定当前通道数和单位；应在停车后切换并开始新的记录，不能只凭帧内数据自动识别单位。
++
++Python解析默认模式下的一帧完整数据：
++
++```python
++import math
++import struct
++
++def decode_telemetry(frame: bytes) -> tuple:
++    if len(frame) != 168 or frame[-4:] != b"\x00\x00\x80\x7f":
++        raise ValueError("Invalid 41-channel JustFloat frame")
++    values = struct.unpack("<41f", frame[:164])
++    if not all(math.isfinite(value) for value in values):
++        raise ValueError("Non-finite telemetry value")
++    return values
++```
++
++这里的输入必须是已重组的一帧完整数据。串口一次读取可能得到半帧或多帧，实际接收程序应先缓存字节，结合约定帧长和固定帧尾处理拆包与重同步。
++
++正常遥测为二进制流。AutoDebug在明确请求后可发送ASCII通过/失败令牌，应使用单独的诊断采集或能区分诊断文本的解析器。固件还提供FireWater文本发送函数，但不应与正常JustFloat流随意混用。
++
++## 5. 收发行为与范围
++
++- 当前协议没有逐条控制命令的独立ACK帧；上位机可通过遥测中的目标、模式、故障和实际反馈观察执行结果。
++- STM32发送DMA忙时丢弃新遥测帧，不覆盖在途缓冲；发送持续100ms未结束时启动非阻塞中止恢复，因此上位机不能假定每个上传周期都必然收到数据。
++- 上传本身不会续期电机看门狗；需要由上位机持续下发有效移动命令。
++- 一个端口由一个上位机程序独占打开，可由同一程序同时收遥测和发指令。
++- 轮周行程和X/Y/航向均为编码器估计，包含停车滑行计数，不代表实际落地定位精度。位姿以重置时的局部坐标为基准，采样时间可能落后于电机字段约10ms。
++- 当前串口仅支持底盘`V/R/STOP/CLEAR`指令。三路舵机通过`Servo_*()`接口或调试邮箱控制，尚无串口角度/脉宽指令，遥测帧也未加入舵机字段。
++
++## 6. 源码入口
++
++| 文件 | 职责 |
++|---|---|
++| [usart.c](Core/Src/usart.c) | USART2、PD5/PD6、TX DMA及中断初始化 |
++| [control_uart.c](Core/Src/control_uart.c) | RX中断环形缓冲、连续性编号、TX DMA与异常恢复 |
++| [chassis_serial.c](Core/Src/chassis_serial.c) | 跨批次拼帧、命令分派、续期、控制权和停止优先级 |
++| [chassis_command.c](Core/Src/chassis_command.c) | V/STOP解析、CRC算法、麦克纳姆轮速换算和里程计 |
++| [motor_telemetry.c](Core/Src/motor_telemetry.c) | 状态快照、通道赋值、50Hz上传和诊断令牌 |
++| [motor_telemetry.h](Core/Inc/motor_telemetry.h) | 通道数、单位和上传开关说明 |
++| [vofa.c](Core/Src/vofa.c) | JustFloat小端浮点封装、帧尾和FireWater接口 |
++| [app_rtos.c](Core/Src/app_rtos.c) | 10ms服务任务与2ms通信任务的调度 |
++
++本文件为当前源码的通信说明，不新增命令或改变固件行为。硬件实测范围以工程现有验收报告为准。
+--- before/四路驱动接线.md
++++ after/四路驱动接线.md
+@@ -1,82 +1,82 @@
+-# STM32H743VIT6 与 D24A 四路驱动接线
+-
+-2026-10-27最新接线：USART1 PA9/TX、PA10/RX接树莓派（921600）；USART2 PD5/TX、PD6/RX接调试/记录（115200）；USART3 PC10/TX（P1第26脚）、PC11/RX（P1第25脚）接JY61P（被动扫描，初始9600）。下方旧接线记录以本段及[JY61P融合说明](JY61P融合与里程记录说明_20261027.md)为准，新固件尚未烧录。
+-
+-2026-10-27：USART1 PA9/TX、PA10/RX接树莓派，921600/8N1二进制协议；新增USART3 PB10/TX、PB11/RX接调试适配器，115200/8N1，接收ASCII控制并上传JustFloat 41通道、50Hz。两组3.3V TTL、TX/RX交叉且共地；端口自动检测。当前新固件仅编译、未烧录。详见[双串口说明](树莓派与调试双串口说明_20261027.md)。见[串口说明](串口移动指令说明_20261008.md)和[VOFA通道表](VOFA串口波形使用说明.md)。
+-
+-当前固件已完成COM5架空实机验收；四轮RPM、车体速度、STOP和停车CLEAR均可串口发送。原g_test_request=1四路正反诊断及5秒调试入口保留。上电停止，串口移动每50～100ms续期，500ms断流会锁定停车；串口模式没有5秒截止。接续见[当前状态](当前状态与下一步.md)。
+-
+-2026-10-18轮序为A左后、B右后、C右前、D左前，用户已将完整电机/编码器对按原B/C/D/A→新A/B/C/D换插。控制板GPIO和定时器仍对应相同字母接口。最新地面观察发现早期逻辑前进实际后退，现已成对修正：电气方向A/B/C/D=+1/+1/-1/-1，编码器符号=-1/+1/+1/-1，用户复测确认前后、左右与旋转方向正确。见[地面方向修正与复测](地面方向修正与复测_20261018.md)，当前标定为`data/ground_direction_calibration_20261018.json`；旧`encoder_calibration_20261018.json`仅保留早期架空同号测量，不作为当前车头前向依据。
+-
+-> 当前连接板采用直连版，STBY 通过 D24A 自身 3V3 跳线帽使能，PA4 检测电源电压；完整接线以 [STM32H743_D24A直连版连接说明.md](../../工创赛/驱动连接板/STM32H743_D24A直连版连接说明.md) 为硬件接线依据。2026-10-01 固件新增两个 PWM 舵机接口和 USART1，见本文末尾。
+-
+-本表与 `TB6612.ioc`、`Core/Src/motor_output.c` 对应。电机编号按 D24A 的 Motor A/B/C/D；测试程序上电时四路均关闭，通过调试器写 `g_test_request=1` 才会逐路测试。开发板照片以 Camera 插座朝下为方向。
+-
+-| D24A 信号 | D24A 排针 | STM32 开发板丝印 | STM32 功能 | 方向 |
+-| --- | --- | --- | --- | --- |
+-| PWMA | J4-4 | PA0 | TIM5_CH1 PWM | STM32 → D24A，3.3V 信号直连 |
+-| AIN1 | J4-8 | PC0 | GPIO 输出 | STM32 → D24A，3.3V 信号直连 |
+-| AIN2 | J4-6 | PC1 | GPIO 输出 | STM32 → D24A，3.3V 信号直连 |
+-| E1A | J4-10 | PA6 | TIM3_CH1 编码器 | D24A → STM32，3.3V 信号直连 |
+-| E1B | J4-12 | PA7 | TIM3_CH2 编码器 | D24A → STM32，3.3V 信号直连 |
+-| PWMB | J4-3 | PA1 | TIM5_CH2 PWM | STM32 → D24A，3.3V 信号直连 |
+-| BIN1 | J4-7 | PC2 | GPIO 输出 | STM32 → D24A，3.3V 信号直连 |
+-| BIN2 | J4-5 | PC3 | GPIO 输出 | STM32 → D24A，3.3V 信号直连 |
+-| E2A | J4-9 | PE9 | TIM1_CH1 编码器 | D24A → STM32，3.3V 信号直连 |
+-| E2B | J4-11 | PE11 | TIM1_CH2 编码器 | D24A → STM32，3.3V 信号直连 |
+-| STBY | J4-2 | 不接 PB0 | D24A 3V3 经 JP_STBY 跳线帽使能 | J4-1 → 跳线帽 → J4-2 |
+-| PWMC | J6-4 | PA2 | TIM5_CH3 PWM | STM32 → D24A，3.3V 信号直连 |
+-| CIN1 | J6-8 | PD8 | GPIO 输出 | STM32 → D24A，3.3V 信号直连 |
+-| CIN2 | J6-6 | PD9 | GPIO 输出 | STM32 → D24A，3.3V 信号直连 |
+-| E3A | J6-10 | PC6 | TIM8_CH1 编码器 | D24A → STM32，3.3V 信号直连 |
+-| E3B | J6-12 | PC7 | TIM8_CH2 编码器 | D24A → STM32，3.3V 信号直连 |
+-| PWMD | J6-3 | PA3 | TIM5_CH4 PWM | STM32 → D24A，3.3V 信号直连 |
+-| DIN1 | J6-7 | PD10 | GPIO 输出 | STM32 → D24A，3.3V 信号直连 |
+-| DIN2 | J6-5 | PD11 | GPIO 输出 | STM32 → D24A，3.3V 信号直连 |
+-| E4A | J6-9 | PB6 | TIM4_CH1 编码器 | D24A → STM32，3.3V 信号直连 |
+-| E4B | J6-11 | PB7 | TIM4_CH2 编码器 | D24A → STM32，3.3V 信号直连 |
+-
+-J4 的 1 脚是 D24A 3.3V 输出，仅经 JP_STBY 跳线接 STBY，不接 H743 3V3；J6 的 1 脚是电压采样 ADC，接 PA4 / ADC1_INP18，2 脚是 GND。编码器接口上的 3.3V、GND 来自 D24A；四个电机分别插在 Motor A/B/C/D 的六针插座上，插线前核对电机插头针序。
+-
+-## 供电与电平转换
+-
+-1. 电机电源接 D24A VIN+、GND。手册规定 D24A 输入 5.5–15V，实际电压还须符合 GT50 电机额定值；单路持续电流不得超过驱动板能力。
+-2. STM32 开发板由自己的 USB/调试器电源供电，D24A GND 与 STM32 GND 共地。不要把两块已供电板的 5V 或 3.3V 输出直接相连。
+-3. D24A 的 STBY 经 JP_STBY 跳线帽接本板 3V3，并用 10kΩ 下拉到 GND。PB0 从 STBY 物理断开，固件配成高阻。四路 PWM 各加 10kΩ 下拉，保证 MCU 复位时信号保持低电平。TB6612 的 VCC 为 5V，3.3V 输入仍低于数据手册 3.5V 保证值，详见直连版连接说明。
+-4. E1A/B、E2A/B、E3A/B、E4A/B 为 D24A 上从 3.3V 编码器接口引出的信号，直接接 STM32 输入，不经 5V 缓冲器。若实际 GT50 编码器并非 3.3V 版本，先核对其供电和输出电平再连接。
+-
+-## 软件使用
+-
+-当前配置以 [方案汇总](README.md) 和 [FreeRTOS控制说明](FreeRTOS四路控制与测试说明.md) 为准。
+-
+-- TIM5四路PWM为20kHz，TIM6每1ms采集编码器并通知控制任务；独立增量式PI采用最近最多5ms平均速度。每输出轴圈22569计数，目标±390RPM，默认输出上限±1000‰。
+-- 上电停止，调试器目标数组需要提交序号；任一运行通道超过500ms未有效更新或续期会四路停止并锁定故障。
+-- 原开环正反检查手动写 `g_test_request=1`；五秒闭环测试用 `g_tuning_channel`、`g_tuning_rpm`及递增请求序号，二者互斥。`g_motor_feedback`提供1ms增量、64位累计、原始/控制平均/显示滤波速度、PWM与故障。
+-- `Motor_StopAll`强制PWM低并将方向拉低；STBY仍由跳线帽使能，软件停止不切断供电。电机运行时不要暂停CPU。
+-- 串口TX使用DMA，RX中断缓冲由服务任务解析；支持V车体速度、R单轮/四轮RPM、STOP、停车CLEAR，与41通道波形全双工工作。
+-
+-## 新增双舵机与串口（2026-10-01）
+-
+-| 新接口 | STM32 引脚 | 配置 |
+-|---|---|---|
+-| 舵机 1 | PB14 / TIM12_CH1 / AF2 | 50Hz，1000–2000µs，初始无脉冲 |
+-| 舵机 2 | PB15 / TIM12_CH2 / AF2 | 50Hz，1000–2000µs，初始无脉冲 |
+-| 树莓派USART1 TX | PA9 / AF7 | 921600、8N1，接树莓派端 RX |
+-| 树莓派USART1 RX | PA10 / AF7 | 921600、8N1，接树莓派端 TX |
+-| 调试USART3 TX | PB10 / AF7 | 115200、8N1，接调试端 RX |
+-| 调试USART3 RX | PB11 / AF7 | 115200、8N1，接调试端 TX |
+-
+-舵机接口针序为 GND / VSERVO / 信号，舵机由外部符合其额定值的稳压电源供电，与 H743/D24A 共地。串口接口针序为 GND / TX / RX，只使用 3.3V TTL 信号。新增引脚复用已核对；仍需确认开发板排针及板载 USB 等电路未占用这些脚。
+-
+-- 舵机接口见 `Core/Inc/servo.h`：`Servo_SetPulseUs(0, 1500)` / `Servo_SetPulseUs(1, 1500)`；`0` 脉宽停止信号；非法参数返回 `HAL_ERROR`。`Servo_SetAngle(0, 90)` 使用逻辑 0–180 到 1000–2000µs 映射，实际行程需按型号校准。
+-- 调试器写 `g_servo_request_us[0..1]` 为 `1500` 可单独测试中位，写 `0` 停止脉冲；上电不会自动启动舵机。
+-- 调试接口见`Core/Inc/debug_uart.h`，树莓派接口见`Core/Inc/control_uart.h`：RX环形缓冲可存255字节，10ms服务任务持续读取，控制解析见`chassis_serial.c`。上位机每50～100ms完整重发有效移动帧。
+-- 最新Keil编译0错误0警告，`MDK-ARM/TB6612/TB6612.hex`已烧录并完成架空串口测试；地面轨迹、带载和定位精度未验收。
+-
+-## STBY 跳线与 ADC 电源电压采样
+-
+-JP_STBY 为 1×2 排针：1=D24A J4.1/3V3，2=D24A J4.2/STBY，插上跳线帽使能。PB0 不接 STBY，拔下跳线后由 10kΩ 下拉关闭驱动。
+-
+-D24A J6.1 接 PA4 / ADC1_INP18，J6.2 共地。原板 R13=10kΩ、R15=1kΩ，分压为 1:11，因此测量的是电源电压。ADC 使用 16 位、每约 10ms 单次中断采样；调试器查看 g_d24a_adc_raw、g_d24a_adc_mv、g_d24a_voltage_mv、g_d24a_voltage_filtered_mv。默认按 3300mV 参考电压换算，可在 Core/Inc/voltage_monitor.h 调整校准值。
+-
+-12V电源对应ADC输入约1.091V、理想原始值约21664。不得把VIN直接接MCU；没有电流检测或自动欠压停机。最新构建见`MDK-ARM/build_autodebug.log`，采样是否反映真实电源须以实际接线和校准为准。
++# STM32H743VIT6 与 D24A 四路驱动接线
++
++2026-10-28最新接线：USART1 PA9/TX、PA10/RX接树莓派（921600）；USART2 PD5/TX、PD6/RX接调试/记录（115200）；JY61P默认接USART3 PB10/TX、PB11/RX，宏可选PC10/TX（P1第26脚）、PC11/RX（第25脚）（被动扫描，初始9600）。下方旧接线记录以本段及[JY61P融合说明](JY61P融合与里程记录说明_20261027.md)为准，新固件尚未烧录。
++
++2026-10-27：USART1 PA9/TX、PA10/RX接树莓派，921600/8N1二进制协议；新增USART3 PB10/TX、PB11/RX接调试适配器，115200/8N1，接收ASCII控制并上传JustFloat 41通道、50Hz。两组3.3V TTL、TX/RX交叉且共地；端口自动检测。当前新固件仅编译、未烧录。详见[双串口说明](树莓派与调试双串口说明_20261027.md)。见[串口说明](串口移动指令说明_20261008.md)和[VOFA通道表](VOFA串口波形使用说明.md)。
++
++当前固件已完成COM5架空实机验收；四轮RPM、车体速度、STOP和停车CLEAR均可串口发送。原g_test_request=1四路正反诊断及5秒调试入口保留。上电停止，串口移动每50～100ms续期，500ms断流会锁定停车；串口模式没有5秒截止。接续见[当前状态](当前状态与下一步.md)。
++
++2026-10-18轮序为A左后、B右后、C右前、D左前，用户已将完整电机/编码器对按原B/C/D/A→新A/B/C/D换插。控制板GPIO和定时器仍对应相同字母接口。最新地面观察发现早期逻辑前进实际后退，现已成对修正：电气方向A/B/C/D=+1/+1/-1/-1，编码器符号=-1/+1/+1/-1，用户复测确认前后、左右与旋转方向正确。见[地面方向修正与复测](地面方向修正与复测_20261018.md)，当前标定为`data/ground_direction_calibration_20261018.json`；旧`encoder_calibration_20261018.json`仅保留早期架空同号测量，不作为当前车头前向依据。
++
++> 当前连接板采用直连版，STBY 通过 D24A 自身 3V3 跳线帽使能，PA4 检测电源电压；完整接线以 [STM32H743_D24A直连版连接说明.md](../../工创赛/驱动连接板/STM32H743_D24A直连版连接说明.md) 为硬件接线依据。2026-10-01 固件新增两个 PWM 舵机接口和 USART1，见本文末尾。
++
++本表与 `TB6612.ioc`、`Core/Src/motor_output.c` 对应。电机编号按 D24A 的 Motor A/B/C/D；测试程序上电时四路均关闭，通过调试器写 `g_test_request=1` 才会逐路测试。开发板照片以 Camera 插座朝下为方向。
++
++| D24A 信号 | D24A 排针 | STM32 开发板丝印 | STM32 功能 | 方向 |
++| --- | --- | --- | --- | --- |
++| PWMA | J4-4 | PA0 | TIM5_CH1 PWM | STM32 → D24A，3.3V 信号直连 |
++| AIN1 | J4-8 | PC0 | GPIO 输出 | STM32 → D24A，3.3V 信号直连 |
++| AIN2 | J4-6 | PC1 | GPIO 输出 | STM32 → D24A，3.3V 信号直连 |
++| E1A | J4-10 | PA6 | TIM3_CH1 编码器 | D24A → STM32，3.3V 信号直连 |
++| E1B | J4-12 | PA7 | TIM3_CH2 编码器 | D24A → STM32，3.3V 信号直连 |
++| PWMB | J4-3 | PA1 | TIM5_CH2 PWM | STM32 → D24A，3.3V 信号直连 |
++| BIN1 | J4-7 | PC2 | GPIO 输出 | STM32 → D24A，3.3V 信号直连 |
++| BIN2 | J4-5 | PC3 | GPIO 输出 | STM32 → D24A，3.3V 信号直连 |
++| E2A | J4-9 | PE9 | TIM1_CH1 编码器 | D24A → STM32，3.3V 信号直连 |
++| E2B | J4-11 | PE11 | TIM1_CH2 编码器 | D24A → STM32，3.3V 信号直连 |
++| STBY | J4-2 | 不接 PB0 | D24A 3V3 经 JP_STBY 跳线帽使能 | J4-1 → 跳线帽 → J4-2 |
++| PWMC | J6-4 | PA2 | TIM5_CH3 PWM | STM32 → D24A，3.3V 信号直连 |
++| CIN1 | J6-8 | PD8 | GPIO 输出 | STM32 → D24A，3.3V 信号直连 |
++| CIN2 | J6-6 | PD9 | GPIO 输出 | STM32 → D24A，3.3V 信号直连 |
++| E3A | J6-10 | PC6 | TIM8_CH1 编码器 | D24A → STM32，3.3V 信号直连 |
++| E3B | J6-12 | PC7 | TIM8_CH2 编码器 | D24A → STM32，3.3V 信号直连 |
++| PWMD | J6-3 | PA3 | TIM5_CH4 PWM | STM32 → D24A，3.3V 信号直连 |
++| DIN1 | J6-7 | PD10 | GPIO 输出 | STM32 → D24A，3.3V 信号直连 |
++| DIN2 | J6-5 | PD11 | GPIO 输出 | STM32 → D24A，3.3V 信号直连 |
++| E4A | J6-9 | PB6 | TIM4_CH1 编码器 | D24A → STM32，3.3V 信号直连 |
++| E4B | J6-11 | PB7 | TIM4_CH2 编码器 | D24A → STM32，3.3V 信号直连 |
++
++J4 的 1 脚是 D24A 3.3V 输出，仅经 JP_STBY 跳线接 STBY，不接 H743 3V3；J6 的 1 脚是电压采样 ADC，接 PA4 / ADC1_INP18，2 脚是 GND。编码器接口上的 3.3V、GND 来自 D24A；四个电机分别插在 Motor A/B/C/D 的六针插座上，插线前核对电机插头针序。
++
++## 供电与电平转换
++
++1. 电机电源接 D24A VIN+、GND。手册规定 D24A 输入 5.5–15V，实际电压还须符合 GT50 电机额定值；单路持续电流不得超过驱动板能力。
++2. STM32 开发板由自己的 USB/调试器电源供电，D24A GND 与 STM32 GND 共地。不要把两块已供电板的 5V 或 3.3V 输出直接相连。
++3. D24A 的 STBY 经 JP_STBY 跳线帽接本板 3V3，并用 10kΩ 下拉到 GND。PB0 从 STBY 物理断开，固件配成高阻。四路 PWM 各加 10kΩ 下拉，保证 MCU 复位时信号保持低电平。TB6612 的 VCC 为 5V，3.3V 输入仍低于数据手册 3.5V 保证值，详见直连版连接说明。
++4. E1A/B、E2A/B、E3A/B、E4A/B 为 D24A 上从 3.3V 编码器接口引出的信号，直接接 STM32 输入，不经 5V 缓冲器。若实际 GT50 编码器并非 3.3V 版本，先核对其供电和输出电平再连接。
++
++## 软件使用
++
++当前配置以 [方案汇总](README.md) 和 [FreeRTOS控制说明](FreeRTOS四路控制与测试说明.md) 为准。
++
++- TIM5四路PWM为20kHz，TIM6每1ms采集编码器并通知控制任务；独立增量式PI采用最近最多5ms平均速度。每输出轴圈22569计数，目标±390RPM，默认输出上限±1000‰。
++- 上电停止，调试器目标数组需要提交序号；任一运行通道超过500ms未有效更新或续期会四路停止并锁定故障。
++- 原开环正反检查手动写 `g_test_request=1`；五秒闭环测试用 `g_tuning_channel`、`g_tuning_rpm`及递增请求序号，二者互斥。`g_motor_feedback`提供1ms增量、64位累计、原始/控制平均/显示滤波速度、PWM与故障。
++- `Motor_StopAll`强制PWM低并将方向拉低；STBY仍由跳线帽使能，软件停止不切断供电。电机运行时不要暂停CPU。
++- 串口TX使用DMA，RX中断缓冲由服务任务解析；支持V车体速度、R单轮/四轮RPM、STOP、停车CLEAR，与41通道波形全双工工作。
++
++## 新增双舵机与串口（2026-10-01）
++
++| 新接口 | STM32 引脚 | 配置 |
++|---|---|---|
++| 舵机 1 | PB14 / TIM12_CH1 / AF2 | 50Hz，1000–2000µs，初始无脉冲 |
++| 舵机 2 | PB15 / TIM12_CH2 / AF2 | 50Hz，1000–2000µs，初始无脉冲 |
++| 树莓派USART1 TX | PA9 / AF7 | 921600、8N1，接树莓派端 RX |
++| 树莓派USART1 RX | PA10 / AF7 | 921600、8N1，接树莓派端 TX |
++| 调试USART3 TX | PB10 / AF7 | 115200、8N1，接调试端 RX |
++| 调试USART3 RX | PB11 / AF7 | 115200、8N1，接调试端 TX |
++
++舵机接口针序为 GND / VSERVO / 信号，舵机由外部符合其额定值的稳压电源供电，与 H743/D24A 共地。串口接口针序为 GND / TX / RX，只使用 3.3V TTL 信号。新增引脚复用已核对；仍需确认开发板排针及板载 USB 等电路未占用这些脚。
++
++- 舵机接口见 `Core/Inc/servo.h`：`Servo_SetPulseUs(0, 1500)` / `Servo_SetPulseUs(1, 1500)`；`0` 脉宽停止信号；非法参数返回 `HAL_ERROR`。`Servo_SetAngle(0, 90)` 使用逻辑 0–180 到 1000–2000µs 映射，实际行程需按型号校准。
++- 调试器写 `g_servo_request_us[0..1]` 为 `1500` 可单独测试中位，写 `0` 停止脉冲；上电不会自动启动舵机。
++- 调试接口见`Core/Inc/debug_uart.h`，树莓派接口见`Core/Inc/control_uart.h`：RX环形缓冲可存255字节，10ms服务任务持续读取，控制解析见`chassis_serial.c`。上位机每50～100ms完整重发有效移动帧。
++- 最新Keil编译0错误0警告，`MDK-ARM/TB6612/TB6612.hex`已烧录并完成架空串口测试；地面轨迹、带载和定位精度未验收。
++
++## STBY 跳线与 ADC 电源电压采样
++
++JP_STBY 为 1×2 排针：1=D24A J4.1/3V3，2=D24A J4.2/STBY，插上跳线帽使能。PB0 不接 STBY，拔下跳线后由 10kΩ 下拉关闭驱动。
++
++D24A J6.1 接 PA4 / ADC1_INP18，J6.2 共地。原板 R13=10kΩ、R15=1kΩ，分压为 1:11，因此测量的是电源电压。ADC 使用 16 位、每约 10ms 单次中断采样；调试器查看 g_d24a_adc_raw、g_d24a_adc_mv、g_d24a_voltage_mv、g_d24a_voltage_filtered_mv。默认按 3300mV 参考电压换算，可在 Core/Inc/voltage_monitor.h 调整校准值。
++
++12V电源对应ADC输入约1.091V、理想原始值约21664。不得把VIN直接接MCU；没有电流检测或自动欠压停机。最新构建见`MDK-ARM/build_autodebug.log`，采样是否反映真实电源须以实际接线和校准为准。
+--- before/当前状态与下一步.md
++++ after/当前状态与下一步.md
+@@ -1,111 +1,113 @@
+-# 当前状态与下一步
+-
+-2026-10-27最新JY61P融合版：已按P1排针图改用PC10/USART3_TX（第26脚）、PC11/USART3_RX（第25脚），旧PB10/PB11释放；直接同步IOC、GPIO初始化及工具，初始9600并被动探测其他常见波特率；不发送传感器设置命令。调试改为PD5/USART2_TX、PD6/USART2_RX，115200；PA9/PA10的树莓派USART1仍为921600二进制协议、200ms保护。用户确认水平、Z向上、逆时针Yaw增大，选择本次运行累计、由上位机保存CSV，不做Flash掉电保存。四轮计数负责平移，IMU角速度和角度修正航向；数据过期退回轮计、重连不突跳，静止抑制需可信低角速度。g_chassis_pose发布融合位姿，g_odometry_feedback含累计中心行程及质量标志；原轮位、极性、PI、三路舵机API不变，协议舵机动作仍禁用。坐标仍为x右/y前、开机向前Yaw0°。记录工具`tools/record_mileage.py`仅发LOG开关，20Hz CRC文本记录保存CSV；ODOMRESET仅停车可用。说明见[JY61P融合与记录](JY61P融合与里程记录说明_20261027.md)，原融合证据`tests/jy61p_fusion_20261027/`，本次引脚迁移证据`tests/jy61p_pinmove_20261027/`。**本轮仅编译和主机验证，未烧录、未真实JY61P通信或外部量距验收；当前板上版本未知。** 修改前快照`archive/JY61P融合修改前_20261027.zip`，下述为历史版本与实测证据。
+-
+-2026-10-27最新通信版本：依据用户提供的`工创赛/stm32_protocol.md`，USART1 PA9/TX、PA10/RX改为树莓派专用921600/8N1二进制协议，新增USART3 PB10/TX、PB11/RX 115200调试口，原ASCII及41通道VOFA、崩溃文本均迁移至调试口。200ms树莓派超时由1kHz控制ISR独立停车，首次/超时/外部停车后需新STOP握手。用户确认位置x右/y前，发送时为(-内部y,内部x)；yaw仍为上电前向0°、逆时针正。servo对应PB15数字舵机、mech对应PB14模拟舵机；用户确认暂不使能动作，PB8闲置。没有爪到位/电流采样，flags/current填0表示未提供反馈。保留150mm/s、500mrad/s和现有轮位/极性/PI；183组C、19项Python工具检查通过，Keil0错误0警告，AutoDebug仅编译退出0。**本轮未烧录、未树莓派真实联调；板上固件不能据此视为已更新。** 最新接线及启动顺序见[双串口说明](树莓派与调试双串口说明_20261027.md)，证据`tests/rpi_serial_20261027/`。修改前Core源码、Keil工程/固件、工具及关键说明快照见`archive/树莓派串口修改前_20261027.zip`（不含共用库和mcu_support）。下述10月26日三路舵机版本及10月22日双舵机实测为历史证据。
+-
+-2026-10-26软件接续：用户允许选择空闲PWM引脚，已新增第三路舵机 **PB8/TIM16_CH1（AF1），索引2 / SERVO_THIRD**；默认沿用50Hz、500/1500/2500μs对应逻辑0/90/180°，型号和机械行程未标定。原PB14/PB15索引和底盘控制保留；IOC已补齐TIM16内部时钟、PWM通道及PB8下拉，CubeMX加载、保存和生成验证通过。TIM16统一使用tim.c中的生成句柄及初始化，已移除servo.c重复初始化，初始脉宽0、上电无动作。最新156组C回归、7项工具检查通过，stm32-autodebug仅编译退出0、Keil0错误0警告；**尚未烧录或实测第三路**。当前本地HEX/AXF已更新为三路待烧录版，板上状态不能据此视为更新；10月22日双路HEX在`archive/第三路舵机修改前_20261026.zip`中保留，原诊断报告仍为历史双路实测。见[三路舵机控制说明](三路舵机控制说明_20261026.md)，最新证据`tests/ioc_cleanup_20261026/`，首次实现证据`tests/third_servo_20261026/`。本轮只修改固件与说明，连接板原理图/PCB未改。
+-
+-2026-10-26项目整理：根目录EDA调试资料与`analysis/servo_circuit_review_20261025/`已归入`archive/EDA调试资料_20261026.zip`；CubeMX中间快照和本轮修改前源码归入`archive/CubeMX过程资料_20261026.zip`，保留原相对路径及逐文件SHA256。已清理可重新生成的测试EXE、编译对象/依赖、分项重复输出和Python缓存；源码、测试夹具、原始数据、实机证据、当前HEX/AXF/MAP及编译报告保留。明细见`archive/cleanup_manifest_20261026.json`。
+-
+-2026-10-25原理图补充：已按用户要求仅修改“驱动连接板_绘图前备份”的Schematic1/P1，删除重复STBY跳线H15/R9，由用户在D24A端插跳线帽；双舵机H6/H7=信号/VSERVO/GND，保留R7/R8=10k下拉和C3/C4供电滤波，保留H14供电入口，不强制新增独立电源模块。保存、关闭重开及连接回读完成，PCB/固件未改。当前规则检查16项错误、55项警告，尚未展开详情或完整ERC；3V3配电口供电来源、实际舵机输入电平及峰值电流仍需核实。详见[舵机电路检查与精简](舵机电路检查与精简_20261025.md)。以下保留固件和实机接续状态。
+-
+-供新会话接续，更新日期2026-10-22。工程根目录`C:\Users\whw\Desktop\32\TB6612`。最新已完成双舵机控制及板端输出验收，AutoDebug退出0；底盘最新运动实测仍为2026-10-18地面150mm/s前后各20秒稳态及30次短脉冲测试。物理方向正确，PI增益未改，实际定位精度尚未量距验收。
+-
+-## 最新结论
+-
+-2026-10-22双舵机：PB14/TIM12_CH1为模拟舵机（索引0），PB15/TIM12_CH2为数字PWM舵机（索引1）。按用户确认的STM32示例使用50Hz、500/1500/2500μs对应逻辑0/90/180°，独立标定；支持角度/脉宽、停止、非阻塞缓动和调试邮箱，上电无自动动作。12组舵机+原144组回归通过。随后用户要求上板，确认使用已连通的ST-Link VCP，完成16项板端检查、1054条SWD取样、617帧UART采集，**最终AutoDebug TEST_PASSED/进程退出0、Keil0错误0警告**。实机脉宽限定1400～1600μs，验证两路更新/停脉冲/相位与8次非法请求拒绝；最终CCR0/0、引脚低、底盘停车、CPU运行、CFSR/HFSR/overruns0、串口释放。未测实际轴角/到位/负载；角度和缓动API仍为主机验证。首轮测试脚本导出哈希缺少Path导入导致外层退出1，修复后6项工具检查通过并完整重跑退出0，首轮证据保留。见[双舵机实机测试](双舵机实机测试_20261022.md)、[调用说明](双舵机控制说明_20261022.md)。最终证据`tests/servo_board_retest_20261022.*`、`servo_closed_loop_retest_20261022.log`；当前`MDK-ARM/diagnostic_report.json`为本轮上板通过。当前HEX已烧录，SHA256 `da6d0313791763664efbfd99ab73063c9481c1498547013b86e5d437c34e2b11`。仅编译阶段快照保留在`archive/双舵机上板测试前_20261022.zip`。
+-
+-串口新规则已写入全局stm32-autodebug技能并通过校验：每次自动枚举，普通USB串口优先；需要VCP时明确说明并询问，不固定端口号。工程`serial.port=null`，本次VCP已获用户明确授权并实际收发通过，历史COM编号仅供追溯，不能作为下一次必须存在的端口。
+-
+-最新长时/短程实测（2026-10-18 21:52～21:59）：用户确认≥5米路线、约3米线缆余量，只能目视。150mm/s前进、后退各20秒，排除最初3秒后的编码器均速+150.083/−150.089mm/s，100ms速度标准差1.264/1.527mm/s；四轮均速最大差0.114/0.053RPM，全段含停车行程+2.961/−2.959m。随后0.5/1/2秒前后各5次共30段，停稳编码器行程均值分别约31～32/103～104/252～254mm；组内样本标准差0.348～1.169mm，**相对150×时间存在43～48mm行程亏损，编码器重复性不能当作实际定位精度。** 用户确认长短段均正常、无明显异常。两组退出0、最终停车、faults/overruns0，CPU运行、CFSR/HFSR0，原1000‰限幅恢复，COM5释放。临时300‰，PWM峰值137‰，短段一个106.34RPM原始尖峰仅记录。固件/PI未改，没有新编译烧录。12项工具/分析检查及原始证据核对通过。详见[长时稳态与短脉冲测试](长时稳态与短脉冲测试_20261018.md)，证据`tests/ground_steady20_20261018.*`、`ground_rapid_pulses_20261018.*`和`ground_dynamics_*20261018*`。本轮仅直行，未覆盖长时横移/旋转、分钟级热稳定或外部量距。
+-
+-最新提速实测（2026-10-18 21:43）：完成12段直行125/150mm/s、横移100/150mm/s、旋转0.3/0.5rad/s测试，用户现场确认速度明显提高、各方向正常、无明显异常。150mm/s直行末段编码器估计148.8/149.1mm/s，横移147.3/149.5mm/s；0.3rad/s旋转接近目标，0.5rad/s只运行1.2秒、末段仍含加速，不作为稳态精度通过。脚本退出0，最终停车、faults/overruns=0、CPU运行、四轮原1000‰限幅恢复、COM5释放。临时限幅300‰，PWM峰值151‰，1个106.34RPM单点尖峰仅记录。固件/PI未改，7项工具检查通过。详见[地面提速测试](地面提速测试_20261018.md)，证据`tests/ground_faster_*20261018*`，入口`tools/autodebug_ground_test.py --stage faster`；平移150mm/s、旋转0.5rad/s已达当前V协议上限。
+-
+-最新地面进展（2026-10-18 21:33）：用户明确纠正旧现象为“程序前进时车后退，后退时车前进”，不是单个指令内部先倒退。已将四轮输出与编码器符号成对反转，修正版AutoDebug TEST_PASSED/退出0、Keil0错误0警告。先单独前进50mm/s 5秒，再单独后退5秒及12段直行/横移/旋转矩阵，用户现场确认前后、左右和旋转方向均正确，无明显异常。**方向已修正；低速精度仍有波动，未验收厘米级定位。**主机不再因一个原始RPM>90停车，改为约100ms计数/滤波速度>120RPM持续150ms，保留极端原始520RPM及原固件保护；矩阵4个尖峰仅记录、全程完成。最终停车、faults/overruns=0、CPU运行，四轮原1000‰限幅恢复，COM5释放。详见[地面方向修正与复测](地面方向修正与复测_20261018.md)，新证据`tests/direction_fix_*_20261018*`。
+-
+-此前21:10地面报告保留了旧方向定义与横移单点保护中止，用户已纠正其中对“先后退再前进”的理解，不作为当前方向结论。原始`tests/ground_*_20261018*`未改写，供追溯。
+-
+-本轮新增进展（2026-10-18 20:29）：用户确认四轮架空固定，完成±12/±30、±150、±300/±390RPM各两轮正反转，以及7段连续变速/换向。AutoDebug TEST_PASSED/退出0、编译0错误0警告、faults=0、overruns=0。**中/高速通过本轮初步性能判据；低速均值接近目标但持续稳定性不足，A左后/B右后更明显，不能把健康自检通过当成全部PI性能通过。**完整结果见[四轮PI低中高速实测](四轮PI低中高速实测_20261018.md)，新证据为`tests/pid_bench_*_20261018*`。最初无设备，用户连接供电后ST-Link和COM5恢复，现已完成实测。
+-
+-此前2026-10-18 17:56已完成Keil编译、烧录及真实串口运动验收：**AutoDebug TEST_PASSED，进程退出0，0错误0警告**。当轮144组固件回归、14项Python检查、15项架空实机验收项通过；20:29在同一固件上补充上述分档实测。
+-
+-架空分档结束状态：四轮目标/斜坡/PWM/原始RPM均为0、faults=0、overruns=0；COM5已释放。架空分档原配置1000‰全程保留，PWM绝对峰值929‰；41通道50Hz上传启用，单位保留RPM/‰。此后地面测试结束状态见顶部最新结论，限幅已恢复。板子重启后单位默认m/s/参考PWM计数。固件HEX哈希与17:56版本相同。
+-
+-## 硬件、参数与约定
+-
+-| 项目 | 当前值 |
+-|---|---|
+-| MCU / 工程 | STM32H743VITx；`MDK-ARM/TB6612.uvprojx`，唯一Keil入口；CubeMX为`TB6612.ioc` |
+-| 轮位 | A=左后，B=右后，C=右前，D=左前；串口channel 0/1/2/3对应A/B/C/D，4为四轮 |
+-| 几何 | 65mm麦克纳姆轮、X型；轴距204mm，轮内距196mm，轮宽30.4mm，中心轮距226.4mm，旋转系数215.2mm |
+-| 极性 | 编码器A/B/C/D=−1/+1/+1/−1；电气输出=+1/+1/−1/−1，地面物理前向已由用户确认，必须成对使用 |
+-| 计数与闭环 | 22569计数/输出轴圈；控制1kHz，最近最多5ms计数平均作为PI反馈 |
+-| PI / 斜坡 | Kp=700，Ki=370按10ms定义（1ms实际积分增益37）；780RPM/s；目标上限±390RPM |
+-| 定位 | 仅编码器，100Hz里程计；无IMU/视觉，无到点闭环导航；厘米级是目标，尚未验收 |
+-| 树莓派串口 | USART1 PA9 TX / PA10 RX，921600/8N1，二进制v1.0，200ms保护，3.3V TTL共地 |
+-| 调试串口 | USART2 PD5 TX / PD6 RX，115200/8N1，ASCII、VOFA或CSV；普通USB串口优先，VCP需确认新接线 |
+-| JY61P串口 | USART3 PC10 TX（P1第26脚）/ PC11 RX（P1第25脚），初始9600，被动扫描速率，3.3V TTL共地；JY61P TX接PC11 |
+-| 调试 | ST-Link UID `005300515000000556305941`；pyOCD `stm32h743xx`，SWD 200kHz |
+-
+-早期架空修复只证明编码器与输出同号，没有证明车头物理前向。当前地面修正将输出改为+1/+1/−1/−1，反馈同时改为−1/+1/+1/−1；不得只改其中一组，也不得把早期架空组合直接恢复。原B/C连接异常、ST-Link DP error及PA9/PA10串口接线问题属于历史排查记录，不应直接当作当前仍存在的故障。
+-
+-## 串口人工验收入口
+-
+-ASCII发送，每条追加实际CRLF字节（0D 0A）。V和R移动指令必须每50～100ms重发，不能只发一次；停止定时发送后再发STOP。一个程序独占本次自动检测选中的串口，可用VOFA同时收波形和定时发文本。
+-
+-| 动作 | 追加CRLF前的完整文本 |
+-|---|---|
+-| A / B单轮30RPM | `$R,0,30*CF80` / `$R,1,30*B934` |
+-| C / D单轮30RPM | `$R,2,30*22E8` / `$R,3,30*545C` |
+-| 四轮30 / 12 / −30RPM | `$R,4,30*0571` / `$R,4,12*4351` / `$R,4,-30*1AC7` |
+-| 前进 / 后退100mm/s | `$V,100,0,0*2E8D` / `$V,-100,0,0*4165` |
+-| 左移 / 右移100mm/s | `$V,0,100,0*794F` / `$V,0,-100,0*5DC7` |
+-| 逆时针 / 顺时针200mrad/s | `$V,0,0,200*AFF5` / `$V,0,0,-200*267F` |
+-| 停车 / 停稳后清故障 | `$STOP*AF2E` / `$CLEAR*7D0F` |
+-
+-R为直接轮速，整数±390RPM；选单轮时其余三轮目标置0，rpm=0使四轮停车。V单位为整数mm/s、mrad/s，平移合速度≤150mm/s，角速度绝对值≤500mrad/s。CRC-16/CCITT-FALSE覆盖`$`与`*`之间的ASCII。
+-
+-重复有效V/R只续期，改变目标才提交；500ms无有效更新/续期四轮停车并锁定故障1。STOP不清故障。停稳后CLEAR才可清除，要求空闲、目标/PWM全0且控制/滤波速度绝对值≤3RPM；清除后仍停车，需另发新移动帧。无效帧不续期。STOP/CLEAR丢弃当时积压命令，勿将CLEAR与移动帧拼接作为启动握手。
+-
+-发送工具（会真实控制电机，默认限定时长、结束及Ctrl+C时发STOP）：
+-
+-```powershell
+-& 'C:\Users\whw\.codex\skills\stm32-autodebug\.venv\Scripts\python.exe' tools/serial_control.py --port '<本次自动检测端口>' --rpm 30 --channel 4 --seconds 3
+-```
+-
+-`tools/motion_command.py`仅生成指令。原Keil入口继续可用：`g_tuning_mode=0`，设置`g_tuning_channel`和`g_tuning_rpm`，最后增加`g_tuning_request_seq`；同通道运行中可调RPM，首次启动起5秒结束，0停车。串口运行没有5秒截止，仍受500ms看门狗约束。运行时不要暂停CPU。
+-
+-## 上轮已测与未测
+-
+-最新分档实测：80个分档轮次（20段×4轮）末2秒计数均值与100ms速度标准差都满足本轮初步判据；61/80具有足够的持续稳定观察段，未满足者均在12/30RPM。150/300/390RPM最差均值误差分别0.316/0.152/0.233RPM，稳定时间约0.98～1.24秒，包含目标斜坡及显示滤波。第一轮+30RPM A均值30.021RPM，但显示速度27.008～32.367RPM，不能只看均值。低速波动原因尚未隔离，本轮没有调整PI。详细逐轮数据见最新报告。
+-
+-实测通过：四轮分别30→12→−30→0RPM、四轮同步30RPM、六方向轮速映射、连续前进指令6秒、错误CRC不续期、超时锁定、STOP保留故障、停车CLEAR及新指令重新启动。6秒阶段只提交1次目标、95次续期。四轮同步30RPM末段编码器均值约29.47/29.35/29.45/29.39RPM。
+-
+-这些是架空短时动态检查，未使用外部转速计，也未证明地面运动方向、带载表现、落地轨迹或厘米级定位。低速仍有瞬态差异，例如+200mrad/s旋转短段名义轮速约±12.65RPM，A轮末段约−18.08RPM，其他轮约+14.36/+12.70/−12.77RPM。暂不凭架空结果进一步提高PI。
+-
+-建议后续顺序：保留已确认的物理方向及当前保护，继续处理低速起步/波动和编码器尖峰，尤其30mm/s横移。新矩阵右移30mm/s末段最大轮速误差仍2.324RPM，不能把方向正确当作低速精度通过。最新短脉冲有43～48mm相对名义行程亏损；若用户下一步要求定距，应考虑有加减速规划的位移外环与停车位移处理，不凭重复性直接加固定补偿或改大PI。需要外部距离/角度对照里程计，编码器估计不是定位真值。历史旧尺寸171mm/241.4mm不用于当前运动学。
+-
+-## 代码入口与验证方法
+-
+-`Core/Src/app_rtos.c`组织三个静态任务：1kHz控制（优先级5）、2ms通信（优先级2）、10ms服务（优先级1，统一RX/调试客户端和里程计）。`motor_driver/control/pi/encoder/output`负责电机；`chassis_command.c`负责V校验、X型映射及里程计；`chassis_serial.c`负责跨块接收、V/R/STOP/CLEAR、续期和所有权；`control_uart.c`负责RX中断环形缓冲与TX DMA；`motor_telemetry.c`负责41通道。
+-
+-软件回归：`tests/run_tests.ps1`；Python工具：`python -m unittest discover -s tests -p 'test_*.py'`（CSV测试需有NumPy等依赖的运行时）。本机通用Python位于`C:\Users\whw\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe`。
+-
+-用户需要重新上板时，读取`C:\Users\whw\.codex\skills\stm32-autodebug\SKILL.md`，沿用技能引擎维持烧录→halt→开串口→resume；方向修正闭环入口`tools/autodebug_direction_retest.py`，地面有界采集入口`tools/autodebug_ground_test.py`。`tools/autodebug_serial_test.py`和`autodebug_pid_test.py`是架空测试，不直接用于地面。不要手拼烧录流程或将SWD写目标当作串口实测；暂时的探针/串口失败先查链路，不凭猜测改固件。`autodebug.config.yaml`、现有基础工具与`MDK-ARM/.autodebug/`历史/状态均保留。
+-
+-## 交付证据与文件整理
+-
+-- 最新长时/短程报告：[长时稳态与短脉冲测试](长时稳态与短脉冲测试_20261018.md)。长段原始`tests/ground_steady20_20261018.json/.csv/.bin`，短段原始`tests/ground_rapid_pulses_20261018.json/.csv/.bin`，分析`tests/ground_dynamics_analysis_20261018.json/.png/.svg`，独立最终诊断及SHA256交付清单同前缀。入口`tools/autodebug_ground_dynamics_test.py`要求已确认≥5米路线，`--stage steady|rapid --runway-m 5`；该入口会真实移动，不能因文件描述而自行发起下一轮。
+-- 最新提速报告：[地面提速测试](地面提速测试_20261018.md)。`tests/ground_faster_20261018.json/.csv/.bin`为原始12段采集，摘要`ground_faster_summary_20261018.json`，最终停车诊断`ground_faster_final_diagnostics_20261018.json`。本轮没有重新编译/烧录，未用旧完整闭环报告替代提速证据。
+-- 最新方向修正报告：[地面方向修正与复测](地面方向修正与复测_20261018.md)。`tests/direction_fix_forward_long_20261018.*`和`reverse_long`为5秒单向测试，`direction_fix_ground_matrix`为12段完整矩阵，均退出0。最新停车诊断`tests/direction_fix_final_diagnostics_20261018.json`，当前标定`data/ground_direction_calibration_20261018.json`。完整固件回归144组、地面工具6项检查通过。
+-- 此前地面报告：[地面测试与横移异常](地面测试与横移异常_20261018.md)。保留首次链路失败、旧方向试探及单点保护中止证据，用户后续已纠正方向理解，不作为当前结论。
+-- 最新PI分档报告：[四轮PI低中高速实测](四轮PI低中高速实测_20261018.md)；原始`tests/pid_bench_board_20261018.json/.csv/.bin`，CSV8914帧含24帧复位前残留。最新诊断副本`tests/pid_bench_board_20261018.diagnostic.json`，17:56旧诊断已另存`.previous_diagnostic.json`。新工具8项离线检查通过。
+-- 此前串口功能报告：[串口控制优化与验收](串口控制优化与验收_20261018.md)。
+-- 此前串口功能证据：`tests/serial_control_board_20261018.json/.csv/.bin`，CSV2379帧，其中复位前残留24帧，当轮2355帧；JSON4306次轮询含重复读取。
+-- 闭环报告：`MDK-ARM/diagnostic_report.json`；清单：`tests/serial_control_manifest_20261018.json`。清单是验收时的快照，整理后的文档哈希以清理清单为准，固件与工具源码未变。
+-- 2026-10-18已烧录方向修正版HEX：SHA256 `4c57d9a06b4a9eaef7a651de5034d82e522358515b0ea36f13a5253c5f1c61a2`，现保存在`archive/双舵机控制修改前_20261022.zip`内的`TB6612.hex`。10月22日双路已上板HEX保存在`archive/第三路舵机修改前_20261026.zip`；当前`MDK-ARM/TB6612/TB6612.hex`为10月26日三路待烧录版，不能视为已上板。10月18日方向修正前备份仍为`archive/地面方向修正前_20261018.zip`。
+-- 旧报告、历史日志、旧反汇编、旧备份合并为`archive/历史资料汇总_20261018.zip`，内部保留原相对路径；历史参数/轮位不替代本页。最近一次修改前备份另保留`archive/串口控制优化前_20261018.zip`。
+-- 可重新生成的测试EXE、对象/依赖文件、重复分项输出及Python缓存已清理；测试源码、夹具、库、原始data数据、最新HEX/AXF/MAP、工程配置和AutoDebug历史保留。明细见`archive/cleanup_manifest_20261018.json`。
+-
+-新会话可直接说：**“阅读当前状态与下一步.md和长时稳态与短脉冲测试报告，保留已验证的四轮物理方向与保护，处理短程行程亏损及低速反馈波动，并用外部测量验证实际精度。”**
++# 当前状态与下一步
++
++2026-10-28最新：JY61P USART3默认恢复PB10/TX、PB11/RX，PC10/TX（P1第26脚）、PC11/RX（第25脚）保留，通过`Core/Inc/imu_uart_config.h`的`JY61P_UART_PINMAP`选择，每次启用一组。IOC为PB默认，GPIO时钟/初始化/反初始化随宏选择，树莓派PA9/PA10与调试PD5/PD6保留。接收时间戳防止积压旧包误判在线；新增`g_imu_online`和`g_imu_sample_age_ms`，过期立即清除检测速率。CSV记录中断流会重试，默认5秒无有效记录则保留文件并报错。222组C、29项Python检查通过，两组实际Keil固件均0错误0警告，最终默认PB10/PB11；**未烧录、未实机JY61P或外部量距验证**。说明见[JY61P融合与记录](JY61P融合与里程记录说明_20261027.md)，证据`tests/jy61p_config_20261028/validation.json`，备份`archive/JY61P可配置接口修改前_20261028.zip`。以下为历史版本。
++
++2026-10-27最新JY61P融合版：已按P1排针图改用PC10/USART3_TX（第26脚）、PC11/USART3_RX（第25脚），旧PB10/PB11释放；直接同步IOC、GPIO初始化及工具，初始9600并被动探测其他常见波特率；不发送传感器设置命令。调试改为PD5/USART2_TX、PD6/USART2_RX，115200；PA9/PA10的树莓派USART1仍为921600二进制协议、200ms保护。用户确认水平、Z向上、逆时针Yaw增大，选择本次运行累计、由上位机保存CSV，不做Flash掉电保存。四轮计数负责平移，IMU角速度和角度修正航向；数据过期退回轮计、重连不突跳，静止抑制需可信低角速度。g_chassis_pose发布融合位姿，g_odometry_feedback含累计中心行程及质量标志；原轮位、极性、PI、三路舵机API不变，协议舵机动作仍禁用。坐标仍为x右/y前、开机向前Yaw0°。记录工具`tools/record_mileage.py`仅发LOG开关，20Hz CRC文本记录保存CSV；ODOMRESET仅停车可用。说明见[JY61P融合与记录](JY61P融合与里程记录说明_20261027.md)，原融合证据`tests/jy61p_fusion_20261027/`，本次引脚迁移证据`tests/jy61p_pinmove_20261027/`。**本轮仅编译和主机验证，未烧录、未真实JY61P通信或外部量距验收；当前板上版本未知。** 修改前快照`archive/JY61P融合修改前_20261027.zip`，下述为历史版本与实测证据。
++
++2026-10-27最新通信版本：依据用户提供的`工创赛/stm32_protocol.md`，USART1 PA9/TX、PA10/RX改为树莓派专用921600/8N1二进制协议，新增USART3 PB10/TX、PB11/RX 115200调试口，原ASCII及41通道VOFA、崩溃文本均迁移至调试口。200ms树莓派超时由1kHz控制ISR独立停车，首次/超时/外部停车后需新STOP握手。用户确认位置x右/y前，发送时为(-内部y,内部x)；yaw仍为上电前向0°、逆时针正。servo对应PB15数字舵机、mech对应PB14模拟舵机；用户确认暂不使能动作，PB8闲置。没有爪到位/电流采样，flags/current填0表示未提供反馈。保留150mm/s、500mrad/s和现有轮位/极性/PI；183组C、19项Python工具检查通过，Keil0错误0警告，AutoDebug仅编译退出0。**本轮未烧录、未树莓派真实联调；板上固件不能据此视为已更新。** 最新接线及启动顺序见[双串口说明](树莓派与调试双串口说明_20261027.md)，证据`tests/rpi_serial_20261027/`。修改前Core源码、Keil工程/固件、工具及关键说明快照见`archive/树莓派串口修改前_20261027.zip`（不含共用库和mcu_support）。下述10月26日三路舵机版本及10月22日双舵机实测为历史证据。
++
++2026-10-26软件接续：用户允许选择空闲PWM引脚，已新增第三路舵机 **PB8/TIM16_CH1（AF1），索引2 / SERVO_THIRD**；默认沿用50Hz、500/1500/2500μs对应逻辑0/90/180°，型号和机械行程未标定。原PB14/PB15索引和底盘控制保留；IOC已补齐TIM16内部时钟、PWM通道及PB8下拉，CubeMX加载、保存和生成验证通过。TIM16统一使用tim.c中的生成句柄及初始化，已移除servo.c重复初始化，初始脉宽0、上电无动作。最新156组C回归、7项工具检查通过，stm32-autodebug仅编译退出0、Keil0错误0警告；**尚未烧录或实测第三路**。当前本地HEX/AXF已更新为三路待烧录版，板上状态不能据此视为更新；10月22日双路HEX在`archive/第三路舵机修改前_20261026.zip`中保留，原诊断报告仍为历史双路实测。见[三路舵机控制说明](三路舵机控制说明_20261026.md)，最新证据`tests/ioc_cleanup_20261026/`，首次实现证据`tests/third_servo_20261026/`。本轮只修改固件与说明，连接板原理图/PCB未改。
++
++2026-10-26项目整理：根目录EDA调试资料与`analysis/servo_circuit_review_20261025/`已归入`archive/EDA调试资料_20261026.zip`；CubeMX中间快照和本轮修改前源码归入`archive/CubeMX过程资料_20261026.zip`，保留原相对路径及逐文件SHA256。已清理可重新生成的测试EXE、编译对象/依赖、分项重复输出和Python缓存；源码、测试夹具、原始数据、实机证据、当前HEX/AXF/MAP及编译报告保留。明细见`archive/cleanup_manifest_20261026.json`。
++
++2026-10-25原理图补充：已按用户要求仅修改“驱动连接板_绘图前备份”的Schematic1/P1，删除重复STBY跳线H15/R9，由用户在D24A端插跳线帽；双舵机H6/H7=信号/VSERVO/GND，保留R7/R8=10k下拉和C3/C4供电滤波，保留H14供电入口，不强制新增独立电源模块。保存、关闭重开及连接回读完成，PCB/固件未改。当前规则检查16项错误、55项警告，尚未展开详情或完整ERC；3V3配电口供电来源、实际舵机输入电平及峰值电流仍需核实。详见[舵机电路检查与精简](舵机电路检查与精简_20261025.md)。以下保留固件和实机接续状态。
++
++供新会话接续，更新日期2026-10-22。工程根目录`C:\Users\whw\Desktop\32\TB6612`。最新已完成双舵机控制及板端输出验收，AutoDebug退出0；底盘最新运动实测仍为2026-10-18地面150mm/s前后各20秒稳态及30次短脉冲测试。物理方向正确，PI增益未改，实际定位精度尚未量距验收。
++
++## 最新结论
++
++2026-10-22双舵机：PB14/TIM12_CH1为模拟舵机（索引0），PB15/TIM12_CH2为数字PWM舵机（索引1）。按用户确认的STM32示例使用50Hz、500/1500/2500μs对应逻辑0/90/180°，独立标定；支持角度/脉宽、停止、非阻塞缓动和调试邮箱，上电无自动动作。12组舵机+原144组回归通过。随后用户要求上板，确认使用已连通的ST-Link VCP，完成16项板端检查、1054条SWD取样、617帧UART采集，**最终AutoDebug TEST_PASSED/进程退出0、Keil0错误0警告**。实机脉宽限定1400～1600μs，验证两路更新/停脉冲/相位与8次非法请求拒绝；最终CCR0/0、引脚低、底盘停车、CPU运行、CFSR/HFSR/overruns0、串口释放。未测实际轴角/到位/负载；角度和缓动API仍为主机验证。首轮测试脚本导出哈希缺少Path导入导致外层退出1，修复后6项工具检查通过并完整重跑退出0，首轮证据保留。见[双舵机实机测试](双舵机实机测试_20261022.md)、[调用说明](双舵机控制说明_20261022.md)。最终证据`tests/servo_board_retest_20261022.*`、`servo_closed_loop_retest_20261022.log`；当前`MDK-ARM/diagnostic_report.json`为本轮上板通过。当前HEX已烧录，SHA256 `da6d0313791763664efbfd99ab73063c9481c1498547013b86e5d437c34e2b11`。仅编译阶段快照保留在`archive/双舵机上板测试前_20261022.zip`。
++
++串口新规则已写入全局stm32-autodebug技能并通过校验：每次自动枚举，普通USB串口优先；需要VCP时明确说明并询问，不固定端口号。工程`serial.port=null`，本次VCP已获用户明确授权并实际收发通过，历史COM编号仅供追溯，不能作为下一次必须存在的端口。
++
++最新长时/短程实测（2026-10-18 21:52～21:59）：用户确认≥5米路线、约3米线缆余量，只能目视。150mm/s前进、后退各20秒，排除最初3秒后的编码器均速+150.083/−150.089mm/s，100ms速度标准差1.264/1.527mm/s；四轮均速最大差0.114/0.053RPM，全段含停车行程+2.961/−2.959m。随后0.5/1/2秒前后各5次共30段，停稳编码器行程均值分别约31～32/103～104/252～254mm；组内样本标准差0.348～1.169mm，**相对150×时间存在43～48mm行程亏损，编码器重复性不能当作实际定位精度。** 用户确认长短段均正常、无明显异常。两组退出0、最终停车、faults/overruns0，CPU运行、CFSR/HFSR0，原1000‰限幅恢复，COM5释放。临时300‰，PWM峰值137‰，短段一个106.34RPM原始尖峰仅记录。固件/PI未改，没有新编译烧录。12项工具/分析检查及原始证据核对通过。详见[长时稳态与短脉冲测试](长时稳态与短脉冲测试_20261018.md)，证据`tests/ground_steady20_20261018.*`、`ground_rapid_pulses_20261018.*`和`ground_dynamics_*20261018*`。本轮仅直行，未覆盖长时横移/旋转、分钟级热稳定或外部量距。
++
++最新提速实测（2026-10-18 21:43）：完成12段直行125/150mm/s、横移100/150mm/s、旋转0.3/0.5rad/s测试，用户现场确认速度明显提高、各方向正常、无明显异常。150mm/s直行末段编码器估计148.8/149.1mm/s，横移147.3/149.5mm/s；0.3rad/s旋转接近目标，0.5rad/s只运行1.2秒、末段仍含加速，不作为稳态精度通过。脚本退出0，最终停车、faults/overruns=0、CPU运行、四轮原1000‰限幅恢复、COM5释放。临时限幅300‰，PWM峰值151‰，1个106.34RPM单点尖峰仅记录。固件/PI未改，7项工具检查通过。详见[地面提速测试](地面提速测试_20261018.md)，证据`tests/ground_faster_*20261018*`，入口`tools/autodebug_ground_test.py --stage faster`；平移150mm/s、旋转0.5rad/s已达当前V协议上限。
++
++最新地面进展（2026-10-18 21:33）：用户明确纠正旧现象为“程序前进时车后退，后退时车前进”，不是单个指令内部先倒退。已将四轮输出与编码器符号成对反转，修正版AutoDebug TEST_PASSED/退出0、Keil0错误0警告。先单独前进50mm/s 5秒，再单独后退5秒及12段直行/横移/旋转矩阵，用户现场确认前后、左右和旋转方向均正确，无明显异常。**方向已修正；低速精度仍有波动，未验收厘米级定位。**主机不再因一个原始RPM>90停车，改为约100ms计数/滤波速度>120RPM持续150ms，保留极端原始520RPM及原固件保护；矩阵4个尖峰仅记录、全程完成。最终停车、faults/overruns=0、CPU运行，四轮原1000‰限幅恢复，COM5释放。详见[地面方向修正与复测](地面方向修正与复测_20261018.md)，新证据`tests/direction_fix_*_20261018*`。
++
++此前21:10地面报告保留了旧方向定义与横移单点保护中止，用户已纠正其中对“先后退再前进”的理解，不作为当前方向结论。原始`tests/ground_*_20261018*`未改写，供追溯。
++
++本轮新增进展（2026-10-18 20:29）：用户确认四轮架空固定，完成±12/±30、±150、±300/±390RPM各两轮正反转，以及7段连续变速/换向。AutoDebug TEST_PASSED/退出0、编译0错误0警告、faults=0、overruns=0。**中/高速通过本轮初步性能判据；低速均值接近目标但持续稳定性不足，A左后/B右后更明显，不能把健康自检通过当成全部PI性能通过。**完整结果见[四轮PI低中高速实测](四轮PI低中高速实测_20261018.md)，新证据为`tests/pid_bench_*_20261018*`。最初无设备，用户连接供电后ST-Link和COM5恢复，现已完成实测。
++
++此前2026-10-18 17:56已完成Keil编译、烧录及真实串口运动验收：**AutoDebug TEST_PASSED，进程退出0，0错误0警告**。当轮144组固件回归、14项Python检查、15项架空实机验收项通过；20:29在同一固件上补充上述分档实测。
++
++架空分档结束状态：四轮目标/斜坡/PWM/原始RPM均为0、faults=0、overruns=0；COM5已释放。架空分档原配置1000‰全程保留，PWM绝对峰值929‰；41通道50Hz上传启用，单位保留RPM/‰。此后地面测试结束状态见顶部最新结论，限幅已恢复。板子重启后单位默认m/s/参考PWM计数。固件HEX哈希与17:56版本相同。
++
++## 硬件、参数与约定
++
++| 项目 | 当前值 |
++|---|---|
++| MCU / 工程 | STM32H743VITx；`MDK-ARM/TB6612.uvprojx`，唯一Keil入口；CubeMX为`TB6612.ioc` |
++| 轮位 | A=左后，B=右后，C=右前，D=左前；串口channel 0/1/2/3对应A/B/C/D，4为四轮 |
++| 几何 | 65mm麦克纳姆轮、X型；轴距204mm，轮内距196mm，轮宽30.4mm，中心轮距226.4mm，旋转系数215.2mm |
++| 极性 | 编码器A/B/C/D=−1/+1/+1/−1；电气输出=+1/+1/−1/−1，地面物理前向已由用户确认，必须成对使用 |
++| 计数与闭环 | 22569计数/输出轴圈；控制1kHz，最近最多5ms计数平均作为PI反馈 |
++| PI / 斜坡 | Kp=700，Ki=370按10ms定义（1ms实际积分增益37）；780RPM/s；目标上限±390RPM |
++| 定位 | 四轮里程计+JY61P航向融合，100Hz；运行里程与位姿支持CSV，无到点闭环导航，外部量距精度尚未验收 |
++| 树莓派串口 | USART1 PA9 TX / PA10 RX，921600/8N1，二进制v1.0，200ms保护，3.3V TTL共地 |
++| 调试串口 | USART2 PD5 TX / PD6 RX，115200/8N1，ASCII、VOFA或CSV；普通USB串口优先，VCP需确认新接线 |
++| JY61P串口 | USART3默认PB10 TX / PB11 RX；宏可选PC10 TX（P1第26脚）/ PC11 RX（第25脚），初始9600、被动扫描，3.3V TTL共地 |
++| 调试 | ST-Link UID `005300515000000556305941`；pyOCD `stm32h743xx`，SWD 200kHz |
++
++早期架空修复只证明编码器与输出同号，没有证明车头物理前向。当前地面修正将输出改为+1/+1/−1/−1，反馈同时改为−1/+1/+1/−1；不得只改其中一组，也不得把早期架空组合直接恢复。原B/C连接异常、ST-Link DP error及PA9/PA10串口接线问题属于历史排查记录，不应直接当作当前仍存在的故障。
++
++## 串口人工验收入口
++
++ASCII发送，每条追加实际CRLF字节（0D 0A）。V和R移动指令必须每50～100ms重发，不能只发一次；停止定时发送后再发STOP。一个程序独占本次自动检测选中的串口，可用VOFA同时收波形和定时发文本。
++
++| 动作 | 追加CRLF前的完整文本 |
++|---|---|
++| A / B单轮30RPM | `$R,0,30*CF80` / `$R,1,30*B934` |
++| C / D单轮30RPM | `$R,2,30*22E8` / `$R,3,30*545C` |
++| 四轮30 / 12 / −30RPM | `$R,4,30*0571` / `$R,4,12*4351` / `$R,4,-30*1AC7` |
++| 前进 / 后退100mm/s | `$V,100,0,0*2E8D` / `$V,-100,0,0*4165` |
++| 左移 / 右移100mm/s | `$V,0,100,0*794F` / `$V,0,-100,0*5DC7` |
++| 逆时针 / 顺时针200mrad/s | `$V,0,0,200*AFF5` / `$V,0,0,-200*267F` |
++| 停车 / 停稳后清故障 | `$STOP*AF2E` / `$CLEAR*7D0F` |
++
++R为直接轮速，整数±390RPM；选单轮时其余三轮目标置0，rpm=0使四轮停车。V单位为整数mm/s、mrad/s，平移合速度≤150mm/s，角速度绝对值≤500mrad/s。CRC-16/CCITT-FALSE覆盖`$`与`*`之间的ASCII。
++
++重复有效V/R只续期，改变目标才提交；500ms无有效更新/续期四轮停车并锁定故障1。STOP不清故障。停稳后CLEAR才可清除，要求空闲、目标/PWM全0且控制/滤波速度绝对值≤3RPM；清除后仍停车，需另发新移动帧。无效帧不续期。STOP/CLEAR丢弃当时积压命令，勿将CLEAR与移动帧拼接作为启动握手。
++
++发送工具（会真实控制电机，默认限定时长、结束及Ctrl+C时发STOP）：
++
++```powershell
++& 'C:\Users\whw\.codex\skills\stm32-autodebug\.venv\Scripts\python.exe' tools/serial_control.py --port '<本次自动检测端口>' --rpm 30 --channel 4 --seconds 3
++```
++
++`tools/motion_command.py`仅生成指令。原Keil入口继续可用：`g_tuning_mode=0`，设置`g_tuning_channel`和`g_tuning_rpm`，最后增加`g_tuning_request_seq`；同通道运行中可调RPM，首次启动起5秒结束，0停车。串口运行没有5秒截止，仍受500ms看门狗约束。运行时不要暂停CPU。
++
++## 上轮已测与未测
++
++最新分档实测：80个分档轮次（20段×4轮）末2秒计数均值与100ms速度标准差都满足本轮初步判据；61/80具有足够的持续稳定观察段，未满足者均在12/30RPM。150/300/390RPM最差均值误差分别0.316/0.152/0.233RPM，稳定时间约0.98～1.24秒，包含目标斜坡及显示滤波。第一轮+30RPM A均值30.021RPM，但显示速度27.008～32.367RPM，不能只看均值。低速波动原因尚未隔离，本轮没有调整PI。详细逐轮数据见最新报告。
++
++实测通过：四轮分别30→12→−30→0RPM、四轮同步30RPM、六方向轮速映射、连续前进指令6秒、错误CRC不续期、超时锁定、STOP保留故障、停车CLEAR及新指令重新启动。6秒阶段只提交1次目标、95次续期。四轮同步30RPM末段编码器均值约29.47/29.35/29.45/29.39RPM。
++
++这些是架空短时动态检查，未使用外部转速计，也未证明地面运动方向、带载表现、落地轨迹或厘米级定位。低速仍有瞬态差异，例如+200mrad/s旋转短段名义轮速约±12.65RPM，A轮末段约−18.08RPM，其他轮约+14.36/+12.70/−12.77RPM。暂不凭架空结果进一步提高PI。
++
++建议后续顺序：保留已确认的物理方向及当前保护，继续处理低速起步/波动和编码器尖峰，尤其30mm/s横移。新矩阵右移30mm/s末段最大轮速误差仍2.324RPM，不能把方向正确当作低速精度通过。最新短脉冲有43～48mm相对名义行程亏损；若用户下一步要求定距，应考虑有加减速规划的位移外环与停车位移处理，不凭重复性直接加固定补偿或改大PI。需要外部距离/角度对照里程计，编码器估计不是定位真值。历史旧尺寸171mm/241.4mm不用于当前运动学。
++
++## 代码入口与验证方法
++
++`Core/Src/app_rtos.c`组织三个静态任务：1kHz控制（优先级5）、2ms通信（优先级2）、10ms服务（优先级1，统一RX/调试客户端和里程计）。`motor_driver/control/pi/encoder/output`负责电机；`chassis_command.c`负责V校验、X型映射及里程计；`chassis_serial.c`负责跨块接收、V/R/STOP/CLEAR、续期和所有权；`control_uart.c`负责RX中断环形缓冲与TX DMA；`motor_telemetry.c`负责41通道。
++
++软件回归：`tests/run_tests.ps1`；Python工具：`python -m unittest discover -s tests -p 'test_*.py'`（CSV测试需有NumPy等依赖的运行时）。本机通用Python位于`C:\Users\whw\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe`。
++
++用户需要重新上板时，读取`C:\Users\whw\.codex\skills\stm32-autodebug\SKILL.md`，沿用技能引擎维持烧录→halt→开串口→resume；方向修正闭环入口`tools/autodebug_direction_retest.py`，地面有界采集入口`tools/autodebug_ground_test.py`。`tools/autodebug_serial_test.py`和`autodebug_pid_test.py`是架空测试，不直接用于地面。不要手拼烧录流程或将SWD写目标当作串口实测；暂时的探针/串口失败先查链路，不凭猜测改固件。`autodebug.config.yaml`、现有基础工具与`MDK-ARM/.autodebug/`历史/状态均保留。
++
++## 交付证据与文件整理
++
++- 最新长时/短程报告：[长时稳态与短脉冲测试](长时稳态与短脉冲测试_20261018.md)。长段原始`tests/ground_steady20_20261018.json/.csv/.bin`，短段原始`tests/ground_rapid_pulses_20261018.json/.csv/.bin`，分析`tests/ground_dynamics_analysis_20261018.json/.png/.svg`，独立最终诊断及SHA256交付清单同前缀。入口`tools/autodebug_ground_dynamics_test.py`要求已确认≥5米路线，`--stage steady|rapid --runway-m 5`；该入口会真实移动，不能因文件描述而自行发起下一轮。
++- 最新提速报告：[地面提速测试](地面提速测试_20261018.md)。`tests/ground_faster_20261018.json/.csv/.bin`为原始12段采集，摘要`ground_faster_summary_20261018.json`，最终停车诊断`ground_faster_final_diagnostics_20261018.json`。本轮没有重新编译/烧录，未用旧完整闭环报告替代提速证据。
++- 最新方向修正报告：[地面方向修正与复测](地面方向修正与复测_20261018.md)。`tests/direction_fix_forward_long_20261018.*`和`reverse_long`为5秒单向测试，`direction_fix_ground_matrix`为12段完整矩阵，均退出0。最新停车诊断`tests/direction_fix_final_diagnostics_20261018.json`，当前标定`data/ground_direction_calibration_20261018.json`。完整固件回归144组、地面工具6项检查通过。
++- 此前地面报告：[地面测试与横移异常](地面测试与横移异常_20261018.md)。保留首次链路失败、旧方向试探及单点保护中止证据，用户后续已纠正方向理解，不作为当前结论。
++- 最新PI分档报告：[四轮PI低中高速实测](四轮PI低中高速实测_20261018.md)；原始`tests/pid_bench_board_20261018.json/.csv/.bin`，CSV8914帧含24帧复位前残留。最新诊断副本`tests/pid_bench_board_20261018.diagnostic.json`，17:56旧诊断已另存`.previous_diagnostic.json`。新工具8项离线检查通过。
++- 此前串口功能报告：[串口控制优化与验收](串口控制优化与验收_20261018.md)。
++- 此前串口功能证据：`tests/serial_control_board_20261018.json/.csv/.bin`，CSV2379帧，其中复位前残留24帧，当轮2355帧；JSON4306次轮询含重复读取。
++- 闭环报告：`MDK-ARM/diagnostic_report.json`；清单：`tests/serial_control_manifest_20261018.json`。清单是验收时的快照，整理后的文档哈希以清理清单为准，固件与工具源码未变。
++- 2026-10-18已烧录方向修正版HEX：SHA256 `4c57d9a06b4a9eaef7a651de5034d82e522358515b0ea36f13a5253c5f1c61a2`，现保存在`archive/双舵机控制修改前_20261022.zip`内的`TB6612.hex`。10月22日双路已上板HEX保存在`archive/第三路舵机修改前_20261026.zip`；当前`MDK-ARM/TB6612/TB6612.hex`为10月26日三路待烧录版，不能视为已上板。10月18日方向修正前备份仍为`archive/地面方向修正前_20261018.zip`。
++- 旧报告、历史日志、旧反汇编、旧备份合并为`archive/历史资料汇总_20261018.zip`，内部保留原相对路径；历史参数/轮位不替代本页。最近一次修改前备份另保留`archive/串口控制优化前_20261018.zip`。
++- 可重新生成的测试EXE、对象/依赖文件、重复分项输出及Python缓存已清理；测试源码、夹具、库、原始data数据、最新HEX/AXF/MAP、工程配置和AutoDebug历史保留。明细见`archive/cleanup_manifest_20261018.json`。
++
++新会话可直接说：**“阅读当前状态与下一步.md和长时稳态与短脉冲测试报告，保留已验证的四轮物理方向与保护，处理短程行程亏损及低速反馈波动，并用外部测量验证实际精度。”**
+--- before/树莓派与调试双串口说明_20261027.md
++++ after/树莓派与调试双串口说明_20261027.md
+@@ -1,65 +1,65 @@
+-# 树莓派通信与独立调试串口
+-
+-后续JY61P版已将调试口迁移到USART2 PD5/PD6，JY61P改用PC10/PC11（P1第26/25脚），并用融合位姿上传；本文件下方保留前一版说明。当前接线、记录方法及验证范围见[JY61P融合与记录](JY61P融合与里程记录说明_20261027.md)。
+-
+-日期：2026-10-27。依据用户提供的`C:/Users/whw/Desktop/工创赛/stm32_protocol.md`实现v1.0协议。当前本地固件已编译，尚未烧录或完成树莓派联调。
+-
+-## 接线
+-
+-| 用途 | STM32外设 | STM32 TX → 对端RX | STM32 RX ← 对端TX | 参数 |
+-|---|---|---|---|---|
+-| 树莓派 | USART1 | PA9 | PA10 | 921600、8N1、无流控 |
+-| 调试/VOFA | USART3 | PB10 | PB11 | 115200、8N1、无流控 |
+-
+-两组均为3.3V TTL，分别与对端共地。树莓派可通过USB转TTL适配器连接；实际Linux设备路径按枚举结果确定，建议使用`/dev/serial/by-id/`。不要将RS232电平直接接到MCU。
+-
+-调试器VCP若用于调试，需要改接至PB10/PB11；此前PA9/PA10接线确认属于旧固件，不能作为本次USART3接通的证据。Windows端口每次检测，优先普通USB串口；使用VCP前说明并确认接线，不固定端口号。
+-
+-## 树莓派口：二进制协议
+-
+-```text
+-AA 55 | type | len | payload[len] | CRC低字节 | CRC高字节
+-```
+-
+-CRC为Modbus CRC16，初值0xFFFF、多项式0xA001，覆盖`type + len + payload`。多字节整数全部小端。已用原说明中的两个完整测试向量逐字节验证。
+-
+-| 帧 | 类型 | 数据区 | 完整帧 |
+-|---|---|---|---|
+-| 下行MotionCommand | 0x10 | 8字节 | 14字节 |
+-| 上行H743State | 0x11 | 23字节 | 29字节 |
+-
+-下行数据顺序：`seq:u8, mode:u8, v_mm_s:i16, omega_mrad_s:i16, servo:u8, mech:u8`。mode为STOP/NAV/ALIGN/PUSH（0/1/2/3）；v是车头前向速度，正值前进；omega正值逆时针。保留既有物理限幅：v为±150mm/s、omega为±500mrad/s；超限帧拒绝且不续期。STOP忽略帧中的速度值，强制停车。
+-
+-servo映射PB15数字舵机，mech映射PB14模拟舵机，PB8闲置。**按用户确认，本次暂不使能UP/DOWN或OPEN/CLOSE动作。** 合法动作字段会解析，未执行动作记入`g_rpi_unmapped_actions`，电机通信仍可工作；后续在`g_rpi_servo_action`、`g_rpi_mech_action`中填入已标定脉宽并显式使能。
+-
+-上行数据顺序：`seq:u8, mode:u8, x_mm:i32, y_mm:i32, yaw_cdeg:i32, v_mm_s:i16, omega_mrad_s:i16, flags:u8, voltage_mv:u16, current_ma:u16`。上电主动发送，周期20ms；发送忙时跳过该周期，不积压旧数据，只有成功提交的帧才递增seq。
+-
+-位置采用用户确认的**x向右、y向前**；内部里程计仍使用x向前/y向左，发送时转换为`x_wire=-y_internal, y_wire=x_internal`。航向保留原零点：**上电面向前为0°，逆时针为正**，发送值为弧度×18000/π。树莓派若接入以+x为航向零点的标准坐标接口，应显式适配这个航向基准，不能默认两者相同。
+-
+-当前速度由四轮编码器速度反算；位置为编码器里程计估计，尚无落地定位精度验收。电压取现有ADC采样，超过100ms未更新则填0。没有电流传感器及爪子到位输入，因此`current_ma=0, flags=0`；这表示本固件未提供这些反馈，不能当作实测零电流或已知爪状态。
+-
+-## 停车、超时与控制权
+-
+-1. 上电STOP；先接收合法STOP帧，再允许NAV/ALIGN/PUSH。停车时仍应持续发送50Hz STOP心跳。
+-2. 最后一次被接纳的合法MotionCommand后达到200ms，1kHz控制中断调用独立看门狗，强制四轮输出停止。CRC错误、未知类型、错误长度、非法枚举及超限请求均不续期。
+-3. 超时或外部显式停车后，需要新STOP握手才允许重新运动；硬件/控制故障仍需在停稳后由调试口CLEAR恢复。不会自动清除缺反馈或时序故障。
+-4. 同一接收批次内STOP优先，后续运动帧丢弃；接收溢出/错误的连续性变化会复位拼帧，半帧100ms未完成则丢弃，CRC错误仅丢一个字节重新找包头。
+-5. 树莓派心跳有效期间，调试口V/R运动命令被拒绝，STOP/CLEAR保留。若要用调试口单独驱动，先停止树莓派发送并等其200ms租约结束。调试运动仍使用原500ms断流保护。
+-
+-## 调试口
+-
+-原ASCII CRC-16/CCITT-FALSE指令V、R、STOP、CLEAR以及41通道/50Hz VOFA JustFloat均已迁移到USART3；二进制树莓派状态和调试数据分别使用独立DMA、缓冲与错误恢复。崩溃文本也发往USART3。
+-
+-原指令及通道表见[调试串口数据结构说明](串口通信协议与数据结构说明_20261026.md)。VOFA位置通道保持内部x前/y左坐标，树莓派状态才使用x右/y前。`tools/serial_control.py`默认检测唯一普通USB串口，多适配器时需显式选择实际设备；VCP必须通过`--allow-vcp`明确授权，且确认已接PB10/PB11。
+-
+-## 源码与验证
+-
+-- `Core/Src/stm32_protocol.c`：字节级编码、CRC、分包/粘包与重同步。
+-- `Core/Src/rpi_link.c`：底盘命令、200ms保护、坐标/单位转换与主动状态上传。
+-- `Core/Src/control_uart.c` / `debug_uart.c`：USART1 / USART3独立收发及回调分派。
+-- `Core/Src/app_rtos.c`：1kHz中断看门狗、10ms接收服务、2ms通信任务；状态及VOFA各50Hz。
+-- `TB6612.ioc` / `Core/Src/usart.c`：两路UART；TX DMA分别为DMA1 Stream0和Stream1，均位于AXI SRAM且按32字节对齐。
+-
+-验证证据在`tests/rpi_serial_20261027/`。全量C回归183组（原156组、协议/控制/双串口26组、控制权新增1组）通过；相关Python工具19项通过；Keil0错误0警告，stm32-autodebug仅编译退出0。两份DMA缓冲地址分别为0x24000040、0x24000140。
+-
+-本轮未烧录、未测树莓派真实收发、未执行拔线实测或10分钟连续运行，也未校准舵机动作。`MDK-ARM/diagnostic_report.json`保留的是历史双舵机上板结果。当前版本的固件哈希及证据索引见`tests/rpi_serial_20261027/validation.json`；修改前代码和固件已保存在`archive/树莓派串口修改前_20261027.zip`。
++# 树莓派通信与独立调试串口
++
++后续JY61P版已将调试口迁移到USART2 PD5/PD6，JY61P默认PB10/PB11，宏可选PC10/PC11（P1第26/25脚），并用融合位姿上传；本文件下方保留前一版说明。当前接线、记录方法及验证范围见[JY61P融合与记录](JY61P融合与里程记录说明_20261027.md)。
++
++日期：2026-10-27。依据用户提供的`C:/Users/whw/Desktop/工创赛/stm32_protocol.md`实现v1.0协议。当前本地固件已编译，尚未烧录或完成树莓派联调。
++
++## 接线
++
++| 用途 | STM32外设 | STM32 TX → 对端RX | STM32 RX ← 对端TX | 参数 |
++|---|---|---|---|---|
++| 树莓派 | USART1 | PA9 | PA10 | 921600、8N1、无流控 |
++| 调试/VOFA | USART3 | PB10 | PB11 | 115200、8N1、无流控 |
++
++两组均为3.3V TTL，分别与对端共地。树莓派可通过USB转TTL适配器连接；实际Linux设备路径按枚举结果确定，建议使用`/dev/serial/by-id/`。不要将RS232电平直接接到MCU。
++
++调试器VCP若用于调试，需要改接至PB10/PB11；此前PA9/PA10接线确认属于旧固件，不能作为本次USART3接通的证据。Windows端口每次检测，优先普通USB串口；使用VCP前说明并确认接线，不固定端口号。
++
++## 树莓派口：二进制协议
++
++```text
++AA 55 | type | len | payload[len] | CRC低字节 | CRC高字节
++```
++
++CRC为Modbus CRC16，初值0xFFFF、多项式0xA001，覆盖`type + len + payload`。多字节整数全部小端。已用原说明中的两个完整测试向量逐字节验证。
++
++| 帧 | 类型 | 数据区 | 完整帧 |
++|---|---|---|---|
++| 下行MotionCommand | 0x10 | 8字节 | 14字节 |
++| 上行H743State | 0x11 | 23字节 | 29字节 |
++
++下行数据顺序：`seq:u8, mode:u8, v_mm_s:i16, omega_mrad_s:i16, servo:u8, mech:u8`。mode为STOP/NAV/ALIGN/PUSH（0/1/2/3）；v是车头前向速度，正值前进；omega正值逆时针。保留既有物理限幅：v为±150mm/s、omega为±500mrad/s；超限帧拒绝且不续期。STOP忽略帧中的速度值，强制停车。
++
++servo映射PB15数字舵机，mech映射PB14模拟舵机，PB8闲置。**按用户确认，本次暂不使能UP/DOWN或OPEN/CLOSE动作。** 合法动作字段会解析，未执行动作记入`g_rpi_unmapped_actions`，电机通信仍可工作；后续在`g_rpi_servo_action`、`g_rpi_mech_action`中填入已标定脉宽并显式使能。
++
++上行数据顺序：`seq:u8, mode:u8, x_mm:i32, y_mm:i32, yaw_cdeg:i32, v_mm_s:i16, omega_mrad_s:i16, flags:u8, voltage_mv:u16, current_ma:u16`。上电主动发送，周期20ms；发送忙时跳过该周期，不积压旧数据，只有成功提交的帧才递增seq。
++
++位置采用用户确认的**x向右、y向前**；内部里程计仍使用x向前/y向左，发送时转换为`x_wire=-y_internal, y_wire=x_internal`。航向保留原零点：**上电面向前为0°，逆时针为正**，发送值为弧度×18000/π。树莓派若接入以+x为航向零点的标准坐标接口，应显式适配这个航向基准，不能默认两者相同。
++
++当前速度由四轮编码器速度反算；位置为编码器里程计估计，尚无落地定位精度验收。电压取现有ADC采样，超过100ms未更新则填0。没有电流传感器及爪子到位输入，因此`current_ma=0, flags=0`；这表示本固件未提供这些反馈，不能当作实测零电流或已知爪状态。
++
++## 停车、超时与控制权
++
++1. 上电STOP；先接收合法STOP帧，再允许NAV/ALIGN/PUSH。停车时仍应持续发送50Hz STOP心跳。
++2. 最后一次被接纳的合法MotionCommand后达到200ms，1kHz控制中断调用独立看门狗，强制四轮输出停止。CRC错误、未知类型、错误长度、非法枚举及超限请求均不续期。
++3. 超时或外部显式停车后，需要新STOP握手才允许重新运动；硬件/控制故障仍需在停稳后由调试口CLEAR恢复。不会自动清除缺反馈或时序故障。
++4. 同一接收批次内STOP优先，后续运动帧丢弃；接收溢出/错误的连续性变化会复位拼帧，半帧100ms未完成则丢弃，CRC错误仅丢一个字节重新找包头。
++5. 树莓派心跳有效期间，调试口V/R运动命令被拒绝，STOP/CLEAR保留。若要用调试口单独驱动，先停止树莓派发送并等其200ms租约结束。调试运动仍使用原500ms断流保护。
++
++## 调试口
++
++原ASCII CRC-16/CCITT-FALSE指令V、R、STOP、CLEAR以及41通道/50Hz VOFA JustFloat均已迁移到USART3；二进制树莓派状态和调试数据分别使用独立DMA、缓冲与错误恢复。崩溃文本也发往USART3。
++
++原指令及通道表见[调试串口数据结构说明](串口通信协议与数据结构说明_20261026.md)。VOFA位置通道保持内部x前/y左坐标，树莓派状态才使用x右/y前。`tools/serial_control.py`默认检测唯一普通USB串口，多适配器时需显式选择实际设备；VCP必须通过`--allow-vcp`明确授权，且确认已接PB10/PB11。
++
++## 源码与验证
++
++- `Core/Src/stm32_protocol.c`：字节级编码、CRC、分包/粘包与重同步。
++- `Core/Src/rpi_link.c`：底盘命令、200ms保护、坐标/单位转换与主动状态上传。
++- `Core/Src/control_uart.c` / `debug_uart.c`：USART1 / USART3独立收发及回调分派。
++- `Core/Src/app_rtos.c`：1kHz中断看门狗、10ms接收服务、2ms通信任务；状态及VOFA各50Hz。
++- `TB6612.ioc` / `Core/Src/usart.c`：两路UART；TX DMA分别为DMA1 Stream0和Stream1，均位于AXI SRAM且按32字节对齐。
++
++验证证据在`tests/rpi_serial_20261027/`。全量C回归183组（原156组、协议/控制/双串口26组、控制权新增1组）通过；相关Python工具19项通过；Keil0错误0警告，stm32-autodebug仅编译退出0。两份DMA缓冲地址分别为0x24000040、0x24000140。
++
++本轮未烧录、未测树莓派真实收发、未执行拔线实测或10分钟连续运行，也未校准舵机动作。`MDK-ARM/diagnostic_report.json`保留的是历史双舵机上板结果。当前版本的固件哈希及证据索引见`tests/rpi_serial_20261027/validation.json`；修改前代码和固件已保存在`archive/树莓派串口修改前_20261027.zip`。
+--- before/tests/check_project.ps1
++++ after/tests/check_project.ps1
+@@ -58,23 +58,26 @@
+ Require-Match $ioc '(?m)^PD5\.Signal=USART2_TX\r?$' 'Debug TX on PD5'
+ Require-Match $ioc '(?m)^PD6\.Signal=USART2_RX\r?$' 'Debug RX on PD6'
+ Require-Match $ioc '(?m)^USART3\.BaudRate=9600\r?$' 'JY61P initial passive-scan baud'
+-Require-Match $ioc '(?m)^PC10\.Signal=USART3_TX\r?$' 'JY61P TX/config pin PC10 (P1.26)'
+-Require-Match $ioc '(?m)^PC11\.Signal=USART3_RX\r?$' 'JY61P RX pin PC11 (P1.25)'
+-if ($ioc -match '(?m)^PB1[01]\.' -or $ioc -match '(?m)^Mcu\.Pin\d+=PB1[01]\r?$') {
+-  throw 'Project integration check failed: old JY61P PB10/PB11 pins must be released'
++Require-Match $ioc '(?m)^PB10\.Signal=USART3_TX\r?$' 'JY61P IOC default TX PB10'
++Require-Match $ioc '(?m)^PB11\.Signal=USART3_RX\r?$' 'JY61P IOC default RX PB11'
++if ($ioc -match '(?m)^PC1[01]\.' -or $ioc -match '(?m)^Mcu\.Pin\d+=PC1[01]\r?$') {
++  throw 'Project integration check failed: alternate JY61P PC10/PC11 pins must be free in the baseline IOC'
+ }
+ $mainHeader = Get-Content (Join-Path $root 'Core/Inc/main.h') -Raw
+ $uartSource = Get-Content (Join-Path $root 'Core/Src/usart.c') -Raw
+ foreach ($role in 'TX','RX') {
+-  $pin = if ($role -eq 'TX') { 10 } else { 11 }
+-  Require-Match $mainHeader "#define\s+IMU_${role}_Pin\s+GPIO_PIN_$pin\b" "JY61P $role pin macro"
+-  Require-Match $mainHeader "#define\s+IMU_${role}_GPIO_Port\s+GPIOC\b" "JY61P $role must use GPIOC"
++  Require-Match $mainHeader "#define\s+IMU_${role}_Pin\s+JY61P_UART_${role}_PIN\b" "JY61P $role configurable pin macro"
++  Require-Match $mainHeader "#define\s+IMU_${role}_GPIO_Port\s+JY61P_UART_GPIO_PORT\b" "JY61P $role configurable GPIO port"
+ }
++$imuConfig = Get-Content (Join-Path $root 'Core/Inc/imu_uart_config.h') -Raw
++Require-Match $mainHeader '#include "imu_uart_config.h"' 'Main header must load pinmap selection'
++Require-Match $imuConfig '#ifndef JY61P_UART_PINMAP' 'Compiler must be able to override JY61P pinmap'
++Require-Match $imuConfig '#elif JY61P_UART_PINMAP == JY61P_UART_PC10_PC11' 'PC10/PC11 alternate supported'
+ $imuMsp = [regex]::Match($uartSource, 'else if\(uartHandle->Instance==USART3\)[\s\S]*?/\* USER CODE END USART3_MspInit 1 \*/').Value
+-Require-Match $imuMsp '__HAL_RCC_GPIOC_CLK_ENABLE\s*\(' 'JY61P GPIOC clock enabled'
+-Require-Match $imuMsp 'HAL_GPIO_Init\(GPIOC,\s*&GPIO_InitStruct\)' 'JY61P GPIO initialized on C'
++Require-Match $imuMsp 'JY61P_UART_GPIO_CLK_ENABLE\s*\(' 'JY61P selected GPIO clock enabled'
++Require-Match $imuMsp 'HAL_GPIO_Init\(IMU_TX_GPIO_Port,\s*&GPIO_InitStruct\)' 'JY61P selected GPIO initialized'
+ Require-Match $imuMsp 'GPIO_AF7_USART3' 'JY61P USART3 alternate function 7'
+-Require-Match $uartSource 'HAL_GPIO_DeInit\(GPIOC,\s*IMU_TX_Pin\|IMU_RX_Pin\)' 'JY61P deinit uses GPIOC'
++Require-Match $uartSource 'HAL_GPIO_DeInit\(IMU_TX_GPIO_Port,\s*IMU_TX_Pin\|IMU_RX_Pin\)' 'JY61P deinit uses selected port'
+ Require-Match $ioc '(?m)^PD8\.GPIO_Label=MOTOR_CIN1\r?$' 'PD8 remains motor C direction'
+ Require-Match $ioc '(?m)^PD9\.GPIO_Label=MOTOR_CIN2\r?$' 'PD9 remains motor C direction'
+ Require-Match $irq 'HAL_UART_IRQHandler\s*\(\s*&huart3\s*\)' 'JY61P UART IRQ dispatch'
+--- before/tests/run_tests.ps1
++++ after/tests/run_tests.ps1
+@@ -2,6 +2,13 @@
+ Push-Location (Join-Path $PSScriptRoot '..')
+ try {
+   & (Join-Path $PSScriptRoot 'check_project.ps1')
++  foreach ($port in 1,2) {
++    $selection = $port - 1
++    & gcc -std=c11 -O2 -Wall -Wextra -Werror "-DJY61P_UART_PINMAP=$selection" "-DEXPECTED_PORT=$port" -ICore/Inc tests/test_imu_pinmap.c -o "tests/test_imu_pinmap_$port.exe"
++    if ($LASTEXITCODE -ne 0) { throw 'IMU pinmap compilation failed' }
++    & "./tests/test_imu_pinmap_$port.exe"
++    if ($LASTEXITCODE -ne 0) { throw 'IMU pinmap test failed' }
++  }
+   & gcc -std=c11 -O2 -Wall -Wextra -Werror -DSERVO_HOST_TEST -ICore/Inc -Itests tests/test_servo.c Core/Src/servo.c -o tests/test_servo.exe
+   if ($LASTEXITCODE -ne 0) { throw 'Servo compilation failed' }
+   & ./tests/test_servo.exe | Tee-Object -FilePath tests/servo_results.txt
+--- before/tests/test_imu_uart.c
++++ after/tests/test_imu_uart.c
+@@ -47,5 +47,25 @@
+   angle();IMU_Process();assert(g_imu_sample.valid_mask&JY61P_ANGLE);
+   assert(!uart_mock_mask);
+   puts("IMUUART PASS 04 sensor overflow resynchronizes; healthy traffic prevents unnecessary reconfiguration");
++  /* Buffer at reception time, then delay service beyond freshness threshold. */
++  uart_mock_time=4010;angle();uart_mock_time=4310;IMU_Process();
++  assert(g_imu_sample.angle_ms==4010 && g_imu_sample_age_ms==300);
++  assert(!g_imu_online && !g_imu_detected_baud && g_imu_baud_switches==1);
++  angle();IMU_Process();assert(g_imu_online && g_imu_sample_age_ms==0 && g_imu_detected_baud==115200);
++  puts("IMUUART PASS 05 delayed queued packets stay stale; a fresh packet restores online status");
++  uint32_t sequence=g_imu_sample.angle_seq,timeouts=g_jy61p_parser.timeouts;
++  const uint8_t a[]={0x55,0x53,0,0,0,0,0,0x40,0,0,0xE8};
++  uart_mock_time=4320;for(unsigned i=0;i<5;++i)put(&huart3,a[i]);
++  uart_mock_time=4520;for(unsigned i=5;i<11;++i)put(&huart3,a[i]);
++  IMU_Process();assert(g_imu_sample.angle_seq==sequence && g_jy61p_parser.timeouts>timeouts);
++  angle();IMU_Process();assert(g_imu_online && g_imu_sample.angle_seq==sequence+1U);
++  puts("IMUUART PASS 06 a receive-time partial-frame gap cannot be hidden by batched parsing");
++  /* More than one service budget: noise then a complete packet at the end. */
++  for(unsigned i=0;i<300;++i)put(&huart3,1);
++  uart_mock_time=4530;angle();IMU_Process();
++  assert(g_imu_sample.angle_seq==sequence+1U);
++  IMU_Process();assert(g_imu_sample.angle_seq==sequence+2U && g_imu_sample.angle_ms==4530);
++  assert(!uart_mock_mask);
++  puts("IMUUART PASS 07 bounded multi-pass draining preserves receive order and packet timestamps");
+   return 0;
+ }
+--- before/tests/test_record_mileage.py
++++ after/tests/test_record_mileage.py
+@@ -32,21 +32,74 @@
+             def __init__(self):self.writes=[]
+             def write(self,data):self.writes.append(data);return len(data)
+             def flush(self):pass
+-            def readline(self):clock[0]+=.1;return row()
++            def readline(self,size):self.assert_size=size;clock[0]+=.1;return row()
+         p=Port();dest=io.StringIO()
+         count=capture(p,dest,.25,clock=lambda:clock[0],utc=lambda:'test-clock')
+         self.assertEqual(count,3)
+         self.assertEqual(p.writes,[frame('LOG,1'),frame('LOG,0')])
+         self.assertTrue(dest.getvalue().startswith('host_utc,time_ms'))
++        self.assertEqual(p.assert_size,257)
+ 
+     def test_cleanup_on_read_error(self):
+         class Port:
+             def __init__(self):self.writes=[]
+             def write(self,data):self.writes.append(data);return len(data)
+             def flush(self):pass
+-            def readline(self):raise OSError('test disconnect')
++            def readline(self,size):raise OSError('test disconnect')
+         p=Port()
+         with self.assertRaises(OSError):capture(p,io.StringIO(),1)
+         self.assertEqual(p.writes[-1],frame('LOG,0'))
+ 
++    def test_timeout_after_first_record_and_retry_only_logging_commands(self):
++        clock=[0.0]
++        class Port:
++            writes=[]
++            def write(self,data):self.writes.append(data);return len(data)
++            def flush(self):pass
++            def readline(self,size):
++                clock[0]+=.1
++                return row() if clock[0]<.15 else b''
++        p=Port();dest=io.StringIO()
++        with self.assertRaisesRegex(TimeoutError,'Mileage stream timeout'):
++            capture(p,dest,0,clock=lambda:clock[0],idle_timeout=1)
++        self.assertIn('3.25',dest.getvalue())
++        self.assertGreater(p.writes.count(frame('LOG,1')),1)
++        self.assertTrue(all(w in (frame('LOG,1'),frame('LOG,0')) for w in p.writes))
++
++    def test_no_rows_is_an_error_even_for_short_capture(self):
++        clock=[0.0]
++        class Port:
++            def write(self,data):return len(data)
++            def flush(self):pass
++            def readline(self,size):clock[0]+=.1;return b''
++        with self.assertRaisesRegex(TimeoutError,'No valid mileage records'):
++            capture(Port(),io.StringIO(),.2,clock=lambda:clock[0])
++
++    def test_cleanup_failure_does_not_hide_read_error_and_flushes_csv(self):
++        class Port:
++            def write(self,data):
++                if data==frame('LOG,0'):raise OSError('cleanup failed')
++                return len(data)
++            def flush(self):pass
++            def readline(self,size):raise OSError('original disconnect')
++        class Destination(io.StringIO):
++            flushed=False
++            def flush(self):self.flushed=True;super().flush()
++        dest=Destination()
++        with self.assertRaisesRegex(OSError,'original disconnect'):capture(Port(),dest,1)
++        self.assertTrue(dest.flushed)
++
++    def test_cleanup_failure_is_reported_on_otherwise_successful_capture(self):
++        clock=[0.0]
++        class Port:
++            def write(self,data):return 0 if data==frame('LOG,0') else len(data)
++            def flush(self):pass
++            def readline(self,size):clock[0]+=.1;return row()
++        with self.assertRaisesRegex(OSError,'Short LOG disable write'):
++            capture(Port(),io.StringIO(),.1,clock=lambda:clock[0])
++
++    def test_invalid_idle_timeout(self):
++        for timeout in (0,-1,float('nan'),float('inf')):
++            with self.assertRaises(ValueError):capture(None,io.StringIO(),1,idle_timeout=timeout)
++
+ if __name__=='__main__':unittest.main()
+--- /dev/null
++++ Core/Inc/imu_uart_config.h
+@@ -0,0 +1,24 @@
++#ifndef IMU_UART_CONFIG_H
++#define IMU_UART_CONFIG_H
++
++/* USART3 pin selection. Change the default below, or override in the compiler
++   defines. Rebuild/reflash after switching; only one pair is active. */
++#define JY61P_UART_PB10_PB11 0
++#define JY61P_UART_PC10_PC11 1
++#ifndef JY61P_UART_PINMAP
++#define JY61P_UART_PINMAP JY61P_UART_PB10_PB11
++#endif
++
++#define JY61P_UART_TX_PIN GPIO_PIN_10
++#define JY61P_UART_RX_PIN GPIO_PIN_11
++#if JY61P_UART_PINMAP == JY61P_UART_PB10_PB11
++#define JY61P_UART_GPIO_PORT GPIOB
++#define JY61P_UART_GPIO_CLK_ENABLE() __HAL_RCC_GPIOB_CLK_ENABLE()
++#elif JY61P_UART_PINMAP == JY61P_UART_PC10_PC11
++#define JY61P_UART_GPIO_PORT GPIOC
++#define JY61P_UART_GPIO_CLK_ENABLE() __HAL_RCC_GPIOC_CLK_ENABLE()
++#else
++#error "Unsupported JY61P_UART_PINMAP: use PB10_PB11 or PC10_PC11"
++#endif
++
++#endif
+--- /dev/null
++++ tools/apply_imu_pinmap.py
+@@ -0,0 +1,51 @@
++"""Restore selectable USART3 pins after CubeMX generation (IOC baseline: PB10/11)."""
++from pathlib import Path
++import re
++import sys
++
++def apply(root):
++    root=Path(root)
++    path=root/'Core/Inc/main.h'
++    text=path.read_text(encoding='utf-8-sig')
++    body='''/* JY61P PINMAP BEGIN */
++#include "imu_uart_config.h"
++#undef IMU_TX_Pin
++#undef IMU_RX_Pin
++#undef IMU_TX_GPIO_Port
++#undef IMU_RX_GPIO_Port
++#define IMU_TX_Pin JY61P_UART_TX_PIN
++#define IMU_RX_Pin JY61P_UART_RX_PIN
++#define IMU_TX_GPIO_Port JY61P_UART_GPIO_PORT
++#define IMU_RX_GPIO_Port JY61P_UART_GPIO_PORT
++/* JY61P PINMAP END */'''
++    if '/* JY61P PINMAP BEGIN */' in text:
++        text,count=re.subn(r'/\* JY61P PINMAP BEGIN \*/.*?/\* JY61P PINMAP END \*/',lambda m:body,text,flags=re.S)
++    else:
++        text,count=re.subn(r'(/\* USER CODE BEGIN Private defines \*/)',lambda m:m[0]+'\n'+body,text)
++    if count!=1:raise ValueError('Expected one main.h user pinmap block')
++    updates={path:text}
++    path=root/'Core/Src/usart.c'
++    text=path.read_text(encoding='utf-8-sig')
++    for suffix in ('Init','DeInit'):
++        pattern=rf'(else if\(uartHandle->Instance==USART3\).*?/\* USER CODE END USART3_Msp{suffix} 1 \*/)'
++        def replace(match):
++            part=match[0]
++            if suffix=='Init':
++                part,n=re.subn(r'(?:__HAL_RCC_GPIO[BC]_CLK_ENABLE|JY61P_UART_GPIO_CLK_ENABLE)\(\)', 'JY61P_UART_GPIO_CLK_ENABLE()',part)
++                if n!=1:raise ValueError('Expected one USART3 GPIO clock')
++            part,n=re.subn(rf'HAL_GPIO_{suffix}\((?:GPIO[BC]|IMU_TX_GPIO_Port),',rf'HAL_GPIO_{suffix}(IMU_TX_GPIO_Port,',part)
++            if n!=1:raise ValueError(f'Expected one USART3 GPIO {suffix}')
++            return part
++        # Restrict matching to the correct HAL MSP function.
++        start=text.index('void HAL_UART_Msp'+suffix+'(')
++        prefix,text_tail=text[:start],text[start:]
++        text_tail,n=re.subn(pattern,replace,text_tail,count=1,flags=re.S)
++        if n!=1:raise ValueError(f'Expected USART3 MSP {suffix} branch')
++        text=prefix+text_tail
++    text=re.sub(r'P[BC]10\s+------> USART3_TX', 'PB10 (default) / PC10 (alternate) --> USART3_TX',text)
++    text=re.sub(r'P[BC]11\s+------> USART3_RX', 'PB11 (default) / PC11 (alternate) --> USART3_RX',text)
++    updates[path]=text
++    for path,text in updates.items():path.write_text(text,encoding='utf-8',newline='\n')
++
++if __name__=='__main__':
++    apply(Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parents[1])
+--- /dev/null
++++ tests/test_imu_pinmap.c
+@@ -0,0 +1,22 @@
++#include <assert.h>
++#include <stdio.h>
++static unsigned enabled_port;
++#define GPIOB 1U
++#define GPIOC 2U
++#define GPIO_PIN_10 (1U << 10)
++#define GPIO_PIN_11 (1U << 11)
++#define __HAL_RCC_GPIOB_CLK_ENABLE() (enabled_port=1U)
++#define __HAL_RCC_GPIOC_CLK_ENABLE() (enabled_port=2U)
++#include "imu_uart_config.h"
++
++int main(void)
++{
++  /* EXPECTED_PORT is supplied independently for each build. */
++  assert(JY61P_UART_GPIO_PORT==EXPECTED_PORT);
++  assert(JY61P_UART_TX_PIN==(1U<<10));
++  assert(JY61P_UART_RX_PIN==(1U<<11));
++  JY61P_UART_GPIO_CLK_ENABLE();
++  assert(enabled_port==EXPECTED_PORT);
++  puts("PINMAP PASS GPIO clock and pins select the expected single port");
++  return 0;
++}

@@ -1,0 +1,31 @@
+{
+  "result": "NOT_PASSED",
+  "ground_script_exit_codes": [
+    1,
+    1
+  ],
+  "scope": "Ground motion attempts and verified parked/restored end state",
+  "sha256": {
+    "tests/ground_short_20261028/before.json": "de703dd60357f62a1c2edf58cebbebd47c9e08727d5a5ba9fa40ebebf1321c22",
+    "tests/ground_short_20261028/board.bin": "daabb4e40aa5a11ce02fcb4b5657a97928459f0a1b533e35390c4c00e3334a62",
+    "tests/ground_short_20261028/board.csv": "2180b81d0f08dc77fe9bc887e0cd27689bd0e218126e73fd5e342ef3ad82914b",
+    "tests/ground_short_20261028/board.json": "1b53d8325be46577d2eb477727e7dace81d1a4f60960583993bdbaaa3db476dc",
+    "tests/ground_short_20261028/board.sha256.json": "03cd0bd4b958acb6eec907ac03509ac72ca48124ae3a156ecc8bfc713ff458d9",
+    "tests/ground_short_20261028/board_retest.bin": "d92a8129891f5d935b0a026e9b8b6c1855c23a50071dc680815fd4608f2b2888",
+    "tests/ground_short_20261028/board_retest.csv": "016cd8586b33914dece76faab5fe574646beb67022311e9d4e474dbf1bcc987d",
+    "tests/ground_short_20261028/board_retest.json": "463236b3aa929dd243060867d17b3e75dd562ba2905df1c63e156903088b610f",
+    "tests/ground_short_20261028/board_retest.sha256.json": "0ebcb4c9985f52d5b7265dd9e6ce769e8c334bf2e8995fef606617ace860d4db",
+    "tests/ground_short_20261028/final_state.json": "523c6dc6ff5429a848440710eab44f46301b29466739a63cae5f13caf1d5abc9",
+    "tests/ground_short_20261028/final_state.log": "526c842ba3ee8542adafcfdd2ccb8bd168dcfb1de4aec315387888bfe16eb4db",
+    "tests/ground_short_20261028/inspect_final.py": "bb690562a36a33990ce80f33a2bc4f1cd43c651ff0ca2c0652bc774323ab14b9",
+    "tests/ground_short_20261028/run.log": "c9ac80fd5f72f45fcaed63b72f32dde1d8016e1360071d5cf62681cfea21de3a",
+    "tests/ground_short_20261028/run_retest.log": "76469b06b320d7f6c65dae44679da3b72e2d8b31ad21ee60edad8e86c8b5619b",
+    "tests/ground_short_20261028/summary.json": "cd00663b524aa435203b044666a2ee9c66518d5548e3977697ac03c02f08d8ac",
+    "tests/ground_short_20261028/tool_checks.log": "fe119032aa14f4943a6206c4abc3c4f973f34c42642941cab2cf2d294630a9f0",
+    "tests/ground_short_20261028/tool_checks_retest.log": "325471e1e704f6b95ef366fb9af387cb47590def102167851f08d3457955bd8c",
+    "底盘短程移动测试_20261028.md": "a8a7a35f7292c8b40e2219c3447f2731d8f2115a64fc2b26763d49f8a6855ae7",
+    "tools/autodebug_ground_test.py": "dc4944a1a8203d81572abba8736e04a065c1f93246e2c9eef50aaca392f16ca3",
+    "tests/test_ground_test.py": "c86e38195d027794307f9e327e481b16d6074280899cb7aa1ba8155943cde621",
+    "MDK-ARM/TB6612/TB6612.hex": "d182cc33ff8a755e52f03a9d542172c08947ec1fd4b9a4d5da96f9346f52c11e"
+  }
+}

@@ -1,0 +1,17 @@
+test_long_sequence_uses_confirmed_route_and_20s_endpoints (test_ground_dynamics.GroundDynamicsChecks.test_long_sequence_uses_confirmed_route_and_20s_endpoints) ... ok
+test_pulses_have_five_repeats_per_duration_and_direction (test_ground_dynamics.GroundDynamicsChecks.test_pulses_have_five_repeats_per_duration_and_direction) ... ok
+test_body_translation_and_rotation_from_known_wheel_travel (test_ground_dynamics_metrics.GroundDynamicsMetricChecks.test_body_translation_and_rotation_from_known_wheel_travel) ... ok
+test_pulse_repeatability_and_coast_are_direction_normalized (test_ground_dynamics_metrics.GroundDynamicsMetricChecks.test_pulse_repeatability_and_coast_are_direction_normalized) ... ok
+test_steady_window_excludes_slow_startup_in_both_directions (test_ground_dynamics_metrics.GroundDynamicsMetricChecks.test_steady_window_excludes_slow_startup_in_both_directions) ... ok
+test_encoder_limits_include_wrong_axis_motion (test_ground_test.GroundChecks.test_encoder_limits_include_wrong_axis_motion) ... ok
+test_faster_sequence_fits_uart_and_travel_limits (test_ground_test.GroundChecks.test_faster_sequence_fits_uart_and_travel_limits) ... ok
+test_probe_failure_still_stops_and_saves_raw_evidence (test_ground_test.GroundChecks.test_probe_failure_still_stops_and_saves_raw_evidence) ... ok
+test_single_raw_spike_does_not_stop_normal_count_speed (test_ground_test.GroundChecks.test_single_raw_spike_does_not_stop_normal_count_speed) ... ok
+test_sustained_fast_encoder_speed_still_stops (test_ground_test.GroundChecks.test_sustained_fast_encoder_speed_still_stops) ... ok
+test_translation_and_rotation_wheel_mapping (test_ground_test.GroundChecks.test_translation_and_rotation_wheel_mapping) ... ok
+test_unbounded_requests_rejected_before_motion (test_ground_test.GroundChecks.test_unbounded_requests_rejected_before_motion) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.187s
+
+OK

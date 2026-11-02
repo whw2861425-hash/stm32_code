@@ -1,0 +1,9 @@
+{
+  "direction_fix_forward_20261018.json": "ca8de56f2dcfd318cc85a3173c8120ff1417af1971a39924bc4749c3729137e4",
+  "direction_fix_forward_20261018.csv": "00f1aa30588e13581b3422f8e257a3f37f2c37260ce543751ba91abc1b8cf4bb",
+  "direction_fix_forward_20261018.bin": "aa1e69107c09c2d802c6b56a462e3dafa49f1486216367200177d4cdf22428e6",
+  "motor_control.c": "039b44f77f438a38051f8b2496deeb3c09ca86e5295ac04b5cc0591a85fdaff7",
+  "motor_output.c": "3ceac6bbfb17957b251ec3d5f248ccd14fc6f1272c60069f8757b3df2a9beabc",
+  "autodebug_ground_test.py": "5549a598f6458a3e0889c15bb5e67fddc95ddf7a717e02da91e8262c1a55d043",
+  "TB6612.hex": "4c57d9a06b4a9eaef7a651de5034d82e522358515b0ea36f13a5253c5f1c61a2"
+}

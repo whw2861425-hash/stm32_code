@@ -1,0 +1,80 @@
+{
+  "date": "2026-10-28",
+  "result": "Motion not started; host-to-MCU UART receive path unavailable",
+  "user_confirmations": [
+    "Placed back on ground with >=0.5m front/back clearance and cable slack",
+    "Reconnected DAPLink TX to PD6 and requested continuation"
+  ],
+  "planned_motion": {
+    "speed_mm_s": 50,
+    "seconds_per_leg": 2,
+    "nominal_distance_m": 0.1
+  },
+  "first_attempt": {
+    "exit_code": 1,
+    "reason": "wheel target mismatch; all wheel targets/PWM stayed zero",
+    "evidence": "board.json"
+  },
+  "after_reconnect": {
+    "exit_code": 1,
+    "reason": "STOP acknowledgment preflight failed before any motion/configuration change",
+    "log": "run_postwire.log"
+  },
+  "stop_only_link_check": {
+    "frames_sent": 10,
+    "bytes_sent": 120,
+    "uart_rx_bytes_delta": 0,
+    "accepted_frames_delta": 0,
+    "telemetry_bytes_received": 4096
+  },
+  "uart_configuration": {
+    "receiver_enabled": true,
+    "receive_irq_enabled": true,
+    "nvic_enabled": true,
+    "gpio": "PD6 AF7",
+    "hal_rx_state": "BUSY_RX (34)",
+    "rx_count": 1,
+    "rx_isr_nonzero": true,
+    "hal_current_error": 0
+  },
+  "historical_rx_frame_error_count": 4611,
+  "control_state": {
+    "pi_lease_active": false,
+    "debug_motion_allowed": true,
+    "mode": 0,
+    "targets": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pwm": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "motor_faults": 0,
+    "limits_restored": [
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "cpu_running": true,
+    "rtos_overruns": 0,
+    "cfsr": 0,
+    "hfsr": 0
+  },
+  "firmware_changed": false,
+  "flashed": false,
+  "firmware_hex_sha256": "d182cc33ff8a755e52f03a9d542172c08947ec1fd4b9a4d5da96f9346f52c11e",
+  "host_tool_change": "Require a newly accepted STOP before motor test setup",
+  "host_tool_checks": 11,
+  "needed_external_check": "Check/replace approved DAPLink TX output, TX-to-PD6 wire/pin and common ground; cannot distinguish physical failing segment in software",
+  "limitations": [
+    "No actual movement was commanded successfully in this run",
+    "Earlier ground starting issue remains unresolved",
+    "Old accumulated FE errors do not prove the current silent link is still generating FE errors"
+  ]
+}

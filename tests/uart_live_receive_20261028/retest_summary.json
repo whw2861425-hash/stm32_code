@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-28",
+  "scope": "UART reception retest; STOP only",
+  "result": "MCU_COMMAND_RECEIVED",
+  "exit_code": 0,
+  "notice": {
+    "event": "MCU_COMMAND_RECEIVED",
+    "elapsed_s": 1.141,
+    "byte_delta": 12,
+    "accepted_delta": 1,
+    "sent_stop_frames": 2
+  },
+  "new_rx_errors": 0,
+  "final": {
+    "uwTick": 95156,
+    "g_uart2_rx_bytes": 162,
+    "g_uart2_rx_errors": 447,
+    "g_chassis_accepted": 2,
+    "g_chassis_rejected": 0,
+    "mode": 0,
+    "faults": 0,
+    "pwm": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cpu_halted": false
+  },
+  "firmware_changed": false,
+  "no_motion_sent": true,
+  "dma": "USART2 TX DMA1 Stream1; RX interrupt/ring"
+}

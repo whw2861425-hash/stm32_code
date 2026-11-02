@@ -1,0 +1,3361 @@
+{
+  "date": "2026-10-26",
+  "scope": "IOC synchronization and user-authorized project-wide redundant artifact cleanup",
+  "archives": [
+    {
+      "path": "archive/EDA调试资料_20261026.zip",
+      "file_count": 86,
+      "bytes": 3615484,
+      "sha256": "9eda596c7370afa5b71692bcc9d8acc9ff8bd43a4c5243b798c695078e18ef45",
+      "all_entry_hashes_verified": true
+    },
+    {
+      "path": "archive/CubeMX过程资料_20261026.zip",
+      "file_count": 71,
+      "bytes": 227244,
+      "sha256": "486f45140646e494489d3a29cdf6a1668eda531057765fbe4cb3ff94246bf277",
+      "all_entry_hashes_verified": true
+    }
+  ],
+  "archived_files": [
+    {
+      "path": "analysis/servo_circuit_review_20261025/after_analysis.json",
+      "bytes": 9796,
+      "sha256": "0b6e375aa86533bb97e49f8761dd65ae0f6cf4332f9b63627495096ed2a6553d",
+      "category": "EDA history"
+    },
+    {
+      "path": "analysis/servo_circuit_review_20261025/after_connections.txt",
+      "bytes": 1815,
+      "sha256": "9246462c4c09d9de1a5742012d1f48d7092983c2a6a1ae772187f483c57b6c51",
+      "category": "EDA history"
+    },
+    {
+      "path": "analysis/servo_circuit_review_20261025/after_reopen.json",
+      "bytes": 434712,
+      "sha256": "24300899c6e913a96b44b8e2d2c50050ebb0262930098e00af720b74d265b9ed",
+      "category": "EDA history"
+    },
+    {
+      "path": "analysis/servo_circuit_review_20261025/analysis.json",
+      "bytes": 9101,
+      "sha256": "dbff4b686f606182193cf94898ec311cdefeff873ac7b1b11beeacf4bef14051",
+      "category": "EDA history"
+    },
+    {
+      "path": "analysis/servo_circuit_review_20261025/change_result.json",
+      "bytes": 1603,
+      "sha256": "8996dcf661554ecfbf5644c0f409a00412c8c5a10792dad886b39cc98afb0740",
+      "category": "EDA history"
+    },
+    {
+      "path": "analysis/servo_circuit_review_20261025/connections.txt",
+      "bytes": 1855,
+      "sha256": "64f71d91af233d05326121c53a8d3b032e41e4aaf35e09ae22461dfb37a68ae2",
+      "category": "EDA history"
+    },
+    {
+      "path": "analysis/servo_circuit_review_20261025/inspect_snapshot.py",
+      "bytes": 3359,
+      "sha256": "170f6968217b8afc677c4377a060cda219eb65f27449326b1489e828f090fecb",
+      "category": "EDA history"
+    },
+    {
+      "path": "analysis/servo_circuit_review_20261025/live_schematic.json",
+      "bytes": 447081,
+      "sha256": "711b2912249d9f2bdb2ebf8bd6dbfc0a23eaef7da6bf3f904297ca08fa02d6ee",
+      "category": "EDA history"
+    },
+    {
+      "path": "analysis/servo_circuit_review_20261025/native_after.json",
+      "bytes": 978734,
+      "sha256": "2cdff2138de1457db1a1e16b2dae1dacf2fb712cb0659f8feeae07118e6e4314",
+      "category": "EDA history"
+    },
+    {
+      "path": "analysis/servo_circuit_review_20261025/native_before.json",
+      "bytes": 1047112,
+      "sha256": "87aa37a6139a26715b734cd6390ff45a76747e6ef8815d5796291d629073f319",
+      "category": "EDA history"
+    },
+    {
+      "path": "analysis/servo_circuit_review_20261025/notes_bounds.json",
+      "bytes": 342,
+      "sha256": "f72683d9749e74b24d071cbf22ad25711e1723e3af51867f2ac5f485931ccf61",
+      "category": "EDA history"
+    },
+    {
+      "path": "analysis/servo_circuit_review_20261025/read_schematic.js",
+      "bytes": 850,
+      "sha256": "711e731832f676094d349c87effee6579d6c0081e4f17542681179c4264a4be2",
+      "category": "EDA history"
+    },
+    {
+      "path": "analysis/servo_circuit_review_20261025/reopen_result.json",
+      "bytes": 525,
+      "sha256": "6c4692c29f51c9b2361f3e49996c59b7aa0922bdbfb6e60d316724e86d35dc54",
+      "category": "EDA history"
+    },
+    {
+      "path": "analysis/servo_circuit_review_20261025/simplify_schematic.js",
+      "bytes": 1638,
+      "sha256": "705ef7edc5006e8012b87acae81c03f3310bd36e2ff099848ba98408b684e1ec",
+      "category": "EDA history"
+    },
+    {
+      "path": "analysis/servo_circuit_review_20261025/validate_change.py",
+      "bytes": 4649,
+      "sha256": "188f33fe2a7455760bd33fb8e7988955557e68e771afc8ace149630aa1033186",
+      "category": "EDA history"
+    },
+    {
+      "path": "analysis/servo_circuit_review_20261025/validation.json",
+      "bytes": 20090,
+      "sha256": "4edfdd32c6839a5f72831cbe80e3351528ed5bb60c5b3864ddf612aad307760c",
+      "category": "EDA history"
+    },
+    {
+      "path": "d24a_v11_schematic.png",
+      "bytes": 600284,
+      "sha256": "ba9c96c71c03b8e32dbd74bc336ae4877aa98738dc18d01bafde0a053612470f",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_components_20261025.json",
+      "bytes": 257697,
+      "sha256": "52d43102a6c61adb4f63f283b9d06dea7a99dde83f80f9867bd6625583fb12d9",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_drc_20261025.json",
+      "bytes": 157,
+      "sha256": "a2cb1d5f50df4ae7403d35b6fe0f586cd9ee4c7c27b36aafae2641383c3c4889",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_geometry_connections_20261025.txt",
+      "bytes": 2213,
+      "sha256": "28f3157e457aa7591e051ab4f61642df69f616498a13e58321f54d82fe7f9314",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_netlist_20261025.json",
+      "bytes": 6,
+      "sha256": "abdfbffecbe18ed94df9829819e596ee285b52a94aa108514452a9121721c789",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_pins_20261025.json",
+      "bytes": 73691,
+      "sha256": "4b3c4592b466c255c4a153463f23ed421cc4dee3c6746f50961cff809fe45fba",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_review_geometry_20261025.py",
+      "bytes": 2001,
+      "sha256": "bad9cc669818290d8aec3b43d7301fbbda4fe58b8448cd44533149a50dff917f",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_review_snapshot_20261025.json",
+      "bytes": 6,
+      "sha256": "abdfbffecbe18ed94df9829819e596ee285b52a94aa108514452a9121721c789",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_schematic_20261025.png",
+      "bytes": 335589,
+      "sha256": "a4248eca0b9856fe0d809737e42ba881fbd5a69d6781622590077f673603bad1",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_schematic_full_20261025.png",
+      "bytes": 560789,
+      "sha256": "26fe7dab865187f69e4c746206fe810ce9cb17d7cafbfba342b5f130b7c9e6c6",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_servo_after_20261025.json",
+      "bytes": 316915,
+      "sha256": "ee012fa8998cc20b3dfbf007b7824342f13f436f3439d0086b0cefdb1d23a67d",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_servo_before_20261025.json",
+      "bytes": 313721,
+      "sha256": "578c138574c6be15764d228b1433d9b96ebde1c4c196f855f17bd46c3514f812",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_servo_change_20261025.json",
+      "bytes": 6,
+      "sha256": "abdfbffecbe18ed94df9829819e596ee285b52a94aa108514452a9121721c789",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_servo_context_20261025.json",
+      "bytes": 7710,
+      "sha256": "f125fd420ae7a5da586376982f3fa2488ef4674cb72e8f0f0e38f9f30352f4eb",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_servo_modified_20261025.png",
+      "bytes": 40934,
+      "sha256": "77379542791008d505fc6e2828a9e4a70d7574deb4640781e26b26e3a60f6a5d",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_servo_reloaded_20261025.json",
+      "bytes": 317265,
+      "sha256": "c23175d16b430a19ac1d33d9d86228308ce4e76d773ed5c0adbdf484273fe9d3",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_boardinfo.json",
+      "bytes": 203529,
+      "sha256": "09c5921e2a45a8d9e5a93d2b71a901d1c834d91bb2c98fae9fb5dcd1f8434234",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_extra_parts.json",
+      "bytes": 5260,
+      "sha256": "8626a4d287a2ad9c96df26611dfabbf4b423e3c7476e62013096f7c4e13c2460",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_label_bindings.json",
+      "bytes": 1324,
+      "sha256": "043c6b852ea13e639f38ffde5b0897837a14c741ceb42c98a98d7bae47d268fb",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_label_coordinates_final.json",
+      "bytes": 291,
+      "sha256": "33a6db30b5c10b689f3e96624256851a98e5d4b589b54fa8d688e82b27ca9570",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_label_style_final.json",
+      "bytes": 275,
+      "sha256": "a3e3d234334d8b4e4ce11db5707cc48847bf072947e70728c6eee0f31b9ebfe4",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_layout_verified.json",
+      "bytes": 2857,
+      "sha256": "4f87a7b752cb2810753e04cf48e20e0fc5a72ce1cebeb6230992cf5cc66c4830",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_partial.json",
+      "bytes": 45663,
+      "sha256": "3aa288566040e98e9c45e09d8233262c86befeb810ec0612dffe222085e5b398",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_parts.json",
+      "bytes": 22932,
+      "sha256": "3e7e734548029da74d73b7ef94b3aea200821c23fd4fd45e112c4e9028209c3e",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_pcb_before_reroute.json",
+      "bytes": 456657,
+      "sha256": "dcdf02e8d5c00f41ea986eedee0586c4f88830161fd8d15cf6f62ab456990fa9",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_pcb_before_second_route.json",
+      "bytes": 489140,
+      "sha256": "e6572e3648bcd1a3115c88d5beb5baeb5f9efdb1d2aa8ca719fb2cccf873be20",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_pcb_before.json",
+      "bytes": 226362,
+      "sha256": "d1a79e8a97606482e2a95932c4f1cd6976b09636100d1d36d35d0caec296597f",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_pcb_drc_after.json",
+      "bytes": 103851,
+      "sha256": "d76ce0b4da323be56038a2a6026bab988278ba26362bda1881e8a6601de6f580",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_pcb_drc_pre_route.json",
+      "bytes": 357844,
+      "sha256": "1f272184d26f4b89b21e534cb5fe42958cb5e1888d1bb017d12beea4ce8a736b",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_pcb_drc_reopen.json",
+      "bytes": 136,
+      "sha256": "eb691451af357ef4577fe3873fb0a115b0980784040c737d2fedb598e46b4a51",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_pcb_drc_rerouted.json",
+      "bytes": 14853,
+      "sha256": "78e77bd7e6420b9327fdb78b5a7f50e0d0c8eb6d11656d5773810f79c09619a0",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_pcb_drc_second.json",
+      "bytes": 20623,
+      "sha256": "ed50eaf4a32bb97bb6c99b85bdad1195f7a682cd5986e553ae0a02a0f7e1c146",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_pcb_final_check.json",
+      "bytes": 622,
+      "sha256": "20c8b872b1c02c84836781cd7bd8a4b2d13fbb109d69c73b0737574fcc9b76ef",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_pcb_final.json",
+      "bytes": 504338,
+      "sha256": "7c1af4ff9595708e540c0e417a5eed29a499603b2f7d0883133034e91e6f8e90",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_pcb_final.png",
+      "bytes": 569962,
+      "sha256": "5dbd9c897d074d215b67f246307265eba4a5ca86c12ce1e5a66eb1fc040bffaa",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_pcb_import.json",
+      "bytes": 143,
+      "sha256": "3f57b293bb65d7f870839f68672f2e11db77d02f720f72ebc20c659529c39f2b",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_pcb_imported.json",
+      "bytes": 385559,
+      "sha256": "ed951525e3e7d40e459c9aa0fdc652f214338965b391f11b96628865efed4cd7",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_pcb_native_before.json",
+      "bytes": 381115,
+      "sha256": "469de57d9adbecb3bd73cd7e738f858183b84488f621f4366b980edc6eea47a9",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_pcb_native_final.json",
+      "bytes": 463764,
+      "sha256": "e24a7ee8c0554d8ce1fedcab8597b2068d1780dd332591f8d1cf9d7d235c35c8",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_pcb_placed.json",
+      "bytes": 433428,
+      "sha256": "bc18328ed7217ea452e79582aa91cd4d9104d4047bc560550fb98911cfbfac6b",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_pcb_placement.json",
+      "bytes": 534,
+      "sha256": "0b2453393efe9e8f13dc7139bb217e2e5a0e4280d408b5ff2d14a6f0968bab92",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_pcb_pre_place.json",
+      "bytes": 436053,
+      "sha256": "e19ecd89c7919258f8ebfcaf7344284a2261bd3509b45774e68ca197c5df71dc",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_pcb_rerouted.json",
+      "bytes": 504559,
+      "sha256": "a189efdce5e14a705ec5719a919b7153c5944ebababd90ccd118464db8758833",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_pcb_routed.json",
+      "bytes": 456657,
+      "sha256": "dcdf02e8d5c00f41ea986eedee0586c4f88830161fd8d15cf6f62ab456990fa9",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_pcb_routing.json",
+      "bytes": 2035,
+      "sha256": "99db17b8e936fee72bde885487db72beaa53c18087f94d8d96b777ecddba975f",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_pcb_second_routed.json",
+      "bytes": 508273,
+      "sha256": "957e0732ae71d8d4f1c80360a3c58054f0e0405d50d083c926dce5abbbf89a71",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_pcb_synced.json",
+      "bytes": 436053,
+      "sha256": "e19ecd89c7919258f8ebfcaf7344284a2261bd3509b45774e68ca197c5df71dc",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_property_restore.json",
+      "bytes": 141,
+      "sha256": "1cde0ea21d24062091f99b60d23d2c90843ce78230d9238f96208381245c0d4d",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_restore_copper.json",
+      "bytes": 340,
+      "sha256": "d4eba8dfcce443f04debd68bef6efe5fc4c72b10045d7ccf5e526ab7f3783a14",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_restored_copper.json",
+      "bytes": 812,
+      "sha256": "273ff31ba54855e105e0322d516177207a07bf5dd4bfbf90c3951b347d516add",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_route_applied.json",
+      "bytes": 6083,
+      "sha256": "58906a81a69b84f158cf1b0f8d153af7a627b8a4a9d4c4402091093b9c0d27ec",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_route_plan.json",
+      "bytes": 29295,
+      "sha256": "b6fd711e2c8bcc531ea0a43a6827368871c5094c9ff0aca185076e328f27214c",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_route_second_applied.json",
+      "bytes": 6488,
+      "sha256": "83203544de9e96fd786bd58a14eea213db448ed08d36fd6dc4e0715850e7b4db",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_sch_after.json",
+      "bytes": 443326,
+      "sha256": "564baf13e456d078ce9725058f8ab4d1ce75ef73f5dc406781263ad4d84ab6c4",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_sch_before.json",
+      "bytes": 314078,
+      "sha256": "c8730c3b240545373044c36aeb7ad198bbc5999b259564c598159da2bcbad9c1",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_sch_connections_final.txt",
+      "bytes": 2525,
+      "sha256": "e23ce76136a944534f141688b2334583198b27386eb138b216f45659f2b4c930",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_sch_connections.txt",
+      "bytes": 2525,
+      "sha256": "5b233b1f97c256aad3ab8a68fe6424091c90d8f763a2c3d8836c562d1b6b6fff",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_sch_final_check.json",
+      "bytes": 371,
+      "sha256": "2e1bd20d95b31d47bf451ff0a95cae50cd71db83f392f068df9057b37381842b",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_sch_final.json",
+      "bytes": 446639,
+      "sha256": "b823e80445288f83285257aae3ceecc7b729f8a9b36563374c6012eb9d19bcde",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_sch_final.png",
+      "bytes": 601975,
+      "sha256": "56e2b4265b7db348ae4d8d439adb70dede9257e4dd517dae03dc3fca69253d59",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_sch_finished.json",
+      "bytes": 13004,
+      "sha256": "251066277a77c3961d6d36b50c5e40aff29a8d14b4ca5e6fa180ffb997e73646",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_sch_layout_before.json",
+      "bytes": 16952,
+      "sha256": "ce27780261569e87b0311a2953dd5869bdfd57762d03112cca7b525aa60282d2",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_sch_layout_mid.json",
+      "bytes": 443262,
+      "sha256": "e06192ef6e8464757d33012963b129158755ccb7e8a72f09d9eb82508d146648",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_sch_mid.json",
+      "bytes": 342255,
+      "sha256": "1c106994b7780411f2190d69b07efa6c568bbcfa019225a91a301d486fe2ca49",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_sch_native_before.json",
+      "bytes": 762011,
+      "sha256": "77d7606aa230b2d367ea4157a96901854891a2a65d42cc6208736bfa70449362",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_sch_native_final.json",
+      "bytes": 1047112,
+      "sha256": "6b4489312d8fbb6dc6f5b2d067ebc05e6818e447300070b409c2ae1a89521916",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_sch_reopened.json",
+      "bytes": 443220,
+      "sha256": "65e598ec819118b6fae9b00952af51242bb56a530a26d5d1af6c037020ae0914",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_sch_values_final.json",
+      "bytes": 18316,
+      "sha256": "790611b1cd495bca08536918cfb7ab75fba13c131e5a07be7f3c8af301502dec",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_upgrade_schematic_validation.json",
+      "bytes": 2220,
+      "sha256": "64777e7ce3734503a39031c517c6eb1e2b3b91b57f9f53219f61635988d0d600",
+      "category": "EDA history"
+    },
+    {
+      "path": "eda_wires_20261025.json",
+      "bytes": 74815,
+      "sha256": "e0bc8e1e681650ed57364847c9c89e1cee17539b031abea971b05bdca27776a0",
+      "category": "EDA history"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/before_source/Core/Inc/tim.h",
+      "bytes": 1767,
+      "sha256": "c838d1dca7acb080d77e8276fbda51837b10ed322eac8878d38d30c33c948366",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/before_source/Core/Src/gpio.c",
+      "bytes": 3599,
+      "sha256": "ae92b8661e95bf5b2a323e0fbee712615065b2aafbed13e1cbf1a761816b2f8e",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/before_source/Core/Src/main.c",
+      "bytes": 8968,
+      "sha256": "c5cd4629ab5cd63102dfef30e6ec8cbbc842be9df9bb4dc13b65a8ab0f04b5c4",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/before_source/Core/Src/servo.c",
+      "bytes": 7325,
+      "sha256": "f1c7c9bc93803a2b902252968cb5914f38a4fd0a4de652a0566939ea9d1d6a00",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/before_source/Core/Src/tim.c",
+      "bytes": 18451,
+      "sha256": "1f9203494e7c8de98633d089f325d7aa1fe2eedf8c346c3e9fb03f16649e9c3f",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/before_source/tests/check_project.ps1",
+      "bytes": 9684,
+      "sha256": "d782d23b2cd0fb4612c212c946279e22f2f7adb4e00ba97810c77e7338c3736e",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/before.ioc",
+      "bytes": 16838,
+      "sha256": "6bc652e16d6b4ccddb36b5002c158f59693527d9792dc75c9bcd370f66a5d4cc",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/cleanup.ps1",
+      "bytes": 8854,
+      "sha256": "8a7971c01607a8a17ef3e84f850e3d39c7e87fe0637d0232d9352b49c84b2323",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/cubemx_verify.log",
+      "bytes": 119763,
+      "sha256": "0182e988e45477a9bb56cd919a462e33ea9608516cb3aef0808763d3cd5339f2",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/cubemx.log",
+      "bytes": 120130,
+      "sha256": "61a412c4b52258646360c7ebf00610b817fbbf2a12146654f455f9edd0666ac7",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/generator.diff",
+      "bytes": 9844,
+      "sha256": "59e27d3a941389574694a5acdc8d5d4700f7dde4d57ae84e803f876690100543",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/staging/configure.txt",
+      "bytes": 592,
+      "sha256": "5268ae478b7310f9c9c6c29e900e8c5edc14211a76008fd84a665557cb7d0b04",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/staging/Inc/adc.h",
+      "bytes": 1345,
+      "sha256": "0ac97025a4065f07b7b65a906bd0c45ea800215434ed43c287c1685507f3f612",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/staging/Inc/dma.h",
+      "bytes": 1393,
+      "sha256": "7cf6f7450a29d26303cbba5a3ca8c6cb24a02635d6a5ba4d05141fdfc75c4c49",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/staging/Inc/FreeRTOSConfig.h",
+      "bytes": 7761,
+      "sha256": "4bf863be9e3c15b30404dc47754950ee2fe4b40964ee82dc6c215aae3f140703",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/staging/Inc/gpio.h",
+      "bytes": 1313,
+      "sha256": "e2d62f964a0b7f238384ed6a20a181d09df9647240a268dc547acf5b35099f74",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/staging/Inc/main.h",
+      "bytes": 3006,
+      "sha256": "6fa1d684ded8e4ff22189c00000256fe9f1e327f113633b6a356fdcf4f58f99c",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/staging/Inc/stm32h7xx_hal_conf.h",
+      "bytes": 19596,
+      "sha256": "c04a4afb41320ef909a0c1991604a47463d190ac375309f729ba313dd4da02aa",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/staging/Inc/stm32h7xx_it.h",
+      "bytes": 2002,
+      "sha256": "597c0f3562fbd8bd2dcb35604a00af0e8bbdc3a58276ee0b7691a4168d7cfba5",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/staging/Inc/tim.h",
+      "bytes": 1830,
+      "sha256": "29cab6f0dd5024d8b46f311c8acb0ae2fe4fc5a5695a7fb11a1d9ec731164a6d",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/staging/Inc/usart.h",
+      "bytes": 1364,
+      "sha256": "b57eee246dfa6d43d3188845b3f5a21ae2fff22ccfc58317d6e51a26e994cbbb",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/staging/Src/adc.c",
+      "bytes": 4507,
+      "sha256": "3ce9f8eb5711f044cb001b780a109a8ccf1e70fb7598042e6ab1acc2ef6352dd",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/staging/Src/dma.c",
+      "bytes": 1601,
+      "sha256": "0ad6075c4802fb6f8cee21d14f498bbba4c72cf8cf9cfc9d08e3f8091485c404",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/staging/Src/freertos.c",
+      "bytes": 4273,
+      "sha256": "d8d5fb785cef8e1aaf92595bf14896c67a68efb1bef91c1c811a0d95d205d69c",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/staging/Src/gpio.c",
+      "bytes": 3200,
+      "sha256": "a8c94eac578d0d53fd94e461eb2fbc2385bce8688a8bfaf1ec21fbd45bf10158",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/staging/Src/main.c",
+      "bytes": 8808,
+      "sha256": "ce2d0c85324305b361d68fbfc4942abace750af871787c2dd328a3cf9505136b",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/staging/Src/stm32h7xx_hal_msp.c",
+      "bytes": 2288,
+      "sha256": "5e1fa352b3bba02fde852e226c4d409bc4a5ba6979a5a17ada0cc3bf48dcad39",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/staging/Src/stm32h7xx_hal_timebase_tim.c",
+      "bytes": 4218,
+      "sha256": "4ef5ab3f40a5313d212a4b1253d868e794f50531e75be87335ff3128504b02f3",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/staging/Src/stm32h7xx_it.c",
+      "bytes": 6317,
+      "sha256": "5d7d84bae2a1288e1de614ff63c470024147809814ddf5a4b7808d151a07e738",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/staging/Src/tim.c",
+      "bytes": 21970,
+      "sha256": "890ae6ac77c169aa2ffac8464c0b1ed909146a90eb5770494741b2883e17f5d6",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/staging/Src/usart.c",
+      "bytes": 4960,
+      "sha256": "99a4a85be232b961925fab176a3847ff8a8f92bb1ca33c449bafdcecbb874256",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/staging/TB6612.ioc",
+      "bytes": 17323,
+      "sha256": "05f4a4dda8196ba71e50fbaf7d5ef9c2f8c0455317708aed6d5d47ff489ab4b4",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/staging/verify.txt",
+      "bytes": 264,
+      "sha256": "b1aa6a2bf90bc1c297cc726dd604b2ac36e90ae6b92e8bfba1716acc9fe8e55a",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/audit_generator_changes.py",
+      "bytes": 1719,
+      "sha256": "53346a2df8de0d869a0d65f5788724e006042be1bb80fa0b3748a6792898dfbe",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_command_syntax.log",
+      "bytes": 105115,
+      "sha256": "1f0c0ba5dfa08b6a7444fae96944f74180adb8b19ffdc6c9c2b951085b804b89",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_commands.log",
+      "bytes": 110497,
+      "sha256": "a5c67db80a5ae40cec64022798a559444173b78f5d249a8050fb28957ee2213b",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_commands.txt",
+      "bytes": 82,
+      "sha256": "503126a7de01037b2ae54575c6ca1f5d5ee53294a29873614d18039bcca3f727",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_configure_generate.log",
+      "bytes": 118509,
+      "sha256": "0bc5c1f7c8f4154f6275287519b236ffc7a3682ab5058d12004a07393609fb6a",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_configure_generate.txt",
+      "bytes": 462,
+      "sha256": "29b1b374b85f888028064370a135600fcd6fc5d29effc8d99d680c8484c98dfa",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_configure.log",
+      "bytes": 105857,
+      "sha256": "976a9317897f5898d6499a1b9724413fcecbe7a161ec998f8b23b54ef2c9f9c2",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_configure.txt",
+      "bytes": 368,
+      "sha256": "019495bacaa4ae46472f732659299eadef1261ff81d17c3f69cbe7988ed9627f",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_generate_final.log",
+      "bytes": 116653,
+      "sha256": "32fd08cb65fd4e1033ec81e73343346007c1fe1b73cce8a5ae0fc3cbd9793885",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_generate_final.txt",
+      "bytes": 162,
+      "sha256": "1e189f2fc1d3959114032be44dc5357f93e64fe4c4e6b434f110d379d2e1c252",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_generate.log",
+      "bytes": 118046,
+      "sha256": "75b039b708b611dfb6869d1f8e75c476fe15dfafef0f50056c2133769748c4a0",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_generate.txt",
+      "bytes": 124,
+      "sha256": "5883432040e45c23527963730791c995dbca2c7eea6cb7678923d878c8c867f2",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_generated_snapshot/Inc/adc.h",
+      "bytes": 1345,
+      "sha256": "0ac97025a4065f07b7b65a906bd0c45ea800215434ed43c287c1685507f3f612",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_generated_snapshot/Inc/dma.h",
+      "bytes": 1393,
+      "sha256": "7cf6f7450a29d26303cbba5a3ca8c6cb24a02635d6a5ba4d05141fdfc75c4c49",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_generated_snapshot/Inc/FreeRTOSConfig.h",
+      "bytes": 7761,
+      "sha256": "4bf863be9e3c15b30404dc47754950ee2fe4b40964ee82dc6c215aae3f140703",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_generated_snapshot/Inc/gpio.h",
+      "bytes": 1313,
+      "sha256": "e2d62f964a0b7f238384ed6a20a181d09df9647240a268dc547acf5b35099f74",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_generated_snapshot/Inc/main.h",
+      "bytes": 3006,
+      "sha256": "6fa1d684ded8e4ff22189c00000256fe9f1e327f113633b6a356fdcf4f58f99c",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_generated_snapshot/Inc/stm32h7xx_hal_conf.h",
+      "bytes": 19596,
+      "sha256": "c04a4afb41320ef909a0c1991604a47463d190ac375309f729ba313dd4da02aa",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_generated_snapshot/Inc/stm32h7xx_it.h",
+      "bytes": 2002,
+      "sha256": "597c0f3562fbd8bd2dcb35604a00af0e8bbdc3a58276ee0b7691a4168d7cfba5",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_generated_snapshot/Inc/tim.h",
+      "bytes": 1767,
+      "sha256": "c838d1dca7acb080d77e8276fbda51837b10ed322eac8878d38d30c33c948366",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_generated_snapshot/Inc/usart.h",
+      "bytes": 1364,
+      "sha256": "b57eee246dfa6d43d3188845b3f5a21ae2fff22ccfc58317d6e51a26e994cbbb",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_generated_snapshot/Src/adc.c",
+      "bytes": 4507,
+      "sha256": "3ce9f8eb5711f044cb001b780a109a8ccf1e70fb7598042e6ab1acc2ef6352dd",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_generated_snapshot/Src/dma.c",
+      "bytes": 1601,
+      "sha256": "0ad6075c4802fb6f8cee21d14f498bbba4c72cf8cf9cfc9d08e3f8091485c404",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_generated_snapshot/Src/freertos.c",
+      "bytes": 4273,
+      "sha256": "d8d5fb785cef8e1aaf92595bf14896c67a68efb1bef91c1c811a0d95d205d69c",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_generated_snapshot/Src/gpio.c",
+      "bytes": 3599,
+      "sha256": "ae92b8661e95bf5b2a323e0fbee712615065b2aafbed13e1cbf1a761816b2f8e",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_generated_snapshot/Src/main.c",
+      "bytes": 8788,
+      "sha256": "1e7e3e40090355ce26ee822e03c4bf35aa29af10999e96cc4f090704cd496017",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_generated_snapshot/Src/stm32h7xx_hal_msp.c",
+      "bytes": 2288,
+      "sha256": "5e1fa352b3bba02fde852e226c4d409bc4a5ba6979a5a17ada0cc3bf48dcad39",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_generated_snapshot/Src/stm32h7xx_hal_timebase_tim.c",
+      "bytes": 4218,
+      "sha256": "4ef5ab3f40a5313d212a4b1253d868e794f50531e75be87335ff3128504b02f3",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_generated_snapshot/Src/stm32h7xx_it.c",
+      "bytes": 6317,
+      "sha256": "5d7d84bae2a1288e1de614ff63c470024147809814ddf5a4b7808d151a07e738",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_generated_snapshot/Src/tim.c",
+      "bytes": 18874,
+      "sha256": "fb5d696a9d54dd79c2a5ef866802215f50eed0ded27b731c94c721cfb44345a1",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_generated_snapshot/Src/usart.c",
+      "bytes": 4960,
+      "sha256": "99a4a85be232b961925fab176a3847ff8a8f92bb1ca33c449bafdcecbb874256",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_gpio_reserve.log",
+      "bytes": 117310,
+      "sha256": "0823afd855d60080d5b2c6f2df006b005901cfeb171a9e461b7309897859293f",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_gpio_reserve.txt",
+      "bytes": 283,
+      "sha256": "e3ecab71aabd3e27d55d7a1fddc00054478ad22c3d66c89c913d2a35b7713dfc",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/cubemx_help.txt",
+      "bytes": 12,
+      "sha256": "e77e895ce63eb2a6e2bb9a6774c22ccf827d3bbf8049a52c6fe687bd9626209f",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/generator_change_audit.json",
+      "bytes": 3209,
+      "sha256": "a6642e1c28b6db82172b7b54c75c30627534dfb957ab57a8f9f558fdfc4053c2",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/generator_changes.diff",
+      "bytes": 7890,
+      "sha256": "f3b3b7d7d56944d25c61cab5a25459e2f77afb7121bf0dbb5d6d23767ec7ac60",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/ioc_before_final_generate.ioc",
+      "bytes": 17099,
+      "sha256": "88f61925676ace08c83dcb2323f86b3947acfaafcf57c266bf69b0be8722174f",
+      "category": "CubeMX intermediate and before-source backup"
+    },
+    {
+      "path": "tests/third_servo_20261026/project_files_reconciled.json",
+      "bytes": 60,
+      "sha256": "398dc74855339362a3ed8d5c74cef01cec2a26940934410a37fc90beeb45a266",
+      "category": "CubeMX intermediate and before-source backup"
+    }
+  ],
+  "reproducible_files": [
+    {
+      "path": "__pycache__/eda_review_geometry_20261025.cpython-312.pyc",
+      "bytes": 5022,
+      "sha256": "004c811183ddbdb3154e4762c29ce2d683460d72c0efc7978c94c9ca1fa61b1c",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/adc.d",
+      "bytes": 1972,
+      "sha256": "c09f12b628d78a5c5985415386d33ac10ba299a18baa3ac67c0e719b9578559c",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/adc.o",
+      "bytes": 19176,
+      "sha256": "357372a911142285a20327022380b4c02cd6665eb3669454b92cfc44c3b0f89d",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/app_rtos.d",
+      "bytes": 2695,
+      "sha256": "55190b18beb13520abfabb02555cbbd486dc8c966674fd8f799d956170204bfa",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/app_rtos.o",
+      "bytes": 22200,
+      "sha256": "12df8b4cea4893117773ae89f5cf60bf713c8dd37dc2fb256895afad1f345c09",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/chassis_command.d",
+      "bytes": 175,
+      "sha256": "1ca9539e86e396ee075c70dd3da6e241008e1fc9f14ab902df5b2a0ae824df78",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/chassis_command.o",
+      "bytes": 23988,
+      "sha256": "383b5e3c5325ca1a230803b570b3e029e8c290778243c831e541de7193171406",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/chassis_serial.d",
+      "bytes": 242,
+      "sha256": "6fee6b5447a186ac426d0680f2b67bb944c04601e1e62223db4d15d4da2c7f4e",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/chassis_serial.o",
+      "bytes": 19972,
+      "sha256": "abe565f94c50bc6e4d8b93b0a2407708ed9d2cb43589039446b58366324b914c",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/cm_backtrace_lite.d",
+      "bytes": 104,
+      "sha256": "01e8cd5c5e45eec00f5009416ecbf32e005f7cb3cbc5d62e446b720eb01f265c",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/cm_backtrace_lite.o",
+      "bytes": 32920,
+      "sha256": "936b0ed5c9399e7a9a5f1062cf44c436fb771a91ca9f682fca3a7c0d79739ccd",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/cm_backtrace_port.d",
+      "bytes": 2094,
+      "sha256": "e6db316d0e458330af922e171145354c6a02a3ecd83848997a656562bd4481ce",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/cm_backtrace_port.o",
+      "bytes": 3552,
+      "sha256": "c7de6a8bd1dc62bf7f60f76a9142223686b2a3f509594de9d3edbe5783ffdc6a",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/cmsis_os2.d",
+      "bytes": 2702,
+      "sha256": "cd9e1ccbeef200da0b070e1ae1dd7da0a0ae5cffaf6d7848a1f356cf33df40f7",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/cmsis_os2.o",
+      "bytes": 118148,
+      "sha256": "e4dba57d5e14395341e2562fb312030a414ab0faf7ec7e5340a56903d8feaff0",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/control_uart.d",
+      "bytes": 2029,
+      "sha256": "40948b9dbd60c09a3780647764d8921a18f07dd4e849572455a4ef1343510073",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/control_uart.o",
+      "bytes": 23160,
+      "sha256": "7b8933bdcf20ebc2259f13de1602005ce8dfff72ae88c8aa6d3692e3775072f9",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/dma.d",
+      "bytes": 1972,
+      "sha256": "e09fafe417c80d38f6a55b27b6a3bca10eb8e6932930051f8492dee95c1c1cd4",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/dma.o",
+      "bytes": 8872,
+      "sha256": "9c3fd2a27122d08543bba4301e66498d77716fe1665139fde2b719943b8ecd4a",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/event_groups.d",
+      "bytes": 521,
+      "sha256": "1776cad62f10418e204053938aa48d2f464bb10e96f52bbe9c8bb4789cf56e0e",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/event_groups.o",
+      "bytes": 20256,
+      "sha256": "4383507e850319d1fb70276f0563898c0725b3c89ebd3e630d1b0dc5c8627c19",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/freertos.d",
+      "bytes": 2416,
+      "sha256": "e9a43d98cddf20c2cdb2ee55d8ea5a42efc886cd11bbf460550f784ef8cd2da4",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/freertos.o",
+      "bytes": 7620,
+      "sha256": "c8d17ad32c4d6332e4a4230fe8a1e2db0570a8f86cc79648cd0e798914646a42",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/gpio.d",
+      "bytes": 1975,
+      "sha256": "aef4ff7ecf8d65fd4f2b0299c4e4b89020bb6cd6541490de2762605d7bde037e",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/gpio.o",
+      "bytes": 5784,
+      "sha256": "3e1f038a25832ce0d9b7451db63b827feba3dbfb59ac04fd53c273c2698cfa9e",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/heap_4.d",
+      "bytes": 442,
+      "sha256": "a25a1e75c4a64bcb84113ed0f6e2442bc9f929c233bbcb277c2d045b87abef6c",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/heap_4.o",
+      "bytes": 12376,
+      "sha256": "c2db60c44abbf6037060926a31d7f2d10a63c7138f7f7fa04da56942b5ffd206",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/list.d",
+      "bytes": 389,
+      "sha256": "4820466daac2516e300e7685711420040fd731f85fa8ce7d5d19809b0261d57c",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/list.o",
+      "bytes": 5528,
+      "sha256": "ad23dbe1dfd9888eb6155e3e121394a9712741d2b083c3d615d52bc9871fa782",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/main.d",
+      "bytes": 2717,
+      "sha256": "13fdee20e2b3f73c58ed1dc517781d3f51f6d33b34c281e39f1b7703b8e369eb",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/main.o",
+      "bytes": 20204,
+      "sha256": "2f320d3d16d1df172048aed9fbf3f5ac762f6d0c2db675bf3aef45d3ff102d1c",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_control.d",
+      "bytes": 109,
+      "sha256": "f6829640dce9490ca6cd707657b83c0ce3590b66a00976f0c7ca236612af310c",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_control.o",
+      "bytes": 30652,
+      "sha256": "b7536c0ba879bbbf1bb216d98ca89f65c9c3bc2a86fccf75a1381429c5537fd0",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_driver.d",
+      "bytes": 2230,
+      "sha256": "dc776b5fa6576f536a01b0fe0c14361a562122ea7cebe67e5d365f45a89a87c7",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_driver.o",
+      "bytes": 39936,
+      "sha256": "650e6222d71709444808a295515234fa0ad7d5a47e6388f8f1cb9c136f6da321",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_encoder.d",
+      "bytes": 2081,
+      "sha256": "d2bd8df234f0cb1c9b08899457fddd21b2d8922624afc77e04200f8bf3205fb2",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_encoder.o",
+      "bytes": 8532,
+      "sha256": "41a50356e28825fd69653f1596de0b9b6432818e5ef97e5e6637675887617f6f",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_output.d",
+      "bytes": 2027,
+      "sha256": "d5a21a4127a9963d5e93ba8e675af7ae1f97f411b195538a8c423b85ecbebecf",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_output.o",
+      "bytes": 12904,
+      "sha256": "5c6d8f765e8d5827984fa5833e838b89e9189d41500014ccf4bfd97a46ed8e2d",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_pi.d",
+      "bytes": 66,
+      "sha256": "8a3fc78019a35cc16a48e044e200b5d0bb8eee99c1ec7bf6a00e268c59468c00",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_pi.o",
+      "bytes": 6080,
+      "sha256": "331e63c1e4200f346f1f32c516cab5e7c6b9ebbf120431bb228c27a6009a90e5",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_telemetry.d",
+      "bytes": 2252,
+      "sha256": "9c655b30d7ed1acf244fbfeda0108dc92d126f22a463d5fff13bae7e38355776",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_telemetry.o",
+      "bytes": 14028,
+      "sha256": "1c8c13e10416d10b6782ef32ecf93040a7c27e2c898dcec937e854eec68fcafe",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_tuning_example.d",
+      "bytes": 254,
+      "sha256": "c217c87d6facce73c8a7a9329eed70e03f06163a4d2e9797266e1e3ffb35ba23",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_tuning_example.o",
+      "bytes": 10148,
+      "sha256": "e8db985a78e8379471a7c80848cb13d994fac3f35564fb63324f57c6515c3c6a",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/port.d",
+      "bytes": 447,
+      "sha256": "bbdde6b8277d3214b4847c1889b5d9e91f248743cde403ad81d045b9e9fae7f0",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/port.o",
+      "bytes": 12064,
+      "sha256": "c7fc9ea7ab04814baddeda412cad65ff7bbe48f871da8c8f729ead884bbbb1dd",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/queue.d",
+      "bytes": 461,
+      "sha256": "6243568aa2218be579f8ef1d0a8fac6908973d48e2c7228dfc51d81ddd932fb1",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/queue.o",
+      "bytes": 56388,
+      "sha256": "19c09d5434dc658ab76dd7ebdf91b3c214d1cba37a91df5b5a6099c36295e7d7",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/servo.d",
+      "bytes": 2001,
+      "sha256": "7a335c41644410136952df96951696d2688dfe726fd7472ce8ce465ae6e2f737",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/servo.o",
+      "bytes": 22900,
+      "sha256": "6d9dd249d5260882e6827fe1e23b9271f1d0c678de37f809703e754490cc0ab1",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/startup_stm32h743xx.o",
+      "bytes": 10708,
+      "sha256": "b41dafb8066fe3baad58588ec9436344ea31f1a8c42b727bd85868d5a98a57d8",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_adc_ex.d",
+      "bytes": 1998,
+      "sha256": "f47db8d702e47bc03786fbe4bd5a5a805bf3a4894a3351d2dbf332ee74e68d15",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_adc_ex.o",
+      "bytes": 54848,
+      "sha256": "98d58b1cbcc959620f60e83f221f1da534b78a6237ededad4740046adeec56f0",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_adc.d",
+      "bytes": 1992,
+      "sha256": "3a6bfc0cead5ecee9834993c8c40947b922afd3d808b05b3a7ac769e4f10aa93",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_adc.o",
+      "bytes": 54260,
+      "sha256": "259c0e318d9ad7f4394156564e401474a8a8ce0d28f97b781bae3b803f71d466",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_cortex.d",
+      "bytes": 1998,
+      "sha256": "9ad358337d6c7a45c08de49a7f86e92c3d3c74f19b70fb064ee8be9b45a10bcc",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_cortex.o",
+      "bytes": 24620,
+      "sha256": "81fa68601c5a62f9e8a7096a0f2752e7f2f45f67549d35e77de31e7d59d1b9bd",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_dma_ex.d",
+      "bytes": 1998,
+      "sha256": "7a0af0e31554e46682f0b531dae9693f346f9eae503249898afd652c94cb3fce",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_dma_ex.o",
+      "bytes": 17412,
+      "sha256": "94663fd8f20c04fc8e421b7e0f23aceef0ed245319856601eac95b432eaac4df",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_dma.d",
+      "bytes": 1992,
+      "sha256": "1603eecde75af0ae4dbe91862a2b5a54050d47051d6f6f4ce5c4f9af348082f2",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_dma.o",
+      "bytes": 38116,
+      "sha256": "dc641609f1dc0f62cfd965aca83519c7208a9fefb67f2015aa06f0a965d6957e",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_exti.d",
+      "bytes": 1994,
+      "sha256": "4673f775daf512b540c78b4d8cef8669d2c1700bafccc7bdea60d01e5675ff7e",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_exti.o",
+      "bytes": 13692,
+      "sha256": "e6e3eba9fa21016a48e4dd74d26ff93fc11a27eef651eef4f84c4504d8f1b04d",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_flash_ex.d",
+      "bytes": 2002,
+      "sha256": "7f8694ba4f30ebcdffbad4f8b76da6781b101555c1dfc250ba518dab80897d69",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_flash_ex.o",
+      "bytes": 21476,
+      "sha256": "d2caad5806f1b6f642288d59877f8ecc1dee97c6aafeb6eea03296a3713d0512",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_flash.d",
+      "bytes": 1996,
+      "sha256": "34c589b50f4063170583e6857905e19c1e83ef4e7a8d4e4535dbc6e78ba84064",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_flash.o",
+      "bytes": 21816,
+      "sha256": "a38929ff168c08ce87ae42d6b866412a93c702bcd0e6386f4ed523b5202c512f",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_gpio.d",
+      "bytes": 1994,
+      "sha256": "26c493e6d31c95545368d5bfee723762f945b99257a5baea6fe0c057fd3db7e1",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_gpio.o",
+      "bytes": 13664,
+      "sha256": "d0d7a9fb16707fe54ff2a5554d124fa5ffb0ce96425731193b6c8c0f29c93502",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_hsem.d",
+      "bytes": 1994,
+      "sha256": "4ad7cee3c3ecd6a20e4b038c4f2bc0c13ee4f0976c53f63675415a30dc30ea03",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_hsem.o",
+      "bytes": 8396,
+      "sha256": "b29778c619debcf86d0b2a08bb25c2f2e43290631fde865df23fd8f41d8bec16",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_i2c_ex.d",
+      "bytes": 1998,
+      "sha256": "f3ab6a563f76e899638522dec538755279a63100132060f1622e186d35ea53d9",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_i2c_ex.o",
+      "bytes": 13016,
+      "sha256": "6afbbd9b4120b59828b397c7b9759c02879b6adbecf0e87ed37ef7891f764f23",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_i2c.d",
+      "bytes": 1992,
+      "sha256": "968ee30768c717000cbdb8866196fb378f8d465c4d40456f8b56a7aedbae58e7",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_i2c.o",
+      "bytes": 126144,
+      "sha256": "6e87d9495f3689b5a6b554b4f885278eb2c40d701ca1ff43e2c6e1374dd756b5",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_mdma.d",
+      "bytes": 1994,
+      "sha256": "a753ad10c256abc8c2c9d92520303c0a23de3e19e87ae0dcd27e84318c1deba5",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_mdma.o",
+      "bytes": 29712,
+      "sha256": "c269c224dfb084cffacd84af2b9ad66e1c15e5d18e2cd29296f295c67447e45c",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_msp.d",
+      "bytes": 1982,
+      "sha256": "204a60ce6960fb9c775ff1a9a24aa0cd70e31350e101f47fe232b6038f5460ac",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_msp.o",
+      "bytes": 8880,
+      "sha256": "182d81acee6a22c8f01704d6991583baf997417fbcf43f4f4b9b125c504e2bff",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_pwr_ex.d",
+      "bytes": 1998,
+      "sha256": "109e6b1c8a8993e2b31a251002059c6612bc2aadad110506a425388b8265e5e1",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_pwr_ex.o",
+      "bytes": 28048,
+      "sha256": "bac294ed620029e9326283147cbaed2519b3e920130fe2f0c59aa1e3a554a5ee",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_pwr.d",
+      "bytes": 1992,
+      "sha256": "932236777f6ec658b7d818a5f3ca3b85d6876bca92a6d98e913252cf2afe047d",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_pwr.o",
+      "bytes": 13136,
+      "sha256": "4b1ebc77784b175172d78f222c0be3c0d8704e7d9de9652b3ab23602090bb320",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_rcc_ex.d",
+      "bytes": 1998,
+      "sha256": "48fc116a9cdd822b5d9af2aecca6a68520c5227db360c03ad62393c0a04a7f42",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_rcc_ex.o",
+      "bytes": 43160,
+      "sha256": "f6783a120526f2fe3dd9435b38e295f3cac02fdfb829b59909694bebf1715382",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_rcc.d",
+      "bytes": 1992,
+      "sha256": "bca68483f43dc39262f7ba32d14332915e3031223bb83c2f52d2e5fd52122b84",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_rcc.o",
+      "bytes": 25064,
+      "sha256": "1045d8ca6fd2c5ae3776b21267cd2e925b08bba7998d035af41ab0ae84671426",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_tim_ex.d",
+      "bytes": 1998,
+      "sha256": "5c001f5c924f12d94e6a2e07a8b6a59a3a920e9ea874e11789285d571eaf5cd8",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_tim_ex.o",
+      "bytes": 54928,
+      "sha256": "66f82321874d51d7f570bb8d005f466e89dd923c60bf253301b28b025d1d0655",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_tim.d",
+      "bytes": 1992,
+      "sha256": "3048a3e80dba893a08366209d815a7eb9232a503ec019f22c533a8d94118afc3",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_tim.o",
+      "bytes": 141604,
+      "sha256": "1dd32a3f16b321983a7859b99d155f3921d644d68be90e7da61b918f9585a50d",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_timebase_tim.d",
+      "bytes": 1986,
+      "sha256": "059771f4a8cebf77cc1090cd16ad8a89ab95ce3dfe74adffe6dd4501c5c930bb",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_timebase_tim.o",
+      "bytes": 15776,
+      "sha256": "f0e6a1ed91c59d1f050aa978309283fa2df6f91379bb49a13e3acf9380c5d763",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_uart_ex.d",
+      "bytes": 2000,
+      "sha256": "d4a693491aa6cc9e0265d946d8ab7cba346625d68514b275749e9d8fd81047d0",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_uart_ex.o",
+      "bytes": 23320,
+      "sha256": "31efff7e3e5161da316f32fb4712e22efa9793a80dfb2ba4ce07b7e6c6a8561b",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_uart.d",
+      "bytes": 1994,
+      "sha256": "954d104726b7c1cbf9dffc34e529883289205d019455d57dcbe1d7c39443d03c",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_uart.o",
+      "bytes": 96692,
+      "sha256": "76f1b75dab8c20bd3c8b646f612969c62391fec36fb9137c664400bfaea4f2e6",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal.d",
+      "bytes": 1984,
+      "sha256": "9d514f819ca5b8f6f4413e1df968c5ebbbcf1f82511e968c7687883f14f22942",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal.o",
+      "bytes": 36420,
+      "sha256": "a1e659206233d089bb37c6201889e68d59b3575ba6a683e5ac44a837a1ac43b2",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_it.d",
+      "bytes": 2529,
+      "sha256": "47be9a841a7170e8137ba813ad27f8620d613e2f9a7a4e3236a639134bdb764f",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_it.o",
+      "bytes": 14392,
+      "sha256": "cb98967088904b87b83428a81752de85a7a8b672f71f66560bb9f84b82c503ec",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/system_stm32h7xx.d",
+      "bytes": 1961,
+      "sha256": "afcf2c77de3e8b56737936ed788b99f6655aa5f334e47e70193ccbebec8e844e",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/system_stm32h7xx.o",
+      "bytes": 11468,
+      "sha256": "3d9f4fc81d887c26a89e72ab402ff8fc782922ed18142966b68e311d4c470a79",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/tasks.d",
+      "bytes": 507,
+      "sha256": "f27a0e52948559f1c51a117aea7d09d6be6b452bfaf79f85a1df477aafc5cb37",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/tasks.o",
+      "bytes": 91180,
+      "sha256": "ba401fe3e8c269b030836d6bc584534a8edfb42b3c786134aa8b11370b7a2956",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612_TB6612.dep",
+      "bytes": 182722,
+      "sha256": "00c7080d4ef97a6c882c2e0fd96fb2fa04c251684f9f77c0aa849f5bf9f43526",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.htm",
+      "bytes": 237480,
+      "sha256": "8c9bc06800397d94d3afb16368e2167e550d9b6f0dcc65d07a5ad389221ff388",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.lnp",
+      "bytes": 1786,
+      "sha256": "384e970b9a213a63564b16f54eb9e52c0a1033a89fdad8265318a69bc4e94119",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/tim.d",
+      "bytes": 1972,
+      "sha256": "7d6b2c89419166bdc816d2db4f31966600146399f622911898aa25961bd70ecd",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/tim.o",
+      "bytes": 33376,
+      "sha256": "cfaf6287d085480d32e891a73451434440bf16e25d0179096160c10a5248ee51",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/timers.d",
+      "bytes": 497,
+      "sha256": "a8d34c13b030bdb7bdfb18ba7cd5a5a09a6fff7ad2d861ac2ea591bdf3a4c77f",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/timers.o",
+      "bytes": 33744,
+      "sha256": "8db91fd4708139a81a0b37fef2e70e2f20394d56dd41603b37579331d4ae60c6",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/usart.d",
+      "bytes": 1978,
+      "sha256": "b6291ce1e4c941a7a2f049390d42c6bcd8f35d900c58950d03f782429ea60270",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/usart.o",
+      "bytes": 18836,
+      "sha256": "70b74bb063f4f51d3a90ce8a77d6a43edb7c48167e1b5eb7dff672551a240eb4",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/vofa.d",
+      "bytes": 2007,
+      "sha256": "d967b0efeaa8ff2048ba99095f6262614c793fa2e26c65aefb92aedeadfb03b2",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/vofa.o",
+      "bytes": 5744,
+      "sha256": "98d34153a67b78091e0a0ea40259faec3690793d6673cc1b483e537ae13161b1",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/voltage_monitor.d",
+      "bytes": 2036,
+      "sha256": "005893e99e154b2b251213f7f8619eb77d2c3ff7e82a7726cd723ef660dce105",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "MDK-ARM/TB6612/voltage_monitor.o",
+      "bytes": 10888,
+      "sha256": "0228ed79f85c57fe1e17c1302ac6fbf2ef91ee56df716ddf233c7cb7d5e33ef1",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/__pycache__/test_ground_dynamics_metrics.cpython-312.pyc",
+      "bytes": 6211,
+      "sha256": "058a481ed85e38d3153dae867b83b57a94cd49f489e7935896bc451f3cd6e16b",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/__pycache__/test_ground_dynamics.cpython-312.pyc",
+      "bytes": 3362,
+      "sha256": "b92d0f2b22328635c64e86f63650b8826f273303a370fe4ec489f9c9bcfa23d0",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/__pycache__/test_ground_test.cpython-312.pyc",
+      "bytes": 10497,
+      "sha256": "edcc7a9eacc8e064f54b9f9b079043b0bfec45ef58dfdec48a719d628638e9af",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/__pycache__/test_pid_bench.cpython-312.pyc",
+      "bytes": 10175,
+      "sha256": "e117181fbdeeb4c6a180976075350bf8c2dda1d16d1f39627615d95bebab149a",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/__pycache__/test_servo_bench.cpython-312.pyc",
+      "bytes": 11403,
+      "sha256": "4777b2c9af59e1318eba0410c5d587b428d4e95f621bf384f303a3c276dac180",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/1khz_results.txt",
+      "bytes": 790,
+      "sha256": "1bb5c58ad0bdf83aca9a2b22129e2b8bac94ff807f5a51acdfb3555ac56f8698",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/chassis_hook_results.txt",
+      "bytes": 91,
+      "sha256": "1e7a3e64d620650a81c288b56fa1352ee9ab6bac2da38ac83ade1e5a9aaef429",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/chassis_results.txt",
+      "bytes": 682,
+      "sha256": "976ce89d3473a9c06373936a0b6dd61a7bc0fa3dfb6c0ac344b599260b52db9d",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/command_hook_results.txt",
+      "bytes": 134,
+      "sha256": "05f7cde41af06a7fab1b381329a87954f740006b1ecb4634f6d7297ff2c0d3fb",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/command_results.txt",
+      "bytes": 1179,
+      "sha256": "49c0dd8c01cad1b1189e258488380952943ae1edd75f19c3ea421dffb59bad6f",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/equivalence_10ms_results.txt",
+      "bytes": 127,
+      "sha256": "61710a3ce1c6544ce23e9b637cd89d20ca47db6f5bfe85ba3f51994c1ce0682d",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/equivalence_1ms_results.txt",
+      "bytes": 126,
+      "sha256": "7cd5b7b1f91aa5f0f4bb06e17e9556cd5478c03c373795f13259f3ce130dfd4e",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/equivalence_2ms_results.txt",
+      "bytes": 126,
+      "sha256": "dc6d6a6cc29a71c4439fb04e1b105e2528550a8790bc2847161460584b897429",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/response_results.txt",
+      "bytes": 397,
+      "sha256": "c72c93ffe8b49047c8c7e735ef8565265411fa72ee1d63d7ded6c654ff805181",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/results.txt",
+      "bytes": 4298,
+      "sha256": "3a0a34ec3e8ae64bd7890f787be2882a71241bc1b351c0d0075e38567dd4fd23",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/rtos_results.txt",
+      "bytes": 3267,
+      "sha256": "432f395632dc420379c3639fe115d5061b68a15ef162a055cb17339924e94d41",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/serial_results.txt",
+      "bytes": 1887,
+      "sha256": "e0b623b9032d3160f62d79a9ea00e3a4a5a5543ae8c4a62ef8e7cb53ce4c1baf",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/servo_results.txt",
+      "bytes": 970,
+      "sha256": "496d169f3533f643adad30be133b0fdd3a28afe724e86159045d3b786821f42e",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/test_chassis_hooks.exe",
+      "bytes": 63983,
+      "sha256": "6800d3bb7936fcdfbed2c2730cc3cf89e0269954eb4dfcaeba186de4be0239ed",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/test_chassis_serial_hooks.exe",
+      "bytes": 68816,
+      "sha256": "efaf21621d88b681388bb75a0f8e11a66618ce984af5c6c83327de1fda9e1b6f",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/test_chassis_serial.exe",
+      "bytes": 80554,
+      "sha256": "ba10201292a0d3511f19c4be35fa66941943333eb3d9e7dd07c1489be85c0b12",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/test_chassis.exe",
+      "bytes": 70657,
+      "sha256": "805ca919cd1c7751d96c5205ae88d550a6c0a70c658524073c48fc0084ef6a11",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/test_motor_1khz.exe",
+      "bytes": 72333,
+      "sha256": "82df3d3088e4f25f7473d107440efaa338b008929c5b165c4744057986ad796f",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/test_motor_equivalence_10ms.exe",
+      "bytes": 76667,
+      "sha256": "cd5ab9621ca181bde331da6bb648ca308669f7754d0c25c3cd674f53611ad448",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/test_motor_equivalence_1ms.exe",
+      "bytes": 76667,
+      "sha256": "1c8a5f6a8ce2039d726d5b45253d73cd7ef846e3c17a7c4a85bd4f60600e0534",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/test_motor_equivalence_2ms.exe",
+      "bytes": 76667,
+      "sha256": "2a27015fd752e68396f5e5af29db545ef68889d1fe6cb483e75c919f42c9cc17",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/test_motor_response.exe",
+      "bytes": 96855,
+      "sha256": "94eaaf383d0f9a2dfe5534d35f1b9f0a05576e8e394a1cd7e22bc96da77bc36b",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/test_motor.exe",
+      "bytes": 132496,
+      "sha256": "71314fa45eeee201c1a013c0d8e8424ddba0c8795977eb32af85ccce895ed125",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/test_rtos.exe",
+      "bytes": 140679,
+      "sha256": "5ce14bfaa916b7e1509dd26bb1bb5395c507344cff285630561a4e0bab079d51",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/test_serial.exe",
+      "bytes": 88033,
+      "sha256": "a5ae49ec921db418db98fadc3efcbaa82371fa810516ce0eefa4034940d70384",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tests/test_servo.exe",
+      "bytes": 69806,
+      "sha256": "52792acba7b1e5c981c353eaf51a2730c243029460d28465df2b3ce96a1c7b9f",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tools/__pycache__/autodebug_ground_dynamics_test.cpython-312.pyc",
+      "bytes": 9926,
+      "sha256": "67db07b1a34a28328cc4170c758f0b85156a82370f1ca5d671c3b0868ae6aefa",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tools/__pycache__/autodebug_ground_test.cpython-312.pyc",
+      "bytes": 27737,
+      "sha256": "28973b858744e88ade4763a768a317960df2765e180b1494267cd7bc76a7960e",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tools/__pycache__/autodebug_motor_test.cpython-312.pyc",
+      "bytes": 29698,
+      "sha256": "5ecc569e4a4e505937ba7838ee87050cfe1c6c9d427eb99c0e63e6b8b2550167",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tools/__pycache__/autodebug_pid_test.cpython-312.pyc",
+      "bytes": 23832,
+      "sha256": "6a206ba5060e8979767b7802324ebbcb088531a63ebfbe79976c1c1025ef4418",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tools/__pycache__/autodebug_servo_test.cpython-312.pyc",
+      "bytes": 28377,
+      "sha256": "a02e4ff9a32d4f30a70e7f5b68d0332d925fdf0b4fb1953db212cebb512f9a4b",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tools/__pycache__/ground_dynamics_metrics.cpython-312.pyc",
+      "bytes": 11144,
+      "sha256": "78c53edbc2a64ddac1aaa9241b092a508da9c71fc9a6a3459d326e0ba6b5dc93",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tools/__pycache__/motion_command.cpython-312.pyc",
+      "bytes": 4774,
+      "sha256": "bec2c4415057eaa6b02a464047cac63d226c9f3cfe1ddd2355afc19378bf8cab",
+      "category": "reproducible build/test output or Python cache"
+    },
+    {
+      "path": "tools/__pycache__/pid_bench_metrics.cpython-312.pyc",
+      "bytes": 6270,
+      "sha256": "f95037cbc1dd7a12dbc2e795b20a230239167bbb6bcc2b3f1284b4a7bd2a9fa1",
+      "category": "reproducible build/test output or Python cache"
+    }
+  ],
+  "protected_files": [
+    {
+      "path": "Core/Inc/adc.h",
+      "bytes": 1345,
+      "sha256": "0ac97025a4065f07b7b65a906bd0c45ea800215434ed43c287c1685507f3f612",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Inc/app_rtos.h",
+      "bytes": 629,
+      "sha256": "6ead950b5698c87855a9c58225acf9195814c62aa7a6d08dcdaae71cab5584a2",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Inc/chassis_command.h",
+      "bytes": 2515,
+      "sha256": "b821e8bbb2843c5060a877c9349dc71d2a86897a8f4f7bf62b1100c52e01a8b2",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Inc/chassis_serial.h",
+      "bytes": 1188,
+      "sha256": "6bfbb51917f2e819228fbcfc82e60379df4693fba180b7f2b7c24376a37030c8",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Inc/control_uart.h",
+      "bytes": 1748,
+      "sha256": "4368ed3b50f038a73297051cc348b55519016698c2bb9c6d0ab51b4a2c0c6735",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Inc/dma.h",
+      "bytes": 1393,
+      "sha256": "7cf6f7450a29d26303cbba5a3ca8c6cb24a02635d6a5ba4d05141fdfc75c4c49",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Inc/FreeRTOSConfig.h",
+      "bytes": 7685,
+      "sha256": "4e00a68e263901b9b6375994eec774cd5e0b74b6499ea5f09729fadbbc216b33",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Inc/gpio.h",
+      "bytes": 1313,
+      "sha256": "e2d62f964a0b7f238384ed6a20a181d09df9647240a268dc547acf5b35099f74",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Inc/main.h",
+      "bytes": 3235,
+      "sha256": "78c7c6fda4d1e8521aa4e257cb29d58301849f00e43b63e34cdc6447e1f66517",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Inc/motor_control.h",
+      "bytes": 4407,
+      "sha256": "e3ddce967fa8bade940a92c5a30e36c61c6eb5d8b8874d7d0a71d2f3986db276",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Inc/motor_driver.h",
+      "bytes": 2427,
+      "sha256": "d01127766eb8eb5e9fc7615e6957af323367ed556f724cd3501632c94e8fdd15",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Inc/motor_encoder.h",
+      "bytes": 166,
+      "sha256": "c2a5c4dcfcf7080a6e2a757ffc2a54d956c58944b3535925b05223e0648c0dfb",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Inc/motor_output.h",
+      "bytes": 270,
+      "sha256": "5c527acc5fe44c310db7a8ad553690b17ca9e44739d205d37565562f1aeeb100",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Inc/motor_pi.h",
+      "bytes": 754,
+      "sha256": "f0902f9aa6ec0a041761510414eeb2fcedd0637914d69c2843213cc79ea1d417",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Inc/motor_telemetry.h",
+      "bytes": 2595,
+      "sha256": "fe77634057028f4f829955c5545dacb03d88add310ec11e09d4ef59aa03af66b",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Inc/motor_tuning_example.h",
+      "bytes": 1769,
+      "sha256": "9e0d258d6a0948942d9a80997755acedbb4c34def78b41a2e03485d42ca2676c",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Inc/servo.h",
+      "bytes": 2118,
+      "sha256": "b796878b23d11a27d3ae9661090375c5a54a36938071eaceb668506568969431",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Inc/stm32h7xx_hal_conf.h",
+      "bytes": 19595,
+      "sha256": "5b3afbc034ac9658c163558b266f3de736f250a5a9893853f7d042d28ab4fda4",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Inc/stm32h7xx_it.h",
+      "bytes": 2002,
+      "sha256": "597c0f3562fbd8bd2dcb35604a00af0e8bbdc3a58276ee0b7691a4168d7cfba5",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Inc/tim.h",
+      "bytes": 1830,
+      "sha256": "29cab6f0dd5024d8b46f311c8acb0ae2fe4fc5a5695a7fb11a1d9ec731164a6d",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Inc/usart.h",
+      "bytes": 1364,
+      "sha256": "b57eee246dfa6d43d3188845b3f5a21ae2fff22ccfc58317d6e51a26e994cbbb",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Inc/vofa.h",
+      "bytes": 655,
+      "sha256": "83f020f3b53c9eedd64504c88ddb9ff29c3c41d0fa7549a04ce0bb94c7248b3a",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Inc/voltage_monitor.h",
+      "bytes": 784,
+      "sha256": "3f177221581cc5b5411e3c0a631adb127264b46170dea46cd0bb837519e6c2e0",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/adc.c",
+      "bytes": 4507,
+      "sha256": "3ce9f8eb5711f044cb001b780a109a8ccf1e70fb7598042e6ab1acc2ef6352dd",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/app_rtos.c",
+      "bytes": 7534,
+      "sha256": "31c892859bfcef37c5c4d6d8bd60b32eabd15cf3f20cbf27e5caf95c99e9ba9c",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/chassis_command.c",
+      "bytes": 6559,
+      "sha256": "ba72f3ab8962e2233e598b11c74ca67db14dfbff3bb622575395042f78e83346",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/chassis_serial.c",
+      "bytes": 7115,
+      "sha256": "ef98f188c45a5fd492559ecdd98982c260684dad98b6e8165970f1c70843adc7",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/control_uart.c",
+      "bytes": 6109,
+      "sha256": "84a2883f92a5e099b5d3e2cf8dfb14cf4e163ae7dd6558f7e52e08e9718351f7",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/dma.c",
+      "bytes": 1601,
+      "sha256": "0ad6075c4802fb6f8cee21d14f498bbba4c72cf8cf9cfc9d08e3f8091485c404",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/freertos.c",
+      "bytes": 3998,
+      "sha256": "5ec60af234a034d6284448720c298d93b59dfdf66d7db38584c57231cb5b89c2",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/gpio.c",
+      "bytes": 3200,
+      "sha256": "a8c94eac578d0d53fd94e461eb2fbc2385bce8688a8bfaf1ec21fbd45bf10158",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/main.c",
+      "bytes": 8987,
+      "sha256": "fe1d2bb03a91ccb5dc9c9f0d587abc06d66fde2d1aa04f641a858709d14b9c95",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/motor_control.c",
+      "bytes": 11013,
+      "sha256": "039b44f77f438a38051f8b2496deeb3c09ca86e5295ac04b5cc0591a85fdaff7",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/motor_driver.c",
+      "bytes": 11148,
+      "sha256": "466ce69a0f7f0e2ddf605a2e0d5db2e9fda98a2457f13338a249ed9baccc5cf3",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/motor_encoder.c",
+      "bytes": 514,
+      "sha256": "ba7084a317abdb3a2b0160902092ec37760c883a2d0c139c4454c5daf07a8407",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/motor_output.c",
+      "bytes": 3004,
+      "sha256": "3ceac6bbfb17957b251ec3d5f248ccd14fc6f1272c60069f8757b3df2a9beabc",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/motor_pi.c",
+      "bytes": 1821,
+      "sha256": "44faff7295b8dad18402077fdc15713aa2ecde4f9dbcbe058341c49f941663ac",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/motor_telemetry.c",
+      "bytes": 4939,
+      "sha256": "c930e275f92ba808778d6031bdc99a3f7703e653d921be346e83e1e0d61cb404",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/motor_tuning_example.c",
+      "bytes": 6447,
+      "sha256": "4482e42a984b198c025b94d54d66c9eb174069d03ddb91d8ebc63deae7fc3bf7",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/servo.c",
+      "bytes": 5487,
+      "sha256": "f583a07fa92ca79ba9f179d2b3c9e399041c5630daafcbb2707b01e03868e40a",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/stm32h7xx_hal_msp.c",
+      "bytes": 2288,
+      "sha256": "5e1fa352b3bba02fde852e226c4d409bc4a5ba6979a5a17ada0cc3bf48dcad39",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/stm32h7xx_hal_timebase_tim.c",
+      "bytes": 4218,
+      "sha256": "4ef5ab3f40a5313d212a4b1253d868e794f50531e75be87335ff3128504b02f3",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/stm32h7xx_it.c",
+      "bytes": 7082,
+      "sha256": "482b5cab82c33b8900f1f3ca5a0f0dee6a44325b52f80efda766ffb8c957eb85",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/stm32h7xx_it.c.autodebug.bak",
+      "bytes": 6326,
+      "sha256": "70d1f9c937543d83de48489779b727dc2b098e79a566422c443f38e24c0e8ce2",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/system_stm32h7xx.c",
+      "bytes": 19751,
+      "sha256": "95a8fc5a6d765a78a8b6f0dd1fedc48994096df544e611e951c6c2e4426570e6",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/tim.c",
+      "bytes": 21970,
+      "sha256": "890ae6ac77c169aa2ffac8464c0b1ed909146a90eb5770494741b2883e17f5d6",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/usart.c",
+      "bytes": 4960,
+      "sha256": "99a4a85be232b961925fab176a3847ff8a8f92bb1ca33c449bafdcecbb874256",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/vofa.c",
+      "bytes": 1919,
+      "sha256": "1c764d264198ff95e1d797082c25b25cbd8f2a61546f9a0837f7b9183abc77a0",
+      "category": "protected"
+    },
+    {
+      "path": "Core/Src/voltage_monitor.c",
+      "bytes": 2072,
+      "sha256": "ef2a5a984e0928248938bd807732578e05edb718b53f7cf94dc4c77266b8d9ec",
+      "category": "protected"
+    },
+    {
+      "path": "data/chassis_geometry_20261008.json",
+      "bytes": 1420,
+      "sha256": "f78f56095d59c39edc4afe4b1298a27bb0ceb60191142b0895350234e155a773",
+      "category": "protected"
+    },
+    {
+      "path": "data/chassis_geometry_20261018.json",
+      "bytes": 2023,
+      "sha256": "9b1f661b45728615cba714823be46d7dec61290465cfcfe96c3b21af66b1e862",
+      "category": "protected"
+    },
+    {
+      "path": "data/encoder_calibration_20261018.json",
+      "bytes": 1421,
+      "sha256": "a8a0062b21f89f3504e82a7b56df63da188b1275226fe870af934b2ba5b77136",
+      "category": "protected"
+    },
+    {
+      "path": "data/ground_direction_calibration_20261018.json",
+      "bytes": 1260,
+      "sha256": "b63286644a549afeeaebd1e6a069edc74c0328645bf62894ff42a76b8f631df0",
+      "category": "protected"
+    },
+    {
+      "path": "data/README.md",
+      "bytes": 2125,
+      "sha256": "2d7f458a4a4b70de164bf11b17e7979428612ba2b91ecae92f47242fcf8d97cf",
+      "category": "protected"
+    },
+    {
+      "path": "data/reports/参数修改后数据分析_20261007.md",
+      "bytes": 7390,
+      "sha256": "19a62028844f140bd2c2457f69593ef43c4cc63d0c2c09a59efa677f713c6f9e",
+      "category": "protected"
+    },
+    {
+      "path": "data/reports/参数修改后速度响应_20261007.png",
+      "bytes": 169413,
+      "sha256": "177c7b1ef55ac904cce501eb87ac3c63036f4ea0c8d6f1f3011303f9d057f820",
+      "category": "protected"
+    },
+    {
+      "path": "data/reports/参数修改后速度响应_20261007.svg",
+      "bytes": 21419,
+      "sha256": "053a7772b80132acd59e7a0e5f40c179604557990ffb9ab0dbfd728d1fefda66",
+      "category": "protected"
+    },
+    {
+      "path": "data/reports/解除PWM上限及下一步测试_20261006.md",
+      "bytes": 3806,
+      "sha256": "d12c3fe7cd89bb0b99b915156205fb6c6f972724e5d9c3a613b251275faa063c",
+      "category": "protected"
+    },
+    {
+      "path": "data/reports/四轮同步实测波形_20261007.png",
+      "bytes": 351717,
+      "sha256": "1d1ccb356e2cc4b92b7d39b653e52a026f89a322a2e8e8b41b58bbddb5412672",
+      "category": "protected"
+    },
+    {
+      "path": "data/reports/四轮同步实测波形_20261007.svg",
+      "bytes": 65233,
+      "sha256": "4af7776a70f36d61d8e9644a4056c60a85b1e44ec5d753857383bc4bcc1bc816",
+      "category": "protected"
+    },
+    {
+      "path": "data/reports/四轮同步数据分析_20261007.md",
+      "bytes": 8122,
+      "sha256": "6af1ec393146472979f528c634e8a508cc1a6f0179fc4c3bc6821652b79e9184",
+      "category": "protected"
+    },
+    {
+      "path": "data/reports/四轮新测试与移动定位影响_20261007.md",
+      "bytes": 9223,
+      "sha256": "94ea54476837f08812d813b628fe5bbb85622c375b8a3b77e76143203d3206b3",
+      "category": "protected"
+    },
+    {
+      "path": "data/reports/四轮新测试与周期位移_20261007.png",
+      "bytes": 416853,
+      "sha256": "376fb9808240a4315fd9dcd11e2c3f5ee6b9a51b7d7c1a9cbc35bfb123b2fe37",
+      "category": "protected"
+    },
+    {
+      "path": "data/reports/四轮新测试与周期位移_20261007.svg",
+      "bytes": 79651,
+      "sha256": "366a2a52315cc5b0c41062f69ff5845721d8ced983ab116a4489cf31dc379006",
+      "category": "protected"
+    },
+    {
+      "path": "data/reports/VOFA_B路负向测试分析_20261006.md",
+      "bytes": 3404,
+      "sha256": "f13f6634692556a9fb7ce006faf9b38f2083064e90084cf39d4ba694c6edb23e",
+      "category": "protected"
+    },
+    {
+      "path": "data/reports/VOFA本次测试分析_20261006.md",
+      "bytes": 5126,
+      "sha256": "8c7c91f4bda0cde0d3b55e4ea280ce2afa9064cef265fa04c0be8cc2105b3c7e",
+      "category": "protected"
+    },
+    {
+      "path": "data/reports/VOFA当前数据分析_20261006.md",
+      "bytes": 3633,
+      "sha256": "3994b54e68eb0891abd5e53485e2dfea4c5e743ae6457de47c8105a510e0e404",
+      "category": "protected"
+    },
+    {
+      "path": "data/reports/VOFA高速测试分析_20261006.md",
+      "bytes": 4481,
+      "sha256": "04facecf9775d6a9e4f989eb969a4e859fa98864d6ebfc819dec914fc4b10723",
+      "category": "protected"
+    },
+    {
+      "path": "data/reports/VOFA高速稳态时间与优化建议_20261006.md",
+      "bytes": 4142,
+      "sha256": "721375e7915d050a5f48273c9c7f1f884f88ece8279c89339c5efc2e5707ed3a",
+      "category": "protected"
+    },
+    {
+      "path": "data/vofa_analysis_20261006.json",
+      "bytes": 5583,
+      "sha256": "6694b7629f1cc0957e6bb2680c9a98ed17e5c3d00ebf8132095b4ee38a06b173",
+      "category": "protected"
+    },
+    {
+      "path": "data/vofa_capture_20261006.csv",
+      "bytes": 9009493,
+      "sha256": "cc8be27d9a0ec908b88d59a10dafbfc2f917cd922a2d2d111bd9ce71564665bd",
+      "category": "protected"
+    },
+    {
+      "path": "data/vofa_four_wheel_20261007.analysis.json",
+      "bytes": 85926,
+      "sha256": "8cb775de7fa922fb6ab9b1cc7cf4c0f848d21a521e5fb6f9d12c34afc16139f0",
+      "category": "protected"
+    },
+    {
+      "path": "data/vofa_four_wheel_motion_impact_20261007.analysis.json",
+      "bytes": 31177,
+      "sha256": "c1248717adb8f383d0a9c9cb2ff98ec35abafdce8e719c86c55616098d71b19a",
+      "category": "protected"
+    },
+    {
+      "path": "data/vofa_four_wheel_new_20261007.analysis.json",
+      "bytes": 85967,
+      "sha256": "e820bf845ccf7b64f86ec5fa4812802e709f73ae3f3c18bbc414d47f9aa068c5",
+      "category": "protected"
+    },
+    {
+      "path": "data/vofa_full_pwm_20261006.bin",
+      "bytes": 737355,
+      "sha256": "8fa29cf45c864a81e017b4e629abb6476386c8ced2dfa38402f29a4b8732e3e8",
+      "category": "protected"
+    },
+    {
+      "path": "data/vofa_full_pwm_20261006.csv",
+      "bytes": 513758,
+      "sha256": "255772355f7bb3c5a2ab8379cd9ffd6f725b9cd772a166f9b797a7fd87729c3b",
+      "category": "protected"
+    },
+    {
+      "path": "data/vofa_high_speed_20261006.analysis.json",
+      "bytes": 10478,
+      "sha256": "a45401bcad8ffb9d83cf49fae5d70ac47e2118f723f113fc902fe9f1f15cea05",
+      "category": "protected"
+    },
+    {
+      "path": "data/vofa_parameters_20261007.analysis.json",
+      "bytes": 18388,
+      "sha256": "80ac35569ba42a412580a427d42789f912b83a2a5c704816766f6bee2eb674b1",
+      "category": "protected"
+    },
+    {
+      "path": "data/vofa_review_20261006.analysis.json",
+      "bytes": 8565,
+      "sha256": "b5e1f2b130a1058d4617b124448a5d090ac85617674b752518327a9ef178f0ff",
+      "category": "protected"
+    },
+    {
+      "path": "MDK-ARM/diagnostic_report.json",
+      "bytes": 815,
+      "sha256": "b5e5965d5468eacae7257e480318a059c0e91638c223e5b7b18248246f32f684",
+      "category": "protected"
+    },
+    {
+      "path": "MDK-ARM/TB6612.uvoptx",
+      "bytes": 36854,
+      "sha256": "ad1f4cfecf09f7fbd46cbdce155b1dead2098c3fe8fe3fc1c8f8436622fa08be",
+      "category": "protected"
+    },
+    {
+      "path": "MDK-ARM/TB6612.uvprojx",
+      "bytes": 29780,
+      "sha256": "d4510548681bf1123fa3eac17758f9fd92240f027cbeec35c300cf3fbd57a61f",
+      "category": "protected"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.axf",
+      "bytes": 836244,
+      "sha256": "b804863af62f777f7031c127308d91a486596309b8d35e6a316a0459858b8058",
+      "category": "protected"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.hex",
+      "bytes": 235087,
+      "sha256": "3fa528f65f6410507c3a4aa806e2ddbe93af03126379651097fdcc30572744d5",
+      "category": "protected"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.map",
+      "bytes": 790205,
+      "sha256": "04dcd6d0227a1c14e63a4768f624d9d9ebe514fcc91d26899e4096baf6ef8b71",
+      "category": "protected"
+    },
+    {
+      "path": "TB6612.ioc",
+      "bytes": 17323,
+      "sha256": "05f4a4dda8196ba71e50fbaf7d5ef9c2f8c0455317708aed6d5d47ff489ab4b4",
+      "category": "protected"
+    },
+    {
+      "path": "tests/analyze_motor_dynamics.py",
+      "bytes": 4777,
+      "sha256": "6d397bc6e9c07cadc020a767cc07d467f1e08ca7b03305c2f81e0bedbb4b4623",
+      "category": "protected"
+    },
+    {
+      "path": "tests/analyze_vofa_capture.py",
+      "bytes": 6541,
+      "sha256": "b91a208f14b5a5226178d4d0cda6a584ed285173ac2a61584133f0ed9daecec0",
+      "category": "protected"
+    },
+    {
+      "path": "tests/analyze_vofa_four_wheel.py",
+      "bytes": 12599,
+      "sha256": "4a2b3657b60b74b30746b0fb8ab1b37e9810d3cc01f6710ca6a3718ace84be96",
+      "category": "protected"
+    },
+    {
+      "path": "tests/analyze_vofa_motion_impact.py",
+      "bytes": 11000,
+      "sha256": "6cc95d2070b49951369b376c6be6f8aff5f93e75b0bf7a3b0d032737766b303e",
+      "category": "protected"
+    },
+    {
+      "path": "tests/analyze_vofa_parameters.py",
+      "bytes": 15600,
+      "sha256": "71776ba3436d8575d751f39e20aae778fb7aa909114df6cd1219678243675de6",
+      "category": "protected"
+    },
+    {
+      "path": "tests/analyze_vofa_review.py",
+      "bytes": 4730,
+      "sha256": "118a1dc00384a07b6098e93416a9c331b70bb00b3cc67ed657c487574041d33b",
+      "category": "protected"
+    },
+    {
+      "path": "tests/check_project.ps1",
+      "bytes": 10083,
+      "sha256": "9adcd965a455671a42ed5cc4b3377376f9d8c99931736cbb2a55e41817ecb7ed",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_changes_20261018.diff",
+      "bytes": 80490,
+      "sha256": "02d697e5971d9ed55ccba566ac548c2bf95f139a938528581dd2b94be77ad37e",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_closed_loop_20261018.log",
+      "bytes": 2298,
+      "sha256": "ab9c410334cc612302f2157f3591e0fb621eb566544028ce42a4459d77ed4f8a",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_delivery_manifest_20261018.json",
+      "bytes": 10028,
+      "sha256": "8203cd4ef7b5061288e222d5acc0661dcaf42455cb6e56000a14a43841910167",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_final_diagnostics_20261018.json",
+      "bytes": 260,
+      "sha256": "fd92861844973a3f1c57902b3fb87883a988ea84a86f1316a6970bcf975d21c9",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_forward_20261018.bin",
+      "bytes": 62018,
+      "sha256": "aa1e69107c09c2d802c6b56a462e3dafa49f1486216367200177d4cdf22428e6",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_forward_20261018.csv",
+      "bytes": 145265,
+      "sha256": "00f1aa30588e13581b3422f8e257a3f37f2c37260ce543751ba91abc1b8cf4bb",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_forward_20261018.diagnostic.json",
+      "bytes": 815,
+      "sha256": "c0b3ffafd0847d7fb9759299ccd3d154a9a12aaaec9e8fcfe65401334e9eb60c",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_forward_20261018.json",
+      "bytes": 377710,
+      "sha256": "ca8de56f2dcfd318cc85a3173c8120ff1417af1971a39924bc4749c3729137e4",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_forward_20261018.previous_diagnostic.json",
+      "bytes": 815,
+      "sha256": "a5e401443e41922604b46d5d461b5aef2ad1bb51f862f98a9be730a341ad8d87",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_forward_20261018.sha256.json",
+      "bytes": 694,
+      "sha256": "9f8271773eb59da3fd626aa165b3ea5e4fd48e7c1033246756b63a8815bc21d9",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_forward_long_20261018.bin",
+      "bytes": 93872,
+      "sha256": "7d958284ab63a85e27cd806d0ba6fdd046c7f7c19704ac67e1bd1803baca88c6",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_forward_long_20261018.csv",
+      "bytes": 260031,
+      "sha256": "c42b659e7bd924e36d20d614e432fd7535c08573b03a4922444fab960ee26215",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_forward_long_20261018.json",
+      "bytes": 596946,
+      "sha256": "3804e0b033b5c007245a5e684c8fe411fe71626d39365fc740875d869360a094",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_forward_long_20261018.log",
+      "bytes": 718,
+      "sha256": "9e258c4b4ce102aeb8b6e332dba7e71f398d8dbbb2a26c4ec9d9c3f8d4ac5907",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_forward_long_20261018.sha256.json",
+      "bytes": 530,
+      "sha256": "2ef56049dd1731dbcc48cc3301c50833c4bb6f75fa13684e419490b721060cad",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_ground_matrix_20261018.bin",
+      "bytes": 416936,
+      "sha256": "53cd30a01427d293f1e316d589d8b59db5c20c6ddac203de483fcd3ca48ed695",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_ground_matrix_20261018.csv",
+      "bytes": 1295210,
+      "sha256": "881842cc8785c466e10287f4bc2371a46474825b645e16454373d77a15115f3b",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_ground_matrix_20261018.json",
+      "bytes": 3153027,
+      "sha256": "5be01076459de5906fb2bd107d770d69c03585b85835108bd7ce93c9db509f11",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_ground_matrix_20261018.log",
+      "bytes": 3747,
+      "sha256": "b72694cefb3f85ec9a7c14fba8780597d1cfea3c50f8b886ba05fa4dfad62411",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_ground_matrix_20261018.sha256.json",
+      "bytes": 533,
+      "sha256": "740f47ac0778eac37add20af9a3ac2b95d31be11a1f5aadadee1a30e41f94c83",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_ground_tool_checks_20261018.log",
+      "bytes": 927,
+      "sha256": "8ed568338d259917d799828251defe151e81f0dffd48f6c800480f43320e835b",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_ground_tool_initial_20261018.py",
+      "bytes": 13959,
+      "sha256": "5549a598f6458a3e0889c15bb5e67fddc95ddf7a717e02da91e8262c1a55d043",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_regression_20261018.log",
+      "bytes": 13200,
+      "sha256": "7b45c8f0512c7f8c06be70a5dad6ad85033cecc6778fcf4f855500fe1a55ffb7",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_reverse_long_20261018.bin",
+      "bytes": 93704,
+      "sha256": "6312d48bd93952e4bdeeb2c911abdbbbc8c2945a067131b93d2645a70c7cfb83",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_reverse_long_20261018.csv",
+      "bytes": 276374,
+      "sha256": "8435735eb770048aac4c3e486de702af159030748f6a0511904cc8bd3a8e7928",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_reverse_long_20261018.json",
+      "bytes": 607669,
+      "sha256": "56d7c88957f68b9d3e3c282c1795116218761486289ddcb4d4829dec9422fc34",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_reverse_long_20261018.log",
+      "bytes": 723,
+      "sha256": "37f52c532d714846d5d0951fbf469cbe03418e786fb699a4f10f8aea1e28a881",
+      "category": "protected"
+    },
+    {
+      "path": "tests/direction_fix_reverse_long_20261018.sha256.json",
+      "bytes": 530,
+      "sha256": "bffc6ad0fb33786616fd6ff07defc128d251c15df702fc59f139341e8586d70e",
+      "category": "protected"
+    },
+    {
+      "path": "tests/fixtures/factory_pi_reference.c",
+      "bytes": 3921,
+      "sha256": "b798342e192da557397f05953416b80fb939142287170181a2936af0c074ef8f",
+      "category": "protected"
+    },
+    {
+      "path": "tests/fixtures/factory_pi_reference.h",
+      "bytes": 358,
+      "sha256": "b3258bcd635a73b997a82b721d38d5c3d6035fac5be86becea488aa777a91813",
+      "category": "protected"
+    },
+    {
+      "path": "tests/fixtures/motor_control_reference.c",
+      "bytes": 826,
+      "sha256": "a2ce162440acb2370b623e5c822a6aad741422478117576912a93289697319bb",
+      "category": "protected"
+    },
+    {
+      "path": "tests/fixtures/pre_optimization_motor_control.c",
+      "bytes": 10393,
+      "sha256": "84b3598e92bec79094102c637053d796af29c2c882b4fc10f1c12c26c34e85be",
+      "category": "protected"
+    },
+    {
+      "path": "tests/fixtures/pre_optimization.axf",
+      "bytes": 790640,
+      "sha256": "a39eeb81b3f6444a89ecf0b5c8809ca45f789e5ee6d92872010a89c4ca9362d9",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_delivery_manifest_20261018.json",
+      "bytes": 5455,
+      "sha256": "5a226e2fbb3f3ee6df645a3ee2f43476faa2b4bd11ad3a62c78963b9a9962ea5",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_dynamics_analysis_20261018.json",
+      "bytes": 64907,
+      "sha256": "9452dee5dbb488e5444583875537e6abe8e97162abab25173185b0cd66397bdf",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_dynamics_analysis_20261018.log",
+      "bytes": 8484,
+      "sha256": "d4aa98c8fa83f7b1782ce13aeb9406a98fc41efacac079b20d2fd2a51177b4e0",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_dynamics_analysis_20261018.png",
+      "bytes": 141367,
+      "sha256": "26c688e89f6350ceae51387c796584af7f32a2d85dd0b5ce11661bc176a5d2c1",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_dynamics_analysis_20261018.svg",
+      "bytes": 21126,
+      "sha256": "76c6a77c066927274bdfd49e88358f8a284f87dab77b66ec7180744c3dfedf49",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_dynamics_delivery_manifest_20261018.json",
+      "bytes": 3579,
+      "sha256": "28685281d3561b585078f29015d4f4dae0949ea040bebefebf25a359983b7443",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_dynamics_evidence_checks_20261018.json",
+      "bytes": 574,
+      "sha256": "beea1a64eec17b20cd1e7a525f98ab05f3e6439cbf0ba5870cc2a73888cf767b",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_dynamics_final_diagnostics_20261018.json",
+      "bytes": 199,
+      "sha256": "14a157702268614d5fa8b4e1ac0a39e88d02d150885692ad632fabff6ef9a289",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_dynamics_tool_checks_20261018.log",
+      "bytes": 1956,
+      "sha256": "f3112de1600184fbef57ebd1e5ff97c9907607a95ebbb000bcf79d45a2cd217b",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_faster_20261018.bin",
+      "bytes": 367208,
+      "sha256": "4d75864170d432c92cc97ab96946f2f0e480d34febc80c65e22df1207f22b65a",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_faster_20261018.csv",
+      "bytes": 1123056,
+      "sha256": "abb09ad3b29b7bee2e9ef72ff90f6367aaed6ebec9ab00d188c1eeb33c23b907",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_faster_20261018.json",
+      "bytes": 2768679,
+      "sha256": "396a91355a7b00245995e91756d3398adceeb22f85bade9e3775b3351ee73263",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_faster_20261018.log",
+      "bytes": 3881,
+      "sha256": "e86709475b31bc50c2f479155ab21106eb9070e8ae579758e60b755179d8f5e5",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_faster_20261018.sha256.json",
+      "bytes": 491,
+      "sha256": "39a5d77e5090a71fd07513fe7d5cc3444bdc3b3cc555cf9a35a6fbc2dcd9e2bf",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_faster_delivery_manifest_20261018.json",
+      "bytes": 3236,
+      "sha256": "b91c72c7a446a2666f32ad8a170e0a4b0f463edd0f33f7a0338063b1c6f6f11d",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_faster_final_diagnostics_20261018.json",
+      "bytes": 199,
+      "sha256": "14a157702268614d5fa8b4e1ac0a39e88d02d150885692ad632fabff6ef9a289",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_faster_summary_20261018.json",
+      "bytes": 6708,
+      "sha256": "ff92ccf5a8c517233764238e062370b43eb313f453c3b4b304b0d62a462253a2",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_faster_tool_checks_20261018.log",
+      "bytes": 1065,
+      "sha256": "6e58e8878561d3ba08f2f07aefb41d40a46ba6108fe55e916819603374688a9c",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_final_diagnostics_20261018.json",
+      "bytes": 199,
+      "sha256": "14a157702268614d5fa8b4e1ac0a39e88d02d150885692ad632fabff6ef9a289",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_left_anomaly_20261018.png",
+      "bytes": 97408,
+      "sha256": "831d0c4d7b0d592e1e0e2db7f5735245d039c96b7e885762a0efca256e4a8489",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_left_anomaly_20261018.svg",
+      "bytes": 28608,
+      "sha256": "be653a10999ad4da65b73a5947e938d07456ca2cbf90f62bf8c1d90f87de6e40",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_link_diag_20261018.json",
+      "bytes": 991,
+      "sha256": "045239e597c6c6e5e354dd91679527940dca50046a0c1208d9d1efc3b0f8fd3f",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_matrix_20261018.bin",
+      "bytes": 183248,
+      "sha256": "a2cd550aa05a6f2f1be477ef230da47cf4e458799aa2e84c71f2aa2b0be82c14",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_matrix_20261018.csv",
+      "bytes": 550845,
+      "sha256": "214ebf934316f3de6805c15af132684a2b42ecd3ba6f2174c932a124e8bd52c8",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_matrix_20261018.json",
+      "bytes": 1306201,
+      "sha256": "d968f4ad78664b846a4737ea1745322bc60f9b674a9fbd6414696f723d19145b",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_matrix_20261018.log",
+      "bytes": 2375,
+      "sha256": "20ca6e7d4351ca552f4ec3b71fc7c0e7fe9b94f522db7a77059da66b3970c1b4",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_matrix_20261018.sha256.json",
+      "bytes": 491,
+      "sha256": "f693b5b73e8d01c78120d8dfb8e86ad4f3ea0017b31977d7a1e41b1a1eb7d34d",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_pilot_20261018.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_pilot_20261018.csv",
+      "bytes": 155,
+      "sha256": "e64a28a7b9ac751dbbdcad88a24f909da257c5a1e5c104f32361170f7325d0da",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_pilot_20261018.json",
+      "bytes": 1645,
+      "sha256": "811ac4b9856462a9a9718d5fc38a3ae02e21856dae56df4e5b6ba2a3cd1454c0",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_pilot_20261018.log",
+      "bytes": 1721,
+      "sha256": "dd60195c05b289c5d02baba0207f220d53d1e4f1d0f96137833c2307a9f17ff3",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_pilot_attempt01_manifest_20261018.json",
+      "bytes": 1204,
+      "sha256": "22b2a0265d4003bda923f888260bb52dbde6f62e3031ee570ecee538b977bb26",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_pilot_attempt02_20261018.bin",
+      "bytes": 86816,
+      "sha256": "935d32e0f04646b92b7a2d0e898c54716252472bd34fb2ae0b0fb266fbb47506",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_pilot_attempt02_20261018.csv",
+      "bytes": 233884,
+      "sha256": "eab79bd409ee23e421d5bf7cb0e32c02bcf1a30bb5cf633ecf5a540bf9e1038f",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_pilot_attempt02_20261018.json",
+      "bytes": 531874,
+      "sha256": "fc6fa1b8b68059638b138a6c4125bd03afa2a2da7c8007833dd6c5ea0d818baa",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_pilot_attempt02_20261018.log",
+      "bytes": 1201,
+      "sha256": "47234be470a9ed06b3836628cec390c733563cdd7a8e77cf076ea94a6bbc4304",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_pilot_attempt02_20261018.sha256.json",
+      "bytes": 518,
+      "sha256": "0302cf31350b8bfbdef70a8ecb378e870ae142f6be068732b0a48c0cdce4a183",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_rapid_pulses_20261018.bin",
+      "bytes": 641384,
+      "sha256": "d5b355c0efc3f123111e9b931967f312ac694be8def48818a91812c627a4feb9",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_rapid_pulses_20261018.csv",
+      "bytes": 1910172,
+      "sha256": "93d9bfd18a6684d54e59df1526e3da81f6fde911a7087e2bab8e5c7a40af4e55",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_rapid_pulses_20261018.json",
+      "bytes": 4923284,
+      "sha256": "516b4479de5676c7807ea971c8b7e4f477639def236f3b1efbe4507eabd28075",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_rapid_pulses_20261018.log",
+      "bytes": 9665,
+      "sha256": "64d31d467d2c5dc7ed8bb5aa1fc4204423c633616e855725822a2ab419223e23",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_rapid_pulses_20261018.sha256.json",
+      "bytes": 617,
+      "sha256": "f0e66f7f4be6d61583da14b0b69c5c8f2ee783b3ab183329c2ca1449bdd1d604",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_steady20_20261018.bin",
+      "bytes": 400808,
+      "sha256": "af92b701ba5fd50cf35b28a2e36603641599970e19183a5b6f088718427e7714",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_steady20_20261018.csv",
+      "bytes": 1382320,
+      "sha256": "716713e09da101de917107d321bee1795e86b23157217ed51d7e228f8d798e73",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_steady20_20261018.json",
+      "bytes": 3156051,
+      "sha256": "d813ada363d52bd552fb5f5d725538c865b90e7850c59c638a1f4b19f735d00c",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_steady20_20261018.log",
+      "bytes": 1620,
+      "sha256": "91e71850ef6c38beac4eb3ba2db6497b61f2917ec24f7190b8740c46db78bb81",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_steady20_20261018.sha256.json",
+      "bytes": 605,
+      "sha256": "26203d9e323d9c3851fdb461deb26da5a435e6414560f903601b5ce77fa72123",
+      "category": "protected"
+    },
+    {
+      "path": "tests/ground_tool_checks_20261018.log",
+      "bytes": 645,
+      "sha256": "22eb380011b5278ae72c668ccdf56823b3a5992035d326bf206cf19a40b63655",
+      "category": "protected"
+    },
+    {
+      "path": "tests/mock_hal.h",
+      "bytes": 1882,
+      "sha256": "a54e7ea2ae4234ed846b5e1151cf7297c1cc6c896047d4eab4b05b2c2addf5ec",
+      "category": "protected"
+    },
+    {
+      "path": "tests/mock_servo_hal.h",
+      "bytes": 748,
+      "sha256": "bf0be33e0ea1d8d9e39df0762009ee4c0c1ee6e59eb5356dddd8de355ab721e4",
+      "category": "protected"
+    },
+    {
+      "path": "tests/mock_uart_hal.h",
+      "bytes": 1738,
+      "sha256": "1e8ca88a53fa29849299f8e088a7b5d8cd095b11dea2eb797cd68c149d7160e4",
+      "category": "protected"
+    },
+    {
+      "path": "tests/pid_bench_analysis_20261018.log",
+      "bytes": 8926,
+      "sha256": "3e2b25ceb62d2b0fa20d0746f21f29ab9aacea8fbd76367ed164ed8517fad286",
+      "category": "protected"
+    },
+    {
+      "path": "tests/pid_bench_board_20261018_analysis_low_speed.png",
+      "bytes": 257015,
+      "sha256": "227f99e6d37c8c5a5c382ab6c2a5c4702c680559caa5e072efa744c2b086ef4b",
+      "category": "protected"
+    },
+    {
+      "path": "tests/pid_bench_board_20261018_analysis_low_speed.svg",
+      "bytes": 52208,
+      "sha256": "cb950afe71df384c7d89bb2c9b071cb2d9da474734cdc101a17049eef4af6e60",
+      "category": "protected"
+    },
+    {
+      "path": "tests/pid_bench_board_20261018_analysis.json",
+      "bytes": 11359,
+      "sha256": "9ad215f128ef32db3f3bb1348d03b44981fcf25a7b79f437abd61f3857c95f23",
+      "category": "protected"
+    },
+    {
+      "path": "tests/pid_bench_board_20261018_analysis.md",
+      "bytes": 4491,
+      "sha256": "353ebcef00103639e5b55e83bf658df46f92e1a382b9a4f5786aec13140a9eb8",
+      "category": "protected"
+    },
+    {
+      "path": "tests/pid_bench_board_20261018_analysis.png",
+      "bytes": 150217,
+      "sha256": "e08738b1b74022854706b7c0401b32a8df911e7c6a73f92b6d078d3931db7dd1",
+      "category": "protected"
+    },
+    {
+      "path": "tests/pid_bench_board_20261018_analysis.svg",
+      "bytes": 1306263,
+      "sha256": "a9c09a3766e11cef5a4872834027c3479651425731e4dcb8486deddd28f7b6c1",
+      "category": "protected"
+    },
+    {
+      "path": "tests/pid_bench_board_20261018.bin",
+      "bytes": 1497746,
+      "sha256": "69edb422f0ec47b804f36a26d34d42c0deb324ed722cf83da6a7e5a4a6bc8557",
+      "category": "protected"
+    },
+    {
+      "path": "tests/pid_bench_board_20261018.csv",
+      "bytes": 4408321,
+      "sha256": "818c8ee425340d3ec4931ea9c464f9eb14645ba339a8ef83894192666d3e0365",
+      "category": "protected"
+    },
+    {
+      "path": "tests/pid_bench_board_20261018.diagnostic.json",
+      "bytes": 815,
+      "sha256": "a5e401443e41922604b46d5d461b5aef2ad1bb51f862f98a9be730a341ad8d87",
+      "category": "protected"
+    },
+    {
+      "path": "tests/pid_bench_board_20261018.json",
+      "bytes": 9670802,
+      "sha256": "8e7ed23b728a3d412256418529bbad52408129eee8b3d90fb65f79b64ac07a82",
+      "category": "protected"
+    },
+    {
+      "path": "tests/pid_bench_board_20261018.previous_diagnostic.json",
+      "bytes": 815,
+      "sha256": "70cb62a99ab2102af0b4e0eac44c60c1c344dacbbe4bcd25c3fc0125c8878c18",
+      "category": "protected"
+    },
+    {
+      "path": "tests/pid_bench_board_20261018.sha256.json",
+      "bytes": 589,
+      "sha256": "e377472c1c224c38ac93e5ead7f691aaa456e25b3607419b65594927f1863fed",
+      "category": "protected"
+    },
+    {
+      "path": "tests/pid_bench_closed_loop_20261018.log",
+      "bytes": 7211,
+      "sha256": "5668d9e7e676d3f50df1fcaa483dcc8903ff2626bde8517f8f2ef3d7ab25113e",
+      "category": "protected"
+    },
+    {
+      "path": "tests/pid_bench_delivery_manifest_20261018.json",
+      "bytes": 5142,
+      "sha256": "f35b3d8466e3c529af0172667d6e94e8cab75cc8368ed7e094c86f107b5f9744",
+      "category": "protected"
+    },
+    {
+      "path": "tests/pid_bench_device_check_20261018.log",
+      "bytes": 189,
+      "sha256": "1706c61d40d961a4939ef5f2ac148056010422e405dade6cb641d7f87c6996aa",
+      "category": "protected"
+    },
+    {
+      "path": "tests/pid_bench_tool_checks_20261018.log",
+      "bytes": 1149,
+      "sha256": "7d3c816d20d9c66c32a53d7a3e3166e43e17e27344c6f06f960e818d5f69d75c",
+      "category": "protected"
+    },
+    {
+      "path": "tests/run_tests.ps1",
+      "bytes": 5149,
+      "sha256": "6933632104a54b884103dec47433517721da68aebde95b92f6492bb0145bc23c",
+      "category": "protected"
+    },
+    {
+      "path": "tests/serial_control_board_20261018.bin",
+      "bytes": 399866,
+      "sha256": "af792d2836be6c6331ec5ac010763f123bdee1e21d6fe9bf723421535bacf99c",
+      "category": "protected"
+    },
+    {
+      "path": "tests/serial_control_board_20261018.csv",
+      "bytes": 1050684,
+      "sha256": "72ceb092be1499cb78e17c26f53ef2ae7bde0fecd5a90cfa04adcaa69165c55f",
+      "category": "protected"
+    },
+    {
+      "path": "tests/serial_control_board_20261018.json",
+      "bytes": 2976569,
+      "sha256": "eb031dc7ba6a1895a2f4bb8a8bc422c1c6a0c84a261548eb16bc9f4e0fe0be82",
+      "category": "protected"
+    },
+    {
+      "path": "tests/serial_control_changes_20261018.diff",
+      "bytes": 104872,
+      "sha256": "3c690d7ceff9c8a75d381bca075930ca9b376a676d8d432976a1529a235be6f4",
+      "category": "protected"
+    },
+    {
+      "path": "tests/serial_control_closed_loop_20261018.log",
+      "bytes": 3849,
+      "sha256": "17ac566c6828edf85dabe116d84773db757947dfdf3adda662120974d371ccb0",
+      "category": "protected"
+    },
+    {
+      "path": "tests/serial_control_manifest_20261018.json",
+      "bytes": 9616,
+      "sha256": "9f616bc1c47f3ee78d985310bc70e9188728c199ad16c90982cd7f197d342639",
+      "category": "protected"
+    },
+    {
+      "path": "tests/serial_control_regression_20261018.log",
+      "bytes": 13205,
+      "sha256": "654122099820142d86e41f50934db31ba823409b9344b553012e3e9cf9cf8769",
+      "category": "protected"
+    },
+    {
+      "path": "tests/servo_board_20261022.bin",
+      "bytes": 103899,
+      "sha256": "8172aacacb4b8657fc7c1ef6d3ca44d8b7d1097981ae3be2f052be74a3cc2c1e",
+      "category": "protected"
+    },
+    {
+      "path": "tests/servo_board_20261022.csv",
+      "bytes": 142831,
+      "sha256": "10e9683685807eec3f04880fc31f84ef6686ae417ce97ca851a1024c39396b1e",
+      "category": "protected"
+    },
+    {
+      "path": "tests/servo_board_20261022.diagnostic.json",
+      "bytes": 815,
+      "sha256": "391a7d69e67b93a6d829a265a1633f873d5abbd70a3118a3893a8be8233fb45f",
+      "category": "protected"
+    },
+    {
+      "path": "tests/servo_board_20261022.json",
+      "bytes": 239852,
+      "sha256": "1e38f85e142f0f744ddd3a6ef65c919dd665453193837575cd2689d689d15539",
+      "category": "protected"
+    },
+    {
+      "path": "tests/servo_board_20261022.previous_diagnostic.json",
+      "bytes": 815,
+      "sha256": "c0b3ffafd0847d7fb9759299ccd3d154a9a12aaaec9e8fcfe65401334e9eb60c",
+      "category": "protected"
+    },
+    {
+      "path": "tests/servo_board_20261022.run_error.json",
+      "bytes": 406,
+      "sha256": "2506d450b6aadcd0002ddab7433b6134546fdf7e4947d3ef24ead18969e0dfeb",
+      "category": "protected"
+    },
+    {
+      "path": "tests/servo_board_delivery_manifest_20261022.json",
+      "bytes": 5124,
+      "sha256": "715552ffa0313d314328ae12212818f8c8f178f19d5adc9d357dc5af41d38016",
+      "category": "protected"
+    },
+    {
+      "path": "tests/servo_board_retest_20261022.bin",
+      "bytes": 103722,
+      "sha256": "da8c39654976497a4a578f51ba1dae09d75c74f3137b47ee2449bee8c991d96b",
+      "category": "protected"
+    },
+    {
+      "path": "tests/servo_board_retest_20261022.csv",
+      "bytes": 127775,
+      "sha256": "05a0c2750316841b37289d21429579fda6125d951ddfa6555eca3947d6e65a3d",
+      "category": "protected"
+    },
+    {
+      "path": "tests/servo_board_retest_20261022.diagnostic.json",
+      "bytes": 815,
+      "sha256": "b5e5965d5468eacae7257e480318a059c0e91638c223e5b7b18248246f32f684",
+      "category": "protected"
+    },
+    {
+      "path": "tests/servo_board_retest_20261022.json",
+      "bytes": 240722,
+      "sha256": "ebf12fd52a954f42165e72e8526632ed0ab468cb2c1a3811818fac485f9de82d",
+      "category": "protected"
+    },
+    {
+      "path": "tests/servo_board_retest_20261022.previous_diagnostic.json",
+      "bytes": 815,
+      "sha256": "391a7d69e67b93a6d829a265a1633f873d5abbd70a3118a3893a8be8233fb45f",
+      "category": "protected"
+    },
+    {
+      "path": "tests/servo_board_retest_20261022.sha256.json",
+      "bytes": 768,
+      "sha256": "cada57c9b087c436db2b121fec20a01ea7520fc0a62cf95b55add0b42830473a",
+      "category": "protected"
+    },
+    {
+      "path": "tests/servo_build_20261022.htm",
+      "bytes": 3746,
+      "sha256": "c3f8297cc840ed3213d7d8e318dc24fbd0e291980e402e93bfe6f2a37a0bd5aa",
+      "category": "protected"
+    },
+    {
+      "path": "tests/servo_closed_loop_20261022.log",
+      "bytes": 5656,
+      "sha256": "aa24087efee507de79826b59ccc601d07be2638a613eea55de915019b556131f",
+      "category": "protected"
+    },
+    {
+      "path": "tests/servo_closed_loop_retest_20261022.log",
+      "bytes": 4937,
+      "sha256": "d6e8c86b12a380fb37f3ed4916338f3a1fa4591b5e7f09bdac123e345edf2db5",
+      "category": "protected"
+    },
+    {
+      "path": "tests/servo_link_preflight_20261022.json",
+      "bytes": 407,
+      "sha256": "59cb75d4643c97b982a7ee9c748e3a1350ccf93f544efe128af7cee6ba285153",
+      "category": "protected"
+    },
+    {
+      "path": "tests/servo_regression_20261022.log",
+      "bytes": 14389,
+      "sha256": "f93e7f60f77a7ef1c4e8cd9cc83ed594647c7cd04d33ff9cbf4cc5f6874633fa",
+      "category": "protected"
+    },
+    {
+      "path": "tests/servo_validation_20261022.json",
+      "bytes": 3756,
+      "sha256": "f8178b5de73fa04060167d8b9bb3b401424433974d962711f3601765c36af53f",
+      "category": "protected"
+    },
+    {
+      "path": "tests/test_chassis_serial_hooks.c",
+      "bytes": 1919,
+      "sha256": "f40596aff4a30e524f70e364f55a522c3afccf83112ef82e86cac9e29f10360e",
+      "category": "protected"
+    },
+    {
+      "path": "tests/test_chassis_serial.c",
+      "bytes": 11075,
+      "sha256": "d575f1f379c8bca7e50b4f340170e3f9ab640c5ad97d38d0382e18fc1ec6aca5",
+      "category": "protected"
+    },
+    {
+      "path": "tests/test_chassis.c",
+      "bytes": 7154,
+      "sha256": "78228f3f95a041761da043cc5f6c2b36d74245b6cd42d8a59c3f18316b379621",
+      "category": "protected"
+    },
+    {
+      "path": "tests/test_ground_dynamics_metrics.py",
+      "bytes": 4366,
+      "sha256": "97ab32a57078dd807b73a104b801d0c8432a38c2108d681c1abe096116d60a91",
+      "category": "protected"
+    },
+    {
+      "path": "tests/test_ground_dynamics.py",
+      "bytes": 1411,
+      "sha256": "289cdb5ee546722240549f886ebb993a3972b1d619e79278e132f5601044c201",
+      "category": "protected"
+    },
+    {
+      "path": "tests/test_ground_test.py",
+      "bytes": 4746,
+      "sha256": "b63a866efe75dd3ed3a8d80c0fdeb26160f293c8b32163b450e2d9345357b760",
+      "category": "protected"
+    },
+    {
+      "path": "tests/test_motion_capture.py",
+      "bytes": 3653,
+      "sha256": "5f859ede34e3a3c72d5865e036123e910ccccf304363e2eaa66cc5e7af2d424a",
+      "category": "protected"
+    },
+    {
+      "path": "tests/test_motion_command.py",
+      "bytes": 2823,
+      "sha256": "4196953539c57075695e05ee1b1bf8a97ac837e5721bdbc851abd8c70a6017f3",
+      "category": "protected"
+    },
+    {
+      "path": "tests/test_motor_1khz.c",
+      "bytes": 5928,
+      "sha256": "845317f808c5c6d62ae3cf0cb2111aa7f46d97602b4cc7b63045f83ded3ff2b2",
+      "category": "protected"
+    },
+    {
+      "path": "tests/test_motor_equivalence.c",
+      "bytes": 6406,
+      "sha256": "96f9962f291a0e19b77ae5dad01065175407258a7ff2591a5df7b367ad99f88c",
+      "category": "protected"
+    },
+    {
+      "path": "tests/test_motor_response.c",
+      "bytes": 8283,
+      "sha256": "ff1c77dd74448aea02bd6b19d232b576a50af84b801c47c56c4dbacbc45a788b",
+      "category": "protected"
+    },
+    {
+      "path": "tests/test_motor.c",
+      "bytes": 35212,
+      "sha256": "612b99a05f4a0d62382ce24f9be587c930723f23bf7fbeaaa86cb36a7cc6a1de",
+      "category": "protected"
+    },
+    {
+      "path": "tests/test_pid_bench.py",
+      "bytes": 5252,
+      "sha256": "58e7b8bac08d1a0f5c4b7a912d93874252208a3cd56acd3ff7c6aecd423b077a",
+      "category": "protected"
+    },
+    {
+      "path": "tests/test_rtos.c",
+      "bytes": 31907,
+      "sha256": "49b1bb648f64cd4e31d413d31510cd915632a74414343229ce4d576bdb3b3da0",
+      "category": "protected"
+    },
+    {
+      "path": "tests/test_serial_control.py",
+      "bytes": 1359,
+      "sha256": "fb3f5b34512ff25125de6e8e77cfafb5a7535c14ef288113f4a3a2f37591aad2",
+      "category": "protected"
+    },
+    {
+      "path": "tests/test_serial.c",
+      "bytes": 16963,
+      "sha256": "163f578ed55269d26bf7f2df7cc0864a2cb99f86eaf2a4692ad269624e3ea4e2",
+      "category": "protected"
+    },
+    {
+      "path": "tests/test_servo_bench.py",
+      "bytes": 5421,
+      "sha256": "70f4452449bc877ce3a2e664329844aa7f94b9b56359a508b26ac7232384e61f",
+      "category": "protected"
+    },
+    {
+      "path": "tests/test_servo.c",
+      "bytes": 7611,
+      "sha256": "05c286fc0ffad81e7134ec6286742d4279cba3506b4f9ba35f8c17e9336020a0",
+      "category": "protected"
+    },
+    {
+      "path": "tests/validation_summary.md",
+      "bytes": 1923,
+      "sha256": "d5de9875ab700a2c01c4fc6049e22fd8210bf29bcba2c72d86786ee9118e7eac",
+      "category": "protected"
+    }
+  ],
+  "status": "complete; archived entries verified; protected file hashes unchanged",
+  "removed_file_count": 315,
+  "removed_bytes": 22758631.0,
+  "archive_bytes": 3842728.0,
+  "net_reclaimed_bytes": 18915903.0
+}

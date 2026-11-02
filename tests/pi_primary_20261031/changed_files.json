@@ -1,0 +1,20 @@
+[
+  "Core/Src/app_rtos.c",
+  "Core/Src/freertos.c",
+  "Core/Src/rpi_link.c",
+  "Core/Inc/FreeRTOSConfig.h",
+  "Core/Inc/rpi_link.h",
+  "Core/Inc/servo_config.h",
+  "tests/test_rpi_link.c",
+  "tests/check_project.ps1",
+  "tests/run_tests.ps1",
+  "TB6612.ioc",
+  "tools/integrate_freertos.py",
+  "MDK-ARM/rtos_memory.sct",
+  "MDK-ARM/TB6612/TB6612.axf",
+  "MDK-ARM/TB6612/TB6612.hex",
+  "MDK-ARM/TB6612/TB6612.map",
+  "当前状态与下一步.md",
+  "树莓派串口协议.md",
+  "夹爪与云台调试说明.md"
+]

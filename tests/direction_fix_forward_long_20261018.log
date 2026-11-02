@@ -1,0 +1,7 @@
+{"phase": "initial_STOP", "rpm": 0, "samples": 62, "parked": true}
+{"phase": "configured_parked", "rpm": 0, "samples": 21, "parked": true}
+{"phase": "verify_forward_50_long_STOP", "rpm": 0, "samples": 56, "parked": true}
+{"movement": "verify_forward_50_long", "mean_rpm": [14.68, 14.349, 14.85, 14.393], "encoder_motion_after_STOP": {"body_dx_m": 0.22513373009860516, "body_dy_m": -0.00038227252662181854, "yaw_rad": -0.0018814706752512977}}
+{"name": "control_overruns", "before": 0, "after": 0}
+{"phase": "final_STOP", "rpm": 0, "samples": 60, "parked": true}
+{"status": "GROUND_UART_COMPLETED", "exit_code": 0, "output": "C:\\Users\\whw\\Desktop\\32\\TB6612\\tests\\direction_fix_forward_long_20261018.json"}

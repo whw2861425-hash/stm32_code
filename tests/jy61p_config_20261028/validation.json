@@ -1,0 +1,97 @@
+{
+  "date": "2026-10-28",
+  "scope": "Restore default PB10/PB11, selectable PC10/PC11 USART3; complete receive freshness and CSV outage handling",
+  "default_pinmap": "JY61P_UART_PB10_PB11",
+  "alternate_pinmap": "JY61P_UART_PC10_PC11",
+  "configuration_header": "Core/Inc/imu_uart_config.h",
+  "one_pair_active": true,
+  "ioc_baseline": "PB10/PB11",
+  "main_wiring": {
+    "jy61p_tx_to_mcu": "PB11 RX (default) / PC11 RX (alternate P1.25)",
+    "jy61p_rx_from_mcu": "PB10 TX (default) / PC10 TX (alternate P1.26, reserved)",
+    "pi": "USART1 PA9/PA10 921600",
+    "debug": "USART2 PD5/PD6 115200"
+  },
+  "verification": {
+    "c_groups": 222,
+    "c_exit": 0,
+    "python_checks": 29,
+    "python_counts": {
+      "recorder.log": 10,
+      "serial_control.log": 6,
+      "motion_command.log": 6,
+      "servo_bench.log": 7
+    },
+    "python_exit": 0,
+    "config_audit": "config_audit.json",
+    "source_audit": "source_audit.json",
+    "variants": {
+      "pc": {
+        "exit_code": 0,
+        "errors": 0,
+        "warnings": 0,
+        "hex_sha256": "ceb5068212d7beccbfbb10c8acb0d53229708c172af6e8fc23bdab7e94fa8e4c"
+      },
+      "pb": {
+        "exit_code": 0,
+        "errors": 0,
+        "warnings": 0,
+        "hex_sha256": "1859c81efa48f64ddc6e5937be4f7060bd030b4bbbcb0b23fc4bf13761a6f5e5"
+      },
+      "unsupported_macro_rejected": true,
+      "final_default": "PB10/PB11"
+    },
+    "final_firmware_default": "PB10/PB11"
+  },
+  "runtime_improvements": [
+    "Actual receive-time stamps retained through ring and bounded parser batches",
+    "IMU online/age exposed, stale data clears baud detection immediately",
+    "RX epoch rechecked before publishing samples",
+    "Recorder retries LOG after silence and times out during capture",
+    "Cleanup preserves primary error and flushes CSV; zero valid rows are a failure"
+  ],
+  "flash_executed": false,
+  "hardware_tested": false,
+  "new_cubemx_generation_executed": false,
+  "limitations": [
+    "Installed UART wiring and real sensor operation not measured",
+    "Fusion weights and external distance accuracy not calibrated",
+    "IMU receive time is millisecond HAL tick sampled in RX ISR",
+    "Power-loss retention remains host CSV only"
+  ],
+  "historical_evidence_preserved": true,
+  "prechange_backup": "archive/JY61P可配置接口修改前_20261028.zip",
+  "sha256": {
+    "Core/Inc/debug_uart.h": "b028400b48e6e2d767788f62cf43484c2bc554e632dfbc95a5cae986513f5d17",
+    "Core/Inc/imu_uart.h": "04c21a46cd26303207edd9afcf22737fc9d9482f78c6152735c5c3b7be59dd32",
+    "Core/Inc/imu_uart_config.h": "34fbb3378b8bad6c035ef204ea72de07c7294ad357f0d66be9050d185883d556",
+    "Core/Inc/main.h": "83564ce671bae2a0f452f2898e68c2e13ba5ace1ec0949bdcada32587a045811",
+    "Core/Src/app_rtos.c": "590d98b5c59054cd9a085a303addf073b216b517a06f4a0e7a2744bff804b916",
+    "Core/Src/fused_odometry.c": "394e396fc7c12be3a8e6e0f9840afe0d75a49a699b7f0d6466d630842980888d",
+    "Core/Src/imu_uart.c": "409571e58dd0f93273e3ca5c77c9103deb5149f80ca5d1cd6a5af3eed8a57377",
+    "Core/Src/rpi_link.c": "9bea506d077f9925b332747cc8d3de34070c2e43b4672349a4fc7e06de51e54a",
+    "Core/Src/usart.c": "5a5350fb7b6e82dfb0aa24f8bd1b8f68582f82afa0c814e41124d817f862a326",
+    "JY61P融合与里程记录说明_20261027.md": "93b359ea86253a0df1a38e640b1c8c8b1f56ada719bb9ab438e469bf3546d646",
+    "MDK-ARM/TB6612/TB6612.axf": "0641813dc2b0b8492b126f7db6405221fcbf8898357b19bea9d668afd4843d25",
+    "MDK-ARM/TB6612/TB6612.hex": "1859c81efa48f64ddc6e5937be4f7060bd030b4bbbcb0b23fc4bf13761a6f5e5",
+    "MDK-ARM/TB6612/TB6612.map": "d621cfd8382849f4a85f861271092e1c41b619259a6647956086a169443d6c00",
+    "README.md": "fd7fc87d4183a7ff30971cefa8c9f9e7fb4d32eb502211035a9e9cb5de24dba2",
+    "TB6612.ioc": "79befeefc52fa686c7c7e768466a842b4bc1edd5c32eb5a8dc91a9b272c6d263",
+    "VOFA串口波形使用说明.md": "318851d1dd42bfb59f139d44566b49c24e298675e26f4294df83f02ca10b6f0e",
+    "archive/README.md": "b78ac8c9efb0f2d50ba9e1defb3cdcc030dda2211054048ec723c2cfdba90ec3",
+    "tests/check_project.ps1": "438bc0468067eb37f0feb3c331af5ebe5c3dc893364bdb2627159f18772e7f73",
+    "tests/run_tests.ps1": "d8039ae78e7249df20ef311a8276ae93d38e550cc76aa25a8ced170494aa5c11",
+    "tests/test_imu_pinmap.c": "81de87795b0989f818be8539977e2bb20b0ec14c11dead102f5dd76a7d5e9ce9",
+    "tests/test_imu_uart.c": "60afe8607d700e23df3efdf7315930c077c7fdd90150bbf275e3e119b9f0412b",
+    "tests/test_record_mileage.py": "59ab49827ca71983318f5359a35a04ca4c9d662bc48fa41bba4b1eb594a6461a",
+    "tests/validation_summary.md": "4db2dfa444951f54819f536819d87af57c2f9b65cbfa1862a3e98ac443e7b02b",
+    "tools/apply_imu_pinmap.py": "4603589faa534e078428ae4cb390d1b3799e2863a4b78396f53f4c8fd65ff21e",
+    "tools/configure_rpi_uart.py": "2418794f8b662f851338724ce61138f762e87ef6ffc432dd63e7313df71fb5c3",
+    "tools/integrate_freertos.py": "4f255ed75e93e88f9f256db92db1cf0d1a151dfec885b91dfc41c3616049375c",
+    "tools/record_mileage.py": "cc43f50f35b0b7c49b925a8796f528231b9d6c105bb5806cad6b0953b3088862",
+    "串口通信协议与数据结构说明_20261026.md": "994e375ebf64455fc58cf942e109f2ddd496f2896194b0f4928db474ecd8c152",
+    "四路驱动接线.md": "f44e6dd5fe1c6c354e591eb4f1339645c77be86526232033532a15628fb40354",
+    "当前状态与下一步.md": "7c745cf620afe1f775fedd88240593e6f8c72fadb0f867af006deac810847c48",
+    "树莓派与调试双串口说明_20261027.md": "3fc065e4aa1bc27734a249411afa58eb6863de479dae437f3538bd415ffe60b1"
+  }
+}

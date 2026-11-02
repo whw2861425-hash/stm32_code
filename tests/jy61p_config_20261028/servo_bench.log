@@ -1,0 +1,12 @@
+test_edge_brackets_are_excluded_and_disabled_is_always_low (test_servo_bench.ServoBenchChecks.test_edge_brackets_are_excluded_and_disabled_is_always_low) ... ok
+test_excluded_and_missing_devices_do_not_trigger_fallback (test_servo_bench.ServoBenchChecks.test_excluded_and_missing_devices_do_not_trigger_fallback) ... ok
+test_normal_preferred_even_when_vcp_approved_and_stale_port_is_configured (test_servo_bench.ServoBenchChecks.test_normal_preferred_even_when_vcp_approved_and_stale_port_is_configured) ... ok
+test_request_bounds_prevent_outside_range_hardware_writes (test_servo_bench.ServoBenchChecks.test_request_bounds_prevent_outside_range_hardware_writes) ... ok
+test_successful_engine_return_saves_capture_and_hashes (test_servo_bench.ServoBenchChecks.test_successful_engine_return_saves_capture_and_hashes) ... ok
+test_third_output_mapping_and_cleanup_disable_all_three (test_servo_bench.ServoBenchChecks.test_third_output_mapping_and_cleanup_disable_all_three) ... ok
+test_vcp_requires_approval (test_servo_bench.ServoBenchChecks.test_vcp_requires_approval) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.014s
+
+OK

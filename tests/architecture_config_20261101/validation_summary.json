@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-01",
+  "scope": "应用参数集中、模块职责整理、依赖清理及注释；只编译，不操作硬件",
+  "configuration": "Core/Inc/app_config.h",
+  "algorithm": "incremental PI (no derivative term)",
+  "host_c_regression": {
+    "exit_code": 0,
+    "log": "host_regression_final.log",
+    "compiler_flags": "-std=c11 -O2 -Wall -Wextra -Werror"
+  },
+  "configuration_tests": {
+    "passed": 3,
+    "log": "config_checks.log",
+    "checks": [
+      "unique ownership",
+      "edited-file control/odometry behavior and nonfinite stationary rejection",
+      "CubeMX block recovery and idempotence"
+    ]
+  },
+  "control_equivalence": {
+    "period_ms": [
+      1,
+      2,
+      10
+    ],
+    "public_state_comparisons": [
+      202456,
+      201731,
+      201151
+    ],
+    "total": 605338,
+    "scope": "existing reference, 100000 random legacy-range steps per period and fault/idle/reversal paths"
+  },
+  "keil": {
+    "exit_code": 0,
+    "errors": 0,
+    "warnings": 0,
+    "flashed": false,
+    "log": "keil_final.log",
+    "runner_log": "keil_build.log",
+    "rom_bytes": 100376,
+    "static_ram_bytes": 24360,
+    "previous_rom_bytes": 100156,
+    "previous_static_ram_bytes": 24360
+  },
+  "artifact_sha256": {
+    "MDK-ARM/TB6612/TB6612.hex": "0a3a26a7127ee282877786c6c1a545d323089e86db027798fcb22cf12405183b",
+    "MDK-ARM/TB6612/TB6612.axf": "b44aaab0ab5a1e24e09a798325ba3fcbec84aafee6d5edeac388c358eadb85e8",
+    "MDK-ARM/TB6612/TB6612.map": "7af9bc1eeaef45ca14665005c971cb4ee5d594a3490965139b2afceb8f7ceeb8"
+  },
+  "supplementary_python_discovery": {
+    "exit_code": 1,
+    "successful_tests": 66,
+    "unimported_module": "test_motion_capture",
+    "reason": "existing analysis dependency numpy unavailable in installed Python environments",
+    "log": "python_regression.log"
+  },
+  "environment_retries": "GCC and Keil assembler initially failed with Windows DLL relocation in restricted context; normal host offline reruns succeeded. Failed Keil output retained in keil_sandbox_failure.log.",
+  "board_effects": {
+    "flash": false,
+    "reset": false,
+    "serial": false,
+    "motor": false,
+    "servo": false
+  },
+  "behavior_note": "正常参数与控制行为保持；任务直接重置里程计时拒绝NaN/Inf速度，和串口重置/CLEAR共用静止判据。",
+  "limitations": [
+    "No board or mechanism verification",
+    "No measured runtime/CPU benefit claimed",
+    "Wheel odometry is not ground-truth position",
+    "Supplementary legacy CSV analysis tests need NumPy"
+  ],
+  "backup": "archive/architecture_config_before_20261101.zip",
+  "changed_file_count": 64,
+  "supplemental_backup": "tests/architecture_config_20261101/before_user_guides.zip"
+}

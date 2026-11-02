@@ -1,0 +1,29 @@
+{"phase": "initial_STOP", "rpm": 0, "samples": 58, "parked": true}
+{"phase": "configured_parked", "rpm": 0, "samples": 20, "parked": true}
+{"phase": "forward_60_STOP", "rpm": 0, "samples": 55, "parked": true}
+{"movement": "forward_60", "mean_rpm": [17.342, 17.867, 17.035, 18.262], "encoder_motion_after_STOP": {"body_dx_m": 0.12124951556324959, "body_dy_m": -0.00267593190073967, "yaw_rad": 0.0007252544718604106}}
+{"phase": "reverse_60_STOP", "rpm": 0, "samples": 55, "parked": true}
+{"movement": "reverse_60", "mean_rpm": [-17.44, -17.347, -17.746, -17.453], "encoder_motion_after_STOP": {"body_dx_m": -0.12289850786328316, "body_dy_m": -0.0003754943609237671, "yaw_rad": -0.0025647031108686027}}
+{"phase": "forward_100_STOP", "rpm": 0, "samples": 58, "parked": true}
+{"movement": "forward_100", "mean_rpm": [29.54, 29.165, 29.431, 29.441], "encoder_motion_after_STOP": {"body_dx_m": 0.2122245393693447, "body_dy_m": -0.0016964897513389587, "yaw_rad": 0.00018924197742930133}}
+{"phase": "reverse_100_STOP", "rpm": 0, "samples": 55, "parked": true}
+{"movement": "reverse_100", "mean_rpm": [-29.291, -29.302, -29.53, -29.533], "encoder_motion_after_STOP": {"body_dx_m": -0.21408389508724213, "body_dy_m": -0.00019453465938568115, "yaw_rad": -0.002627818391668752}}
+{"phase": "left_30_STOP", "rpm": 0, "samples": 55, "parked": true}
+{"movement": "left_30", "mean_rpm": [9.134, -8.453, 9.462, -8.616], "encoder_motion_after_STOP": {"body_dx_m": -0.0016286354511976242, "body_dy_m": 0.046330103650689125, "yaw_rad": 0.00466694743770649}}
+{"phase": "right_30_STOP", "rpm": 0, "samples": 57, "parked": true}
+{"movement": "right_30", "mean_rpm": [-10.941, 9.894, -11.139, 8.95], "encoder_motion_after_STOP": {"body_dx_m": 0.0010269470512866974, "body_dy_m": -0.047651104629039764, "yaw_rad": -0.005718052290296909}}
+{"phase": "left_60_STOP", "rpm": 0, "samples": 57, "parked": true}
+{"movement": "left_60", "mean_rpm": [17.597, -17.706, 17.032, -18.344], "encoder_motion_after_STOP": {"body_dx_m": -0.002327590249478817, "body_dy_m": 0.11486617382615805, "yaw_rad": 0.0024490797594466616}}
+{"phase": "right_60_STOP", "rpm": 0, "samples": 55, "parked": true}
+{"movement": "right_60", "mean_rpm": [-17.986, 17.676, -17.901, 17.352], "encoder_motion_after_STOP": {"body_dx_m": 0.0008776532486081123, "body_dy_m": -0.11544750351458788, "yaw_rad": -0.00622257205993491}}
+{"phase": "ccw_100_STOP", "rpm": 0, "samples": 57, "parked": true}
+{"movement": "ccw_100", "mean_rpm": [-6.985, 6.194, 7.098, -7.72], "encoder_motion_after_STOP": {"body_dx_m": 0.0014861291274428368, "body_dy_m": -0.000554191879928112, "yaw_rad": 0.1370123385012039}}
+{"phase": "cw_100_STOP", "rpm": 0, "samples": 57, "parked": true}
+{"movement": "cw_100", "mean_rpm": [6.622, -6.742, -7.246, 7.693], "encoder_motion_after_STOP": {"body_dx_m": 0.0010676579549908638, "body_dy_m": -0.0015019597485661507, "yaw_rad": -0.14709248588347745}}
+{"phase": "ccw_200_STOP", "rpm": 0, "samples": 55, "parked": true}
+{"movement": "ccw_200", "mean_rpm": [-13.848, 12.539, 13.037, -13.303], "encoder_motion_after_STOP": {"body_dx_m": 0.00015381514094769955, "body_dy_m": -0.00011762627400457859, "yaw_rad": 0.3737120442940649}}
+{"phase": "cw_200_STOP", "rpm": 0, "samples": 56, "parked": true}
+{"movement": "cw_200", "mean_rpm": [11.984, -12.393, -12.792, 13.32], "encoder_motion_after_STOP": {"body_dx_m": -0.0004818027373403311, "body_dy_m": -0.0016580389346927404, "yaw_rad": -0.3780321086943842}}
+{"name": "control_overruns", "before": 0, "after": 0}
+{"phase": "final_STOP", "rpm": 0, "samples": 61, "parked": true}
+{"status": "GROUND_UART_COMPLETED", "exit_code": 0, "output": "C:\\Users\\whw\\Desktop\\32\\TB6612\\tests\\direction_fix_ground_matrix_20261018.json"}

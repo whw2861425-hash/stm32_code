@@ -1,0 +1,5 @@
+In file included from Core/Inc/servo.h:14,
+                 from Core/Src/servo.c:1:
+Core/Inc/servo_config.h:37:2: error: #error "Gripper state pulse must be within SERVO_MIN_PULSE_US..SERVO_MAX_PULSE_US"
+ #error "Gripper state pulse must be within SERVO_MIN_PULSE_US..SERVO_MAX_PULSE_US"
+  ^~~~~

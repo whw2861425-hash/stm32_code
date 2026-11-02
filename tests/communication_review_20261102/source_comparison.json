@@ -1,0 +1,38 @@
+[
+  {
+    "path": "Core/Src/main.c",
+    "baseline_sha256_verified": true,
+    "current_sha256": "566c5a59fa02fe2ad22512ad2079a370bf17e7747aaeab364c717a74cc6093f2",
+    "text_changed": false
+  },
+  {
+    "path": "Core/Src/freertos.c",
+    "baseline_sha256_verified": true,
+    "current_sha256": "d376d79ecc583c027f380a69582af1fdd27a8d9dc000ce152c38efb8a5a1f0a7",
+    "text_changed": true
+  },
+  {
+    "path": "Core/Src/tim.c",
+    "baseline_sha256_verified": true,
+    "current_sha256": "c6d40d7148ea3a7321db5d32f994c3a138153973b4947248a0cceac45c7568da",
+    "text_changed": true
+  },
+  {
+    "path": "Core/Src/usart.c",
+    "baseline_sha256_verified": true,
+    "current_sha256": "8b66396ea0ff6c7eb77eaa6dfe506bed2a326b81080df73fec31680801cdcb09",
+    "text_changed": false
+  },
+  {
+    "path": "Core/Inc/FreeRTOSConfig.h",
+    "baseline_sha256_verified": true,
+    "current_sha256": "a01e8d346ed6e2b12bbbf6e79d2ef342c85a77b66d766d3f6f7e66fbfc4786cb",
+    "text_changed": false
+  },
+  {
+    "path": "Core/Src/control_uart_rx.c",
+    "baseline_sha256_verified": true,
+    "current_sha256": "c03a8952a8122544f3363a85584ecb9754bbe004e807c68f57c5c0664d51fc01",
+    "text_changed": true
+  }
+]

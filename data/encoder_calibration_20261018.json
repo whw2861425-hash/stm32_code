@@ -1,0 +1,76 @@
+{
+  "date_local": "2026-10-18",
+  "wheel_order": [
+    "A rear-left",
+    "B rear-right",
+    "C front-right",
+    "D front-left"
+  ],
+  "output_signs_unchanged": [
+    -1,
+    -1,
+    1,
+    1
+  ],
+  "previous_encoder_signs": [
+    -1,
+    1,
+    1,
+    -1
+  ],
+  "encoder_signs_verified": [
+    1,
+    -1,
+    -1,
+    1
+  ],
+  "before_measured_logical_counts": {
+    "name": "open_loop_directions",
+    "forward": [
+      -23206,
+      -23696,
+      -25739,
+      -25136
+    ],
+    "reverse": [
+      22172,
+      23877,
+      26037,
+      25408
+    ],
+    "result_mask": 0
+  },
+  "after_measured_logical_counts": {
+    "name": "open_loop_directions",
+    "forward": [
+      23655,
+      23613,
+      25540,
+      25299
+    ],
+    "reverse": [
+      -23028,
+      -23740,
+      -25925,
+      -25169
+    ],
+    "result_mask": 0
+  },
+  "before_raw_counts_derived_from_old_signs": {
+    "forward": [
+      23206,
+      -23696,
+      -25739,
+      25136
+    ],
+    "reverse": [
+      -22172,
+      23877,
+      26037,
+      -25408
+    ]
+  },
+  "scope": "Command-positive motor/encoder consistency, lifted wheels, 20 percent output. Chassis-forward orientation and external RPM scale not independently calibrated.",
+  "source_before": "tests/autodebug_motor_before_20261018.json",
+  "source_after": "tests/autodebug_motor_verified_20261018.json"
+}

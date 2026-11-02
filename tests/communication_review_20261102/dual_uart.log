@@ -1,0 +1,4 @@
+DUAL UART PASS 01 separate DMA buffers, busy state, callback dispatch and TX statistics
+DUAL UART PASS 02 separate RX rings and independent discard/continuity epochs
+DUAL UART PASS 03 errors and overflow on one UART do not corrupt the other
+DUAL UART PASS 04 independent timeout/abort and buffer lifetime until abort completion

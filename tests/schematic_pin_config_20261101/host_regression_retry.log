@@ -1,0 +1,13 @@
+PROJECT INTEGRATION CHECK PASSED (400 MHz, 1kHz RTOS, 20kHz PWM, UART DMA, TIM7, sources, IRQ)
+Program 'gcc.exe' failed to run: {Illegal System DLL Relocation}
+The system DLL %hs was relocated in memory. The application will not run properly.
+The relocation occurred because the DLL %hs occupied an address range reserved for Windows system DLLs. The vendor supp
+lying the DLL should be contacted for a new DLLAt C:\Users\whw\Desktop\32\TB6612\tests\run_tests.ps1:5 char:3
++   & gcc -std=c11 -O2 -Wall -Wextra -Werror -Itests/gpio -ICore/Inc te ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
+At C:\Users\whw\Desktop\32\TB6612\tests\run_tests.ps1:5 char:3
++   & gcc -std=c11 -O2 -Wall -Wextra -Werror -Itests/gpio -ICore/Inc te ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 

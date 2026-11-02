@@ -1,0 +1,14 @@
+test_encoder_limits_include_wrong_axis_motion (test_ground_test.GroundChecks.test_encoder_limits_include_wrong_axis_motion) ... ok
+test_faster_sequence_fits_uart_and_travel_limits (test_ground_test.GroundChecks.test_faster_sequence_fits_uart_and_travel_limits) ... ok
+{"serial_description": "mock USB", "runtime_port": "selected-device", "hwid": "mock"}
+test_probe_failure_still_stops_and_saves_raw_evidence (test_ground_test.GroundChecks.test_probe_failure_still_stops_and_saves_raw_evidence) ... ok
+test_short_sequence_has_only_two_bounded_straight_legs (test_ground_test.GroundChecks.test_short_sequence_has_only_two_bounded_straight_legs) ... ok
+test_single_raw_spike_does_not_stop_normal_count_speed (test_ground_test.GroundChecks.test_single_raw_spike_does_not_stop_normal_count_speed) ... ok
+test_sustained_fast_encoder_speed_still_stops (test_ground_test.GroundChecks.test_sustained_fast_encoder_speed_still_stops) ... ok
+test_translation_and_rotation_wheel_mapping (test_ground_test.GroundChecks.test_translation_and_rotation_wheel_mapping) ... ok
+test_unbounded_requests_rejected_before_motion (test_ground_test.GroundChecks.test_unbounded_requests_rejected_before_motion) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.064s
+
+OK

@@ -1,0 +1,322 @@
+[
+  {
+    "path": "Core/Src/app_rtos.c",
+    "before_sha256": "c2335c7421b19e7aa4468e5e94dd25c81a6ebd5749a16d61ded390c608194d31",
+    "after_sha256": "3c7cff800a2e8c424d1f0920a98f4c6ef88e82c41257b5acc83b9ccfa6f480f6"
+  },
+  {
+    "path": "Core/Src/chassis_command.c",
+    "before_sha256": "0d6a3eb904010919b6cb81f9336b115ca63584d0f967e677d0d0d101823a6c15",
+    "after_sha256": "d9d67964bee6cde26a3ef95dfe68321756476013f2c2a4a7d5ebc79044750ea7"
+  },
+  {
+    "path": "Core/Src/chassis_serial.c",
+    "before_sha256": "4a440b9198aa5da95a41acce3866bb8cb9df8dfea5543626ae648dead617b021",
+    "after_sha256": "11a4a28e73d503a6195719d5ea03012811228836a3eb2acc268212072c9ea2f2"
+  },
+  {
+    "path": "Core/Src/control_uart.c",
+    "before_sha256": "02d1034445cf1bb51953d91ce7f23c00845ffe6ad688ae13a779e2c0e9d0c306",
+    "after_sha256": "33c1bbe6c8a722ca89366e0e10c4bfd380f7f8af2912dc36f36d12f39863863a"
+  },
+  {
+    "path": "Core/Src/control_uart_rx.c",
+    "before_sha256": "0d22fa8d872627ce9a63f7ed99104a3404e59efc8a99ff020741f0434873652c",
+    "after_sha256": "774bc7ab78745bb29ec0e7558138668fb732924653b5081c60d065d0999a13d1"
+  },
+  {
+    "path": "Core/Src/debug_uart.c",
+    "before_sha256": "6fb9124d9a6dbe45f3ce561965fb726709dc47ac19dc6b8a4b87187738bd39f3",
+    "after_sha256": "4d1524c2466e8819ee6783a6b9dead32a08ef93f398568068fbf9d469f410b3a"
+  },
+  {
+    "path": "Core/Src/freertos.c",
+    "before_sha256": "d376d79ecc583c027f380a69582af1fdd27a8d9dc000ce152c38efb8a5a1f0a7",
+    "after_sha256": "4148b1b96eba6a6d582430a1672a69059a24c3b54ef4d38770162ff091e11646"
+  },
+  {
+    "path": "Core/Src/fused_odometry.c",
+    "before_sha256": "8b28ce6af2eeb876c02bdfe70f57c9ef7e9858a96375caf0dfc54e81868be7e4",
+    "after_sha256": "fd5b5b3c5fa24f1467001180c22cd2ad47de12699ddb3323588552ffa676ad2c"
+  },
+  {
+    "path": "Core/Src/imu_uart.c",
+    "before_sha256": "baa1a6f021100d9ea8b737ab8a696658fd8bf49523e1380b98cbd23d0c7ce74f",
+    "after_sha256": "ded4eb5dea38508f93d64e655ad50785e9b194b3e286437e8e6f0275455942a6"
+  },
+  {
+    "path": "Core/Src/main.c",
+    "before_sha256": "f023a0be742dd1bdb928c3afca30828726347d7f34c477ea2932cae7e15a1269",
+    "after_sha256": "784263dd3562c2582b53bee8d8839e6b2af7336bad2a798d76d1d88eca45ac39"
+  },
+  {
+    "path": "Core/Src/mileage_log.c",
+    "before_sha256": "774dda83e213abceb48cca737c1ff20a6c3015884064a36866c0db764f62555a",
+    "after_sha256": "cb5318f5fb0ca3a88cd11df7a0cb4f12cb4e43bb622361810eaed0b4861134a9"
+  },
+  {
+    "path": "Core/Src/motor_control.c",
+    "before_sha256": "9b07964df4256b500e4d93d0aeef7e8d0e454d91a7b0b663de19b47d3a24f4f6",
+    "after_sha256": "1b83771d14ab24b052ca21930731fd8908754988f1576e537c20cb4aa87d0c5d"
+  },
+  {
+    "path": "Core/Src/motor_driver.c",
+    "before_sha256": "7c3ceb061f53cf94c0f2b9b7f7c915428e5373778ef51af68207a3e15e71d221",
+    "after_sha256": "607eefad8b394f9fb7aaebb8f06c24f69a83d4d2987033c825764506054d8129"
+  },
+  {
+    "path": "Core/Src/motor_encoder.c",
+    "before_sha256": "6738f0ad12f533cc2856331555440feff202b747a0275b825f213c3f5b7b8e74",
+    "after_sha256": "437e46489403a0d9816a9d783b8bdf7572677ecc9703b29cf34cae4e39aeb371"
+  },
+  {
+    "path": "Core/Src/motor_output.c",
+    "before_sha256": "192bd2054007b83e668844e3f7ac8fa3da30e30699fd7c41fff5b2d3e4dafb43",
+    "after_sha256": "3a3ff42a56b67e3b03a024e9f82a4722cf402c2737ce83dd03da770d20f6e3a2"
+  },
+  {
+    "path": "Core/Src/motor_pi.c",
+    "before_sha256": "56fe6acbe969a710dea65268a8e62b77eeccada97efa076912d3122b9d636ca1",
+    "after_sha256": "7acd24a504b11f975c6d36914bded2328416d75447d48976045abb818a93c999"
+  },
+  {
+    "path": "Core/Src/motor_telemetry.c",
+    "before_sha256": "2c6b40c21966bd4c34d081658225179befca081400fa2fcec011031949da1e79",
+    "after_sha256": "170245dd52e274c6222d90c85daef2068bcb2d1fabee5213e22f10ce21d51c5f"
+  },
+  {
+    "path": "Core/Src/motor_tuning_example.c",
+    "before_sha256": "9d9ed286b7f1e7507c6305357969b6c5c4bbc91f67a078766ce72c91699db9e7",
+    "after_sha256": "7e20c8772baaf6d8f20f76ea2ad41d2c8d839156bd585f269f237315b45321d1"
+  },
+  {
+    "path": "Core/Src/ms901m.c",
+    "before_sha256": "52c9cc815a6833b0ac9514679fc4de9c8a19a65e852c2f092abc69126046c3d4",
+    "after_sha256": "53dde6ee58cb0cf6dda09cefc46195b9b6f875d80b85a4eae24f1f5e1eed6e5d"
+  },
+  {
+    "path": "Core/Src/rpi_link.c",
+    "before_sha256": "92c3b915b178ada21ad2c9f19ae48554f9b79fee60f9f96d6c7ff4a08368a942",
+    "after_sha256": "35a24701e6cfd6ef9035b941c6111e95ef1b450d2751e5a3e4fc7504579500f9"
+  },
+  {
+    "path": "Core/Src/servo.c",
+    "before_sha256": "ee04125026041c03b4f5e9c98cd75f086985daa41a513d282714125fa0b42d43",
+    "after_sha256": "bffecc436924198bb5c382e08fd099dd1f0f7e675444e6fa649ae34c1d87a57c"
+  },
+  {
+    "path": "Core/Src/stm32_protocol.c",
+    "before_sha256": "ea1f8795c5927be56ab68ef8d487a508ed841cf85d634c73c8234453ab27fa36",
+    "after_sha256": "6b260b8d12e655cfaeaad61c80102a7ac90606806a09c913a532ec9118e61be6"
+  },
+  {
+    "path": "Core/Src/tim.c",
+    "before_sha256": "890ae6ac77c169aa2ffac8464c0b1ed909146a90eb5770494741b2883e17f5d6",
+    "after_sha256": "d50733f788e8b37cfcdeae8704dbeb72e2e8200d6bafbc3b682c83848a15f701"
+  },
+  {
+    "path": "Core/Src/usart.c",
+    "before_sha256": "a0f2be2c0e3dca256d0227d0726dfc0d8af7ac98dfa374aa1bbe099c9a99af7e",
+    "after_sha256": "b43d21860c043867f4923743cc7dd370385f8d7565354f658c8ac8355e9bbba9"
+  },
+  {
+    "path": "Core/Src/vofa.c",
+    "before_sha256": "ee35ff71309dd9e93e099266ff0c46e950c53c61306429216305d8cf1e2c39a9",
+    "after_sha256": "ac2dc4e264c163605332a1a528f77f183b583fe4c944c47524dd07d548aa5d79"
+  },
+  {
+    "path": "Core/Src/voltage_monitor.c",
+    "before_sha256": "898ca144f4251c5a8f4dc3b468d98f1f87f69e168d8c8044a5764514c3e72f3c",
+    "after_sha256": "b99350f2ec5108d29243f743ae9c9472a3af6e0549d78b590628ea66e08fa08a"
+  },
+  {
+    "path": "Core/Inc/app_rtos.h",
+    "before_sha256": "f1e7639c16320b04634958e9de3c93e52a6b71d6f196f7ab5b78b7d0e75d0575",
+    "after_sha256": "67c36350c83b9fd1e1b45d53d8065901582935bd40b8695d7f6c37ee9fd61dd7"
+  },
+  {
+    "path": "Core/Inc/chassis_command.h",
+    "before_sha256": "6b4dd69561eff86d6f24dcb2595cf68c79b85353134e7da925ff15b2c2b79e4c",
+    "after_sha256": "e411f6d2ce22366dc1b3b1a34d6792429de01405dd91badc5b0bac9cdc5e7e58"
+  },
+  {
+    "path": "Core/Inc/chassis_serial.h",
+    "before_sha256": "b4aa33a11d1387abb7848aebff203bb2141fb7afaa21ae09e82a500f1474d4a7",
+    "after_sha256": "64d396d3b6e99e8d485aa50f4aea28ad534c9d9c402fae74006f71f15c5c5b44"
+  },
+  {
+    "path": "Core/Inc/control_uart.h",
+    "before_sha256": "1ea9bbef480a2d9f341596ac35da2fea32ff3d5a438b592883a177ee7d548a91",
+    "after_sha256": "911454afee427dfefce562fd5e6afffe067374cce21579e0e4785dd7817d16ee"
+  },
+  {
+    "path": "Core/Inc/debug_uart.h",
+    "before_sha256": "8fcc651540d6d18ac4e0813c1f3267d7c32ccafe6880a87e3860a3c783d918a4",
+    "after_sha256": "09cfb962834ce95473eba58f76e7e193eec16d19da29e9470f64cf8e02f169a7"
+  },
+  {
+    "path": "Core/Inc/FreeRTOSConfig.h",
+    "before_sha256": "0b463e614ffa7737ff681346ba235cf0756dc5861100e67568254bced504dec7",
+    "after_sha256": "3bddf6e92bce40b97ab2e7c10d1705c33d938ad2bfba226059ba5f3949b2e73b"
+  },
+  {
+    "path": "Core/Inc/fused_odometry.h",
+    "before_sha256": "b98d3716a34e8234a2496729a45f87b7175df3a1aba43cb8ce29590db2336708",
+    "after_sha256": "7f64f1dc89a926a82ff8c75586e71966e347adbd3cc323a1bc44a844ec469078"
+  },
+  {
+    "path": "Core/Inc/imu_uart.h",
+    "before_sha256": "28187c74428cd38095ddd0b0c372cd9b7903620f742634fe79224a068b5ba02c",
+    "after_sha256": "adbbed9f249ee64f1d5cada004dec2013e175a0ffc1aa8800ab91a1a142f9681"
+  },
+  {
+    "path": "Core/Inc/imu_uart_config.h",
+    "before_sha256": "d4a10b2711c084319bfed3e89b3b10acd984a06b9067390e40788dc5f229cb9f",
+    "after_sha256": "7b175ec1a0ee5cf36febd46fcd66c9f07d670f91e4dee370f9cd3d407f932f36"
+  },
+  {
+    "path": "Core/Inc/mileage_log.h",
+    "before_sha256": "a581bf36a5f54fbed892c2f519ac126d9fd48079cd24dfdf02cd7f7219029be8",
+    "after_sha256": "d4b9f4dd1079d4f9b99111ea862fe8aadbebc766ed0c123c4e3efa96a59d38f4"
+  },
+  {
+    "path": "Core/Inc/motor_control.h",
+    "before_sha256": "d9974d8796ad610d2431f70a5eb5c54627c2ec574c0f4194fd3a68000d366fab",
+    "after_sha256": "6212e148c9dd519964223c8896c9ea4c408c0f6880a8ef56af0e6f8424d5d766"
+  },
+  {
+    "path": "Core/Inc/motor_pi.h",
+    "before_sha256": "2c8c0e6051f8ab2e4f1b02650665be040be00b6ceed946c0c68fe1a02578a724",
+    "after_sha256": "60172fcaa2beda24d960b5b131d5a3bd3f1b3934d606110fa7e07601b2726127"
+  },
+  {
+    "path": "Core/Inc/motor_telemetry.h",
+    "before_sha256": "fcf3586b8c9311090830d378d814ddedbca36eeceaab1377ada5aa6d2d540686",
+    "after_sha256": "66fa0356a60282795848068bbe4ed5ab91c1a5cf78b7534ea653da59590716a9"
+  },
+  {
+    "path": "Core/Inc/motor_tuning_example.h",
+    "before_sha256": "ec77e9c949bbb0c0021d0f6e97062d38b0e3c6eff561f2961ffcd188359983b1",
+    "after_sha256": "6805af00ac3f2cc25303b640c41379c37270c66f411ffbacf94346675d9a99b2"
+  },
+  {
+    "path": "Core/Inc/ms901m.h",
+    "before_sha256": "9d3ec5b57916b58a9476cfdc783bbc9a683dab0ba2463204656e31f841b9661a",
+    "after_sha256": "0b030496332d3ee2790d90f64fd4e61be33b58ed73cded188f01ef4b472e4ee7"
+  },
+  {
+    "path": "Core/Inc/rpi_link.h",
+    "before_sha256": "aafceaac0b66d1377d3ecfc54bfeecfd4b256dc2ab2c76f82bee06cba8a7ea4e",
+    "after_sha256": "0694fbb54d581663dfa7c0105815ee5fd4caeab0bc121af193800d982919aaf4"
+  },
+  {
+    "path": "Core/Inc/servo.h",
+    "before_sha256": "efa583b178cfc3e7dfb733ce08355950757751ef5708f35691332ae86a3a2f25",
+    "after_sha256": "6b237f5233e797ed0037ebfbf9bf372db1568a052b4d7b54670fc2d1f1b9fa03"
+  },
+  {
+    "path": "Core/Inc/servo_config.h",
+    "before_sha256": "c27b31e40596a985d9d354938453eda5476a3292d059dee3967684d6554ef15d",
+    "after_sha256": "dd72616c963dae1c73c701e21dc49f89491e638f52096ce06a1a69d76aac6bb9"
+  },
+  {
+    "path": "Core/Inc/stm32_protocol.h",
+    "before_sha256": "434be02b0f15aa9157be7a170d3fcf78a286796854e9c446688090c5bd749592",
+    "after_sha256": "c9b3894626cae3d1a47d1c9be6d9b6e874a4a3f9192475e5f03cc9911fd79b5a"
+  },
+  {
+    "path": "Core/Inc/uart_config.h",
+    "before_sha256": "73bb08e0dafbfef5e5ba633049aeea53bb90263412d999cbc5477c10d63354d4",
+    "after_sha256": "4f52a605df5191e4e54bbe2d01e8523fac79cc901dbec21dcbc1e64a3eccfac3"
+  },
+  {
+    "path": "Core/Inc/voltage_monitor.h",
+    "before_sha256": "efec6e2a9bf0d091d3cac88bd029e1a92c8d6e3c505f785e9706592b9777cf0d",
+    "after_sha256": "1fd7e8c5e6e27457a74484300faf4d48ffff42436c8dcf2fde97ef43c41e577d"
+  },
+  {
+    "path": "tests/check_project.ps1",
+    "before_sha256": "24f0fab9f1b1738357ba8e8c0f749fae4cfc1a33aef99dd70507b56b9dfea878",
+    "after_sha256": "3a90a0e8360e04690d0335f951a55324627e20dd82a10c1b75528b5cebe1243e"
+  },
+  {
+    "path": "tests/run_tests.ps1",
+    "before_sha256": "dd66e2e2c3f8236aeff4b7dc8823706ec11dd90c477aa8e4886e0ed37611c302",
+    "after_sha256": "87db789ec5b6f8f1cf909f03d432cceb5af48a5325e9e51a7e22243ad0253738"
+  },
+  {
+    "path": "tools/integrate_freertos.py",
+    "before_sha256": "722b11ba5ea90e7eab738a96099703278398588f1dda000510c2330e62fc978b",
+    "after_sha256": "fba0c7c0274dff0daef3a087685eb21856581c14be59a2ee0bd62624e25eb534"
+  },
+  {
+    "path": "README.md",
+    "before_sha256": "5690275734ea8afff56eb7283f57dd4990a08218b577874e8167b1246d32efe8",
+    "after_sha256": "f8cd93469d092535d6ee51a32c06db0530d908e03a3d0362ee474999267997ee"
+  },
+  {
+    "path": "当前状态与下一步.md",
+    "before_sha256": "dd22740ebb8764edded042b972ba1d7c0cbd6a524bc367974a49c9d473fcb74a",
+    "after_sha256": "0e5228c3eee18cea9c8c1a1ad7e1ca550cad461ed9d8a017650f61e9a6923866"
+  },
+  {
+    "path": "tests/README.md",
+    "before_sha256": "668125dbc972adf24f422fda4e99238b1c088dcba252ede62672a7f91442475d",
+    "after_sha256": "3a242791671563b29318ec54179dcf5e154740bcb0813842fcd5a2945644690b"
+  },
+  {
+    "path": "MDK-ARM/TB6612/TB6612.axf",
+    "before_sha256": "fac849806ef76e0cd90a39b724873602a52c8ad80779b800ac6dd76e20b0b151",
+    "after_sha256": "b44aaab0ab5a1e24e09a798325ba3fcbec84aafee6d5edeac388c358eadb85e8"
+  },
+  {
+    "path": "MDK-ARM/TB6612/TB6612.hex",
+    "before_sha256": "3d1f0ca72dc4b4b2b337aba941b5aee806b50692fdd9103b05c49b2f70433e46",
+    "after_sha256": "0a3a26a7127ee282877786c6c1a545d323089e86db027798fcb22cf12405183b"
+  },
+  {
+    "path": "MDK-ARM/TB6612/TB6612.map",
+    "before_sha256": "15d5a4b593d41c9cfb3b9666cb1033c64721802000de8278ff51124e70d197ff",
+    "after_sha256": "7af9bc1eeaef45ca14665005c971cb4ee5d594a3490965139b2afceb8f7ceeb8"
+  },
+  {
+    "path": ".clang-format",
+    "status": "added",
+    "sha256": "1438d3240bef05702334cf4506c37e34dcd763cc6eb4e01a5e36a18902c808de"
+  },
+  {
+    "path": "Core/Inc/app_config.h",
+    "status": "added",
+    "sha256": "53281a618c5bf595ce445e84ebd5fa238ce19054b48862a24096efb7dad6e4e9"
+  },
+  {
+    "path": "Core/Inc/motor_feedback.h",
+    "status": "added",
+    "sha256": "57f5c8e9de211735ff25ca36126148fdadda7189b6fee186d22325e9e6cef029"
+  },
+  {
+    "path": "tests/test_app_config.py",
+    "status": "added",
+    "sha256": "f5cde26fbe9e7dddd1294b830f398d266bd2011fa33767123462e9278261e62f"
+  },
+  {
+    "path": "参数配置与架构说明.md",
+    "status": "added",
+    "sha256": "64b89429792ef652bcd6bed12ad8b9bc83104f31dc60d2e8a1fed6fd06fc156e"
+  },
+  {
+    "path": "夹爪与云台调试说明.md",
+    "before_sha256": "6907a0ae5b8e38e3dbe5beffb4e75672daf7595ba3acc2d39a90195279229f62",
+    "after_sha256": "f1bad0d930a2e421ee171fccf502d41341b56b072586633757670a4e0cec72dc"
+  },
+  {
+    "path": "ATK_MS901M零漂优化说明.md",
+    "before_sha256": "19956beadd4596f3293c8f1f140e09bbbc762e41ff98a6bf716c76527a1dacf5",
+    "after_sha256": "4681eb90d43ab85b774a63ad20baf1a2546157e1cbd84af319ee5e8bddc1ecb8"
+  },
+  {
+    "path": "树莓派串口协议.md",
+    "before_sha256": "435e9bf6f5489e67837c422bb4edc2e90df0aef8be0520de13f02a2c223edf94",
+    "after_sha256": "d584a033564a83ca148122eba326d5a6cf1d6a97b3d696fb7f3abac5d4d7d18f"
+  }
+]

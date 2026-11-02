@@ -1,0 +1,898 @@
+{
+  "port": "COM3",
+  "baud": 921600,
+  "steps": [
+    [
+      0,
+      1.0
+    ],
+    [
+      1,
+      1.5
+    ],
+    [
+      0,
+      0.8
+    ],
+    [
+      2,
+      1.5
+    ],
+    [
+      0,
+      0.8
+    ],
+    [
+      1,
+      1.2
+    ],
+    [
+      0,
+      0.6
+    ]
+  ],
+  "base_sample": {
+    "applied": [
+      1450,
+      1500,
+      0
+    ],
+    "gimbal_state": 1,
+    "invalid": 0,
+    "ccr2": 1500,
+    "wheels": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "final_sample": {
+    "applied": [
+      1450,
+      1500,
+      0
+    ],
+    "gimbal_state": 1,
+    "invalid": 0,
+    "ccr2": 1500,
+    "wheels": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "step": 6,
+    "servo": 0,
+    "t": 0.581
+  },
+  "samples": [
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 0,
+      "servo": 0,
+      "t": 0.02
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 0,
+      "servo": 0,
+      "t": 0.204
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 0,
+      "servo": 0,
+      "t": 0.389
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 0,
+      "servo": 0,
+      "t": 0.573
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 0,
+      "servo": 0,
+      "t": 0.757
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 0,
+      "servo": 0,
+      "t": 0.943
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 1,
+      "servo": 1,
+      "t": 0.02
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 1,
+      "servo": 1,
+      "t": 0.205
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 1,
+      "servo": 1,
+      "t": 0.395
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 1,
+      "servo": 1,
+      "t": 0.582
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 1,
+      "servo": 1,
+      "t": 0.795
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 1,
+      "servo": 1,
+      "t": 0.984
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 1,
+      "servo": 1,
+      "t": 1.19
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 1,
+      "servo": 1,
+      "t": 1.379
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 2,
+      "servo": 0,
+      "t": 0.023
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 2,
+      "servo": 0,
+      "t": 0.224
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 2,
+      "servo": 0,
+      "t": 0.416
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 2,
+      "servo": 0,
+      "t": 0.608
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 2,
+      "servo": 0,
+      "t": 0.796
+    },
+    {
+      "applied": [
+        1450,
+        1000,
+        0
+      ],
+      "gimbal_state": 2,
+      "invalid": 0,
+      "ccr2": 1000,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 3,
+      "servo": 2,
+      "t": 0.023
+    },
+    {
+      "applied": [
+        1450,
+        1000,
+        0
+      ],
+      "gimbal_state": 2,
+      "invalid": 0,
+      "ccr2": 1000,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 3,
+      "servo": 2,
+      "t": 0.251
+    },
+    {
+      "applied": [
+        1450,
+        1000,
+        0
+      ],
+      "gimbal_state": 2,
+      "invalid": 0,
+      "ccr2": 1000,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 3,
+      "servo": 2,
+      "t": 0.471
+    },
+    {
+      "applied": [
+        1450,
+        1000,
+        0
+      ],
+      "gimbal_state": 2,
+      "invalid": 0,
+      "ccr2": 1000,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 3,
+      "servo": 2,
+      "t": 0.67
+    },
+    {
+      "applied": [
+        1450,
+        1000,
+        0
+      ],
+      "gimbal_state": 2,
+      "invalid": 0,
+      "ccr2": 1000,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 3,
+      "servo": 2,
+      "t": 0.859
+    },
+    {
+      "applied": [
+        1450,
+        1000,
+        0
+      ],
+      "gimbal_state": 2,
+      "invalid": 0,
+      "ccr2": 1000,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 3,
+      "servo": 2,
+      "t": 1.056
+    },
+    {
+      "applied": [
+        1450,
+        1000,
+        0
+      ],
+      "gimbal_state": 2,
+      "invalid": 0,
+      "ccr2": 1000,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 3,
+      "servo": 2,
+      "t": 1.241
+    },
+    {
+      "applied": [
+        1450,
+        1000,
+        0
+      ],
+      "gimbal_state": 2,
+      "invalid": 0,
+      "ccr2": 1000,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 3,
+      "servo": 2,
+      "t": 1.426
+    },
+    {
+      "applied": [
+        1450,
+        1000,
+        0
+      ],
+      "gimbal_state": 2,
+      "invalid": 0,
+      "ccr2": 1000,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 4,
+      "servo": 0,
+      "t": 0.038
+    },
+    {
+      "applied": [
+        1450,
+        1000,
+        0
+      ],
+      "gimbal_state": 2,
+      "invalid": 0,
+      "ccr2": 1000,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 4,
+      "servo": 0,
+      "t": 0.248
+    },
+    {
+      "applied": [
+        1450,
+        1000,
+        0
+      ],
+      "gimbal_state": 2,
+      "invalid": 0,
+      "ccr2": 1000,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 4,
+      "servo": 0,
+      "t": 0.435
+    },
+    {
+      "applied": [
+        1450,
+        1000,
+        0
+      ],
+      "gimbal_state": 2,
+      "invalid": 0,
+      "ccr2": 1000,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 4,
+      "servo": 0,
+      "t": 0.623
+    },
+    {
+      "applied": [
+        1450,
+        1000,
+        0
+      ],
+      "gimbal_state": 2,
+      "invalid": 0,
+      "ccr2": 1000,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 4,
+      "servo": 0,
+      "t": 0.808
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 5,
+      "servo": 1,
+      "t": 0.021
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 5,
+      "servo": 1,
+      "t": 0.208
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 5,
+      "servo": 1,
+      "t": 0.393
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 5,
+      "servo": 1,
+      "t": 0.579
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 5,
+      "servo": 1,
+      "t": 0.764
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 5,
+      "servo": 1,
+      "t": 0.951
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 5,
+      "servo": 1,
+      "t": 1.138
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 6,
+      "servo": 0,
+      "t": 0.021
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 6,
+      "servo": 0,
+      "t": 0.206
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 6,
+      "servo": 0,
+      "t": 0.394
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "invalid": 0,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 6,
+      "servo": 0,
+      "t": 0.581
+    }
+  ],
+  "state_frames": 382,
+  "crc_errors": 0,
+  "length_errors": 0,
+  "modes": [
+    0
+  ],
+  "voltage_mv": 11894,
+  "invalid_requests_delta": 0,
+  "passed": true,
+  "failures": []
+}

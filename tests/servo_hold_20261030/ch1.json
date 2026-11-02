@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "error": null,
+  "channel": 1,
+  "pin": "PB15 (TIM12_CH2)",
+  "steps": [
+    {
+      "pulse_us": 0,
+      "hold_s": 5.0,
+      "applied_us": 0,
+      "ccr": 0
+    },
+    {
+      "pulse_us": 1500,
+      "hold_s": 4.0,
+      "applied_us": 1500,
+      "ccr": 1500
+    },
+    {
+      "pulse_us": 1200,
+      "hold_s": 4.0,
+      "applied_us": 1200,
+      "ccr": 1200
+    },
+    {
+      "pulse_us": 1500,
+      "hold_s": 3.0,
+      "applied_us": 1500,
+      "ccr": 1500
+    },
+    {
+      "pulse_us": 1800,
+      "hold_s": 4.0,
+      "applied_us": 1800,
+      "ccr": 1800
+    },
+    {
+      "pulse_us": 0,
+      "hold_s": 3.0,
+      "applied_us": 0,
+      "ccr": 0
+    }
+  ],
+  "final_state": {
+    "applied_us": 0,
+    "ccr_us": 0,
+    "wheel_duty": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cpu_halted": false
+  },
+  "execution": "pyocd attach, hold g_servo_request_us, SWD only",
+  "firmware": {
+    "hex_sha256": "cd4515ab08d0e6a00fb24fbdf4f570c3615c68dff99a0c2ed46757db87f1b0f7",
+    "elf_sha256": "c05cb8cca14ac84f4640f2a09c6bdc9f370f3c2e3ea75d69d9aea90e86ba79ef"
+  },
+  "limitations": [
+    "Operator observes the horn; no encoder or current feedback on the servo",
+    "Servo power and load are external to the firmware"
+  ]
+}

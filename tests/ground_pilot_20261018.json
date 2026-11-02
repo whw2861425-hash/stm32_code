@@ -1,0 +1,59 @@
+{
+  "completed": false,
+  "stage": "pilot",
+  "error": "initial_STOP: no target acknowledgement in telemetry",
+  "cleanup_error": "UART telemetry stale for >400ms; stopping",
+  "conditions": "User confirmed ground, attended clear floor >=~1m",
+  "execution": "Attach to current firmware; no build/flash/reset/halt; UART motion and STOP",
+  "firmware_health_scope": "Ground script exit status only; not a new AutoDebug full-build result",
+  "temporary_output_limit_permille": 300,
+  "original_config_restored": false,
+  "configurations": [],
+  "checks": [],
+  "phases": [],
+  "transmissions": [
+    {
+      "host_monotonic": 552.671,
+      "wire": "$STOP*AF2E\r\n"
+    },
+    {
+      "host_monotonic": 552.984,
+      "wire": "$STOP*AF2E\r\n"
+    },
+    {
+      "host_monotonic": 553.046,
+      "wire": "$STOP*AF2E\r\n"
+    },
+    {
+      "host_monotonic": 553.109,
+      "wire": "$STOP*AF2E\r\n"
+    },
+    {
+      "host_monotonic": 553.171,
+      "wire": "$STOP*AF2E\r\n"
+    },
+    {
+      "host_monotonic": 553.234,
+      "wire": "$STOP*AF2E\r\n"
+    },
+    {
+      "host_monotonic": 553.296,
+      "wire": "$STOP*AF2E\r\n"
+    },
+    {
+      "host_monotonic": 553.296,
+      "wire": "$STOP*AF2E\r\n"
+    },
+    {
+      "host_monotonic": 553.296,
+      "wire": "$STOP*AF2E\r\n"
+    },
+    {
+      "host_monotonic": 553.359,
+      "wire": "$STOP*AF2E\r\n"
+    }
+  ],
+  "samples": [],
+  "final_parked": null,
+  "limitations": "Encoder-only estimates; physical direction/displacement/slip require external observation or measurement. Short segments do not establish steady PI accuracy."
+}

@@ -1,0 +1,25 @@
+{
+  "host": {
+    "exit_code": 0,
+    "command": [
+      "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\whw\\Desktop\\32\\TB6612\\tests\\run_tests.ps1"
+    ],
+    "log": "C:\\Users\\whw\\Desktop\\32\\TB6612\\tests\\schematic_pin_config_20261101\\host_final.log"
+  },
+  "build": {
+    "exit_code": 0,
+    "command": [
+      "C:\\Users\\whw\\.codex\\skills\\stm32-autodebug\\.venv\\Scripts\\python.exe",
+      "C:\\Users\\whw\\.codex\\skills\\stm32-autodebug\\kit\\run_autodebug.py",
+      "--project",
+      "C:\\Users\\whw\\Desktop\\32\\TB6612\\MDK-ARM\\TB6612.uvprojx",
+      "--no-flash"
+    ],
+    "log": "C:\\Users\\whw\\Desktop\\32\\TB6612\\tests\\schematic_pin_config_20261101\\build_final.log"
+  }
+}

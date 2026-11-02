@@ -1,0 +1,8 @@
+{
+  "tests\\wheel_direction_20261028\\board.json": "d62fcd166ad4b6b9e1eaa0824fe5e79b90388b5afc1a83995eff5b38bbd8470d",
+  "tests\\wheel_direction_20261028\\board.result.json": "3ee0e55630fa460880abd033c877f85bc61bf187e874149a07879be2e1c842ec",
+  "tests\\wheel_direction_20261028\\board.bin": "9a561ed3e26420341a852db8f52442aa9b64b45c8dcfc352f5b997b171df9e42",
+  "tests\\wheel_direction_20261028\\board.csv": "f7ea42d2c68d60001a0fb93e96914aff3258dd5d75ccea7b4f705ee765cf9976",
+  "tools\\autodebug_wheel_direction_test.py": "6b82b5fdd866419d996243be6df3857c4e63918c69cad2392b090ed0e4c5a0e8",
+  "MDK-ARM\\TB6612\\TB6612.hex": "d182cc33ff8a755e52f03a9d542172c08947ec1fd4b9a4d5da96f9346f52c11e"
+}

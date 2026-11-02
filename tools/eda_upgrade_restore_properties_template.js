@@ -1,0 +1,3 @@
+const original=__PROPERTIES__;const cs=await eda.sch_PrimitiveComponent.getAll();const refs=Object.fromEntries(cs.filter(c=>c.getState_Designator()).map(c=>[c.getState_Designator(),c]));let updated=0;
+for(const [ref,props]of Object.entries(original)){const attrs=await eda.sch_PrimitiveAttribute.getAll(refs[ref].getState_PrimitiveId());for(const a of attrs){const o=JSON.parse(JSON.stringify(a));if(Object.prototype.hasOwnProperty.call(props,o.key)&&String(props[o.key])!==String(o.value)){await eda.sch_PrimitiveAttribute.modify(a.getState_PrimitiveId(),{value:String(props[o.key])});updated++;}}}
+return {updated,saved:await eda.sch_Document.save()};

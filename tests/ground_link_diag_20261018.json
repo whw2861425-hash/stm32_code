@@ -1,0 +1,52 @@
+{
+  "opened": true,
+  "is_halted": false,
+  "uwTick": {
+    "address": "0x24001920",
+    "first": 588844,
+    "last": 588947
+  },
+  "xTickCount": {
+    "address": "0x200000e4",
+    "first": 588940,
+    "last": 589043
+  },
+  "g_telemetry_enabled": {
+    "address": "0x2400000c",
+    "first": 1,
+    "last": 1
+  },
+  "g_telemetry_units": {
+    "address": "0x2400000d",
+    "first": 0,
+    "last": 0
+  },
+  "g_telemetry_frames": {
+    "address": "0x24000310",
+    "first": 29462,
+    "last": 29468
+  },
+  "g_telemetry_errors": {
+    "address": "0x24000308",
+    "first": 0,
+    "last": 0
+  },
+  "g_telemetry_dropped": {
+    "address": "0x24000314",
+    "first": 0,
+    "last": 0
+  },
+  "g_chassis_accepted": {
+    "address": "0x24000224",
+    "first": 0,
+    "last": 0
+  },
+  "g_rtos_stats": {
+    "address": "0x200001b0",
+    "first": 589679,
+    "last": 589783
+  },
+  "0xe000ed28": "0x0",
+  "0xe000ed2c": "0x0",
+  "0xe000edf0": "0x1010001"
+}

@@ -1,0 +1,529 @@
+{
+  "date": "2026-10-27",
+  "scope": "USART3 JY61P + debug USART2 relocation + wheel/IMU fused odometry and runtime mileage CSV",
+  "ports": {
+    "raspberry_pi": {
+      "uart": "USART1",
+      "tx": "PA9",
+      "rx": "PA10",
+      "baud": 921600
+    },
+    "debug": {
+      "uart": "USART2",
+      "tx": "PD5",
+      "rx": "PD6",
+      "baud": 115200,
+      "tx_dma": "DMA1_Stream1"
+    },
+    "jy61p": {
+      "uart": "USART3",
+      "tx": "PB10",
+      "rx": "PB11",
+      "initial_baud": 9600,
+      "passive_scan": [
+        9600,
+        115200,
+        57600,
+        38400,
+        19200,
+        4800,
+        230400,
+        921600
+      ],
+      "rx_ring_usable": 511,
+      "sensor_commands_sent": false
+    }
+  },
+  "confirmed_user_requirements": {
+    "mounting": "horizontal / Z up / CCW increases yaw",
+    "recording": "runtime accumulation; computer/Raspberry Pi CSV; no MCU nonvolatile writes",
+    "axes": "x right, y forward; boot-forward yaw zero retained"
+  },
+  "fusion": {
+    "wheel_role": "body translation and fallback yaw",
+    "imu_role": "gyro-z prediction and gradual relative angle correction",
+    "gyro_prediction_weight": 0.98,
+    "wheel_prediction_weight": 0.02,
+    "angle_correction_tau_s": 0.5,
+    "imu_stale_ms": 250,
+    "tilt_gate_deg": 30,
+    "stationary_gyro_threshold_rad_s": 0.03,
+    "distance": "sum hypot(dx_body,dy_body); in-place turn excluded",
+    "reconnect": "reanchor relative yaw without a pose reset"
+  },
+  "recording": {
+    "rate_hz": 20,
+    "checksum": "CRC16 CCITT-FALSE",
+    "mode_commands": [
+      "LOG,1",
+      "LOG,0",
+      "ODOMRESET"
+    ],
+    "tool": "tools/record_mileage.py",
+    "mcu_power_loss_retention": false,
+    "csv_survives_in_host_file": true,
+    "synthetic_test_file": "tests/jy61p_fusion_20261027/synthetic_csv_wire.txt"
+  },
+  "verification": {
+    "c_groups": 217,
+    "c_exit_code": 0,
+    "python_checks": 24,
+    "python_exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "keil_exit_code": 0,
+    "keil_errors": 0,
+    "keil_warnings": 0,
+    "native_cubemx_uart_sources_match": true,
+    "registered_sources": 65,
+    "control_files_byte_identical": [
+      "Core/Src/motor_control.c",
+      "Core/Src/motor_driver.c",
+      "Core/Src/motor_pi.c",
+      "Core/Src/motor_output.c",
+      "Core/Src/motor_encoder.c",
+      "Core/Src/servo.c",
+      "Core/Src/tim.c",
+      "Core/Src/gpio.c",
+      "Core/Src/chassis_command.c",
+      "Core/Src/voltage_monitor.c",
+      "Core/Src/adc.c",
+      "Core/Inc/motor_control.h",
+      "Core/Inc/servo.h",
+      "Core/Inc/stm32h7xx_hal_conf.h",
+      "MDK-ARM/rtos_memory.sct"
+    ],
+    "clock_tree_properties_unchanged": true,
+    "dma_buffers": {
+      "control_uart": "0x24000040",
+      "debug_uart": "0x24000140"
+    },
+    "final_integration": "passed",
+    "generated_archive_hash_and_crc": "passed"
+  },
+  "flashed": false,
+  "hardware_tested": false,
+  "limitations": [
+    "No live JY61P communication, installed-axis measurement, unplug timing or external distance verification",
+    "Six-axis yaw can accumulate drift and wheel slip still affects distance",
+    "Fusion weights and stationary gate are initial tuning values; slow external rotation below the gate with stationary encoders may be suppressed",
+    "No physical accuracy or long-run reliability conclusion; historical hardware diagnostic report is not validation of this build"
+  ],
+  "cleanup": {
+    "deleted_files": false,
+    "approval_review": "Broad cleanup was rejected due to possible historical evidence. All original process files, test executables and result files retained; only a verified archive was added."
+  },
+  "files": [
+    {
+      "path": "Core/Inc/chassis_command.h",
+      "sha256": "5d08a2a896528ebf85c96cbd0f7382d0d863efc63517342dbada2aadeabd5980"
+    },
+    {
+      "path": "Core/Inc/chassis_serial.h",
+      "sha256": "b6bb7cecd4a81598037448baf8e92a007c1196504918fe810d13537a711e630a"
+    },
+    {
+      "path": "Core/Inc/control_uart.h",
+      "sha256": "3824325e68b49806d940cba7825e812cdd99703c28420831488a7fa4acfb194d"
+    },
+    {
+      "path": "Core/Inc/debug_uart.h",
+      "sha256": "f5c616d9e4b69bb0042f955f1db531644a3e94894bf79690acebe99b41fcf689"
+    },
+    {
+      "path": "Core/Inc/fused_odometry.h",
+      "sha256": "c39da483ba7108e81fdf8a6f7719e59442bc79b4dc5948fc2e00b3d5ddc3e60a"
+    },
+    {
+      "path": "Core/Inc/imu_uart.h",
+      "sha256": "47006134a99ee39a351cbf229113f9cc09814782fb39748439a4a1cc633e5c7f"
+    },
+    {
+      "path": "Core/Inc/jy61p.h",
+      "sha256": "45dd4be88b11d1c52c968db9d8a064c96309179a4f5b486ae80e7d12038b71f2"
+    },
+    {
+      "path": "Core/Inc/main.h",
+      "sha256": "a401a58ae9f29b352780a1b1616c93b8f1d9cf6b0636795b3f27caf523a28175"
+    },
+    {
+      "path": "Core/Inc/mileage_log.h",
+      "sha256": "d518cd0ed6f60204c152d8985f952a9201aba99b3ffb8924979152a165d197f4"
+    },
+    {
+      "path": "Core/Inc/stm32h7xx_it.h",
+      "sha256": "7d1d1dc0823d3f5a87f4af26bff9488fe4dfb3a1ab71100d88730a2bb142c106"
+    },
+    {
+      "path": "Core/Inc/usart.h",
+      "sha256": "6295c53f36a77d18300beef8324e37fd3cd769d7f0b37488e6f7bcde75a0cec8"
+    },
+    {
+      "path": "Core/Inc/vofa.h",
+      "sha256": "7e899e0799cb1efe925400bd3920e21b91fb0ff7807ae47ef306935448e3d5d1"
+    },
+    {
+      "path": "Core/Src/app_rtos.c",
+      "sha256": "590d98b5c59054cd9a085a303addf073b216b517a06f4a0e7a2744bff804b916"
+    },
+    {
+      "path": "Core/Src/chassis_serial.c",
+      "sha256": "b07017af7ee1d7db071edf5b296811a683d3ed062e22acbd358d753c50895595"
+    },
+    {
+      "path": "Core/Src/control_uart.c",
+      "sha256": "9a06c9bd78d0a23a68312f8b2eafab3e9e3d9020cb33a845ba216dc21ffdba32"
+    },
+    {
+      "path": "Core/Src/debug_uart.c",
+      "sha256": "c49308cc8b49bf3f5a6cae318b4369e567a5a486b9dc0b80581dedbcd9c422b8"
+    },
+    {
+      "path": "Core/Src/fused_odometry.c",
+      "sha256": "394e396fc7c12be3a8e6e0f9840afe0d75a49a699b7f0d6466d630842980888d"
+    },
+    {
+      "path": "Core/Src/imu_uart.c",
+      "sha256": "8aba045c14d53fb9f723526e4d507a3dcd47781e57452af295cd932c8895ff45"
+    },
+    {
+      "path": "Core/Src/jy61p.c",
+      "sha256": "48f2dbe300efac120aca2e75f6f5dfc7c9ab87ccdf0da139c22dbd9ce5bacd04"
+    },
+    {
+      "path": "Core/Src/main.c",
+      "sha256": "bbacfe7bfaf128b61c354d0e0fdde797768ca33543884ef79920805fc4853e27"
+    },
+    {
+      "path": "Core/Src/mileage_log.c",
+      "sha256": "7e157d2ddc1e28d27ad3204e767b5e5e16abb2e7deef6c89ecf7bf98fcf3c12d"
+    },
+    {
+      "path": "Core/Src/motor_telemetry.c",
+      "sha256": "d05841092ccd48ff4b8e0a3886a0f32f99877d4e23f8841389ce370fd1e2cd3b"
+    },
+    {
+      "path": "Core/Src/rpi_link.c",
+      "sha256": "9bea506d077f9925b332747cc8d3de34070c2e43b4672349a4fc7e06de51e54a"
+    },
+    {
+      "path": "Core/Src/stm32h7xx_it.c",
+      "sha256": "baba45d99ab8dd67cd56fc14dee85553a662afce010bbe7b7111be1fd3a95a13"
+    },
+    {
+      "path": "Core/Src/usart.c",
+      "sha256": "7419eb7598b09bda0b03af4683d6c7565d59365166234a8456d99d036bd1e872"
+    },
+    {
+      "path": "Core/Src/vofa.c",
+      "sha256": "9b578828f6fba310e088bd47caa80e19034bd71c27dcf07eb7e13bb592304489"
+    },
+    {
+      "path": "JY61P融合与里程记录说明_20261027.md",
+      "sha256": "72819e7be474358000ccd0fded44c275856a4fa25e26ca152a78823167b9585a"
+    },
+    {
+      "path": "MDK-ARM/TB6612.uvprojx",
+      "sha256": "79a6edcde28649481474a844ea333832d7eacafe67db9f66a37a7e38e03ed666"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.axf",
+      "sha256": "6b7a3c12ac17ca785a9ea6011297e2e473f9b5c3a22936fd528177a81ef68145"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.hex",
+      "sha256": "f749140094e3d99e5c3da4486a2e5689cf0a54535990abe4278c276d62a81d11"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.map",
+      "sha256": "60a891a3c76b512354109fc793f92849345f3f8b4288a6393291d4798405652d"
+    },
+    {
+      "path": "README.md",
+      "sha256": "b861452c54349f925751c6205d7ca310d09a5a1e25e4002b88f7470fad162092"
+    },
+    {
+      "path": "TB6612.ioc",
+      "sha256": "b99289c3e85fa566c5324607e034ccb8312f98142fed48e8a816338cf3d93822"
+    },
+    {
+      "path": "VOFA串口波形使用说明.md",
+      "sha256": "12ac43073c07ae2efba62d84dee4d134bdbdbc29a0190860fd4c3f193f8dca5d"
+    },
+    {
+      "path": "archive/JY61P生成过程_20261027.zip",
+      "sha256": "51e813d5b9f312397ef463c83cb6d1dc665608bb54e5f4981be2ca60cf383d74"
+    },
+    {
+      "path": "archive/JY61P融合修改前_20261027.zip",
+      "sha256": "9129acec088d4cd9ca6a607e1e218ffdd6ec1e0d058b40dc1b8a90a4822df760"
+    },
+    {
+      "path": "archive/README.md",
+      "sha256": "b16914461aaca872c2fd346047358322761bcf8a102d5fba3f76cd43de9ec911"
+    },
+    {
+      "path": "mcu_support/cm_backtrace_port.c",
+      "sha256": "18f84d466392bb509559518ea49219f1bbbfb459b9e12f9e654480fd6ea03c14"
+    },
+    {
+      "path": "tests/check_project.ps1",
+      "sha256": "92fd3a60c49f69c370c6fd3a5139d0a935634c1fbbc765f7561dd3aaa20b5e0d"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/changes.diff",
+      "sha256": "7c7e19def3e243fa14472dcdacfa65fdebd288951324ad03d09b43d3a2e42e98"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/compile.log",
+      "sha256": "2fdce8f9b738bf40b779ccac204d74c1d66a468520ae1564a1a5eeeac1113d7a"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx.log",
+      "sha256": "f336d943ec290f5a69b7883548fb84cc02d2adf273b8ccb37a282d58bb378ccc"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Inc/FreeRTOSConfig.h",
+      "sha256": "4bf863be9e3c15b30404dc47754950ee2fe4b40964ee82dc6c215aae3f140703"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Inc/adc.h",
+      "sha256": "0ac97025a4065f07b7b65a906bd0c45ea800215434ed43c287c1685507f3f612"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Inc/dma.h",
+      "sha256": "7cf6f7450a29d26303cbba5a3ca8c6cb24a02635d6a5ba4d05141fdfc75c4c49"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Inc/gpio.h",
+      "sha256": "e2d62f964a0b7f238384ed6a20a181d09df9647240a268dc547acf5b35099f74"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Inc/main.h",
+      "sha256": "b6c737ed835fadd45c4ddfe9ae789f3fac2c5793d2f52c4ff51a80428ce43800"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Inc/stm32h7xx_hal_conf.h",
+      "sha256": "c04a4afb41320ef909a0c1991604a47463d190ac375309f729ba313dd4da02aa"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Inc/stm32h7xx_it.h",
+      "sha256": "5928597b41c4ffccbc2815dd88540e294e2b6d9d22ad050184fa1898b435f799"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Inc/tim.h",
+      "sha256": "29cab6f0dd5024d8b46f311c8acb0ae2fe4fc5a5695a7fb11a1d9ec731164a6d"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Inc/usart.h",
+      "sha256": "6295c53f36a77d18300beef8324e37fd3cd769d7f0b37488e6f7bcde75a0cec8"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Src/adc.c",
+      "sha256": "3ce9f8eb5711f044cb001b780a109a8ccf1e70fb7598042e6ab1acc2ef6352dd"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Src/dma.c",
+      "sha256": "695b8c37b70f5fa4f7c02d7c4cd4a470d57d416389607456e3d44249340a88e0"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Src/freertos.c",
+      "sha256": "d8d5fb785cef8e1aaf92595bf14896c67a68efb1bef91c1c811a0d95d205d69c"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Src/gpio.c",
+      "sha256": "a8c94eac578d0d53fd94e461eb2fbc2385bce8688a8bfaf1ec21fbd45bf10158"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Src/main.c",
+      "sha256": "d9b90b3dc06d04892d6d5f1849e5a4e4f8fdb243d1849688f2ac7823d282a20b"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Src/stm32h7xx_hal_msp.c",
+      "sha256": "5e1fa352b3bba02fde852e226c4d409bc4a5ba6979a5a17ada0cc3bf48dcad39"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Src/stm32h7xx_hal_timebase_tim.c",
+      "sha256": "4ef5ab3f40a5313d212a4b1253d868e794f50531e75be87335ff3128504b02f3"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Src/stm32h7xx_it.c",
+      "sha256": "825155b033984d422144de6c51fa1aa785b885a09f39b72f7087f911871fb374"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Src/tim.c",
+      "sha256": "890ae6ac77c169aa2ffac8464c0b1ed909146a90eb5770494741b2883e17f5d6"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Src/usart.c",
+      "sha256": "7419eb7598b09bda0b03af4683d6c7565d59365166234a8456d99d036bd1e872"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/final_integration.log",
+      "sha256": "0a07880159e308d53f8ea1b2156e0a0e02a2220c8531e70262f39c9749164aed"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/fusion.log",
+      "sha256": "0acdf8ce084a2c4b617defd379cf0e8fdfe24a5f6b4a255ccce78f71bb6f7308"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/generated_archive.json",
+      "sha256": "a0dc5cc8c8c3630145d699471d1f8de8be45d9e41101051e4261ca031095c4b4"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/imu_parser.log",
+      "sha256": "82ea4cf806da4d2b60c60297c52107aea965ee16184c956c96b152ab21da711d"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/integration.log",
+      "sha256": "0a07880159e308d53f8ea1b2156e0a0e02a2220c8531e70262f39c9749164aed"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/keil_build.htm",
+      "sha256": "aaeb4546a905269fd332ff6a55c398cf1ce1dc3e6738177f6eca1964de9b2dc0"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/recorder_tests.log",
+      "sha256": "46a59d823d772c3809446eba836399e2612ba33924b6c71abe8e15b736b8f4b7"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/regression.log",
+      "sha256": "95008612912c02246f72becaf821f850282f8b042ec2c4a3951e3d0bc05f1d1c"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/regression_attempt1.log",
+      "sha256": "90e2332b2f9403b73c09bbfffb77ca57ae2c04c8cc0ff5a44edd74c937669209"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/regression_final.log",
+      "sha256": "95008612912c02246f72becaf821f850282f8b042ec2c4a3951e3d0bc05f1d1c"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/regression_initial.log",
+      "sha256": "56a00fc8407dcec0a395d1d081049ca6e1b97e15fbb7a0b0454b4d1207b925e4"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/source_audit.json",
+      "sha256": "7fb2dd666706b391fc736c8c0c4a94d7d60859264cca1f2cda6fffd7e54a877d"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/sources.json",
+      "sha256": "3df5040a0d1ea5027c8c07af0926915eedb9bedddb47503932f797c6b0217c9f"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/synthetic_csv_wire.txt",
+      "sha256": "4799176052c034b99023a308c56ea7690b0eb211e0beb167e6ca586f6b4e9417"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/test_motion_command.py.log",
+      "sha256": "0029a1973b9b6673d6aa32ed04292cf8f533e3e26bf04451ea4202309f38b3ef"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/test_record_mileage.py.log",
+      "sha256": "46a59d823d772c3809446eba836399e2612ba33924b6c71abe8e15b736b8f4b7"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/test_serial_control.py.log",
+      "sha256": "59753171660350c6735ee4b12925f50e7f8606c102caf33752e5551608bad819"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/test_servo_bench.py.log",
+      "sha256": "b17cee1766e2f32c6f61c9d5ef4d0cbf38a08a9150af946e4f7a96f89fddf8a1"
+    },
+    {
+      "path": "tests/mock_uart_hal.h",
+      "sha256": "baee3e4a477d6121551491d3fdd358b4c2dded5d6ced449dc7f390d90a252e2e"
+    },
+    {
+      "path": "tests/rtos/rtos_mock_hal.h",
+      "sha256": "3a1fb4cff34a6cc38b43064f6188e9340a044803b1889d3410aaaa0bd5e022bb"
+    },
+    {
+      "path": "tests/run_tests.ps1",
+      "sha256": "166388c39094e8fa5c9d1f3523f6d05ad3eb00b56caa0696f5de59158d79d2f1"
+    },
+    {
+      "path": "tests/stub_imu_callbacks.c",
+      "sha256": "f3b869c9b1c87c59166a31cbae742e094bb04d726990e426c0e72887675272b9"
+    },
+    {
+      "path": "tests/test_chassis_serial.c",
+      "sha256": "6c25787b22732de41ba412e37651ddc18472c5c9982c331a12bfd5dfe326c0f5"
+    },
+    {
+      "path": "tests/test_dual_uart.c",
+      "sha256": "e38b42cf97cba8fa28d00265f901fc697a2c2b61c1639d66ad89b4c8bf3e2c26"
+    },
+    {
+      "path": "tests/test_fused_odometry.c",
+      "sha256": "163479942f2fcdd04dc689155e33522569ac7a096c52fc1b60aae7020945b1fe"
+    },
+    {
+      "path": "tests/test_imu_uart.c",
+      "sha256": "c930756b0c96196abe39d7059cd7ef6a1096f3cb3c95a86209cef80bab60cc69"
+    },
+    {
+      "path": "tests/test_jy61p.c",
+      "sha256": "58cbc16c82b06af778d51168c711ef69db70da1346d0f9ce30d2a3a6ab72b48c"
+    },
+    {
+      "path": "tests/test_mileage_log.c",
+      "sha256": "60d02ca51019a1ebe59f6cefc09b4f1197955cf5a01d682c0bb12c01145bd054"
+    },
+    {
+      "path": "tests/test_record_mileage.py",
+      "sha256": "0b27404af9be2a0faa820fe46b4bcc5653f4f103894dbc2e123ac7eab0a585e4"
+    },
+    {
+      "path": "tests/test_rpi_link.c",
+      "sha256": "23f93b33611de559e8b15f0b8fd642034d1345c02304ea74db5c4711f2b12ff7"
+    },
+    {
+      "path": "tests/test_rtos.c",
+      "sha256": "15d17055e261a49151ac4ceb76d21ad390ff929241e63cee1bf5189182c021cb"
+    },
+    {
+      "path": "tests/test_serial.c",
+      "sha256": "c98f1fddb28e4b6e58ba812001a58a8849ce9b434d7b1364c9a5c421a53ac78c"
+    },
+    {
+      "path": "tools/autodebug_pid_test.py",
+      "sha256": "e81425f1fe22eec6486fe618b70078e1a6aa5a80c977058409b85269bf9e0327"
+    },
+    {
+      "path": "tools/autodebug_serial_test.py",
+      "sha256": "3032b7d1a43703df668cf10b6135f0c50457c5bc84f01258cc652d5e75a670ca"
+    },
+    {
+      "path": "tools/configure_rpi_uart.py",
+      "sha256": "bcc913cc2ae8db73e86e16edfd9632cd4391d08e720247e99fad92719caf03aa"
+    },
+    {
+      "path": "tools/integrate_freertos.py",
+      "sha256": "c6380e6e8bf387a2023b6ea8aa09b7c4dc8f8da55359685aa432d1da88d655c3"
+    },
+    {
+      "path": "tools/record_mileage.py",
+      "sha256": "705f19ef213a8dec6a8f507b83b03af801fae75aaf5afe52df582bb15bb7b450"
+    },
+    {
+      "path": "tools/serial_control.py",
+      "sha256": "852d3ce49cc8169688b7c3ce60a0fdf409b7b76bca3174358227be600f7c10a8"
+    },
+    {
+      "path": "串口通信协议与数据结构说明_20261026.md",
+      "sha256": "4501585cb62ede8988dd276c0cc6022c4f14d3dc29fd43655c28ac03ce9e3f3c"
+    },
+    {
+      "path": "四路驱动接线.md",
+      "sha256": "77e282f0d059a4e7a65767ba5636b28a18d8b122e353bb627a20d5d18fab14ed"
+    },
+    {
+      "path": "当前状态与下一步.md",
+      "sha256": "91f49372b5a1655aa7ff3aaa91de972a0bfd6fdf3c766d36e036791e65532619"
+    }
+  ]
+}

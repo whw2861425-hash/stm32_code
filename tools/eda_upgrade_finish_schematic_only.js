@@ -1,0 +1,4 @@
+const d=await eda.dmt_SelectControl.getCurrentDocumentInfo();if(d.uuid!=="8a646aa46117f070")throw Error("Wrong schematic");
+const cs=await eda.sch_PrimitiveComponent.getAll();const refs=Object.fromEntries(cs.filter(c=>c.getState_Designator()).map(c=>[c.getState_Designator(),c]));const values={R1:"100Ω",R2:"10kΩ",R3:"10kΩ",R4:"10kΩ",R5:"10kΩ",R6:"10kΩ",R7:"10kΩ",R8:"10kΩ",R9:"10kΩ",C3:"470uF",C4:"100nF"};
+for(const [ref,value]of Object.entries(values)){for(const a of await eda.sch_PrimitiveAttribute.getAll(refs[ref].getState_PrimitiveId())){if(JSON.parse(JSON.stringify(a)).key==="Value")await eda.sch_PrimitiveAttribute.modify(a.getState_PrimitiveId(),{value});}}
+return {saved:await eda.sch_Document.save(),drc:await eda.sch_Drc.check(false,false,true),parts:(await eda.sch_PrimitiveComponent.getAll()).filter(c=>values[c.getState_Designator()])};

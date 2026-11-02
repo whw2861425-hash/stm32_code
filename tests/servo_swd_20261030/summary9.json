@@ -1,0 +1,696 @@
+{
+  "passed": false,
+  "error": "AssertionError: 16 rejections for 12 invalid requests",
+  "execution": "pyocd attach, clear debugger timing latch, SWD mailbox drive",
+  "transport": "SWD only; no UART and no flash in this run",
+  "pulse_bounds_us": [
+    500,
+    2500
+  ],
+  "validated_pulses_us": [
+    1500,
+    1400,
+    1600
+  ],
+  "channels": [
+    0,
+    1,
+    2
+  ],
+  "checks": [
+    {
+      "check": "timers_running",
+      "counter_before": [
+        6346,
+        8216
+      ],
+      "counter_after": [
+        10400,
+        12247
+      ]
+    },
+    {
+      "check": "timebase_0x40001800",
+      "cr1": 129,
+      "ccmr1": 26728,
+      "ccer": 17,
+      "psc": 199,
+      "arr": 19999
+    },
+    {
+      "check": "timebase_0x40014400",
+      "cr1": 129,
+      "ccmr1": 104,
+      "ccer": 1,
+      "psc": 199,
+      "arr": 19999
+    },
+    {
+      "check": "pin_configuration",
+      "moder": 2947460799,
+      "afrh": 570455809
+    }
+  ],
+  "samples": [
+    {
+      "label": "boot_no_pulses",
+      "expected_us": [
+        0,
+        0,
+        0
+      ],
+      "applied_us": [
+        0,
+        0,
+        0
+      ],
+      "ccr_us": [
+        0,
+        0,
+        0
+      ],
+      "pin_high_low": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "board_ms": 549615
+    },
+    {
+      "label": "channel0_1500us",
+      "expected_us": [
+        1500,
+        0,
+        0
+      ],
+      "applied_us": [
+        1500,
+        0,
+        0
+      ],
+      "ccr_us": [
+        1500,
+        0,
+        0
+      ],
+      "pin_high_low": [
+        [
+          550,
+          50,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "board_ms": 551474
+    },
+    {
+      "label": "channel0_1400us",
+      "expected_us": [
+        1400,
+        0,
+        0
+      ],
+      "applied_us": [
+        1400,
+        0,
+        0
+      ],
+      "ccr_us": [
+        1400,
+        0,
+        0
+      ],
+      "pin_high_low": [
+        [
+          560,
+          40,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "board_ms": 553310
+    },
+    {
+      "label": "channel0_1600us",
+      "expected_us": [
+        1600,
+        0,
+        0
+      ],
+      "applied_us": [
+        1600,
+        0,
+        0
+      ],
+      "ccr_us": [
+        1600,
+        0,
+        0
+      ],
+      "pin_high_low": [
+        [
+          558,
+          42,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "board_ms": 555135
+    },
+    {
+      "label": "channel0_disabled",
+      "expected_us": [
+        0,
+        0,
+        0
+      ],
+      "applied_us": [
+        0,
+        0,
+        0
+      ],
+      "ccr_us": [
+        0,
+        0,
+        0
+      ],
+      "pin_high_low": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "board_ms": 556977
+    },
+    {
+      "label": "channel1_1500us",
+      "expected_us": [
+        0,
+        1500,
+        0
+      ],
+      "applied_us": [
+        0,
+        1500,
+        0
+      ],
+      "ccr_us": [
+        0,
+        1500,
+        0
+      ],
+      "pin_high_low": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          555,
+          45,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "board_ms": 558827
+    },
+    {
+      "label": "channel1_1400us",
+      "expected_us": [
+        0,
+        1400,
+        0
+      ],
+      "applied_us": [
+        0,
+        1400,
+        0
+      ],
+      "ccr_us": [
+        0,
+        1400,
+        0
+      ],
+      "pin_high_low": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          563,
+          37,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "board_ms": 560680
+    },
+    {
+      "label": "channel1_1600us",
+      "expected_us": [
+        0,
+        1600,
+        0
+      ],
+      "applied_us": [
+        0,
+        1600,
+        0
+      ],
+      "ccr_us": [
+        0,
+        1600,
+        0
+      ],
+      "pin_high_low": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          549,
+          51,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "board_ms": 562516
+    },
+    {
+      "label": "channel1_disabled",
+      "expected_us": [
+        0,
+        0,
+        0
+      ],
+      "applied_us": [
+        0,
+        0,
+        0
+      ],
+      "ccr_us": [
+        0,
+        0,
+        0
+      ],
+      "pin_high_low": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "board_ms": 564358
+    },
+    {
+      "label": "channel2_1500us",
+      "expected_us": [
+        0,
+        0,
+        1500
+      ],
+      "applied_us": [
+        0,
+        0,
+        1500
+      ],
+      "ccr_us": [
+        0,
+        0,
+        1500
+      ],
+      "pin_high_low": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          554,
+          46,
+          0
+        ]
+      ],
+      "board_ms": 566202
+    },
+    {
+      "label": "channel2_1400us",
+      "expected_us": [
+        0,
+        0,
+        1400
+      ],
+      "applied_us": [
+        0,
+        0,
+        1400
+      ],
+      "ccr_us": [
+        0,
+        0,
+        1400
+      ],
+      "pin_high_low": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          563,
+          37,
+          0
+        ]
+      ],
+      "board_ms": 568032
+    },
+    {
+      "label": "channel2_1600us",
+      "expected_us": [
+        0,
+        0,
+        1600
+      ],
+      "applied_us": [
+        0,
+        0,
+        1600
+      ],
+      "ccr_us": [
+        0,
+        0,
+        1600
+      ],
+      "pin_high_low": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          555,
+          45,
+          0
+        ]
+      ],
+      "board_ms": 569853
+    },
+    {
+      "label": "channel2_disabled",
+      "expected_us": [
+        0,
+        0,
+        0
+      ],
+      "applied_us": [
+        0,
+        0,
+        0
+      ],
+      "ccr_us": [
+        0,
+        0,
+        0
+      ],
+      "pin_high_low": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "board_ms": 571671
+    },
+    {
+      "label": "three_channels_independent",
+      "expected_us": [
+        1500,
+        1400,
+        1600
+      ],
+      "applied_us": [
+        1500,
+        1400,
+        1600
+      ],
+      "ccr_us": [
+        1500,
+        1400,
+        1600
+      ],
+      "pin_high_low": [
+        [
+          543,
+          57,
+          0
+        ],
+        [
+          547,
+          53,
+          0
+        ],
+        [
+          537,
+          63,
+          0
+        ]
+      ],
+      "board_ms": 573525
+    },
+    {
+      "label": "stop_channel0_keeps_others",
+      "expected_us": [
+        0,
+        1400,
+        1600
+      ],
+      "applied_us": [
+        0,
+        1400,
+        1600
+      ],
+      "ccr_us": [
+        0,
+        1400,
+        1600
+      ],
+      "pin_high_low": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          562,
+          38,
+          0
+        ],
+        [
+          556,
+          44,
+          0
+        ]
+      ],
+      "board_ms": 575360
+    },
+    {
+      "label": "stop_channel1_keeps_others",
+      "expected_us": [
+        1500,
+        0,
+        1600
+      ],
+      "applied_us": [
+        1500,
+        0,
+        1600
+      ],
+      "ccr_us": [
+        1500,
+        0,
+        1600
+      ],
+      "pin_high_low": [
+        [
+          561,
+          39,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          555,
+          45,
+          0
+        ]
+      ],
+      "board_ms": 577228
+    },
+    {
+      "label": "stop_channel2_keeps_others",
+      "expected_us": [
+        1500,
+        1400,
+        0
+      ],
+      "applied_us": [
+        1500,
+        1400,
+        0
+      ],
+      "ccr_us": [
+        1500,
+        1400,
+        0
+      ],
+      "pin_high_low": [
+        [
+          549,
+          51,
+          0
+        ],
+        [
+          554,
+          46,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "board_ms": 579091
+    }
+  ],
+  "final_state": {
+    "applied_us": [
+      0,
+      0,
+      0
+    ],
+    "ccr_us": [
+      0,
+      0,
+      0
+    ],
+    "wheel_duty": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cpu_halted": false,
+    "overruns": 2
+  },
+  "firmware": {
+    "hex_sha256": "cd4515ab08d0e6a00fb24fbdf4f570c3615c68dff99a0c2ed46757db87f1b0f7",
+    "elf_sha256": "c05cb8cca14ac84f4640f2a09c6bdc9f370f3c2e3ea75d69d9aea90e86ba79ef"
+  },
+  "limitations": [
+    "No external waveform or shaft-position measurement",
+    "Servo power and load are not switched or sensed by firmware"
+  ]
+}

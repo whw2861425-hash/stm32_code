@@ -1,0 +1,139 @@
+{
+  "date": "2026-10-28",
+  "result": "Lifted-wheel open-loop direction test passed twice",
+  "wheel_order": [
+    "A rear-left",
+    "B rear-right",
+    "C front-right",
+    "D front-left"
+  ],
+  "user_confirmation": [
+    "All four wheels lifted and fixed",
+    "Wheel positions and positive/negative rotation normal",
+    "Repeat observation: all wheels positive first, negative second"
+  ],
+  "sequence": "Each wheel: logical positive ramp to 200 permille for about 1s, stop 0.3s, negative about 1s; then next wheel",
+  "max_output_permille": 200,
+  "encoder_signs": [
+    -1,
+    1,
+    1,
+    -1
+  ],
+  "electrical_output_signs": [
+    1,
+    1,
+    -1,
+    -1
+  ],
+  "source_or_firmware_changed": false,
+  "flashed": false,
+  "attempts": [
+    {
+      "evidence": "board.json",
+      "exit_code": 0,
+      "forward_counts": [
+        12934,
+        18872,
+        18315,
+        19257
+      ],
+      "reverse_counts": [
+        -6332,
+        -21586,
+        -18061,
+        -20154
+      ],
+      "result_mask": 0,
+      "samples": 267,
+      "uart_frames": 636,
+      "final_state": {
+        "cpu_halted": false,
+        "rtos_overruns": 0,
+        "cfsr": 0,
+        "hfsr": 0,
+        "motor_mode": 0,
+        "motor_faults": 0,
+        "motor_pwm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "output_limits": [
+          1000,
+          1000,
+          1000,
+          1000
+        ],
+        "encoder_signs": [
+          -1,
+          1,
+          1,
+          -1
+        ],
+        "servo_us": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "evidence": "board_observe.json",
+      "exit_code": 0,
+      "forward_counts": [
+        11638,
+        20782,
+        18578,
+        19976
+      ],
+      "reverse_counts": [
+        -6545,
+        -21810,
+        -18777,
+        -19950
+      ],
+      "result_mask": 0,
+      "samples": 265,
+      "uart_frames": 629,
+      "final_state": {
+        "cpu_halted": false,
+        "rtos_overruns": 0,
+        "cfsr": 0,
+        "hfsr": 0,
+        "motor_mode": 0,
+        "motor_faults": 0,
+        "motor_pwm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "output_limits": [
+          1000,
+          1000,
+          1000,
+          1000
+        ],
+        "encoder_signs": [
+          -1,
+          1,
+          1,
+          -1
+        ],
+        "servo_us": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "firmware_hex_sha256": "d182cc33ff8a755e52f03a9d542172c08947ec1fd4b9a4d5da96f9346f52c11e",
+  "limitations": [
+    "Attach-only checks, not a new complete AutoDebug build/flash verdict",
+    "Open-loop direction acceptance does not establish closed-loop tracking or loaded starting capability",
+    "Earlier ground short test remains failed; physical vehicle travel accuracy unmeasured"
+  ]
+}

@@ -1,0 +1,6 @@
+Backup gongchuang STM32 firmware and document UART recovery regressions
+
+Preserve current source, matching firmware and historical evidence.
+Record the second UART/DMA recovery defect and incomplete end-to-end tests.
+Correct diagnostic verdicts and add offline regression checks.
+Keep the IOC integration failure explicit; no hardware operations.

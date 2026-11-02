@@ -1,0 +1,103 @@
+{
+  "passed": false,
+  "error": "TypeError: unsupported operand type(s) for >>: 'list' and 'int'",
+  "execution": "pyocd attach, clear debugger timing latch, SWD mailbox drive",
+  "transport": "SWD only; no UART and no flash in this run",
+  "pulse_bounds_us": [
+    500,
+    2500
+  ],
+  "validated_pulses_us": [
+    1500,
+    1400,
+    1600
+  ],
+  "channels": [
+    0,
+    1,
+    2
+  ],
+  "checks": [
+    {
+      "check": "timers_running",
+      "counter_before": [
+        12615,
+        14681
+      ],
+      "counter_after": [
+        17269,
+        19105
+      ]
+    },
+    {
+      "check": "timebase_0x40001800",
+      "cr1": 129,
+      "ccmr1": 26728,
+      "ccer": 17,
+      "psc": 199,
+      "arr": 19999
+    },
+    {
+      "check": "timebase_0x40014400",
+      "cr1": 129,
+      "ccmr1": 104,
+      "ccer": 1,
+      "psc": 199,
+      "arr": 19999
+    },
+    {
+      "check": "pin_configuration",
+      "moder": 2947460799,
+      "afrh": 570455809
+    }
+  ],
+  "samples": [
+    {
+      "label": "boot_no_pulses",
+      "expected_us": [
+        0,
+        0,
+        0
+      ],
+      "applied_us": [
+        0,
+        0,
+        0
+      ],
+      "ccr_us": [
+        0,
+        0,
+        0
+      ],
+      "pin_high_low": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "board_ms": 528659
+    }
+  ],
+  "final_state": {
+    "error": "unsupported operand type(s) for >>: 'list' and 'int'"
+  },
+  "firmware": {
+    "hex_sha256": "cd4515ab08d0e6a00fb24fbdf4f570c3615c68dff99a0c2ed46757db87f1b0f7",
+    "elf_sha256": "c05cb8cca14ac84f4640f2a09c6bdc9f370f3c2e3ea75d69d9aea90e86ba79ef"
+  },
+  "limitations": [
+    "No external waveform or shaft-position measurement",
+    "Servo power and load are not switched or sensed by firmware"
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "steady": [
+    {
+      "label": "steady_forward_150_20s",
+      "target_mm_s": 150,
+      "board_motion_observed_s": 19.9600830078125,
+      "steady_window_s": 16.9600830078125,
+      "steady_mean_encoder_mm_s": 150.08318242584207,
+      "mean_error_mm_s": 0.08318242584206814,
+      "body_100ms_std_mm_s": 1.2638421419014365,
+      "body_100ms_min_mm_s": 145.89188738567074,
+      "body_100ms_max_mm_s": 153.42315562042126,
+      "wheel_mean_spread_rpm": 0.11380081996721714,
+      "wheels": [
+        {
+          "wheel": "A",
+          "target_rpm": 44.073676548524865,
+          "mean_rpm": 44.147572939452544,
+          "mean_error_rpm": 0.07389639092767908,
+          "count_100ms_std_rpm": 0.6605264942458275,
+          "count_100ms_min_rpm": 42.36031685720203,
+          "count_100ms_max_rpm": 46.16303362671332
+        },
+        {
+          "wheel": "B",
+          "target_rpm": 44.073676548524865,
+          "mean_rpm": 44.04599781325882,
+          "mean_error_rpm": -0.027678735266043475,
+          "count_100ms_std_rpm": 0.7258683427706054,
+          "count_100ms_min_rpm": 41.0836354578931,
+          "count_100ms_max_rpm": 46.03025035274567
+        },
+        {
+          "wheel": "C",
+          "target_rpm": 44.073676548524865,
+          "mean_rpm": 44.15635020175878,
+          "mean_error_rpm": 0.08267365323391118,
+          "count_100ms_std_rpm": 0.6194089208915153,
+          "count_100ms_min_rpm": 41.72232650919391,
+          "count_100ms_max_rpm": 45.87013965036253
+        },
+        {
+          "wheel": "D",
+          "target_rpm": 44.073676548524865,
+          "mean_rpm": 44.04254938179156,
+          "mean_error_rpm": -0.031127166733305955,
+          "count_100ms_std_rpm": 0.6385092543207517,
+          "count_100ms_min_rpm": 42.01487013389835,
+          "count_100ms_max_rpm": 45.23179895070807
+        }
+      ],
+      "total_encoder_dx_m": 2.9612472811713815,
+      "total_encoder_dy_mm": 0.7261345162987709,
+      "total_encoder_yaw_deg": 0.7702671349492064,
+      "steady_pwm_peak_permille": 131.0,
+      "steady_pwm_cap_samples": 0
+    },
+    {
+      "label": "steady_reverse_150_20s",
+      "target_mm_s": -150,
+      "board_motion_observed_s": 19.9400634765625,
+      "steady_window_s": 16.9400634765625,
+      "steady_mean_encoder_mm_s": -150.08949259498456,
+      "mean_error_mm_s": -0.08949259498456286,
+      "body_100ms_std_mm_s": 1.5273983486795297,
+      "body_100ms_min_mm_s": -154.19283949557388,
+      "body_100ms_max_mm_s": -146.09523866234755,
+      "wheel_mean_spread_rpm": 0.05273136780296994,
+      "wheels": [
+        {
+          "wheel": "A",
+          "target_rpm": -44.073676548524865,
+          "mean_rpm": -44.13445883750288,
+          "mean_error_rpm": -0.06078228897801807,
+          "count_100ms_std_rpm": 0.756117854332265,
+          "count_100ms_min_rpm": -46.057227429514825,
+          "count_100ms_max_rpm": -42.44019703257043
+        },
+        {
+          "wheel": "B",
+          "target_rpm": -44.073676548524865,
+          "mean_rpm": -44.08172746969991,
+          "mean_error_rpm": -0.008050921175048131,
+          "count_100ms_std_rpm": 0.6909206301375748,
+          "count_100ms_min_rpm": -46.29616725232731,
+          "count_100ms_max_rpm": -42.440372208393605
+        },
+        {
+          "wheel": "C",
+          "target_rpm": -44.073676548524865,
+          "mean_rpm": -44.08204253226612,
+          "mean_error_rpm": -0.008365983741256855,
+          "count_100ms_std_rpm": 0.44692854007454647,
+          "count_100ms_min_rpm": -45.55140724009324,
+          "count_100ms_max_rpm": -42.09457513344358
+        },
+        {
+          "wheel": "D",
+          "target_rpm": -44.073676548524865,
+          "mean_rpm": -44.101657826226166,
+          "mean_error_rpm": -0.027981277701300655,
+          "count_100ms_std_rpm": 0.7288132711626406,
+          "count_100ms_min_rpm": -46.109780176467716,
+          "count_100ms_max_rpm": -41.538474355673124
+        }
+      ],
+      "total_encoder_dx_m": -2.9589739814400673,
+      "total_encoder_dy_mm": -0.35290420055389404,
+      "total_encoder_yaw_deg": -0.668488498881403,
+      "steady_pwm_peak_permille": 137.0,
+      "steady_pwm_cap_samples": 0
+    }
+  ],
+  "pulse_groups": [
+    {
+      "seconds": 0.5,
+      "direction": "forward",
+      "repeats": 5,
+      "nominal_mm": 75.0,
+      "mean_encoder_progress_mm": 31.182905286550522,
+      "sample_std_encoder_progress_mm": 0.7049984345278689,
+      "min_encoder_progress_mm": 30.380803160369396,
+      "max_encoder_progress_mm": 31.98229894042015,
+      "range_encoder_progress_mm": 1.6014957800507545,
+      "mean_encoder_shortfall_mm": 43.81709471344948,
+      "max_abs_encoder_sideways_mm": 1.3277893885970116,
+      "max_abs_encoder_yaw_deg": 0.5269619784344958,
+      "min_active_target_s": 0.5,
+      "max_active_target_s": 0.5,
+      "mean_net_encoder_coast_mm": 5.260486528277397
+    },
+    {
+      "seconds": 0.5,
+      "direction": "reverse",
+      "repeats": 5,
+      "nominal_mm": 75.0,
+      "mean_encoder_progress_mm": 31.965554133057594,
+      "sample_std_encoder_progress_mm": 0.8091356595051247,
+      "min_encoder_progress_mm": 30.704268254339695,
+      "max_encoder_progress_mm": 32.812442630529404,
+      "range_encoder_progress_mm": 2.1081743761897087,
+      "mean_encoder_shortfall_mm": 43.034445866942406,
+      "max_abs_encoder_sideways_mm": 1.1852830648422241,
+      "max_abs_encoder_yaw_deg": 0.5462341232729055,
+      "min_active_target_s": 0.47998046875,
+      "max_active_target_s": 0.5,
+      "mean_net_encoder_coast_mm": 5.374490842223167
+    },
+    {
+      "seconds": 1.0,
+      "direction": "forward",
+      "repeats": 5,
+      "nominal_mm": 150.0,
+      "mean_encoder_progress_mm": 102.55551300942898,
+      "sample_std_encoder_progress_mm": 0.3478316041660518,
+      "min_encoder_progress_mm": 102.21485747024417,
+      "max_encoder_progress_mm": 103.0110795982182,
+      "range_encoder_progress_mm": 0.7962221279740334,
+      "mean_encoder_shortfall_mm": 47.44448699057102,
+      "max_abs_encoder_sideways_mm": 1.230523455888033,
+      "max_abs_encoder_yaw_deg": 0.36375513190719594,
+      "min_active_target_s": 1.0,
+      "max_active_target_s": 1.0,
+      "mean_net_encoder_coast_mm": 9.069227054715157
+    },
+    {
+      "seconds": 1.0,
+      "direction": "reverse",
+      "repeats": 5,
+      "nominal_mm": 150.0,
+      "mean_encoder_progress_mm": 103.88556402176619,
+      "sample_std_encoder_progress_mm": 0.6812488556699098,
+      "min_encoder_progress_mm": 103.2825168222189,
+      "max_encoder_progress_mm": 104.85233925282955,
+      "range_encoder_progress_mm": 1.5698224306106567,
+      "mean_encoder_shortfall_mm": 46.114435978233814,
+      "max_abs_encoder_sideways_mm": 0.3845398314297199,
+      "max_abs_encoder_yaw_deg": 0.7515990190961209,
+      "min_active_target_s": 1.0,
+      "max_active_target_s": 1.02001953125,
+      "mean_net_encoder_coast_mm": 8.92762802541256
+    },
+    {
+      "seconds": 2.0,
+      "direction": "forward",
+      "repeats": 5,
+      "nominal_mm": 300.0,
+      "mean_encoder_progress_mm": 252.30340078705922,
+      "sample_std_encoder_progress_mm": 0.631292301602559,
+      "min_encoder_progress_mm": 251.75282848067582,
+      "max_encoder_progress_mm": 253.15074203535914,
+      "range_encoder_progress_mm": 1.3979135546833277,
+      "mean_encoder_shortfall_mm": 47.69659921294078,
+      "max_abs_encoder_sideways_mm": 1.6783909522928298,
+      "max_abs_encoder_yaw_deg": 0.1830799363565739,
+      "min_active_target_s": 2.0,
+      "max_active_target_s": 2.0,
+      "mean_net_encoder_coast_mm": 10.226462036371231
+    },
+    {
+      "seconds": 2.0,
+      "direction": "reverse",
+      "repeats": 5,
+      "nominal_mm": 300.0,
+      "mean_encoder_progress_mm": 254.16456746170297,
+      "sample_std_encoder_progress_mm": 1.1691647055118684,
+      "min_encoder_progress_mm": 253.0059781856835,
+      "max_encoder_progress_mm": 255.74524461990222,
+      "range_encoder_progress_mm": 2.7392664342187345,
+      "mean_encoder_shortfall_mm": 45.83543253829703,
+      "max_abs_encoder_sideways_mm": 0.7962273084558547,
+      "max_abs_encoder_yaw_deg": 0.6907732258861505,
+      "min_active_target_s": 2.0,
+      "max_active_target_s": 2.02001953125,
+      "mean_net_encoder_coast_mm": 9.981262711517047
+    }
+  ]
+}

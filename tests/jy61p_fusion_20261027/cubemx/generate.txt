@@ -1,0 +1,4 @@
+config load C:/Users/whw/Desktop/32/TB6612/tests/jy61p_fusion_20261027/cubemx/TB6612.ioc
+config save C:/Users/whw/Desktop/32/TB6612/tests/jy61p_fusion_20261027/cubemx/TB6612.ioc
+generate code C:/Users/whw/Desktop/32/TB6612/tests/jy61p_fusion_20261027/cubemx
+exit

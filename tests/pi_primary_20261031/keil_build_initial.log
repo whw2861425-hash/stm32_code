@@ -1,0 +1,8 @@
+{
+  "status": "BUILD_OK",
+  "errors": [],
+  "warnings": 2,
+  "axf": "C:\\Users\\whw\\Desktop\\32\\TB6612\\MDK-ARM\\TB6612\\TB6612.axf",
+  "seconds": 5.36,
+  "failure_reason": ""
+}

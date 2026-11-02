@@ -1,0 +1,21 @@
+{"serial_description": "mock USB", "runtime_port": "selected-device", "hwid": "mock"}
+...................E...............................................
+======================================================================
+ERROR: test_motion_capture (unittest.loader._FailedTest.test_motion_capture)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_motion_capture
+Traceback (most recent call last):
+  File "C:\Users\whw\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\whw\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "C:\Users\whw\Desktop\32\TB6612\tests\test_motion_capture.py", line 7, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+----------------------------------------------------------------------
+Ran 67 tests in 1.882s
+
+FAILED (errors=1)

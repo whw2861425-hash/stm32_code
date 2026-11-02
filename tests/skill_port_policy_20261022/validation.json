@@ -1,0 +1,11 @@
+{
+  "target": "C:/Users/whw/.codex/skills/stm32-autodebug/SKILL.md",
+  "quick_validate_exit_code": 0,
+  "sha256": "4f507c85c6977733707f536237611df84957739dc07ee4e50823cd44cdcdffc9",
+  "rules": [
+    "auto-detect devices",
+    "ordinary USB UART before debugger VCP",
+    "ask before VCP fallback",
+    "no fixed port number"
+  ]
+}

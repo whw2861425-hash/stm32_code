@@ -1,0 +1,143 @@
+{
+  "before": {
+    "cpu_halted": false,
+    "uwTick": 117451,
+    "g_uart2_tx_frames": 5871,
+    "g_uart2_tx_bytes": 986328,
+    "g_uart2_tx_busy": 0,
+    "g_uart2_tx_errors": 0,
+    "g_uart2_tx_timeouts": 0,
+    "g_uart2_rx_bytes": 0,
+    "g_uart2_rx_errors": 0,
+    "g_telemetry_frames": 5872,
+    "g_telemetry_dropped": 0,
+    "g_telemetry_errors": 0,
+    "g_vofa_invalid": 0,
+    "g_telemetry_enabled": 1,
+    "g_chassis_csv_enabled": 0,
+    "g_uart2_tx_active": 1,
+    "g_servo_request_us": [
+      0,
+      0,
+      0
+    ],
+    "g_servo_applied_us": [
+      0,
+      0,
+      0
+    ],
+    "rtos": [
+      117480,
+      117480,
+      0,
+      1200,
+      1587,
+      1142,
+      705,
+      510,
+      290,
+      400000000,
+      117010,
+      118,
+      2374062357
+    ],
+    "faults": {
+      "cfsr": 0,
+      "hfsr": 0
+    },
+    "tim12": {
+      "cnt": 578,
+      "psc": 199,
+      "arr": 19999,
+      "ccr1": 0,
+      "ccr2": 0
+    },
+    "tim16_ccr1": 0,
+    "gpiob_idr": 3152,
+    "gpiod": {
+      "moder": 4283821055,
+      "idr": 64,
+      "afrl": 124780544
+    },
+    "usart2": {
+      "cr1": 45,
+      "cr3": 129,
+      "brr": 868,
+      "isr": 6291472
+    }
+  },
+  "after": {
+    "cpu_halted": false,
+    "uwTick": 118628,
+    "g_uart2_tx_frames": 5930,
+    "g_uart2_tx_bytes": 996240,
+    "g_uart2_tx_busy": 0,
+    "g_uart2_tx_errors": 0,
+    "g_uart2_tx_timeouts": 0,
+    "g_uart2_rx_bytes": 0,
+    "g_uart2_rx_errors": 0,
+    "g_telemetry_frames": 5931,
+    "g_telemetry_dropped": 0,
+    "g_telemetry_errors": 0,
+    "g_vofa_invalid": 0,
+    "g_telemetry_enabled": 1,
+    "g_chassis_csv_enabled": 0,
+    "g_uart2_tx_active": 1,
+    "g_servo_request_us": [
+      0,
+      0,
+      0
+    ],
+    "g_servo_applied_us": [
+      0,
+      0,
+      0
+    ],
+    "rtos": [
+      118656,
+      118656,
+      0,
+      1046,
+      1587,
+      1142,
+      705,
+      510,
+      290,
+      400000000,
+      118010,
+      119,
+      8407391
+    ],
+    "faults": {
+      "cfsr": 0,
+      "hfsr": 0
+    },
+    "tim12": {
+      "cnt": 16612,
+      "psc": 199,
+      "arr": 19999,
+      "ccr1": 0,
+      "ccr2": 0
+    },
+    "tim16_ccr1": 0,
+    "gpiob_idr": 3152,
+    "gpiod": {
+      "moder": 4283821055,
+      "idr": 96,
+      "afrl": 124780544
+    },
+    "usart2": {
+      "cr1": 45,
+      "cr3": 129,
+      "brr": 868,
+      "isr": 6291472
+    }
+  },
+  "uart_bytes": 0,
+  "runtime_device": {
+    "device": "COM3",
+    "description": "STMicroelectronics STLink Virtual COM Port (COM3)",
+    "serial_number": "005300515000000556305941"
+  },
+  "operations": "Attach without reset/halt; read memory/registers; serial STOP only; no servo activation"
+}

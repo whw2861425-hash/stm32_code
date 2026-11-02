@@ -1,0 +1,6 @@
+{"event": "STARTED", "elapsed_s": 0.0, "interval_ms": 200, "wire_hex": "24 53 54 4f 50 2a 41 46 32 45 0d 0a"}
+{"event": "CONNECTED", "elapsed_s": 0.015, "description": "USB 串行设备 (COM5)", "serial_number": "123456", "runtime_port": "COM5"}
+{"event": "BOARD_BASELINE", "elapsed_s": 0.859, "state": {"uwTick": 106484, "g_uart2_rx_bytes": 0, "g_uart2_rx_errors": 0, "g_chassis_accepted": 0, "g_chassis_rejected": 0, "mode": 0, "faults": 0, "pwm": [0, 0, 0, 0], "cpu_halted": false}}
+{"event": "SENDING_WAITING_RX", "elapsed_s": 0.984, "sent_stop_frames": 2, "host_rx_bytes": 4096, "board_rx_delta": 0, "rx_error_delta": 0}
+{"event": "MCU_RX_BYTES", "elapsed_s": 1.234, "byte_delta": 12}
+{"event": "MCU_COMMAND_RECEIVED", "elapsed_s": 1.234, "byte_delta": 12, "accepted_delta": 1, "sent_stop_frames": 3}

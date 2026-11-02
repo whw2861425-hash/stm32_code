@@ -1,0 +1,5 @@
+Invalid coresight component, cidr=0x0
+Invalid coresight component, cidr=0x0
+Error attempting to probe CoreSight component referenced by ROM table entry #5: Memory transfer fault (read) @ 0xe00f0fd0-0xe00f0fff
+Final parked state verified; all limits restored to 1000; no faults/overruns; CPU running
+Voltage samples mV: [2835, 2836, 2834, 2834, 2836, 2833]

@@ -1,0 +1,10 @@
+{
+  "iteration": 1,
+  "last_signature": "TIMEOUT|no bytes",
+  "repeat_count": 1,
+  "recent_signatures": [
+    "TIMEOUT|no bytes"
+  ],
+  "last_source_fingerprint": "afdee09e62de40e3df8419031f64b48649f01cfb",
+  "source_unchanged": false
+}

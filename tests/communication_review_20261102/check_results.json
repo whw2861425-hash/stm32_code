@@ -1,0 +1,80 @@
+{
+  "integration": {
+    "exit_code": 1,
+    "log": "integration_check.log"
+  },
+  "rx_dma": {
+    "compile": {
+      "exit_code": 0,
+      "log": "rx_dma_compile.log"
+    },
+    "run": {
+      "exit_code": 0,
+      "log": "rx_dma.log"
+    }
+  },
+  "serial_fallback": {
+    "compile": {
+      "exit_code": 0,
+      "log": "serial_fallback_compile.log"
+    },
+    "run": {
+      "exit_code": 0,
+      "log": "serial_fallback.log"
+    }
+  },
+  "dual_uart": {
+    "compile": {
+      "exit_code": 0,
+      "log": "dual_uart_compile.log"
+    },
+    "run": {
+      "exit_code": 0,
+      "log": "dual_uart.log"
+    }
+  },
+  "protocol_v2": {
+    "compile": {
+      "exit_code": 0,
+      "log": "protocol_v2_compile.log"
+    },
+    "run": {
+      "exit_code": 0,
+      "log": "protocol_v2.log"
+    }
+  },
+  "rpi_link": {
+    "compile": {
+      "exit_code": 0,
+      "log": "rpi_link_compile.log"
+    },
+    "run": {
+      "exit_code": 0,
+      "log": "rpi_link.log"
+    }
+  },
+  "rpi_actuators_disabled": {
+    "compile": {
+      "exit_code": 0,
+      "log": "rpi_actuators_disabled_compile.log"
+    },
+    "run": {
+      "exit_code": 0,
+      "log": "rpi_actuators_disabled.log"
+    }
+  },
+  "ascii_commands": {
+    "compile": {
+      "exit_code": 0,
+      "log": "ascii_commands_compile.log"
+    },
+    "run": {
+      "exit_code": 0,
+      "log": "ascii_commands.log"
+    }
+  },
+  "diagnosis": {
+    "exit_code": 0,
+    "log": "diagnosis_tests.log"
+  }
+}

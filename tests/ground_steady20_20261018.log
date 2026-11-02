@@ -1,0 +1,15 @@
+{"phase": "initial_STOP", "rpm": 0, "samples": 58, "parked": true}
+{"phase": "configured_parked", "rpm": 0, "samples": 21, "parked": true}
+{"phase": "steady_forward_150_20s", "elapsed_host_s": 5.0, "latest_board_s": 1468.698974609375}
+{"phase": "steady_forward_150_20s", "elapsed_host_s": 10.0, "latest_board_s": 1473.739013671875}
+{"phase": "steady_forward_150_20s", "elapsed_host_s": 15.0, "latest_board_s": 1478.759033203125}
+{"phase": "steady_forward_150_20s_STOP", "rpm": 0, "samples": 55, "parked": true}
+{"movement": "steady_forward_150_20s", "mean_rpm": [44.314, 44.286, 44.365, 43.881], "encoder_motion_after_STOP": {"body_dx_m": 2.9612472811713815, "body_dy_m": 0.0007261345162987709, "yaw_rad": 0.013443697624767137}}
+{"phase": "steady_reverse_150_20s", "elapsed_host_s": 5.0, "latest_board_s": 1489.97900390625}
+{"phase": "steady_reverse_150_20s", "elapsed_host_s": 10.0, "latest_board_s": 1495.01904296875}
+{"phase": "steady_reverse_150_20s", "elapsed_host_s": 15.0, "latest_board_s": 1500.01904296875}
+{"phase": "steady_reverse_150_20s_STOP", "rpm": 0, "samples": 55, "parked": true}
+{"movement": "steady_reverse_150_20s", "mean_rpm": [-44.436, -43.806, -44.099, -44.007], "encoder_motion_after_STOP": {"body_dx_m": -2.9589739814400673, "body_dy_m": -0.00035290420055389404, "yaw_rad": -0.011667325317194914}}
+{"name": "control_overruns", "before": 0, "after": 0}
+{"phase": "final_STOP", "rpm": 0, "samples": 61, "parked": true}
+{"status": "GROUND_DYNAMICS_COMPLETED", "stage": "steady", "exit_code": 0, "output": "C:\\Users\\whw\\Desktop\\32\\TB6612\\tests\\ground_steady20_20261018.json"}

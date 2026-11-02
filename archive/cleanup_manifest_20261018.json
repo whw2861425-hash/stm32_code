@@ -1,0 +1,3161 @@
+{
+  "created_local": "2026-10-18T18:05:25.055646+08:00",
+  "root": "C:\\Users\\whw\\Desktop\\32\\TB6612",
+  "archive": "archive/历史资料汇总_20261018.zip",
+  "status": "CLEANUP_VERIFIED",
+  "archived_files": [
+    {
+      "path": "AutoDebug上板修复与验收_20261018.md",
+      "bytes": 6587,
+      "sha256": "f76cf7c10c17234443b19f099f59de7d5329c17afc98752872d66ded34c8eca8"
+    },
+    {
+      "path": "MDK-ARM/TB6612.uvprojx.autodebug.bak",
+      "bytes": 29250,
+      "sha256": "578f9dd2a81da13b795d552454af0373f5cabe8662c6bff3186da06b75143575"
+    },
+    {
+      "path": "MDK-ARM/code_optimization_20261009.log",
+      "bytes": 1979,
+      "sha256": "8bf1f5c3b7d83e5fa03d79737f25075123d95d986320a72e5d3a25f1cd99e115"
+    },
+    {
+      "path": "MDK-ARM/encoder_distance_20261007.log",
+      "bytes": 1948,
+      "sha256": "a212e0bfe71163e239d3ea895a1a2f0eefc47582e89e12c8580075c2ee2e5d0e"
+    },
+    {
+      "path": "MDK-ARM/four_wheel_tuning_20261007.log",
+      "bytes": 1948,
+      "sha256": "c1d6a21c933c644afba96af4d1e868e51be97cc7a523911c18cd0619857051eb"
+    },
+    {
+      "path": "MDK-ARM/mecanum_odometry_20261008.log",
+      "bytes": 1948,
+      "sha256": "aa906a0dfbb262fa273a054ca2668c3916434c5275d2cea7adf252f7cd5f9a13"
+    },
+    {
+      "path": "MDK-ARM/parameter_optimization_20261007.log",
+      "bytes": 1948,
+      "sha256": "b8e31a92580803bc08a61267d49dfef5e4bcdd3b12df54338630df4aad14bb54"
+    },
+    {
+      "path": "MDK-ARM/rpm_debug_build_20261018.log",
+      "bytes": 456,
+      "sha256": "86fd0176245d9df200d7d851fc4b5306fb2175a66b3e469b70d663699fc54894"
+    },
+    {
+      "path": "MDK-ARM/rtos_dma_release_20261007.log",
+      "bytes": 1948,
+      "sha256": "b6eeeed909ee08359e3362a7f57bc08e5943a5c70ae20ae84804e92a5c408970"
+    },
+    {
+      "path": "MDK-ARM/serial_motion_20261008.log",
+      "bytes": 1979,
+      "sha256": "2af4e393439b022ada57094e0adf7d7983180dd4d1441f9946b6874631cdba3a"
+    },
+    {
+      "path": "MDK-ARM/wheel_layout_build_20261018.log",
+      "bytes": 605,
+      "sha256": "034cc8b46c6f6950143a668e08a9b3d22ef146fc11741a4b12dab7eace7c9d8d"
+    },
+    {
+      "path": "RPM调试与低速保护修复_20261018.md",
+      "bytes": 6985,
+      "sha256": "85ae5cfe6227e565f0ec426dd452f4a6472eab08b5dbb7c04ac31df1455a9a63"
+    },
+    {
+      "path": "archive/AutoDebug上板前_20261018.zip",
+      "bytes": 461408,
+      "sha256": "6487db3a918eaf49f09594d3f597c4f015028a56b41ee4986e73820a346373e1"
+    },
+    {
+      "path": "archive/RPM调试修复前_20261018.zip",
+      "bytes": 417718,
+      "sha256": "ba7c3e5d795d4887ac8fd8202175473e8bc46621ccf3650f058b90ac085d76ad"
+    },
+    {
+      "path": "archive/串口移动指令修改前_20261008.zip",
+      "bytes": 131966,
+      "sha256": "f214609a06401767cc58fc88b99531c067c91fff071cd6c41d34aea42a6ad237"
+    },
+    {
+      "path": "archive/代码优化前_20261008.zip",
+      "bytes": 569541,
+      "sha256": "c5912d7a043b2ed8d1a103f9be393bef3c55b917e9238af017d3ec197ddb8f55"
+    },
+    {
+      "path": "archive/历史备份_20261007.zip",
+      "bytes": 25272914,
+      "sha256": "6f755b85b3239814183665d25d8de2a5357e877994cb9826bec9c874613613bf"
+    },
+    {
+      "path": "archive/参数优化前_20261007.zip",
+      "bytes": 439578,
+      "sha256": "f46df0c6c70a074394d700bcdd2db90f9ed051570f8e8406387a8f46a61b6648"
+    },
+    {
+      "path": "archive/四轮同步测试修改前_20261007.zip",
+      "bytes": 96040,
+      "sha256": "51824efe68dbe2999ad0bab6df9fb94356ee7dc0a4a6507188d014ea83ca1251"
+    },
+    {
+      "path": "archive/清理清单_20261007.md",
+      "bytes": 8743,
+      "sha256": "158fa31cdb92b7186bb068aa81c3fce58a6edf6577eecb06a1f8b65229ed413b"
+    },
+    {
+      "path": "archive/累计位移采集修改前_20261007.zip",
+      "bytes": 104572,
+      "sha256": "bb1dad7e52ffc480611207285eb068b4ae04c27053c958eea72de75f4b49c035"
+    },
+    {
+      "path": "archive/轮位尺寸修改前_20261018.zip",
+      "bytes": 438030,
+      "sha256": "e1f5bf7af563bbb8b49f12d45674eaf0e322c030d3d274ca24201753dba981a8"
+    },
+    {
+      "path": "archive/麦克纳姆运动学修改前_20261008.zip",
+      "bytes": 120232,
+      "sha256": "b2ee713378d277c79fe5acc8bc58321a8f63b0d12c1eaffdd1553049159d82e3"
+    },
+    {
+      "path": "tests/autodebug_acceptance_20261018.log",
+      "bytes": 2277,
+      "sha256": "61b1e2ea0ee8e015ef7a344d02362555f9f3a611453a572152768f8127f31b6e"
+    },
+    {
+      "path": "tests/autodebug_baseline_20261018.log",
+      "bytes": 36756,
+      "sha256": "2c48844ac7f220e62f12963234ede6266f05fa3c78a21560fca717944ad9642b"
+    },
+    {
+      "path": "tests/autodebug_cache_baseline_20261018.json",
+      "bytes": 606,
+      "sha256": "55db3d9d05d0391c6549f52670be401479c3832978d7f908ce4fab9ce46aad1c"
+    },
+    {
+      "path": "tests/autodebug_changes_20261018.diff",
+      "bytes": 62156,
+      "sha256": "794435ec8f6ea6026a8b6126737d537db52ea6ab25875265b27adc0f8c784087"
+    },
+    {
+      "path": "tests/autodebug_closed_loop_20261018.log",
+      "bytes": 2511,
+      "sha256": "00fef307f210e76a50b2e8e0b01188e8e4cd0ffffeb157d568b0d9a98d9856fa"
+    },
+    {
+      "path": "tests/autodebug_firmware_regression_20261018.log",
+      "bytes": 12398,
+      "sha256": "cdf2fd0f4801ba3670380a8e220292757c355be961566fd75b1a3852d22ab7d1"
+    },
+    {
+      "path": "tests/autodebug_manifest_20261018.json",
+      "bytes": 12291,
+      "sha256": "8cf136b34788bfe23bb211305e2f1d6267883a6634e5d6dbc94c79e58a70dbe2"
+    },
+    {
+      "path": "tests/autodebug_motor_acceptance_20261018.csv",
+      "bytes": 155,
+      "sha256": "e64a28a7b9ac751dbbdcad88a24f909da257c5a1e5c104f32361170f7325d0da"
+    },
+    {
+      "path": "tests/autodebug_motor_acceptance_20261018.json",
+      "bytes": 133,
+      "sha256": "a9629d062069d6a665875f0dfce1c049046a12b91d6aa7b930e88b3599bf0da8"
+    },
+    {
+      "path": "tests/autodebug_motor_after_20261018.bin",
+      "bytes": 108992,
+      "sha256": "d70faaedef9f80d8f58e5224b2f2c1e244801ce7b77448d26be7316c14c50204"
+    },
+    {
+      "path": "tests/autodebug_motor_after_20261018.csv",
+      "bytes": 232075,
+      "sha256": "9be8c5ecdbe4497184f6285fc93b9e1b5aae6b098cb04da2ff8e9e282832a20a"
+    },
+    {
+      "path": "tests/autodebug_motor_before_20261018.bin",
+      "bytes": 95888,
+      "sha256": "bd9fd8f266fa280d374e4173658f925ef055004063d2e7dce122d13eb85f8237"
+    },
+    {
+      "path": "tests/autodebug_motor_before_20261018.json",
+      "bytes": 75633,
+      "sha256": "a764f17f5e8ab01e721c62d9db0e3ab25119b37616ba34ac854ab4b68597f57e"
+    },
+    {
+      "path": "tests/autodebug_motor_board_20261018.bin",
+      "bytes": 95888,
+      "sha256": "bd9fd8f266fa280d374e4173658f925ef055004063d2e7dce122d13eb85f8237"
+    },
+    {
+      "path": "tests/autodebug_motor_board_20261018.json",
+      "bytes": 75633,
+      "sha256": "a764f17f5e8ab01e721c62d9db0e3ab25119b37616ba34ac854ab4b68597f57e"
+    },
+    {
+      "path": "tests/autodebug_motor_final_20261018.csv",
+      "bytes": 155,
+      "sha256": "e64a28a7b9ac751dbbdcad88a24f909da257c5a1e5c104f32361170f7325d0da"
+    },
+    {
+      "path": "tests/autodebug_motor_verified_20261018.bin",
+      "bytes": 314182,
+      "sha256": "0eea08d50cde01defd8979da330a345618da4869cc092e7cab9d559a74bd5d9f"
+    },
+    {
+      "path": "tests/autodebug_motor_verified_20261018.csv",
+      "bytes": 747124,
+      "sha256": "fee6e760f461ee6850d48eff878aa0dd12cc4e7c76aac01d3121801abfcdb863"
+    },
+    {
+      "path": "tests/autodebug_motor_verified_20261018.json",
+      "bytes": 477136,
+      "sha256": "6c8bb598e55ba359d3edb5bf192abfa6b59c9c6fedeb4260dd2b601c727623b5"
+    },
+    {
+      "path": "tests/autodebug_open_loop_20261018.log",
+      "bytes": 817,
+      "sha256": "7139e09a66ab213f8dd5bd9ba84d8ccda2df0bf0e4eb16717b44c7cfa091edd7"
+    },
+    {
+      "path": "tests/autodebug_partial_hardware_evidence_20261018.json",
+      "bytes": 595,
+      "sha256": "54b3a345e043b197352066ecdd6fe4b4a3e2d0f6ab0f93938345678b1398ff4e"
+    },
+    {
+      "path": "tests/autodebug_portcheck_20261018.json",
+      "bytes": 606,
+      "sha256": "3dc524b5c24df68677fd13acb27387fa38a1ad7abafde539f4c5872345fb47e1"
+    },
+    {
+      "path": "tests/autodebug_probe_recovery_20261018.json",
+      "bytes": 76,
+      "sha256": "60da4429bce73fa9bcf8665c7d87d234de895ab78649571491ff74832e93e555"
+    },
+    {
+      "path": "tests/autodebug_probe_replug_20261018.json",
+      "bytes": 148,
+      "sha256": "25e981e6b5198c65ddbc465ca183f4db379cc6c57518bd80a67c82dd9be5634e"
+    },
+    {
+      "path": "tests/autodebug_python_20261018.log",
+      "bytes": 112,
+      "sha256": "1cb1cfc39d54d18a4820f1fd11db9f10e203a92c7b45003eb7d4da90acb45c76"
+    },
+    {
+      "path": "tests/autodebug_resumed_closed_loop_20261018.log",
+      "bytes": 1382,
+      "sha256": "c0d0753c8574d5d6e672d09ac400c2914f79f993d6cc21b0f6f0148c3dc2cf5f"
+    },
+    {
+      "path": "tests/autodebug_safe_stop_20261018.bin",
+      "bytes": 12728,
+      "sha256": "e9d12b4b32ee8a9ed24c2feeb087c121be453d8e10dddfc43a6ea4467ea17ec6"
+    },
+    {
+      "path": "tests/autodebug_safe_stop_20261018.json",
+      "bytes": 340,
+      "sha256": "ad7e1053502e96a8b684db253a1923e7d4229e81953e1c7758c0294855b4635d"
+    },
+    {
+      "path": "tests/autodebug_uart_diagnosis_20261018.json",
+      "bytes": 871,
+      "sha256": "fcecffc699510458e8cd37c451db43d6541d72a2f6ed456648be48c90505badb"
+    },
+    {
+      "path": "tests/autodebug_uart_finalcheck_COM5_20261018.bin",
+      "bytes": 14408,
+      "sha256": "78a9b46101e5199b8cd5613214a7e6cfa36883721f51bbfa8e592cbdfffa1227"
+    },
+    {
+      "path": "tests/autodebug_uart_pin_check_20261018.json",
+      "bytes": 436,
+      "sha256": "2b251c4e49a6bad5c62084f1c78473bd720ddfecae9f0e4f99c735ac0a0f5781"
+    },
+    {
+      "path": "tests/autodebug_uart_reconnected_20261018.json",
+      "bytes": 59,
+      "sha256": "4f84f58c1c609066d9e7e4ef26ddd1862fee0164c61690f81943fbf9467e0ba7"
+    },
+    {
+      "path": "tests/autodebug_verified_20261018.log",
+      "bytes": 2501,
+      "sha256": "02ac8c57c679e899e5b060dcb6f62edcf6465ec7fd0bcf3b13a65515e0115c0e"
+    },
+    {
+      "path": "tests/cleanup_manifest_20261007.json",
+      "bytes": 9693,
+      "sha256": "143ff88ace31e8c4083a729c42f4e84fa62891b16067ff7f84adcf3215a4c749"
+    },
+    {
+      "path": "tests/cleanup_remaining_20261007.json",
+      "bytes": 9289,
+      "sha256": "950f78f7637a9a02be421bf75d4624ccf02f7e1ec8686247496d062eba24b9ad"
+    },
+    {
+      "path": "tests/code_optimization_disassembly_20261009.txt",
+      "bytes": 1780443,
+      "sha256": "87ccd0dcc6f467fa42656c9b051019738d09421db28f1dc320497086f4677fd9"
+    },
+    {
+      "path": "tests/code_optimization_manifest_20261009.json",
+      "bytes": 7236,
+      "sha256": "18d725ef5ba4b873e5e85687c1164a843066010a33d2c2ca9eecb6fac08198b0"
+    },
+    {
+      "path": "tests/code_optimization_test_run_20261009.log",
+      "bytes": 11220,
+      "sha256": "8b3487ca79f8711c7904f5632f8e2cd441ae2e4744fbcd88c02d0319b8f3f9fd"
+    },
+    {
+      "path": "tests/code_optimization_tick_after_20261009.txt",
+      "bytes": 18282,
+      "sha256": "7e82bf02b1764f0d7dced6e20dc08d5428748ce2ee386f764eca11b57909aa37"
+    },
+    {
+      "path": "tests/code_optimization_tick_before_20261009.txt",
+      "bytes": 18921,
+      "sha256": "8dca0199a4319787d4c7fde0cb642fd80c25683da5f2ed19617c91b957ce8482"
+    },
+    {
+      "path": "tests/cubemx_rtos_dma_hook_verified.log",
+      "bytes": 119091,
+      "sha256": "77a1cf0233fa97bb324a87aeb147045e20e9e98890fd6b3d0c259ee68d562ce2"
+    },
+    {
+      "path": "tests/encoder_distance_manifest_20261007.json",
+      "bytes": 5228,
+      "sha256": "817bc922a3ed4e0cb0d27557db7fc89b78a6fd21fd32e6a932c67de0069c9ad7"
+    },
+    {
+      "path": "tests/four_wheel_tuning_manifest_20261007.json",
+      "bytes": 3726,
+      "sha256": "ed0575fb3c7d68351490a3b1963e51929e5e47e0d765df765ff6e59d0adbcf5b"
+    },
+    {
+      "path": "tests/integration_results.txt",
+      "bytes": 96,
+      "sha256": "0a07880159e308d53f8ea1b2156e0a0e02a2220c8531e70262f39c9749164aed"
+    },
+    {
+      "path": "tests/keil_serial_capture_20261009/capture.csv",
+      "bytes": 146484,
+      "sha256": "6f18499515d45a4e55371527887b077346c104bcc10a3d4c4eb2e54c7f727d0b"
+    },
+    {
+      "path": "tests/keil_serial_capture_20261009/events.csv",
+      "bytes": 1475,
+      "sha256": "984a196238d51c0d4fb1d2afd0e94455279c91fbc44b6d6c8c2e61c302587a5e"
+    },
+    {
+      "path": "tests/keil_serial_capture_20261009/rx.bin",
+      "bytes": 50488,
+      "sha256": "0c67089085f8ff4659efffb775c1b0f0b75dafed3aedde91f64268eff13146bf"
+    },
+    {
+      "path": "tests/keil_serial_capture_20261009/summary.json",
+      "bytes": 1288,
+      "sha256": "17bc14b7ee954cd72423e9417247dbae9b19251f03ab6553cb783e768d34bc9b"
+    },
+    {
+      "path": "tests/keil_serial_debug_20261009.log",
+      "bytes": 6145,
+      "sha256": "3e3a9b289f4e8bf8a9541d37e908f08bd0eb5a6be3316c6473c8f5ed108ff1a0"
+    },
+    {
+      "path": "tests/keil_serial_recheck_120_20261009/capture.csv",
+      "bytes": 125836,
+      "sha256": "9f5eb16a26894dadd2a252b4a7282326dd6dba62734654a05c1eae23f0d3b391"
+    },
+    {
+      "path": "tests/keil_serial_recheck_120_20261009/events.csv",
+      "bytes": 1521,
+      "sha256": "4e565fc6b895313b64f8c3698e4d59b50067a04b596fc36b7fcf6240ed326684"
+    },
+    {
+      "path": "tests/keil_serial_recheck_120_20261009/rx.bin",
+      "bytes": 50519,
+      "sha256": "18757a0898c2bea6feb713d484045494e6b7309b48fef9d41620f431ca95d723"
+    },
+    {
+      "path": "tests/keil_serial_recheck_120_20261009/summary.json",
+      "bytes": 1066,
+      "sha256": "8730ca79e17d34a85988d4f75fcf96fdf5b9a29184cf19115ca36157c360220d"
+    },
+    {
+      "path": "tests/mecanum_odometry_manifest_20261008.json",
+      "bytes": 7982,
+      "sha256": "85485075d756f361b830787953c707f634235f42cc9c93c16988ab9f9b9d9d90"
+    },
+    {
+      "path": "tests/mecanum_test_run_20261008.log",
+      "bytes": 8838,
+      "sha256": "4ffba86a784527e49d86b834cb7fc4c2405be80340006358b693edf5ed5180ab"
+    },
+    {
+      "path": "tests/motor_dynamics_fit_20261007.json",
+      "bytes": 2062,
+      "sha256": "b38d8664d3555c2d616e0865f28d25b8b942a5b6fd7b4aa27852c6e544878b90"
+    },
+    {
+      "path": "tests/motor_parameter_robustness_20261007.csv",
+      "bytes": 456,
+      "sha256": "9ff8ae3bd17ee30a231cef973ac42caef77d8c255a3a6e7ccf04a9ff8be08f55"
+    },
+    {
+      "path": "tests/motor_parameter_sweep_20261007.csv",
+      "bytes": 1096,
+      "sha256": "c133f554f6e6a97e9c057a262a88a8c81e9ff9e3f26a82ec7cae3f045c39470f"
+    },
+    {
+      "path": "tests/motor_parameter_sweep_damping_20261007.csv",
+      "bytes": 1126,
+      "sha256": "cb5181b49ad7b0e3a8480d3d4348019e17963cc3965e1962a05fb3728598fbdb"
+    },
+    {
+      "path": "tests/motor_parameter_sweep_selected_20261007.csv",
+      "bytes": 1096,
+      "sha256": "305208eb9d302e4f82c15480e26d2c8a182be9650287c4f7d4d3cc68d0253be3"
+    },
+    {
+      "path": "tests/motor_parameter_sweep_slow_20261007.csv",
+      "bytes": 1103,
+      "sha256": "bd8f94b9f47101a515fa4e561f63040c04599dca5e0fc0c58ffcd694518535d3"
+    },
+    {
+      "path": "tests/parameter_optimization_manifest_20261007.json",
+      "bytes": 4817,
+      "sha256": "e9b0799e8d25951a76f10771f4766c8c10e902316b3c71f8315460dc3a7e438d"
+    },
+    {
+      "path": "tests/pre_optimization_disassembly_20261008.txt",
+      "bytes": 1774172,
+      "sha256": "41c42b25f3b41d6d1fb5745e05ffdbf5ae5a704e900d7a88256e8211057978d5"
+    },
+    {
+      "path": "tests/render_analysis_plot.mjs",
+      "bytes": 419,
+      "sha256": "24bac49276b46a1069fd35530dc7ebb88fe0f615b8b3df081e050e440f1dd25d"
+    },
+    {
+      "path": "tests/rpm_debug_changes_20261018.diff",
+      "bytes": 43859,
+      "sha256": "3f0f365069c22777fb29295eb841ec8dacde8160f5b2aca1156dc7603c364e73"
+    },
+    {
+      "path": "tests/rpm_debug_manifest_20261018.json",
+      "bytes": 6693,
+      "sha256": "588b8c7741cb265f5b3730257ac236f3c65c050640374a767b9f6af83b1d5890"
+    },
+    {
+      "path": "tests/rpm_debug_python_20261018.log",
+      "bytes": 112,
+      "sha256": "094d7f1f45a489b5473957d1c582b5f4a4f9489c0acbb02bb3aa85f987b68cea"
+    },
+    {
+      "path": "tests/rpm_debug_rtos_final_20261018.log",
+      "bytes": 2923,
+      "sha256": "5b4d606d39395a7328b380f64cd2a773de06e741b0185bd33d5a6c4de7a90958"
+    },
+    {
+      "path": "tests/rpm_debug_test_run_20261018.log",
+      "bytes": 12169,
+      "sha256": "bb76e7b87e96a9a1a628adb9c6523233897df8acf589229134b6b033a23bb85b"
+    },
+    {
+      "path": "tests/rtos_dma_regeneration_build_20261007.log",
+      "bytes": 1948,
+      "sha256": "cabc20f75a86d4f5f046780c178a63525c451f3e85c5cc09b8b7b17fe64c22ab"
+    },
+    {
+      "path": "tests/rtos_dma_release_manifest_20261007.json",
+      "bytes": 2731,
+      "sha256": "55133920e614bfed657826f12734d57b9862da3a809e2ab4051f1f8b0e90eb69"
+    },
+    {
+      "path": "tests/serial_control_attempt01_20261018.json",
+      "bytes": 54521,
+      "sha256": "6261e55db997bc4a7e6515d3c9b60e49951823370e4c21131add209849ce9269"
+    },
+    {
+      "path": "tests/serial_control_attempt01_20261018.log",
+      "bytes": 2430,
+      "sha256": "e3a30131044c1ff5d155ea212dbaba5dd0287a30bb710a17a40ac72de730341c"
+    },
+    {
+      "path": "tests/serial_motion_manifest_20261008.json",
+      "bytes": 6760,
+      "sha256": "640cb174311ce19de801ed29446c53cc79d07fde169118e7c8458527f22789f3"
+    },
+    {
+      "path": "tests/serial_motion_smoke_20261009.ps1",
+      "bytes": 3706,
+      "sha256": "c07dfd4e7b9dc2c56aa0b04b59685a802b7f8d95c8dcdcfcb88397a5b4d0cb87"
+    },
+    {
+      "path": "tests/serial_motion_test_run_20261008.log",
+      "bytes": 10416,
+      "sha256": "d87385855a289be9694d86106be19ec6359b2069c5c2064d22458aca94c015b2"
+    },
+    {
+      "path": "tests/verify_code_optimization.py",
+      "bytes": 10052,
+      "sha256": "870ca08d61c6c0de7273cec90ecaf68c3c5990263cf4e9980e88d3f757662b5c"
+    },
+    {
+      "path": "tests/vofa_four_wheel_analysis_run_20261007.log",
+      "bytes": 52489,
+      "sha256": "07b39d8be851c11812d426537786a77c7979205efa27841aae6ba7c45dd5f005"
+    },
+    {
+      "path": "tests/vofa_four_wheel_new_analysis_20261007.log",
+      "bytes": 52852,
+      "sha256": "30ab113e6e017c7b001a2446d55fc925ce3173a081cc120315665b794f34bb6a"
+    },
+    {
+      "path": "tests/vofa_four_wheel_validation_20261007.json",
+      "bytes": 6265,
+      "sha256": "a4c0602f842e80553e29d889fbceafd61ab4e20e4c3f93898cffa37a26e4e2f2"
+    },
+    {
+      "path": "tests/vofa_parameters_analysis_run_20261007.log",
+      "bytes": 18403,
+      "sha256": "5ce82da015f715c89ab1aac9fce5ae6885cc39885b485ddc32de6ee137992bd3"
+    },
+    {
+      "path": "tests/vofa_parameters_validation_20261007.json",
+      "bytes": 873,
+      "sha256": "6435702bced4fab030ab3d899185411d653f9f95aeee6ca7e8ab214008447a04"
+    },
+    {
+      "path": "tests/wheel_layout_changes_20261018.diff",
+      "bytes": 43211,
+      "sha256": "681ab2639dfec45f7596fcd50bcc00a2e7c801f83d92fa102da815c9fc494095"
+    },
+    {
+      "path": "tests/wheel_layout_manifest_20261018.json",
+      "bytes": 8224,
+      "sha256": "5775df726a147f5ed874871eade5f390c046ec4b17c309920d19a89d83325874"
+    },
+    {
+      "path": "tests/wheel_layout_rtos_gdb_20261018.log",
+      "bytes": 250,
+      "sha256": "e0e87adcd377b8a8b49f86fa4e302bcacfcbb02162b9d57f1a5d2fff16dc82f1"
+    },
+    {
+      "path": "tests/wheel_layout_test_run_20261018.log",
+      "bytes": 11324,
+      "sha256": "39183a5ec09b826b028e0066d936d8a1ce27396c9d5f6fe0992ea638af9b9526"
+    },
+    {
+      "path": "tools/keil_encoder_snapshot_20261009.ini",
+      "bytes": 1351,
+      "sha256": "bb1712a6b016eadddb5453a257facceea7299c14d2adbe2ac19e12365166679c"
+    },
+    {
+      "path": "tools/keil_encoder_watch.ini",
+      "bytes": 349,
+      "sha256": "1b80ed2f576b57c6ff4aec55456d3366ca5cdcca19353e4285602eb1e08352ee"
+    },
+    {
+      "path": "tools/keil_serial_reset_run_20261009.ini",
+      "bytes": 65,
+      "sha256": "9d558d22f47e22ce1123296971f8e551bcaa676e394fefad7cafdc38a422b8da"
+    },
+    {
+      "path": "tools/keil_serial_snapshot_20261009.ini",
+      "bytes": 1262,
+      "sha256": "a034d349ec9d853e3d679f7d83318e53f5eb2237072e9b8821a3450d6f177efd"
+    },
+    {
+      "path": "tools/keil_serial_watch.ini",
+      "bytes": 617,
+      "sha256": "cf57a1c047c521a8d776a9bdea0f65bd5ecece4afb5cca497f9e2bc2c81c683a"
+    },
+    {
+      "path": "tools/keil_serial_watch_candidate.ini",
+      "bytes": 367,
+      "sha256": "995e2404855be20f3e24322cdaa45c4bc1d9cdefc3f6748ad0cac8aad75af4fe"
+    },
+    {
+      "path": "串口无响应_Keil调试记录_20261009.md",
+      "bytes": 10312,
+      "sha256": "ebff754c3cc8540b856253999cbd95bcb7d1bb14e4e7f5691a12b89eeda8eab1"
+    },
+    {
+      "path": "代码优化说明_20261009.md",
+      "bytes": 5298,
+      "sha256": "19d7a717e420dc37f3fac2765c790f0623e0ac296b1655421b81d51d7b2d400a"
+    },
+    {
+      "path": "参数优化说明_20261007.md",
+      "bytes": 6441,
+      "sha256": "d84a0a89cdbd9169a33abe20c2fb58d167db3f514f1c68f9f0401457fd5f8033"
+    },
+    {
+      "path": "四轮同步测试与数据采集.md",
+      "bytes": 7923,
+      "sha256": "5271af05209cea54e517a48e0f817a663657a34a1fe408d7e43ec8fc7f2083f8"
+    },
+    {
+      "path": "移动与定位下一步验证_20261007.md",
+      "bytes": 6896,
+      "sha256": "66ea09cd9ef470cbb2109dbefb336f6ec2a992b59d6fa409835811916d7f3678"
+    },
+    {
+      "path": "轮位与尺寸调整说明_20261018.md",
+      "bytes": 5523,
+      "sha256": "1dd3b4dea0fcfa91ec1efdbc9529f7d5ecf48973b2156642bfdac08eeb491f2f"
+    },
+    {
+      "path": "麦克纳姆移动与位置采集_20261008.md",
+      "bytes": 7716,
+      "sha256": "a95cae9ab764524beb6450b5fff7ff697f3127284cf127cf70f9e252660fd7b6"
+    }
+  ],
+  "disposable_files": [
+    {
+      "path": "MDK-ARM/TB6612/ExtDll.iex",
+      "bytes": 19,
+      "sha256": "93ef77447acafaed3fb015af57b4c066b48dd9194a52d477177c90a5742a973e"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.lnp",
+      "bytes": 1786,
+      "sha256": "384e970b9a213a63564b16f54eb9e52c0a1033a89fdad8265318a69bc4e94119"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612_TB6612.dep",
+      "bytes": 182722,
+      "sha256": "87bd535617e582e862f3c3977fa4ce8cbe0ca8ea3732b05eec970cef2c63d087"
+    },
+    {
+      "path": "MDK-ARM/TB6612/adc.d",
+      "bytes": 1972,
+      "sha256": "c09f12b628d78a5c5985415386d33ac10ba299a18baa3ac67c0e719b9578559c"
+    },
+    {
+      "path": "MDK-ARM/TB6612/adc.o",
+      "bytes": 19176,
+      "sha256": "357372a911142285a20327022380b4c02cd6665eb3669454b92cfc44c3b0f89d"
+    },
+    {
+      "path": "MDK-ARM/TB6612/app_rtos.d",
+      "bytes": 2695,
+      "sha256": "55190b18beb13520abfabb02555cbbd486dc8c966674fd8f799d956170204bfa"
+    },
+    {
+      "path": "MDK-ARM/TB6612/app_rtos.o",
+      "bytes": 22200,
+      "sha256": "12df8b4cea4893117773ae89f5cf60bf713c8dd37dc2fb256895afad1f345c09"
+    },
+    {
+      "path": "MDK-ARM/TB6612/chassis_command.d",
+      "bytes": 175,
+      "sha256": "1ca9539e86e396ee075c70dd3da6e241008e1fc9f14ab902df5b2a0ae824df78"
+    },
+    {
+      "path": "MDK-ARM/TB6612/chassis_command.o",
+      "bytes": 23988,
+      "sha256": "383b5e3c5325ca1a230803b570b3e029e8c290778243c831e541de7193171406"
+    },
+    {
+      "path": "MDK-ARM/TB6612/chassis_serial.d",
+      "bytes": 242,
+      "sha256": "6fee6b5447a186ac426d0680f2b67bb944c04601e1e62223db4d15d4da2c7f4e"
+    },
+    {
+      "path": "MDK-ARM/TB6612/chassis_serial.o",
+      "bytes": 19972,
+      "sha256": "abe565f94c50bc6e4d8b93b0a2407708ed9d2cb43589039446b58366324b914c"
+    },
+    {
+      "path": "MDK-ARM/TB6612/cm_backtrace_lite.d",
+      "bytes": 104,
+      "sha256": "01e8cd5c5e45eec00f5009416ecbf32e005f7cb3cbc5d62e446b720eb01f265c"
+    },
+    {
+      "path": "MDK-ARM/TB6612/cm_backtrace_lite.o",
+      "bytes": 32920,
+      "sha256": "936b0ed5c9399e7a9a5f1062cf44c436fb771a91ca9f682fca3a7c0d79739ccd"
+    },
+    {
+      "path": "MDK-ARM/TB6612/cm_backtrace_port.d",
+      "bytes": 2094,
+      "sha256": "e6db316d0e458330af922e171145354c6a02a3ecd83848997a656562bd4481ce"
+    },
+    {
+      "path": "MDK-ARM/TB6612/cm_backtrace_port.o",
+      "bytes": 3552,
+      "sha256": "c7de6a8bd1dc62bf7f60f76a9142223686b2a3f509594de9d3edbe5783ffdc6a"
+    },
+    {
+      "path": "MDK-ARM/TB6612/cmsis_os2.d",
+      "bytes": 2702,
+      "sha256": "cd9e1ccbeef200da0b070e1ae1dd7da0a0ae5cffaf6d7848a1f356cf33df40f7"
+    },
+    {
+      "path": "MDK-ARM/TB6612/cmsis_os2.o",
+      "bytes": 118148,
+      "sha256": "e4dba57d5e14395341e2562fb312030a414ab0faf7ec7e5340a56903d8feaff0"
+    },
+    {
+      "path": "MDK-ARM/TB6612/control_uart.d",
+      "bytes": 2029,
+      "sha256": "40948b9dbd60c09a3780647764d8921a18f07dd4e849572455a4ef1343510073"
+    },
+    {
+      "path": "MDK-ARM/TB6612/control_uart.o",
+      "bytes": 23160,
+      "sha256": "7b8933bdcf20ebc2259f13de1602005ce8dfff72ae88c8aa6d3692e3775072f9"
+    },
+    {
+      "path": "MDK-ARM/TB6612/dma.d",
+      "bytes": 1972,
+      "sha256": "e09fafe417c80d38f6a55b27b6a3bca10eb8e6932930051f8492dee95c1c1cd4"
+    },
+    {
+      "path": "MDK-ARM/TB6612/dma.o",
+      "bytes": 8872,
+      "sha256": "9c3fd2a27122d08543bba4301e66498d77716fe1665139fde2b719943b8ecd4a"
+    },
+    {
+      "path": "MDK-ARM/TB6612/event_groups.d",
+      "bytes": 521,
+      "sha256": "1776cad62f10418e204053938aa48d2f464bb10e96f52bbe9c8bb4789cf56e0e"
+    },
+    {
+      "path": "MDK-ARM/TB6612/event_groups.o",
+      "bytes": 20256,
+      "sha256": "4383507e850319d1fb70276f0563898c0725b3c89ebd3e630d1b0dc5c8627c19"
+    },
+    {
+      "path": "MDK-ARM/TB6612/freertos.d",
+      "bytes": 2416,
+      "sha256": "e9a43d98cddf20c2cdb2ee55d8ea5a42efc886cd11bbf460550f784ef8cd2da4"
+    },
+    {
+      "path": "MDK-ARM/TB6612/freertos.o",
+      "bytes": 7620,
+      "sha256": "c8d17ad32c4d6332e4a4230fe8a1e2db0570a8f86cc79648cd0e798914646a42"
+    },
+    {
+      "path": "MDK-ARM/TB6612/gpio.d",
+      "bytes": 1975,
+      "sha256": "aef4ff7ecf8d65fd4f2b0299c4e4b89020bb6cd6541490de2762605d7bde037e"
+    },
+    {
+      "path": "MDK-ARM/TB6612/gpio.o",
+      "bytes": 5784,
+      "sha256": "3e1f038a25832ce0d9b7451db63b827feba3dbfb59ac04fd53c273c2698cfa9e"
+    },
+    {
+      "path": "MDK-ARM/TB6612/heap_4.d",
+      "bytes": 442,
+      "sha256": "a25a1e75c4a64bcb84113ed0f6e2442bc9f929c233bbcb277c2d045b87abef6c"
+    },
+    {
+      "path": "MDK-ARM/TB6612/heap_4.o",
+      "bytes": 12376,
+      "sha256": "c2db60c44abbf6037060926a31d7f2d10a63c7138f7f7fa04da56942b5ffd206"
+    },
+    {
+      "path": "MDK-ARM/TB6612/list.d",
+      "bytes": 389,
+      "sha256": "4820466daac2516e300e7685711420040fd731f85fa8ce7d5d19809b0261d57c"
+    },
+    {
+      "path": "MDK-ARM/TB6612/list.o",
+      "bytes": 5528,
+      "sha256": "ad23dbe1dfd9888eb6155e3e121394a9712741d2b083c3d615d52bc9871fa782"
+    },
+    {
+      "path": "MDK-ARM/TB6612/main.d",
+      "bytes": 2717,
+      "sha256": "13fdee20e2b3f73c58ed1dc517781d3f51f6d33b34c281e39f1b7703b8e369eb"
+    },
+    {
+      "path": "MDK-ARM/TB6612/main.o",
+      "bytes": 20164,
+      "sha256": "88265588f787603641bf2585e7af067809feca37bd44743da29095385f3cd204"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_control.d",
+      "bytes": 109,
+      "sha256": "f6829640dce9490ca6cd707657b83c0ce3590b66a00976f0c7ca236612af310c"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_control.o",
+      "bytes": 30664,
+      "sha256": "d8dff9b6015ac81be7613960009598e1cc1928b4eccb6cab8701576d8610f825"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_driver.d",
+      "bytes": 2230,
+      "sha256": "dc776b5fa6576f536a01b0fe0c14361a562122ea7cebe67e5d365f45a89a87c7"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_driver.o",
+      "bytes": 39936,
+      "sha256": "f8cfcf5240ea1cedde3837e6fa11e4a931223888942ff40ff8a1a0a3d864caad"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_encoder.d",
+      "bytes": 2081,
+      "sha256": "d2bd8df234f0cb1c9b08899457fddd21b2d8922624afc77e04200f8bf3205fb2"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_encoder.o",
+      "bytes": 8532,
+      "sha256": "41a50356e28825fd69653f1596de0b9b6432818e5ef97e5e6637675887617f6f"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_output.d",
+      "bytes": 2027,
+      "sha256": "d5a21a4127a9963d5e93ba8e675af7ae1f97f411b195538a8c423b85ecbebecf"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_output.o",
+      "bytes": 12904,
+      "sha256": "228a169b35c7dcd3df7e073f5646e91c319c2547306c8da8ccf1f1acbf6f9eac"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_pi.d",
+      "bytes": 66,
+      "sha256": "8a3fc78019a35cc16a48e044e200b5d0bb8eee99c1ec7bf6a00e268c59468c00"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_pi.o",
+      "bytes": 6080,
+      "sha256": "331e63c1e4200f346f1f32c516cab5e7c6b9ebbf120431bb228c27a6009a90e5"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_telemetry.d",
+      "bytes": 2252,
+      "sha256": "9c655b30d7ed1acf244fbfeda0108dc92d126f22a463d5fff13bae7e38355776"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_telemetry.o",
+      "bytes": 14028,
+      "sha256": "1c8c13e10416d10b6782ef32ecf93040a7c27e2c898dcec937e854eec68fcafe"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_tuning_example.d",
+      "bytes": 254,
+      "sha256": "c217c87d6facce73c8a7a9329eed70e03f06163a4d2e9797266e1e3ffb35ba23"
+    },
+    {
+      "path": "MDK-ARM/TB6612/motor_tuning_example.o",
+      "bytes": 10148,
+      "sha256": "e8db985a78e8379471a7c80848cb13d994fac3f35564fb63324f57c6515c3c6a"
+    },
+    {
+      "path": "MDK-ARM/TB6612/port.d",
+      "bytes": 447,
+      "sha256": "bbdde6b8277d3214b4847c1889b5d9e91f248743cde403ad81d045b9e9fae7f0"
+    },
+    {
+      "path": "MDK-ARM/TB6612/port.o",
+      "bytes": 12064,
+      "sha256": "c7fc9ea7ab04814baddeda412cad65ff7bbe48f871da8c8f729ead884bbbb1dd"
+    },
+    {
+      "path": "MDK-ARM/TB6612/queue.d",
+      "bytes": 461,
+      "sha256": "6243568aa2218be579f8ef1d0a8fac6908973d48e2c7228dfc51d81ddd932fb1"
+    },
+    {
+      "path": "MDK-ARM/TB6612/queue.o",
+      "bytes": 56388,
+      "sha256": "19c09d5434dc658ab76dd7ebdf91b3c214d1cba37a91df5b5a6099c36295e7d7"
+    },
+    {
+      "path": "MDK-ARM/TB6612/servo.d",
+      "bytes": 2001,
+      "sha256": "7a335c41644410136952df96951696d2688dfe726fd7472ce8ce465ae6e2f737"
+    },
+    {
+      "path": "MDK-ARM/TB6612/servo.o",
+      "bytes": 9216,
+      "sha256": "d760a602346951195ad10c4e6277fa1664a82418a680e92ef14bc145879f4d14"
+    },
+    {
+      "path": "MDK-ARM/TB6612/startup_stm32h743xx.o",
+      "bytes": 10708,
+      "sha256": "b41dafb8066fe3baad58588ec9436344ea31f1a8c42b727bd85868d5a98a57d8"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal.d",
+      "bytes": 1984,
+      "sha256": "9d514f819ca5b8f6f4413e1df968c5ebbbcf1f82511e968c7687883f14f22942"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal.o",
+      "bytes": 36420,
+      "sha256": "a1e659206233d089bb37c6201889e68d59b3575ba6a683e5ac44a837a1ac43b2"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_adc.d",
+      "bytes": 1992,
+      "sha256": "3a6bfc0cead5ecee9834993c8c40947b922afd3d808b05b3a7ac769e4f10aa93"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_adc.o",
+      "bytes": 54260,
+      "sha256": "259c0e318d9ad7f4394156564e401474a8a8ce0d28f97b781bae3b803f71d466"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_adc_ex.d",
+      "bytes": 1998,
+      "sha256": "f47db8d702e47bc03786fbe4bd5a5a805bf3a4894a3351d2dbf332ee74e68d15"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_adc_ex.o",
+      "bytes": 54848,
+      "sha256": "98d58b1cbcc959620f60e83f221f1da534b78a6237ededad4740046adeec56f0"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_cortex.d",
+      "bytes": 1998,
+      "sha256": "9ad358337d6c7a45c08de49a7f86e92c3d3c74f19b70fb064ee8be9b45a10bcc"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_cortex.o",
+      "bytes": 24620,
+      "sha256": "81fa68601c5a62f9e8a7096a0f2752e7f2f45f67549d35e77de31e7d59d1b9bd"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_dma.d",
+      "bytes": 1992,
+      "sha256": "1603eecde75af0ae4dbe91862a2b5a54050d47051d6f6f4ce5c4f9af348082f2"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_dma.o",
+      "bytes": 38116,
+      "sha256": "dc641609f1dc0f62cfd965aca83519c7208a9fefb67f2015aa06f0a965d6957e"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_dma_ex.d",
+      "bytes": 1998,
+      "sha256": "7a0af0e31554e46682f0b531dae9693f346f9eae503249898afd652c94cb3fce"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_dma_ex.o",
+      "bytes": 17412,
+      "sha256": "94663fd8f20c04fc8e421b7e0f23aceef0ed245319856601eac95b432eaac4df"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_exti.d",
+      "bytes": 1994,
+      "sha256": "4673f775daf512b540c78b4d8cef8669d2c1700bafccc7bdea60d01e5675ff7e"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_exti.o",
+      "bytes": 13692,
+      "sha256": "e6e3eba9fa21016a48e4dd74d26ff93fc11a27eef651eef4f84c4504d8f1b04d"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_flash.d",
+      "bytes": 1996,
+      "sha256": "34c589b50f4063170583e6857905e19c1e83ef4e7a8d4e4535dbc6e78ba84064"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_flash.o",
+      "bytes": 21816,
+      "sha256": "a38929ff168c08ce87ae42d6b866412a93c702bcd0e6386f4ed523b5202c512f"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_flash_ex.d",
+      "bytes": 2002,
+      "sha256": "7f8694ba4f30ebcdffbad4f8b76da6781b101555c1dfc250ba518dab80897d69"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_flash_ex.o",
+      "bytes": 21476,
+      "sha256": "d2caad5806f1b6f642288d59877f8ecc1dee97c6aafeb6eea03296a3713d0512"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_gpio.d",
+      "bytes": 1994,
+      "sha256": "26c493e6d31c95545368d5bfee723762f945b99257a5baea6fe0c057fd3db7e1"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_gpio.o",
+      "bytes": 13664,
+      "sha256": "d0d7a9fb16707fe54ff2a5554d124fa5ffb0ce96425731193b6c8c0f29c93502"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_hsem.d",
+      "bytes": 1994,
+      "sha256": "4ad7cee3c3ecd6a20e4b038c4f2bc0c13ee4f0976c53f63675415a30dc30ea03"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_hsem.o",
+      "bytes": 8396,
+      "sha256": "b29778c619debcf86d0b2a08bb25c2f2e43290631fde865df23fd8f41d8bec16"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_i2c.d",
+      "bytes": 1992,
+      "sha256": "968ee30768c717000cbdb8866196fb378f8d465c4d40456f8b56a7aedbae58e7"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_i2c.o",
+      "bytes": 126144,
+      "sha256": "6e87d9495f3689b5a6b554b4f885278eb2c40d701ca1ff43e2c6e1374dd756b5"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_i2c_ex.d",
+      "bytes": 1998,
+      "sha256": "f3ab6a563f76e899638522dec538755279a63100132060f1622e186d35ea53d9"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_i2c_ex.o",
+      "bytes": 13016,
+      "sha256": "6afbbd9b4120b59828b397c7b9759c02879b6adbecf0e87ed37ef7891f764f23"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_mdma.d",
+      "bytes": 1994,
+      "sha256": "a753ad10c256abc8c2c9d92520303c0a23de3e19e87ae0dcd27e84318c1deba5"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_mdma.o",
+      "bytes": 29712,
+      "sha256": "c269c224dfb084cffacd84af2b9ad66e1c15e5d18e2cd29296f295c67447e45c"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_msp.d",
+      "bytes": 1982,
+      "sha256": "204a60ce6960fb9c775ff1a9a24aa0cd70e31350e101f47fe232b6038f5460ac"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_msp.o",
+      "bytes": 8880,
+      "sha256": "182d81acee6a22c8f01704d6991583baf997417fbcf43f4f4b9b125c504e2bff"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_pwr.d",
+      "bytes": 1992,
+      "sha256": "932236777f6ec658b7d818a5f3ca3b85d6876bca92a6d98e913252cf2afe047d"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_pwr.o",
+      "bytes": 13136,
+      "sha256": "4b1ebc77784b175172d78f222c0be3c0d8704e7d9de9652b3ab23602090bb320"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_pwr_ex.d",
+      "bytes": 1998,
+      "sha256": "109e6b1c8a8993e2b31a251002059c6612bc2aadad110506a425388b8265e5e1"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_pwr_ex.o",
+      "bytes": 28048,
+      "sha256": "bac294ed620029e9326283147cbaed2519b3e920130fe2f0c59aa1e3a554a5ee"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_rcc.d",
+      "bytes": 1992,
+      "sha256": "bca68483f43dc39262f7ba32d14332915e3031223bb83c2f52d2e5fd52122b84"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_rcc.o",
+      "bytes": 25064,
+      "sha256": "1045d8ca6fd2c5ae3776b21267cd2e925b08bba7998d035af41ab0ae84671426"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_rcc_ex.d",
+      "bytes": 1998,
+      "sha256": "48fc116a9cdd822b5d9af2aecca6a68520c5227db360c03ad62393c0a04a7f42"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_rcc_ex.o",
+      "bytes": 43160,
+      "sha256": "f6783a120526f2fe3dd9435b38e295f3cac02fdfb829b59909694bebf1715382"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_tim.d",
+      "bytes": 1992,
+      "sha256": "3048a3e80dba893a08366209d815a7eb9232a503ec019f22c533a8d94118afc3"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_tim.o",
+      "bytes": 141604,
+      "sha256": "1dd32a3f16b321983a7859b99d155f3921d644d68be90e7da61b918f9585a50d"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_tim_ex.d",
+      "bytes": 1998,
+      "sha256": "5c001f5c924f12d94e6a2e07a8b6a59a3a920e9ea874e11789285d571eaf5cd8"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_tim_ex.o",
+      "bytes": 54928,
+      "sha256": "66f82321874d51d7f570bb8d005f466e89dd923c60bf253301b28b025d1d0655"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_timebase_tim.d",
+      "bytes": 1986,
+      "sha256": "059771f4a8cebf77cc1090cd16ad8a89ab95ce3dfe74adffe6dd4501c5c930bb"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_timebase_tim.o",
+      "bytes": 15776,
+      "sha256": "f0e6a1ed91c59d1f050aa978309283fa2df6f91379bb49a13e3acf9380c5d763"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_uart.d",
+      "bytes": 1994,
+      "sha256": "954d104726b7c1cbf9dffc34e529883289205d019455d57dcbe1d7c39443d03c"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_uart.o",
+      "bytes": 96692,
+      "sha256": "76f1b75dab8c20bd3c8b646f612969c62391fec36fb9137c664400bfaea4f2e6"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_uart_ex.d",
+      "bytes": 2000,
+      "sha256": "d4a693491aa6cc9e0265d946d8ab7cba346625d68514b275749e9d8fd81047d0"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_hal_uart_ex.o",
+      "bytes": 23320,
+      "sha256": "31efff7e3e5161da316f32fb4712e22efa9793a80dfb2ba4ce07b7e6c6a8561b"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_it.d",
+      "bytes": 2529,
+      "sha256": "47be9a841a7170e8137ba813ad27f8620d613e2f9a7a4e3236a639134bdb764f"
+    },
+    {
+      "path": "MDK-ARM/TB6612/stm32h7xx_it.o",
+      "bytes": 14392,
+      "sha256": "cb98967088904b87b83428a81752de85a7a8b672f71f66560bb9f84b82c503ec"
+    },
+    {
+      "path": "MDK-ARM/TB6612/system_stm32h7xx.d",
+      "bytes": 1961,
+      "sha256": "afcf2c77de3e8b56737936ed788b99f6655aa5f334e47e70193ccbebec8e844e"
+    },
+    {
+      "path": "MDK-ARM/TB6612/system_stm32h7xx.o",
+      "bytes": 11468,
+      "sha256": "3d9f4fc81d887c26a89e72ab402ff8fc782922ed18142966b68e311d4c470a79"
+    },
+    {
+      "path": "MDK-ARM/TB6612/tasks.d",
+      "bytes": 507,
+      "sha256": "f27a0e52948559f1c51a117aea7d09d6be6b452bfaf79f85a1df477aafc5cb37"
+    },
+    {
+      "path": "MDK-ARM/TB6612/tasks.o",
+      "bytes": 91180,
+      "sha256": "ba401fe3e8c269b030836d6bc584534a8edfb42b3c786134aa8b11370b7a2956"
+    },
+    {
+      "path": "MDK-ARM/TB6612/tim.d",
+      "bytes": 1972,
+      "sha256": "7d6b2c89419166bdc816d2db4f31966600146399f622911898aa25961bd70ecd"
+    },
+    {
+      "path": "MDK-ARM/TB6612/tim.o",
+      "bytes": 30484,
+      "sha256": "7d32e2c9110b8f5fd06af36b270cdec915984c272f5727683723ba2fdaec29ef"
+    },
+    {
+      "path": "MDK-ARM/TB6612/timers.d",
+      "bytes": 497,
+      "sha256": "a8d34c13b030bdb7bdfb18ba7cd5a5a09a6fff7ad2d861ac2ea591bdf3a4c77f"
+    },
+    {
+      "path": "MDK-ARM/TB6612/timers.o",
+      "bytes": 33744,
+      "sha256": "8db91fd4708139a81a0b37fef2e70e2f20394d56dd41603b37579331d4ae60c6"
+    },
+    {
+      "path": "MDK-ARM/TB6612/usart.d",
+      "bytes": 1978,
+      "sha256": "b6291ce1e4c941a7a2f049390d42c6bcd8f35d900c58950d03f782429ea60270"
+    },
+    {
+      "path": "MDK-ARM/TB6612/usart.o",
+      "bytes": 18836,
+      "sha256": "70b74bb063f4f51d3a90ce8a77d6a43edb7c48167e1b5eb7dff672551a240eb4"
+    },
+    {
+      "path": "MDK-ARM/TB6612/vofa.d",
+      "bytes": 2007,
+      "sha256": "d967b0efeaa8ff2048ba99095f6262614c793fa2e26c65aefb92aedeadfb03b2"
+    },
+    {
+      "path": "MDK-ARM/TB6612/vofa.o",
+      "bytes": 5744,
+      "sha256": "98d34153a67b78091e0a0ea40259faec3690793d6673cc1b483e537ae13161b1"
+    },
+    {
+      "path": "MDK-ARM/TB6612/voltage_monitor.d",
+      "bytes": 2036,
+      "sha256": "005893e99e154b2b251213f7f8619eb77d2c3ff7e82a7726cd723ef660dce105"
+    },
+    {
+      "path": "MDK-ARM/TB6612/voltage_monitor.o",
+      "bytes": 10888,
+      "sha256": "0228ed79f85c57fe1e17c1302ac6fbf2ef91ee56df716ddf233c7cb7d5e33ef1"
+    },
+    {
+      "path": "tests/1khz_results.txt",
+      "bytes": 790,
+      "sha256": "1bb5c58ad0bdf83aca9a2b22129e2b8bac94ff807f5a51acdfb3555ac56f8698"
+    },
+    {
+      "path": "tests/__pycache__/analyze_vofa_parameters.cpython-312.pyc",
+      "bytes": 24653,
+      "sha256": "59cb8374c34f7f983c7c640a1248389a177a93e4069126c738dfc46c0b981df5"
+    },
+    {
+      "path": "tests/__pycache__/test_motion_capture.cpython-312.pyc",
+      "bytes": 7507,
+      "sha256": "8b285f2d11da589a9ac71e21829c4c718dc689b81a5ed4c0f1cfb7acf544a636"
+    },
+    {
+      "path": "tests/__pycache__/test_motion_command.cpython-312.pyc",
+      "bytes": 6078,
+      "sha256": "9a35dd2ec9d3c0006dd5414d1d2227684e5d95eb12d61986b2aeeb08a3dbde08"
+    },
+    {
+      "path": "tests/__pycache__/test_serial_control.cpython-312.pyc",
+      "bytes": 4022,
+      "sha256": "21b0c9b7ad576394b44352dca8f86601560fe2fccc5b394550a4e8aab8a99229"
+    },
+    {
+      "path": "tests/autodebug_motor_acceptance_20261018.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/autodebug_motor_final_20261018.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/autodebug_portcheck_COM3_20261018.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/autodebug_portcheck_COM5_20261018.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/autodebug_uart_finalcheck_COM3_20261018.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/autodebug_uart_reconnected_20261018.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/chassis_hook_results.txt",
+      "bytes": 91,
+      "sha256": "1e7a3e64d620650a81c288b56fa1352ee9ab6bac2da38ac83ade1e5a9aaef429"
+    },
+    {
+      "path": "tests/chassis_results.txt",
+      "bytes": 682,
+      "sha256": "976ce89d3473a9c06373936a0b6dd61a7bc0fa3dfb6c0ac344b599260b52db9d"
+    },
+    {
+      "path": "tests/command_hook_results.txt",
+      "bytes": 134,
+      "sha256": "05f7cde41af06a7fab1b381329a87954f740006b1ecb4634f6d7297ff2c0d3fb"
+    },
+    {
+      "path": "tests/command_results.txt",
+      "bytes": 1179,
+      "sha256": "49c0dd8c01cad1b1189e258488380952943ae1edd75f19c3ea421dffb59bad6f"
+    },
+    {
+      "path": "tests/equivalence_10ms_results.txt",
+      "bytes": 127,
+      "sha256": "61710a3ce1c6544ce23e9b637cd89d20ca47db6f5bfe85ba3f51994c1ce0682d"
+    },
+    {
+      "path": "tests/equivalence_1ms_results.txt",
+      "bytes": 126,
+      "sha256": "7cd5b7b1f91aa5f0f4bb06e17e9556cd5478c03c373795f13259f3ce130dfd4e"
+    },
+    {
+      "path": "tests/equivalence_2ms_results.txt",
+      "bytes": 126,
+      "sha256": "dc6d6a6cc29a71c4439fb04e1b105e2528550a8790bc2847161460584b897429"
+    },
+    {
+      "path": "tests/response_results.txt",
+      "bytes": 397,
+      "sha256": "c72c93ffe8b49047c8c7e735ef8565265411fa72ee1d63d7ded6c654ff805181"
+    },
+    {
+      "path": "tests/results.txt",
+      "bytes": 4303,
+      "sha256": "76e97a7a574e11a0351657f999ce1a80633534a26e50eb38f4947f794c02f8f2"
+    },
+    {
+      "path": "tests/rpm_debug_readonly_COM5_20261018.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/rtos_results.txt",
+      "bytes": 3267,
+      "sha256": "432f395632dc420379c3639fe115d5061b68a15ef162a055cb17339924e94d41"
+    },
+    {
+      "path": "tests/serial_results.txt",
+      "bytes": 1887,
+      "sha256": "e0b623b9032d3160f62d79a9ea00e3a4a5a5543ae8c4a62ef8e7cb53ce4c1baf"
+    },
+    {
+      "path": "tests/test_chassis.exe",
+      "bytes": 70657,
+      "sha256": "d64de3d2f9bbbbc37b1dcd41c68faeb24d6d5a900c447ed1730ac81dc6e84541"
+    },
+    {
+      "path": "tests/test_chassis_hooks.exe",
+      "bytes": 63983,
+      "sha256": "7d9f26a4401211054a057b8b57268a8e2e47310a9afcacda46b3bb4c85204d48"
+    },
+    {
+      "path": "tests/test_chassis_serial.exe",
+      "bytes": 80554,
+      "sha256": "8609ae4338f48bcc22590ce6f08a99ba5797875f144e5b7c7633c50ce99e8baf"
+    },
+    {
+      "path": "tests/test_chassis_serial_hooks.exe",
+      "bytes": 68816,
+      "sha256": "bf8da27329e6f1ad27cb725e6c392e291406f3955d6664bd2b8d067dea92c85f"
+    },
+    {
+      "path": "tests/test_motor.exe",
+      "bytes": 132496,
+      "sha256": "21ef1f937b6edb7fd8ac0438eeed1f6c458e9fe428ee1067808848e04d628d2f"
+    },
+    {
+      "path": "tests/test_motor_1khz.exe",
+      "bytes": 72333,
+      "sha256": "e6b3fca723590d64a511b86897f50425fa6540fc30178b38368063177c992595"
+    },
+    {
+      "path": "tests/test_motor_equivalence_10ms.exe",
+      "bytes": 76667,
+      "sha256": "006d4d8553eb2028491001519b95de5652891ab130fd049774c058c6bcb7d391"
+    },
+    {
+      "path": "tests/test_motor_equivalence_1ms.exe",
+      "bytes": 76667,
+      "sha256": "509189a45339763d22f61874ff073d399b248f0a0653f18a13a4be2f473c6714"
+    },
+    {
+      "path": "tests/test_motor_equivalence_2ms.exe",
+      "bytes": 76667,
+      "sha256": "b96f3ac92a7742c41916b757a5513a159a285f941f72cc46262ccc33a84e4e35"
+    },
+    {
+      "path": "tests/test_motor_response.exe",
+      "bytes": 96855,
+      "sha256": "11ccb93822bb0a4c8e34fbb25073eac919e9263ed85b03d83a91d1461c3beeea"
+    },
+    {
+      "path": "tests/test_rtos.exe",
+      "bytes": 140679,
+      "sha256": "4d3dda881ddd031784f3fca91e1f06d400356a178f3ad57d9357b8e9e0406fc0"
+    },
+    {
+      "path": "tests/test_serial.exe",
+      "bytes": 88033,
+      "sha256": "9139aab7101c4ff698f507b9f5e23d7c6d26a91e76d018f374e5ac4589aea238"
+    },
+    {
+      "path": "tests/wheel_layout_rtos_baseline_20261018.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/wheel_layout_rtos_direct_20261018.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tools/__pycache__/autodebug_motor_test.cpython-312.pyc",
+      "bytes": 29698,
+      "sha256": "5ecc569e4a4e505937ba7838ee87050cfe1c6c9d427eb99c0e63e6b8b2550167"
+    },
+    {
+      "path": "tools/__pycache__/autodebug_serial_test.cpython-312.pyc",
+      "bytes": 23514,
+      "sha256": "86c6ed6f72a194680544262ab8c9e596951dccda4cfba8f9eb395776c4e96bb8"
+    },
+    {
+      "path": "tools/__pycache__/motion_command.cpython-312.pyc",
+      "bytes": 4774,
+      "sha256": "bec2c4415057eaa6b02a464047cac63d226c9f3cfe1ddd2355afc19378bf8cab"
+    },
+    {
+      "path": "tools/__pycache__/serial_control.cpython-312.pyc",
+      "bytes": 5710,
+      "sha256": "5bc24f4d9eeb6ea28c4367fc3a6778a926c6d765d474f80770fcbda2a0356e88"
+    }
+  ],
+  "pre_cleanup_document_copies": [
+    {
+      "path": "README.md",
+      "bytes": 11764,
+      "sha256": "3691057e4e53f6b40a9486b5460a4584f1ee48eb3f203a39047772bb6444a7e5"
+    },
+    {
+      "path": "FreeRTOS四路控制与测试说明.md",
+      "bytes": 16378,
+      "sha256": "28fa34bf2b7c034316850adfb095e710e570f14a2727441c48fc74e03c057f22"
+    },
+    {
+      "path": "四路驱动接线.md",
+      "bytes": 7981,
+      "sha256": "7fc5df95c8b3eb0f989d8831e5870e82cba84eb9092f0613778d0157b482b0bf"
+    },
+    {
+      "path": "VOFA串口波形使用说明.md",
+      "bytes": 5328,
+      "sha256": "0f50c0261d583b233f5d36d24f9d500e5f9bf1344f649669c606ff072e3fcba3"
+    },
+    {
+      "path": "串口移动指令说明_20261008.md",
+      "bytes": 9119,
+      "sha256": "c3a5bed1970aa3d68c8a5cb82acde32395132f3fe04e6008b154082dd58c5bf9"
+    },
+    {
+      "path": "串口控制优化与验收_20261018.md",
+      "bytes": 7040,
+      "sha256": "180b311d62bfa60f822a4a94aea82d54c1df5b1a35840bf47e48816ae0531074"
+    },
+    {
+      "path": "tests/validation_summary.md",
+      "bytes": 19375,
+      "sha256": "bc11aa989cd46d5915dd89436316572b4fd695e6a0997584e5cb45320abeb66e"
+    },
+    {
+      "path": "data/README.md",
+      "bytes": 3106,
+      "sha256": "9955fa0bf36005438de392560b0fcbb71f5189dc9e0d5be3c7b70f85cb45ff88"
+    },
+    {
+      "path": "archive/README.md",
+      "bytes": 597,
+      "sha256": "18c7c9140296d668697add3233ad274ea0ef7cd159133f4ab7e9f8632d4ebf63"
+    }
+  ],
+  "protected_files": [
+    {
+      "path": ".mxproject",
+      "sha256": "62de6617085d61160001581012317b46812f5605594b8f3765c2923995543aed",
+      "bytes": 17549
+    },
+    {
+      "path": "autodebug.config.yaml",
+      "sha256": "bf8b4b68a6aaf2a55a6bd0f987c18bb65e831e39464fe769ac647e95362ac83d",
+      "bytes": 348
+    },
+    {
+      "path": "TB6612.ioc",
+      "sha256": "5b318994f1bd13d6fab03fb1e028de30c5b4f213068803dd1532485e2c5d119b",
+      "bytes": 16569
+    },
+    {
+      "path": "data/chassis_geometry_20261008.json",
+      "sha256": "f78f56095d59c39edc4afe4b1298a27bb0ceb60191142b0895350234e155a773",
+      "bytes": 1420
+    },
+    {
+      "path": "data/chassis_geometry_20261018.json",
+      "sha256": "9b1f661b45728615cba714823be46d7dec61290465cfcfe96c3b21af66b1e862",
+      "bytes": 2023
+    },
+    {
+      "path": "data/encoder_calibration_20261018.json",
+      "sha256": "a8a0062b21f89f3504e82a7b56df63da188b1275226fe870af934b2ba5b77136",
+      "bytes": 1421
+    },
+    {
+      "path": "data/vofa_analysis_20261006.json",
+      "sha256": "6694b7629f1cc0957e6bb2680c9a98ed17e5c3d00ebf8132095b4ee38a06b173",
+      "bytes": 5583
+    },
+    {
+      "path": "data/vofa_capture_20261006.csv",
+      "sha256": "cc8be27d9a0ec908b88d59a10dafbfc2f917cd922a2d2d111bd9ce71564665bd",
+      "bytes": 9009493
+    },
+    {
+      "path": "data/vofa_four_wheel_20261007.analysis.json",
+      "sha256": "8cb775de7fa922fb6ab9b1cc7cf4c0f848d21a521e5fb6f9d12c34afc16139f0",
+      "bytes": 85926
+    },
+    {
+      "path": "data/vofa_four_wheel_motion_impact_20261007.analysis.json",
+      "sha256": "c1248717adb8f383d0a9c9cb2ff98ec35abafdce8e719c86c55616098d71b19a",
+      "bytes": 31177
+    },
+    {
+      "path": "data/vofa_four_wheel_new_20261007.analysis.json",
+      "sha256": "e820bf845ccf7b64f86ec5fa4812802e709f73ae3f3c18bbc414d47f9aa068c5",
+      "bytes": 85967
+    },
+    {
+      "path": "data/vofa_full_pwm_20261006.bin",
+      "sha256": "8fa29cf45c864a81e017b4e629abb6476386c8ced2dfa38402f29a4b8732e3e8",
+      "bytes": 737355
+    },
+    {
+      "path": "data/vofa_full_pwm_20261006.csv",
+      "sha256": "255772355f7bb3c5a2ab8379cd9ffd6f725b9cd772a166f9b797a7fd87729c3b",
+      "bytes": 513758
+    },
+    {
+      "path": "data/vofa_high_speed_20261006.analysis.json",
+      "sha256": "a45401bcad8ffb9d83cf49fae5d70ac47e2118f723f113fc902fe9f1f15cea05",
+      "bytes": 10478
+    },
+    {
+      "path": "data/vofa_parameters_20261007.analysis.json",
+      "sha256": "80ac35569ba42a412580a427d42789f912b83a2a5c704816766f6bee2eb674b1",
+      "bytes": 18388
+    },
+    {
+      "path": "data/vofa_review_20261006.analysis.json",
+      "sha256": "b5e1f2b130a1058d4617b124448a5d090ac85617674b752518327a9ef178f0ff",
+      "bytes": 8565
+    },
+    {
+      "path": "mcu_support/cm_backtrace_lite.c",
+      "sha256": "26664cfbde5aac2fe722b7208635f9ced9f4bc9b920770bc59c7d80b8ce5d255",
+      "bytes": 9567
+    },
+    {
+      "path": "mcu_support/cm_backtrace_lite.h",
+      "sha256": "a87293aff254d807c5fac87c19bb823d801e5eb1380ca591ea86fbb5a5e6b77e",
+      "bytes": 5662
+    },
+    {
+      "path": "mcu_support/cm_backtrace_port.c",
+      "sha256": "611c5cff4f30003f670f2a4151bda07fde7a6859b934ff2b5cd527915f05a813",
+      "bytes": 1110
+    },
+    {
+      "path": "MDK-ARM/build_autodebug.log",
+      "sha256": "176d032e49cb3bc8744a02145db5065113a25b365056217fbf8fda2c575bf8b6",
+      "bytes": 2047
+    },
+    {
+      "path": "MDK-ARM/diagnostic_report.json",
+      "sha256": "70cb62a99ab2102af0b4e0eac44c60c1c344dacbbe4bcd25c3fc0125c8878c18",
+      "bytes": 815
+    },
+    {
+      "path": "MDK-ARM/EventRecorderStub.scvd",
+      "sha256": "c0bc76c307786ae399f79bf32d410f7d6c46e0ac1208cc882f60ac2649cba601",
+      "bytes": 339
+    },
+    {
+      "path": "MDK-ARM/rtos_memory.sct",
+      "sha256": "fefa33959aec736d9a3a4a37c09b91ad9cde9603243055052fa3b2772f917c7d",
+      "bytes": 521
+    },
+    {
+      "path": "MDK-ARM/startup_stm32h743xx.s",
+      "sha256": "80689443e2f6b9eb9ca7de7152d8bf2c1d7e1c8f918e967ecbf5416f95be211a",
+      "bytes": 44702
+    },
+    {
+      "path": "MDK-ARM/TB6612.uvguix.whw",
+      "sha256": "40427b0ce4b59caafa7fac1b760888725916a905a543dc452d71a6932753747c",
+      "bytes": 181515
+    },
+    {
+      "path": "MDK-ARM/TB6612.uvoptx",
+      "sha256": "b5d3d09748a2a75a2da5f811bd3d4b72c60f23af9fb29b07d3fcec2c63c8769a",
+      "bytes": 35891
+    },
+    {
+      "path": "MDK-ARM/TB6612.uvprojx",
+      "sha256": "3cb76651a0fc3b51f40866431d4d0612ed3ebada0f16674c456a330b30659d99",
+      "bytes": 29780
+    },
+    {
+      "path": "tests/analyze_motor_dynamics.py",
+      "sha256": "6d397bc6e9c07cadc020a767cc07d467f1e08ca7b03305c2f81e0bedbb4b4623",
+      "bytes": 4777
+    },
+    {
+      "path": "tests/analyze_vofa_capture.py",
+      "sha256": "b91a208f14b5a5226178d4d0cda6a584ed285173ac2a61584133f0ed9daecec0",
+      "bytes": 6541
+    },
+    {
+      "path": "tests/analyze_vofa_four_wheel.py",
+      "sha256": "4a2b3657b60b74b30746b0fb8ab1b37e9810d3cc01f6710ca6a3718ace84be96",
+      "bytes": 12599
+    },
+    {
+      "path": "tests/analyze_vofa_motion_impact.py",
+      "sha256": "6cc95d2070b49951369b376c6be6f8aff5f93e75b0bf7a3b0d032737766b303e",
+      "bytes": 11000
+    },
+    {
+      "path": "tests/analyze_vofa_parameters.py",
+      "sha256": "71776ba3436d8575d751f39e20aae778fb7aa909114df6cd1219678243675de6",
+      "bytes": 15600
+    },
+    {
+      "path": "tests/analyze_vofa_review.py",
+      "sha256": "118a1dc00384a07b6098e93416a9c331b70bb00b3cc67ed657c487574041d33b",
+      "bytes": 4730
+    },
+    {
+      "path": "tests/check_project.ps1",
+      "sha256": "2301fed58caa2a6b160cc6c8cee25081cfd1ad1faccb2b4c99aa2ce1fa93abf8",
+      "bytes": 8054
+    },
+    {
+      "path": "tests/mock_hal.h",
+      "sha256": "a54e7ea2ae4234ed846b5e1151cf7297c1cc6c896047d4eab4b05b2c2addf5ec",
+      "bytes": 1882
+    },
+    {
+      "path": "tests/mock_uart_hal.h",
+      "sha256": "1e8ca88a53fa29849299f8e088a7b5d8cd095b11dea2eb797cd68c149d7160e4",
+      "bytes": 1738
+    },
+    {
+      "path": "tests/run_tests.ps1",
+      "sha256": "396eda8a8495135ff8c33a597dbb2ebc0163f043783fa03d3155fff55a10bbcc",
+      "bytes": 4813
+    },
+    {
+      "path": "tests/serial_control_board_20261018.bin",
+      "sha256": "af792d2836be6c6331ec5ac010763f123bdee1e21d6fe9bf723421535bacf99c",
+      "bytes": 399866
+    },
+    {
+      "path": "tests/serial_control_board_20261018.csv",
+      "sha256": "72ceb092be1499cb78e17c26f53ef2ae7bde0fecd5a90cfa04adcaa69165c55f",
+      "bytes": 1050684
+    },
+    {
+      "path": "tests/serial_control_board_20261018.json",
+      "sha256": "eb031dc7ba6a1895a2f4bb8a8bc422c1c6a0c84a261548eb16bc9f4e0fe0be82",
+      "bytes": 2976569
+    },
+    {
+      "path": "tests/serial_control_changes_20261018.diff",
+      "sha256": "3c690d7ceff9c8a75d381bca075930ca9b376a676d8d432976a1529a235be6f4",
+      "bytes": 104872
+    },
+    {
+      "path": "tests/serial_control_closed_loop_20261018.log",
+      "sha256": "17ac566c6828edf85dabe116d84773db757947dfdf3adda662120974d371ccb0",
+      "bytes": 3849
+    },
+    {
+      "path": "tests/serial_control_manifest_20261018.json",
+      "sha256": "9f616bc1c47f3ee78d985310bc70e9188728c199ad16c90982cd7f197d342639",
+      "bytes": 9616
+    },
+    {
+      "path": "tests/serial_control_regression_20261018.log",
+      "sha256": "654122099820142d86e41f50934db31ba823409b9344b553012e3e9cf9cf8769",
+      "bytes": 13205
+    },
+    {
+      "path": "tests/test_chassis.c",
+      "sha256": "78228f3f95a041761da043cc5f6c2b36d74245b6cd42d8a59c3f18316b379621",
+      "bytes": 7154
+    },
+    {
+      "path": "tests/test_chassis_serial.c",
+      "sha256": "d575f1f379c8bca7e50b4f340170e3f9ab640c5ad97d38d0382e18fc1ec6aca5",
+      "bytes": 11075
+    },
+    {
+      "path": "tests/test_chassis_serial_hooks.c",
+      "sha256": "f40596aff4a30e524f70e364f55a522c3afccf83112ef82e86cac9e29f10360e",
+      "bytes": 1919
+    },
+    {
+      "path": "tests/test_motion_capture.py",
+      "sha256": "5f859ede34e3a3c72d5865e036123e910ccccf304363e2eaa66cc5e7af2d424a",
+      "bytes": 3653
+    },
+    {
+      "path": "tests/test_motion_command.py",
+      "sha256": "4196953539c57075695e05ee1b1bf8a97ac837e5721bdbc851abd8c70a6017f3",
+      "bytes": 2823
+    },
+    {
+      "path": "tests/test_motor.c",
+      "sha256": "d61fada4c105964ff002091b78d820b88a3ff5adc4cac4422a8d1fe4c0b7bee8",
+      "bytes": 35191
+    },
+    {
+      "path": "tests/test_motor_1khz.c",
+      "sha256": "845317f808c5c6d62ae3cf0cb2111aa7f46d97602b4cc7b63045f83ded3ff2b2",
+      "bytes": 5928
+    },
+    {
+      "path": "tests/test_motor_equivalence.c",
+      "sha256": "96f9962f291a0e19b77ae5dad01065175407258a7ff2591a5df7b367ad99f88c",
+      "bytes": 6406
+    },
+    {
+      "path": "tests/test_motor_response.c",
+      "sha256": "ff1c77dd74448aea02bd6b19d232b576a50af84b801c47c56c4dbacbc45a788b",
+      "bytes": 8283
+    },
+    {
+      "path": "tests/test_rtos.c",
+      "sha256": "b3a356771b2ca8e3eec781174fa2196e36a702ee60d5e5d571bd630278edd091",
+      "bytes": 31864
+    },
+    {
+      "path": "tests/test_serial.c",
+      "sha256": "163f578ed55269d26bf7f2df7cc0864a2cb99f86eaf2a4692ad269624e3ea4e2",
+      "bytes": 16963
+    },
+    {
+      "path": "tests/test_serial_control.py",
+      "sha256": "fb3f5b34512ff25125de6e8e77cfafb5a7535c14ef288113f4a3a2f37591aad2",
+      "bytes": 1359
+    },
+    {
+      "path": "tools/autodebug_motor_test.py",
+      "sha256": "bf81beb2e3e8ef28246db38c51267af602ddf510403c6ad564bf8e7ebc85b8ec",
+      "bytes": 15629
+    },
+    {
+      "path": "tools/autodebug_serial_test.py",
+      "sha256": "b0cf7210fa80dbf9ae95652d7f349716e89ae985080926a71dbadcf6901ece5b",
+      "bytes": 13256
+    },
+    {
+      "path": "tools/configure_rtos_dma.py",
+      "sha256": "fd2881c0e7765d6d8da4146bea96d9ef700f18b6a2a23ce91605bb3da92b5b41",
+      "bytes": 3400
+    },
+    {
+      "path": "tools/extract_factory_pi.py",
+      "sha256": "d59011b8e397dd9e30c27c45a07272de1a82ced52e11d3650ba660c7491307cf",
+      "bytes": 2373
+    },
+    {
+      "path": "tools/integrate_freertos.py",
+      "sha256": "ecfa98ef9c98f741e6902fd29595291edffe591695094d60b2a112a0e503d77c",
+      "bytes": 8983
+    },
+    {
+      "path": "tools/motion_command.py",
+      "sha256": "4db816f91bd5bd0290cfb8501d5345f183fb28c4417e10b34b4f264bd581e102",
+      "bytes": 2588
+    },
+    {
+      "path": "tools/post_generate_rtos_dma.cmd",
+      "sha256": "5ce778421990a8b1e3be8eabc827c09f16e1f5de4bfae9759992f7b8bcf705ed",
+      "bytes": 160
+    },
+    {
+      "path": "tools/serial_control.py",
+      "sha256": "e513dd01041b1290aff7a19ea01699a03c54eb8bdd438327ca36802fc8eb03c3",
+      "bytes": 3224
+    },
+    {
+      "path": "Core/Inc/adc.h",
+      "sha256": "0ac97025a4065f07b7b65a906bd0c45ea800215434ed43c287c1685507f3f612",
+      "bytes": 1345
+    },
+    {
+      "path": "Core/Inc/app_rtos.h",
+      "sha256": "6ead950b5698c87855a9c58225acf9195814c62aa7a6d08dcdaae71cab5584a2",
+      "bytes": 629
+    },
+    {
+      "path": "Core/Inc/chassis_command.h",
+      "sha256": "b821e8bbb2843c5060a877c9349dc71d2a86897a8f4f7bf62b1100c52e01a8b2",
+      "bytes": 2515
+    },
+    {
+      "path": "Core/Inc/chassis_serial.h",
+      "sha256": "6bfbb51917f2e819228fbcfc82e60379df4693fba180b7f2b7c24376a37030c8",
+      "bytes": 1188
+    },
+    {
+      "path": "Core/Inc/control_uart.h",
+      "sha256": "4368ed3b50f038a73297051cc348b55519016698c2bb9c6d0ab51b4a2c0c6735",
+      "bytes": 1748
+    },
+    {
+      "path": "Core/Inc/dma.h",
+      "sha256": "7cf6f7450a29d26303cbba5a3ca8c6cb24a02635d6a5ba4d05141fdfc75c4c49",
+      "bytes": 1393
+    },
+    {
+      "path": "Core/Inc/FreeRTOSConfig.h",
+      "sha256": "4e00a68e263901b9b6375994eec774cd5e0b74b6499ea5f09729fadbbc216b33",
+      "bytes": 7685
+    },
+    {
+      "path": "Core/Inc/gpio.h",
+      "sha256": "e2d62f964a0b7f238384ed6a20a181d09df9647240a268dc547acf5b35099f74",
+      "bytes": 1313
+    },
+    {
+      "path": "Core/Inc/main.h",
+      "sha256": "094ba14cd5c3c63e137faca9f391ea823ed5a35f2f44f00af3d89aae8c79811d",
+      "bytes": 3164
+    },
+    {
+      "path": "Core/Inc/motor_control.h",
+      "sha256": "e07c5090bb5fee99a7fc3b9e25ec658c310726dda2bf66bee02ed246dd099296",
+      "bytes": 4413
+    },
+    {
+      "path": "Core/Inc/motor_driver.h",
+      "sha256": "b97cae1b262b722c3c4cd33aa93d81106b1200f16c700ce921f88ed23a5725ed",
+      "bytes": 2418
+    },
+    {
+      "path": "Core/Inc/motor_encoder.h",
+      "sha256": "c2a5c4dcfcf7080a6e2a757ffc2a54d956c58944b3535925b05223e0648c0dfb",
+      "bytes": 166
+    },
+    {
+      "path": "Core/Inc/motor_output.h",
+      "sha256": "fbe47e032e404aba823c8b7732fe7427efed3877f6f1a292f537b1bf78e3d119",
+      "bytes": 270
+    },
+    {
+      "path": "Core/Inc/motor_pi.h",
+      "sha256": "f0902f9aa6ec0a041761510414eeb2fcedd0637914d69c2843213cc79ea1d417",
+      "bytes": 754
+    },
+    {
+      "path": "Core/Inc/motor_telemetry.h",
+      "sha256": "fe77634057028f4f829955c5545dacb03d88add310ec11e09d4ef59aa03af66b",
+      "bytes": 2595
+    },
+    {
+      "path": "Core/Inc/motor_tuning_example.h",
+      "sha256": "9e0d258d6a0948942d9a80997755acedbb4c34def78b41a2e03485d42ca2676c",
+      "bytes": 1769
+    },
+    {
+      "path": "Core/Inc/servo.h",
+      "sha256": "1822b132a73ceba5f0088795207cde6739a844171c06006d680382aeb2e70948",
+      "bytes": 692
+    },
+    {
+      "path": "Core/Inc/stm32h7xx_hal_conf.h",
+      "sha256": "5b3afbc034ac9658c163558b266f3de736f250a5a9893853f7d042d28ab4fda4",
+      "bytes": 19595
+    },
+    {
+      "path": "Core/Inc/stm32h7xx_it.h",
+      "sha256": "597c0f3562fbd8bd2dcb35604a00af0e8bbdc3a58276ee0b7691a4168d7cfba5",
+      "bytes": 2002
+    },
+    {
+      "path": "Core/Inc/tim.h",
+      "sha256": "c838d1dca7acb080d77e8276fbda51837b10ed322eac8878d38d30c33c948366",
+      "bytes": 1767
+    },
+    {
+      "path": "Core/Inc/usart.h",
+      "sha256": "b57eee246dfa6d43d3188845b3f5a21ae2fff22ccfc58317d6e51a26e994cbbb",
+      "bytes": 1364
+    },
+    {
+      "path": "Core/Inc/vofa.h",
+      "sha256": "83f020f3b53c9eedd64504c88ddb9ff29c3c41d0fa7549a04ce0bb94c7248b3a",
+      "bytes": 655
+    },
+    {
+      "path": "Core/Inc/voltage_monitor.h",
+      "sha256": "3f177221581cc5b5411e3c0a631adb127264b46170dea46cd0bb837519e6c2e0",
+      "bytes": 784
+    },
+    {
+      "path": "Core/Src/adc.c",
+      "sha256": "3ce9f8eb5711f044cb001b780a109a8ccf1e70fb7598042e6ab1acc2ef6352dd",
+      "bytes": 4507
+    },
+    {
+      "path": "Core/Src/app_rtos.c",
+      "sha256": "31c892859bfcef37c5c4d6d8bd60b32eabd15cf3f20cbf27e5caf95c99e9ba9c",
+      "bytes": 7534
+    },
+    {
+      "path": "Core/Src/chassis_command.c",
+      "sha256": "ba72f3ab8962e2233e598b11c74ca67db14dfbff3bb622575395042f78e83346",
+      "bytes": 6559
+    },
+    {
+      "path": "Core/Src/chassis_serial.c",
+      "sha256": "ef98f188c45a5fd492559ecdd98982c260684dad98b6e8165970f1c70843adc7",
+      "bytes": 7115
+    },
+    {
+      "path": "Core/Src/control_uart.c",
+      "sha256": "84a2883f92a5e099b5d3e2cf8dfb14cf4e163ae7dd6558f7e52e08e9718351f7",
+      "bytes": 6109
+    },
+    {
+      "path": "Core/Src/dma.c",
+      "sha256": "0ad6075c4802fb6f8cee21d14f498bbba4c72cf8cf9cfc9d08e3f8091485c404",
+      "bytes": 1601
+    },
+    {
+      "path": "Core/Src/freertos.c",
+      "sha256": "5ec60af234a034d6284448720c298d93b59dfdf66d7db38584c57231cb5b89c2",
+      "bytes": 3998
+    },
+    {
+      "path": "Core/Src/gpio.c",
+      "sha256": "a8c94eac578d0d53fd94e461eb2fbc2385bce8688a8bfaf1ec21fbd45bf10158",
+      "bytes": 3200
+    },
+    {
+      "path": "Core/Src/main.c",
+      "sha256": "c5cd4629ab5cd63102dfef30e6ec8cbbc842be9df9bb4dc13b65a8ab0f04b5c4",
+      "bytes": 8968
+    },
+    {
+      "path": "Core/Src/motor_control.c",
+      "sha256": "fe19e9cbd1ae898faae4e490b047ce530bbb4ab4647347b5d4ed1c00583d5949",
+      "bytes": 11082
+    },
+    {
+      "path": "Core/Src/motor_driver.c",
+      "sha256": "a2e218e5c867709dd4cae4d786b5abc1ca313818e5e1edac119a77586b782c96",
+      "bytes": 11147
+    },
+    {
+      "path": "Core/Src/motor_encoder.c",
+      "sha256": "ba7084a317abdb3a2b0160902092ec37760c883a2d0c139c4454c5daf07a8407",
+      "bytes": 514
+    },
+    {
+      "path": "Core/Src/motor_output.c",
+      "sha256": "1f4c546a911aa159b1bfc9321c959f8bb6ab527cd2f92d7bfa972dfe9bf71403",
+      "bytes": 2970
+    },
+    {
+      "path": "Core/Src/motor_pi.c",
+      "sha256": "44faff7295b8dad18402077fdc15713aa2ecde4f9dbcbe058341c49f941663ac",
+      "bytes": 1821
+    },
+    {
+      "path": "Core/Src/motor_telemetry.c",
+      "sha256": "c930e275f92ba808778d6031bdc99a3f7703e653d921be346e83e1e0d61cb404",
+      "bytes": 4939
+    },
+    {
+      "path": "Core/Src/motor_tuning_example.c",
+      "sha256": "4482e42a984b198c025b94d54d66c9eb174069d03ddb91d8ebc63deae7fc3bf7",
+      "bytes": 6447
+    },
+    {
+      "path": "Core/Src/servo.c",
+      "sha256": "c061cd994b56eac76b422c498d167d63fbfd234c4768d98b7063ee9c4b411491",
+      "bytes": 1696
+    },
+    {
+      "path": "Core/Src/stm32h7xx_hal_msp.c",
+      "sha256": "5e1fa352b3bba02fde852e226c4d409bc4a5ba6979a5a17ada0cc3bf48dcad39",
+      "bytes": 2288
+    },
+    {
+      "path": "Core/Src/stm32h7xx_hal_timebase_tim.c",
+      "sha256": "4ef5ab3f40a5313d212a4b1253d868e794f50531e75be87335ff3128504b02f3",
+      "bytes": 4218
+    },
+    {
+      "path": "Core/Src/stm32h7xx_it.c",
+      "sha256": "443e4d6355b8b9d3c8710d8c4822f39ba690512ab4592cdff4c15c5ce2913582",
+      "bytes": 7178
+    },
+    {
+      "path": "Core/Src/stm32h7xx_it.c.autodebug.bak",
+      "sha256": "70d1f9c937543d83de48489779b727dc2b098e79a566422c443f38e24c0e8ce2",
+      "bytes": 6326
+    },
+    {
+      "path": "Core/Src/system_stm32h7xx.c",
+      "sha256": "95a8fc5a6d765a78a8b6f0dd1fedc48994096df544e611e951c6c2e4426570e6",
+      "bytes": 19751
+    },
+    {
+      "path": "Core/Src/tim.c",
+      "sha256": "1f9203494e7c8de98633d089f325d7aa1fe2eedf8c346c3e9fb03f16649e9c3f",
+      "bytes": 18451
+    },
+    {
+      "path": "Core/Src/usart.c",
+      "sha256": "99a4a85be232b961925fab176a3847ff8a8f92bb1ca33c449bafdcecbb874256",
+      "bytes": 4960
+    },
+    {
+      "path": "Core/Src/vofa.c",
+      "sha256": "1c764d264198ff95e1d797082c25b25cbd8f2a61546f9a0837f7b9183abc77a0",
+      "bytes": 1919
+    },
+    {
+      "path": "Core/Src/voltage_monitor.c",
+      "sha256": "ef2a5a984e0928248938bd807732578e05edb718b53f7cf94dc4c77266b8d9ec",
+      "bytes": 2072
+    },
+    {
+      "path": "data/reports/VOFA_B路负向测试分析_20261006.md",
+      "sha256": "f13f6634692556a9fb7ce006faf9b38f2083064e90084cf39d4ba694c6edb23e",
+      "bytes": 3404
+    },
+    {
+      "path": "data/reports/VOFA当前数据分析_20261006.md",
+      "sha256": "3994b54e68eb0891abd5e53485e2dfea4c5e743ae6457de47c8105a510e0e404",
+      "bytes": 3633
+    },
+    {
+      "path": "data/reports/VOFA本次测试分析_20261006.md",
+      "sha256": "8c7c91f4bda0cde0d3b55e4ea280ce2afa9064cef265fa04c0be8cc2105b3c7e",
+      "bytes": 5126
+    },
+    {
+      "path": "data/reports/VOFA高速测试分析_20261006.md",
+      "sha256": "04facecf9775d6a9e4f989eb969a4e859fa98864d6ebfc819dec914fc4b10723",
+      "bytes": 4481
+    },
+    {
+      "path": "data/reports/VOFA高速稳态时间与优化建议_20261006.md",
+      "sha256": "721375e7915d050a5f48273c9c7f1f884f88ece8279c89339c5efc2e5707ed3a",
+      "bytes": 4142
+    },
+    {
+      "path": "data/reports/参数修改后数据分析_20261007.md",
+      "sha256": "19a62028844f140bd2c2457f69593ef43c4cc63d0c2c09a59efa677f713c6f9e",
+      "bytes": 7390
+    },
+    {
+      "path": "data/reports/参数修改后速度响应_20261007.png",
+      "sha256": "177c7b1ef55ac904cce501eb87ac3c63036f4ea0c8d6f1f3011303f9d057f820",
+      "bytes": 169413
+    },
+    {
+      "path": "data/reports/参数修改后速度响应_20261007.svg",
+      "sha256": "053a7772b80132acd59e7a0e5f40c179604557990ffb9ab0dbfd728d1fefda66",
+      "bytes": 21419
+    },
+    {
+      "path": "data/reports/四轮同步实测波形_20261007.png",
+      "sha256": "1d1ccb356e2cc4b92b7d39b653e52a026f89a322a2e8e8b41b58bbddb5412672",
+      "bytes": 351717
+    },
+    {
+      "path": "data/reports/四轮同步实测波形_20261007.svg",
+      "sha256": "4af7776a70f36d61d8e9644a4056c60a85b1e44ec5d753857383bc4bcc1bc816",
+      "bytes": 65233
+    },
+    {
+      "path": "data/reports/四轮同步数据分析_20261007.md",
+      "sha256": "6af1ec393146472979f528c634e8a508cc1a6f0179fc4c3bc6821652b79e9184",
+      "bytes": 8122
+    },
+    {
+      "path": "data/reports/四轮新测试与周期位移_20261007.png",
+      "sha256": "376fb9808240a4315fd9dcd11e2c3f5ee6b9a51b7d7c1a9cbc35bfb123b2fe37",
+      "bytes": 416853
+    },
+    {
+      "path": "data/reports/四轮新测试与周期位移_20261007.svg",
+      "sha256": "366a2a52315cc5b0c41062f69ff5845721d8ced983ab116a4489cf31dc379006",
+      "bytes": 79651
+    },
+    {
+      "path": "data/reports/四轮新测试与移动定位影响_20261007.md",
+      "sha256": "94ea54476837f08812d813b628fe5bbb85622c375b8a3b77e76143203d3206b3",
+      "bytes": 9223
+    },
+    {
+      "path": "data/reports/解除PWM上限及下一步测试_20261006.md",
+      "sha256": "d12c3fe7cd89bb0b99b915156205fb6c6f972724e5d9c3a613b251275faa063c",
+      "bytes": 3806
+    },
+    {
+      "path": "Drivers/CMSIS/LICENSE.txt",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "bytes": 11357
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/LICENSE.txt",
+      "sha256": "d5a162f3eaf2b7b6762f00700017cae5695ebbdce7932fead8316448baafd9c1",
+      "bytes": 377
+    },
+    {
+      "path": "Drivers/CMSIS/Include/cachel1_armv7.h",
+      "sha256": "b211a8bbcfd62c9f0b3b3f1674927c9b58a0d95b02e449a0866ad2c99cb64232",
+      "bytes": 13255
+    },
+    {
+      "path": "Drivers/CMSIS/Include/cmsis_armcc.h",
+      "sha256": "5bc0d7ed8e36e9bcb868c4042fff350c702eca305df4162fb00384789e35ee1c",
+      "bytes": 27999
+    },
+    {
+      "path": "Drivers/CMSIS/Include/cmsis_armclang.h",
+      "sha256": "d5da2b48204f0d0cf1ff38ffccb527e5706cd0a091ff0a331eb41d6596c33fe5",
+      "bytes": 48417
+    },
+    {
+      "path": "Drivers/CMSIS/Include/cmsis_armclang_ltm.h",
+      "sha256": "3e8ffb284f4f155de3ea93841cca853b41d5e812b53e52c64c3d4a67b7f1ec7c",
+      "bytes": 56021
+    },
+    {
+      "path": "Drivers/CMSIS/Include/cmsis_compiler.h",
+      "sha256": "b51963d271c1571ca3463654c76aa7ea50c4eac5d0a2710df10414ac64d9e0f8",
+      "bytes": 9481
+    },
+    {
+      "path": "Drivers/CMSIS/Include/cmsis_gcc.h",
+      "sha256": "43bfd1fe69fbbc2ca70aaf7d43cc3e20f16e0c7f66e1bdef9b51af6dc14b2617",
+      "bytes": 63374
+    },
+    {
+      "path": "Drivers/CMSIS/Include/cmsis_iccarm.h",
+      "sha256": "2d255c8429e507e52cb603f2970bed4cc4a6cdcc3eb7fc7997385abad7364837",
+      "bytes": 29069
+    },
+    {
+      "path": "Drivers/CMSIS/Include/cmsis_version.h",
+      "sha256": "184c19fd3ee73632edf35a0b4d49cd48be75fbf49e6ccb19d9db05fa83bea4b3",
+      "bytes": 1680
+    },
+    {
+      "path": "Drivers/CMSIS/Include/core_armv81mml.h",
+      "sha256": "a40954bccbf202bd65ee721ea688122561e005c9f9f9d18e082280c5b897d0e4",
+      "bytes": 276640
+    },
+    {
+      "path": "Drivers/CMSIS/Include/core_armv8mbl.h",
+      "sha256": "458b1e6788079ded52adc7d06383701c865ca97b67c5e7a0a44884194f91a842",
+      "bytes": 115004
+    },
+    {
+      "path": "Drivers/CMSIS/Include/core_armv8mml.h",
+      "sha256": "5a68204fa31cda7d04d41c9ceaf3f4b1217908f59366f757ee778181c7cc8cb9",
+      "bytes": 183191
+    },
+    {
+      "path": "Drivers/CMSIS/Include/core_cm0.h",
+      "sha256": "ac13cb645f108666a0e57c93467872660d6bc860a839f840dc870b7a5863b4bf",
+      "bytes": 41643
+    },
+    {
+      "path": "Drivers/CMSIS/Include/core_cm0plus.h",
+      "sha256": "a09fa9c6b8b21d1920bce15b98aa56182b027e9278cca0b154812bac2aea3cfa",
+      "bytes": 49877
+    },
+    {
+      "path": "Drivers/CMSIS/Include/core_cm1.h",
+      "sha256": "944bf0c4f940eef30a632cd99d5dcfe8270e8a8431eb98c0f081bcf4f61f728e",
+      "bytes": 42626
+    },
+    {
+      "path": "Drivers/CMSIS/Include/core_cm23.h",
+      "sha256": "77822e9738885394ec52fca6f617452b823a0b55e2664ee225e65576cf0e8f2d",
+      "bytes": 121556
+    },
+    {
+      "path": "Drivers/CMSIS/Include/core_cm3.h",
+      "sha256": "c9937781259a8897adf514445441c68570087d6a72a558d8a4afe75cdb62dbd2",
+      "bytes": 109529
+    },
+    {
+      "path": "Drivers/CMSIS/Include/core_cm33.h",
+      "sha256": "225c47c36230edaa314f1e7a45b38279f6ab4d58faeb132226db35f7007d58aa",
+      "bytes": 189524
+    },
+    {
+      "path": "Drivers/CMSIS/Include/core_cm35p.h",
+      "sha256": "206b427589981b78169c1d9b73e898e4e8de4efbd76fd0c2df7df81d645b9fa2",
+      "bytes": 189539
+    },
+    {
+      "path": "Drivers/CMSIS/Include/core_cm4.h",
+      "sha256": "f5b63d52dd1557b15ca414cb59c264f595a7b5669db2a5878dffe22f4caedc8c",
+      "bytes": 120975
+    },
+    {
+      "path": "Drivers/CMSIS/Include/core_cm55.h",
+      "sha256": "5707f716cf03f7e80151108ae94601fcfdf362dd2d830876040213318f6dee3a",
+      "bytes": 317450
+    },
+    {
+      "path": "Drivers/CMSIS/Include/core_cm7.h",
+      "sha256": "e974d0a91752487d0154457cd422c37667328e9ddb7ba4fa2fed479a63577f63",
+      "bytes": 138948
+    },
+    {
+      "path": "Drivers/CMSIS/Include/core_cm85.h",
+      "sha256": "75bc123889f0f5ca33c4d16b6cbdd580a3572663c899fadb2c8e28f6a5e6fead",
+      "bytes": 308328
+    },
+    {
+      "path": "Drivers/CMSIS/Include/core_sc000.h",
+      "sha256": "c81377a69a4ea8ecaead42194f2ce8ab59bd4ee7bd638e423f5b1f5ec283d154",
+      "bytes": 46562
+    },
+    {
+      "path": "Drivers/CMSIS/Include/core_sc300.h",
+      "sha256": "73dd461c12c7d3a693840df3084fd8f85122095c6f21fa3d779b0f3eceaebad5",
+      "bytes": 108524
+    },
+    {
+      "path": "Drivers/CMSIS/Include/core_starmc1.h",
+      "sha256": "92d8661f2947d00da91653d04794cde0593fdaafb3438842a0477775716aafc5",
+      "bytes": 193055
+    },
+    {
+      "path": "Drivers/CMSIS/Include/mpu_armv7.h",
+      "sha256": "29206b52ee02290ed6f5a5415ebd4187de802cf176d9b3cb844390d8e5571372",
+      "bytes": 11731
+    },
+    {
+      "path": "Drivers/CMSIS/Include/mpu_armv8.h",
+      "sha256": "2c7d22a344cedcc1e35380d1f76f0e6c55da5e3101e6a41fd85497d1841fe8c9",
+      "bytes": 11370
+    },
+    {
+      "path": "Drivers/CMSIS/Include/pac_armv81.h",
+      "sha256": "d76f5cc0c59a59e035115f700b8e8d95b7b98ecb99a2924e885f82a94903d984",
+      "bytes": 6062
+    },
+    {
+      "path": "Drivers/CMSIS/Include/pmu_armv8.h",
+      "sha256": "cea8c105c5f41ba831fe4d9e8e39758068cd4c414383348dc2835d6be447cca0",
+      "bytes": 22786
+    },
+    {
+      "path": "Drivers/CMSIS/Include/tz_context.h",
+      "sha256": "45565c8cb04c653aabaf3cceddfc848b6a0de28c20d4f7e3d475a992c7eee788",
+      "bytes": 2687
+    },
+    {
+      "path": "Drivers/CMSIS/Device/ST/STM32H7xx/LICENSE.txt",
+      "sha256": "135fb2d86e9ecdf6824cc3bba21c72b8e380c07b055fbebb6b995463eb609baf",
+      "bytes": 371
+    },
+    {
+      "path": "Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h743xx.h",
+      "sha256": "9a4ea0860707868a1cc562140ba214d535fb5a64fde91b451b2767276eef7e03",
+      "bytes": 2098465
+    },
+    {
+      "path": "Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h",
+      "sha256": "99ac7d4598e20d9bd74e0e001f0e63c2a8eb0a3584242d9e442be31ceb616cb9",
+      "bytes": 11834
+    },
+    {
+      "path": "Drivers/CMSIS/Device/ST/STM32H7xx/Include/system_stm32h7xx.h",
+      "sha256": "e0f13c2971d34bda571aed454880b3608093cd9a5f7420a763e8c2bda34e826a",
+      "bytes": 2422
+    },
+    {
+      "path": "Drivers/CMSIS/RTOS2/Include/cmsis_os2.h",
+      "sha256": "784bdeeff0c7ba179215e205834a3226506458717c092dea58b99cec4fda7a1b",
+      "bytes": 35976
+    },
+    {
+      "path": "Drivers/CMSIS/RTOS2/Include/os_tick.h",
+      "sha256": "7fe50f667730a74087d3c94ba9443d4c5d7c14a8f7b6c1429bec2b0daea316d8",
+      "bytes": 2286
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h",
+      "sha256": "97aeb9e9e0c3acde0c91d025e89c7972b9ad13ab3cb735d40ad852dc395f6980",
+      "bytes": 67326
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_adc.h",
+      "sha256": "7a67f8a941d0d6e1803a2d59e3f4134c1e863f62142a2ff42b35a1761b1b42b0",
+      "bytes": 137198
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_adc_ex.h",
+      "sha256": "5f54fbf0716a5aabe1fab44acaa65553bbc96538038bdb629e7a203cffad6332",
+      "bytes": 92947
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_cortex.h",
+      "sha256": "8b61853cb8eb65dabf5181e9f4a2effb3be70974800f6ddc38ae62f0310e78ae",
+      "bytes": 19018
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h",
+      "sha256": "f7e6ad2cff1b770393ad76961fbb220bef0a52593e9035746e7961137061ebfc",
+      "bytes": 7972
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h",
+      "sha256": "564d6d26015155743f4990a354d26124d5d434673813c75df5da9572e4ac2eae",
+      "bytes": 72371
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma_ex.h",
+      "sha256": "bc906d5cf9ed149185aa77a80a793e50aa4b2c7e0606f88df1a4b8900a8a26fa",
+      "bytes": 16002
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_exti.h",
+      "sha256": "0721d23bd4efbc2df912927a2643ab356e241eee5488bf1c4ac274124231b8f3",
+      "bytes": 28613
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_flash.h",
+      "sha256": "96340bb9572f6c53554323795b3aa8c86962d14b0596dab550322f34dfccba7c",
+      "bytes": 50128
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_flash_ex.h",
+      "sha256": "2f4fd8d9ce5dbf03691feb56a9c532282a79ac2e7731ab4a6781960e5116adfa",
+      "bytes": 48309
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_gpio.h",
+      "sha256": "75c7e634ec0b5fa2ad6ef90b9b010a4dbac1cdd9876daf80cab2253774c092bb",
+      "bytes": 15082
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_gpio_ex.h",
+      "sha256": "81b441ab0ef72718230fc3b259a120c57e253018863d9aa9e50f4f6456c866f3",
+      "bytes": 23448
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_hsem.h",
+      "sha256": "9375fc3023cde3f3ccf0a77a21d571d63acbe47f23149c2f226972cecdffdc6f",
+      "bytes": 6827
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_i2c.h",
+      "sha256": "6741b4870c9e870e3293996b968419b7edbd2c3477183e44663086ec6f069398",
+      "bytes": 38822
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_i2c_ex.h",
+      "sha256": "445dcca6512f91fa60903605c52f19c2792e3d00e6eba9db3a234901a9dd8c40",
+      "bytes": 6137
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_mdma.h",
+      "sha256": "580b7f7d97482fe435f5c3c4086f017a090ba186201db2af7c68567094e868e8",
+      "bytes": 47211
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pwr.h",
+      "sha256": "65a883328691a724d5163403e5e7db38d5a1e8ec11f7bdcf5620329bf779cdfa",
+      "bytes": 38412
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pwr_ex.h",
+      "sha256": "76ec9d62421667db5a499309f50c8145d086d76b5529a7ece37331fe5de05842",
+      "bytes": 31837
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_rcc.h",
+      "sha256": "b97d21c439fb53c8cc83a555074b9cbd1fba107d95ff239ba317ffc28799ff16",
+      "bytes": 504477
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_rcc_ex.h",
+      "sha256": "cbebc9c87db8acada7da2fd06994a998528d447960ec62737fd65cace4fd34bf",
+      "bytes": 211252
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h",
+      "sha256": "f0411155b057e23cf932497d8186f227b5e3085e92ae60403e0a7a45c0f62add",
+      "bytes": 144890
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim_ex.h",
+      "sha256": "c6e76b135cc6bff07ad4b84a76d7eedb3a63ddba472131595c4655ac37ed7196",
+      "bytes": 31362
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart.h",
+      "sha256": "7bb58e464579e53d6a5f88eb1c792f627e9b75a49901ff155a1b57728c871391",
+      "bytes": 90556
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart_ex.h",
+      "sha256": "99756f731f50013b1344f8ea0d1a0259ccacd5e085fb7477080c215dcf343841",
+      "bytes": 48662
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_adc.h",
+      "sha256": "0de1d50a9dd51caca179a2b761f43b24880149516ba3e884b01cbfadc77721a1",
+      "bytes": 477383
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_bus.h",
+      "sha256": "0eb42ffbba51192ec0efd6463759a5fda060637ff4d694274df16b4763c882a5",
+      "bytes": 325702
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_cortex.h",
+      "sha256": "e6781bfcc812a315006a5ea9ed0f0eb7db19beb095bce5136c345e0af4caed1c",
+      "bytes": 26217
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_crs.h",
+      "sha256": "cb7133e48358f5cd50119c8b88c4a59634dad521f489448e04602c9efd9d2972",
+      "bytes": 24181
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_dma.h",
+      "sha256": "3cf0adf0da04435eb89743523a7f9e6a23a18fd6133afed7c808acef9ee0aa76",
+      "bytes": 125083
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_dmamux.h",
+      "sha256": "74cdd7b811aa394274ba645d05ae410d417f0e3836d91194e58156960d68a2ea",
+      "bytes": 116263
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_exti.h",
+      "sha256": "6eee9e7ba6b688c5c848e8f318b7adc293347a4697a888cfaadc9a2cd654cc5b",
+      "bytes": 127298
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_gpio.h",
+      "sha256": "3a84cb663d59954ce2a057ee58793890579b4ef15af37c8f043190b0a82c9093",
+      "bytes": 37745
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_hsem.h",
+      "sha256": "7e2cc95c8dcd6b326801026d0398a46b903c94e4c3befd650a227e9a351606c2",
+      "bytes": 34217
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_lpuart.h",
+      "sha256": "a838eb85e2d853116d03d9436a1ed03a54020ae0551fbc008fa047cae2b68343",
+      "bytes": 96038
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_pwr.h",
+      "sha256": "fd20ad8efbceb8ad7169e92a365385759fc1331157a94399d9e8328e32c8a564",
+      "bytes": 79527
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_rcc.h",
+      "sha256": "6982e6ac4541ad1badada536daee3c9c9703342d45a9e83c2656afa0a0871693",
+      "bytes": 240896
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_system.h",
+      "sha256": "e315a0d57f5bbf6ee025373e4a8dc7b0a70f28514eef2de0b15f0999cc79f486",
+      "bytes": 97039
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_tim.h",
+      "sha256": "653913d9266d524caecabf2e835bd0d42b961d3b698e447cf50ee3656d2d8c7d",
+      "bytes": 238787
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_usart.h",
+      "sha256": "0a739716ed496ee660c25a16b0e90a40bb83998fb83107fa778164dd6419403a",
+      "bytes": 175243
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_utils.h",
+      "sha256": "98abb1949a71207ee5a30f1c94870f42340d9da09a63a07cf1635cfc388d9b6d",
+      "bytes": 17956
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c",
+      "sha256": "716a36e0b7d7a09f3040ced03612abfb406dfdd6153505fd7482a24f12d0e734",
+      "bytes": 43338
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.c",
+      "sha256": "ad1e7d96de6472718730e35aab4b2e796fff010bad74cb8b43a955fc3fea0707",
+      "bytes": 160569
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.c",
+      "sha256": "b4c9b53dc8bd22bcfbbaf751463fa7d2b331beec91dbb971223e17589015bb4c",
+      "bytes": 103834
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c",
+      "sha256": "9df95c02feab163763ac752c17c07f0a10f6bd7d303f659e950dd8b6b4cce2c9",
+      "bytes": 19514
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c",
+      "sha256": "9b63080ac99eee2d2c0368894683f6a42b941adfbbced4acb112de1176a9fd3b",
+      "bytes": 68091
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c",
+      "sha256": "a8bc1642a339acba8aaa7be9101854ab36319efcf2a3ba299760451af31585d1",
+      "bytes": 25013
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c",
+      "sha256": "56f508ceef8223b12f76f17ae6b8f1af1ddf03cad1caacbf33f5c488b47bb3c1",
+      "bytes": 25905
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash.c",
+      "sha256": "a1ef8504ed876dfee88c1338e6877f9d5a6ed3ce8eb510428d49f073411cde0b",
+      "bytes": 38887
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c",
+      "sha256": "3a9618e04ed1586a29d3ed3fe83f5e27dbda2ed190c1511e0c21f697acb34af5",
+      "bytes": 71398
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c",
+      "sha256": "8137010464bb904331c73d15292a97c8c40992c8d3e612dde08628a86ad5df79",
+      "bytes": 19108
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_hsem.c",
+      "sha256": "9878195481869a883edb4c2c4e5f62b7f5764ffbb517bd38a2fae4e2150f8eb0",
+      "bytes": 14796
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c.c",
+      "sha256": "80e655a09d478bc60959a303ea3bcdd689a97b27947c502bffb5074a5990760e",
+      "bytes": 245096
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c_ex.c",
+      "sha256": "a6c182468b914f37b8f74e2d3ba0f8d4d6cbf59efe3bf99d9739007a1d7f37d5",
+      "bytes": 11671
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_mdma.c",
+      "sha256": "674d7a273d208509e2941cb88d9419f549cbdfd35d4aa81b2da135bf1c1a30ad",
+      "bytes": 62926
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr.c",
+      "sha256": "87dc25ff1b0a58773eeed5a87de133167cfe4306bf54aa884889a61d8a5bd7f4",
+      "bytes": 32514
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c",
+      "sha256": "15469705b458ee696d3ca241ea85ec371c2463a5ac629ab9078d2912dab19c8c",
+      "bytes": 77070
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc.c",
+      "sha256": "d94087028f3cfde2ce9e5d5c38b4daa594823c452052d1455a56e07cd33bd7c8",
+      "bytes": 65685
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.c",
+      "sha256": "ba3ffa42989a60a93e8de7f148cde4fa22c6853223d00d5d9954ad370c6012fe",
+      "bytes": 128552
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c",
+      "sha256": "af3978504b1a9664d1874f513d4a9c1db075420731e0902310b215b8d407f86d",
+      "bytes": 254633
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c",
+      "sha256": "61f54efc96bb1e25a98778a6e5767b7db7ef9351b9c1d54ab8d1ae7831da321e",
+      "bytes": 102258
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c",
+      "sha256": "2cd40ae61e9d45aba939591dd748c1ae0b1372fb702e4026ef92b3319a9000a2",
+      "bytes": 161579
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c",
+      "sha256": "92c28a6208808ffc7527099a9d84075ee7cf072856df0253db9931ef3cbc7d6b",
+      "bytes": 36416
+    },
+    {
+      "path": "Drivers/STM32H7xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h",
+      "sha256": "37a057e32410712dbe30a3ec74a6cc838f767ae1c616f1b767687bede5dff68a",
+      "bytes": 241600
+    },
+    {
+      "path": "Libs/FreeRTOS/croutine.c",
+      "sha256": "93daeded40bcfb61e3d92eb8a497b0bbe43f5c331263893b3a68b6a3fcc0f0c1",
+      "bytes": 15822
+    },
+    {
+      "path": "Libs/FreeRTOS/event_groups.c",
+      "sha256": "341b5148d91c1b5750b7f5845f9ef204393c3e2abd3a1f23d4d11a63776c0f8c",
+      "bytes": 31552
+    },
+    {
+      "path": "Libs/FreeRTOS/list.c",
+      "sha256": "fe99e013ba914cc1f9e3821e05f39eb7ee9e5d76fad3939bf6e38321e427f119",
+      "bytes": 10112
+    },
+    {
+      "path": "Libs/FreeRTOS/queue.c",
+      "sha256": "f5ea6932099c8e368152c2ef045bd9170b593df28cc44338bb65c240e671a82d",
+      "bytes": 124515
+    },
+    {
+      "path": "Libs/FreeRTOS/stream_buffer.c",
+      "sha256": "c9ae883a51db5652ae0aff24226152e62dfe1ad89cbf363c3e6aa2af5dd778a9",
+      "bytes": 62490
+    },
+    {
+      "path": "Libs/FreeRTOS/tasks.c",
+      "sha256": "0de54bbd780d5010f8d7b4b754e23182fff9a6eafa3f931e6511eaace86ee0d6",
+      "bytes": 221889
+    },
+    {
+      "path": "Libs/FreeRTOS/timers.c",
+      "sha256": "6b20d48db0419ca2673adb8b27c4b4b629c5aaac5383f63a2dc78d317f044532",
+      "bytes": 49717
+    },
+    {
+      "path": "Libs/FreeRTOS/CMSIS_RTOS_V2/cmsis_os.h",
+      "sha256": "b5d278d9f4541e8e004e992e5677e53d033b57bb782cd581ba072655c34e4082",
+      "bytes": 1122
+    },
+    {
+      "path": "Libs/FreeRTOS/CMSIS_RTOS_V2/cmsis_os2.c",
+      "sha256": "d0a373820708de3b0699086f6f1334f4692efc490731d2102e289a1927ccac2c",
+      "bytes": 71136
+    },
+    {
+      "path": "Libs/FreeRTOS/CMSIS_RTOS_V2/freertos_mpool.h",
+      "sha256": "ee814ffa60a09e0d114f7f0b1a2a46dc299f8ce5ce1800e909417e71bfe7af08",
+      "bytes": 2395
+    },
+    {
+      "path": "Libs/FreeRTOS/CMSIS_RTOS_V2/freertos_os2.h",
+      "sha256": "0ef539f50ee57504534a68050fda280eb3611db3173840d007f4b8c39f87757e",
+      "bytes": 12816
+    },
+    {
+      "path": "Libs/FreeRTOS/include/atomic.h",
+      "sha256": "cafe39eff8bd9b939a8281f2f857b0ed9929ec88dd45ddaed94b704712b0ec59",
+      "bytes": 12842
+    },
+    {
+      "path": "Libs/FreeRTOS/include/croutine.h",
+      "sha256": "8370d72396dc750756cdb7b4885067fbfce09a99c0bdd4c2bfa27e377b982ad3",
+      "bytes": 28324
+    },
+    {
+      "path": "Libs/FreeRTOS/include/deprecated_definitions.h",
+      "sha256": "f9b59a4e21ccfde9c368b401e0b1e871e37c209c87b6b711d3cf59e9c7410617",
+      "bytes": 7519
+    },
+    {
+      "path": "Libs/FreeRTOS/include/event_groups.h",
+      "sha256": "d500546032a8baa03213188773e0db6e5da83bdae75425c239243150551b054c",
+      "bytes": 34883
+    },
+    {
+      "path": "Libs/FreeRTOS/include/FreeRTOS.h",
+      "sha256": "9a66a6c69371891cca153049505e1bb0bb3ef673fcf6ca8c4684229d94b78cf0",
+      "bytes": 50812
+    },
+    {
+      "path": "Libs/FreeRTOS/include/FreeRTOSConfig_template.h",
+      "sha256": "576b947a7d6b90302a9ba43060b1854357fcf316f704b40024953dc5eca27ad1",
+      "bytes": 7859
+    },
+    {
+      "path": "Libs/FreeRTOS/include/list.h",
+      "sha256": "9d2af9ab5f2965f2629d1767a95695065429b06807dd8755565dfc4a5a00ac6e",
+      "bytes": 23874
+    },
+    {
+      "path": "Libs/FreeRTOS/include/message_buffer.h",
+      "sha256": "857e89e8545526904c8f4be0da752a8736a00b03a401af77cd6727dd3f362bde",
+      "bytes": 41479
+    },
+    {
+      "path": "Libs/FreeRTOS/include/mpu_prototypes.h",
+      "sha256": "9d59256bbec77e002f07f581509b0f4d7266cf5a728e36392697dfd3ca8f0351",
+      "bytes": 31530
+    },
+    {
+      "path": "Libs/FreeRTOS/include/mpu_syscall_numbers.h",
+      "sha256": "ae20c5d9231d7efa4d8bed729227357dce71e70e4de0e4296889d4f287deb155",
+      "bytes": 5923
+    },
+    {
+      "path": "Libs/FreeRTOS/include/mpu_wrappers.h",
+      "sha256": "5e04612503919b48d0767ccd66c2a9a62020712645e753fac0500529c1eb2b59",
+      "bytes": 18842
+    },
+    {
+      "path": "Libs/FreeRTOS/include/newlib-freertos.h",
+      "sha256": "4f37a715d2b1a9e44acb6816fd407a5a5356cf4307df2302c3b5d40fa46bc68d",
+      "bytes": 2467
+    },
+    {
+      "path": "Libs/FreeRTOS/include/picolibc-freertos.h",
+      "sha256": "63f9b72093f0cb947f28e5a27d7cc73ae34923271a40f2ad4c16704f0a402a57",
+      "bytes": 4359
+    },
+    {
+      "path": "Libs/FreeRTOS/include/portable.h",
+      "sha256": "65429c17c9c92858d30410db486d2d6e44eada82cf3643db2f6dcc6f5d7ad4b2",
+      "bytes": 11355
+    },
+    {
+      "path": "Libs/FreeRTOS/include/projdefs.h",
+      "sha256": "ad7cbe1ab8f342f6176824e4224e3d820d25cbc37ee3bc19331d9e6e07b028e6",
+      "bytes": 6951
+    },
+    {
+      "path": "Libs/FreeRTOS/include/queue.h",
+      "sha256": "33950fea4caa4c7c68dc0f532c0d7e8ca2f32e1ebd9fb87bc9e6698a6d6b0fb9",
+      "bytes": 67574
+    },
+    {
+      "path": "Libs/FreeRTOS/include/semphr.h",
+      "sha256": "8cb37f2e662d365e6a21437e1fd2ab8166f3c1ed95c46bc8c5609586c9a3dc81",
+      "bytes": 50160
+    },
+    {
+      "path": "Libs/FreeRTOS/include/StackMacros.h",
+      "sha256": "59ef7acd70f9c03d76f5760ea82083836530ad05a22aa71d0fa3d5c85b3823bf",
+      "bytes": 1574
+    },
+    {
+      "path": "Libs/FreeRTOS/include/stack_macros.h",
+      "sha256": "743425393d3919156b515da5f71769eb2edfc0cdf215c2cbbcb61669289c582c",
+      "bytes": 8567
+    },
+    {
+      "path": "Libs/FreeRTOS/include/stdint.readme",
+      "sha256": "ead9f57b2b0930156840b9b0028dab6421f3e7c5601c70ee0850b19502a36062",
+      "bytes": 2177
+    },
+    {
+      "path": "Libs/FreeRTOS/include/stream_buffer.h",
+      "sha256": "70d9fc6bb35520e897d9ccff0a2fb3271268fdf43a7a7f02c4f4fc6f9c22cdc0",
+      "bytes": 43199
+    },
+    {
+      "path": "Libs/FreeRTOS/include/task.h",
+      "sha256": "bd1138bd2b2b2444cbac651641a908102125c510792a3aeaebc1d9f039977e2e",
+      "bytes": 142244
+    },
+    {
+      "path": "Libs/FreeRTOS/include/timers.h",
+      "sha256": "2bf6ece5c1b50889066190774f412751e31abc005ee9e153f0e05fac081dca99",
+      "bytes": 64378
+    },
+    {
+      "path": "Libs/FreeRTOS/portable/MemMang/heap_4.c",
+      "sha256": "37426078a083b5fe4e76adb76dc6f0f109a10273c3b644dc786e29891cbe1bbc",
+      "bytes": 20671
+    },
+    {
+      "path": "Libs/FreeRTOS/portable/GCC/ARM_CM7/r0p1/port.c",
+      "sha256": "cb479dea8c57d6b733b83b10243f0d61bd117424389429b1c675d27e8d5a94ba",
+      "bytes": 38891
+    },
+    {
+      "path": "Libs/FreeRTOS/portable/GCC/ARM_CM7/r0p1/portmacro.h",
+      "sha256": "649e131fd94d07278af854e26602807be4aaa1eff142145b6b7b151bc1737787",
+      "bytes": 10398
+    },
+    {
+      "path": "MDK-ARM/.autodebug/history.jsonl",
+      "sha256": "c445dc94042adef0694ca3cd0ec179ba68fac0d7fc86d0201e70692df3a83ace",
+      "bytes": 1570
+    },
+    {
+      "path": "MDK-ARM/.autodebug/iter_01_ASSERTION_FAILED.json",
+      "sha256": "4618e40a01d62d21c7094cf550fba4a885892ac8cb2b7fd8e2711aa462efa281",
+      "bytes": 3257
+    },
+    {
+      "path": "MDK-ARM/.autodebug/iter_01_TIMEOUT.json",
+      "sha256": "1bcae878e58b395879bdcb73999a50bfd772e25fdcc6cc7cf83ff6a48b256230",
+      "bytes": 30264
+    },
+    {
+      "path": "MDK-ARM/.autodebug/iter_02_TEST_PASSED.json",
+      "sha256": "70cb62a99ab2102af0b4e0eac44c60c1c344dacbbe4bcd25c3fc0125c8878c18",
+      "bytes": 815
+    },
+    {
+      "path": "MDK-ARM/.autodebug/iter_02_TIMEOUT.json",
+      "sha256": "11b02e807d60dd358e77e8b8416a4e3b20d87b4504c49c95942c1f51e05561c1",
+      "bytes": 1694
+    },
+    {
+      "path": "MDK-ARM/.autodebug/iter_03_FLASH_FAILED.json",
+      "sha256": "a7d3cc331d9a89057fe5a61d36535b90b179fdfce9ec1c61024e73c355751b1a",
+      "bytes": 1853
+    },
+    {
+      "path": "MDK-ARM/.autodebug/iter_04_TIMEOUT.json",
+      "sha256": "9419f6fa703513a1e4ad6eef93fd5402c2d1d0b19a7beb0efcd53654526cdcdc",
+      "bytes": 1733
+    },
+    {
+      "path": "MDK-ARM/.autodebug/iter_05_TEST_PASSED.json",
+      "sha256": "942e7bbd1dabce43d131fd4688925bfc3bccb4e04bca95b441a31b6d9dbe18d1",
+      "bytes": 811
+    },
+    {
+      "path": "MDK-ARM/.autodebug/state.json",
+      "sha256": "0654d68742a3db6ed26da772cf3e9d04bb6f1afa4d3715e7f9953979455045f0",
+      "bytes": 135
+    },
+    {
+      "path": "MDK-ARM/DebugConfig/TB6612_STM32H743VITx_1.1.0.dbgconf",
+      "sha256": "88d2338e1b9627ab6ce3499ec342bc58025c71f8852e69824344f2dd1a683881",
+      "bytes": 4196
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.axf",
+      "sha256": "3983844d1f1c816db564caec7746bcdd467bebd0244e17db24dc9fcb6bede754",
+      "bytes": 825472
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.build_log.htm",
+      "sha256": "ca188a07d80bb4d4e0771c4891a3796f921221b2a01fe8fab8816966dbb1f668",
+      "bytes": 3746
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.hex",
+      "sha256": "1fe65db341bd65baba5fe749049339b7e63a576e0341d0aad58a8daa128662a2",
+      "bytes": 232207
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.htm",
+      "sha256": "2061cdfc54c4249d640ce81eb1da19115229db361e7f8d7a129467eeb60d3ef0",
+      "bytes": 235585
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.map",
+      "sha256": "12e289a538557bbb0176c2ba57e49264506ab6b315df24078435f1e2d2c06bd3",
+      "bytes": 785957
+    },
+    {
+      "path": "MDK-ARM/RTE/_TB6612/RTE_Components.h",
+      "sha256": "c690dad916fe4c99fdb89c4e774afed98d1975af38f92e82b47b232a629cc455",
+      "bytes": 306
+    },
+    {
+      "path": "MDK-ARM/RTE/Device/STM32H743VITx/STM32H742_743_753_750.dbgconf",
+      "sha256": "88d2338e1b9627ab6ce3499ec342bc58025c71f8852e69824344f2dd1a683881",
+      "bytes": 4196
+    },
+    {
+      "path": "MDK-ARM/RTE/Device/STM32H743VITx/STM32H742_743_753_750.dbgconf.base@1.1.0",
+      "sha256": "88d2338e1b9627ab6ce3499ec342bc58025c71f8852e69824344f2dd1a683881",
+      "bytes": 4196
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/croutine.c",
+      "sha256": "93daeded40bcfb61e3d92eb8a497b0bbe43f5c331263893b3a68b6a3fcc0f0c1",
+      "bytes": 15822
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/event_groups.c",
+      "sha256": "341b5148d91c1b5750b7f5845f9ef204393c3e2abd3a1f23d4d11a63776c0f8c",
+      "bytes": 31552
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/LICENSE",
+      "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1",
+      "bytes": 1036
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/list.c",
+      "sha256": "fe99e013ba914cc1f9e3821e05f39eb7ee9e5d76fad3939bf6e38321e427f119",
+      "bytes": 10112
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/queue.c",
+      "sha256": "f5ea6932099c8e368152c2ef045bd9170b593df28cc44338bb65c240e671a82d",
+      "bytes": 124515
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c",
+      "sha256": "c9ae883a51db5652ae0aff24226152e62dfe1ad89cbf363c3e6aa2af5dd778a9",
+      "bytes": 62490
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/tasks.c",
+      "sha256": "0de54bbd780d5010f8d7b4b754e23182fff9a6eafa3f931e6511eaace86ee0d6",
+      "bytes": 221889
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/timers.c",
+      "sha256": "6b20d48db0419ca2673adb8b27c4b4b629c5aaac5383f63a2dc78d317f044532",
+      "bytes": 49717
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os.h",
+      "sha256": "b5d278d9f4541e8e004e992e5677e53d033b57bb782cd581ba072655c34e4082",
+      "bytes": 1122
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c",
+      "sha256": "d0a373820708de3b0699086f6f1334f4692efc490731d2102e289a1927ccac2c",
+      "bytes": 71136
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/freertos_mpool.h",
+      "sha256": "ee814ffa60a09e0d114f7f0b1a2a46dc299f8ce5ce1800e909417e71bfe7af08",
+      "bytes": 2395
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/freertos_os2.h",
+      "sha256": "0ef539f50ee57504534a68050fda280eb3611db3173840d007f4b8c39f87757e",
+      "bytes": 12816
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/include/atomic.h",
+      "sha256": "cafe39eff8bd9b939a8281f2f857b0ed9929ec88dd45ddaed94b704712b0ec59",
+      "bytes": 12842
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/include/croutine.h",
+      "sha256": "8370d72396dc750756cdb7b4885067fbfce09a99c0bdd4c2bfa27e377b982ad3",
+      "bytes": 28324
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h",
+      "sha256": "f9b59a4e21ccfde9c368b401e0b1e871e37c209c87b6b711d3cf59e9c7410617",
+      "bytes": 7519
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h",
+      "sha256": "d500546032a8baa03213188773e0db6e5da83bdae75425c239243150551b054c",
+      "bytes": 34883
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h",
+      "sha256": "9a66a6c69371891cca153049505e1bb0bb3ef673fcf6ca8c4684229d94b78cf0",
+      "bytes": 50812
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/include/list.h",
+      "sha256": "9d2af9ab5f2965f2629d1767a95695065429b06807dd8755565dfc4a5a00ac6e",
+      "bytes": 23874
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/include/message_buffer.h",
+      "sha256": "857e89e8545526904c8f4be0da752a8736a00b03a401af77cd6727dd3f362bde",
+      "bytes": 41479
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/include/mpu_prototypes.h",
+      "sha256": "9d59256bbec77e002f07f581509b0f4d7266cf5a728e36392697dfd3ca8f0351",
+      "bytes": 31530
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/include/mpu_syscall_numbers.h",
+      "sha256": "ae20c5d9231d7efa4d8bed729227357dce71e70e4de0e4296889d4f287deb155",
+      "bytes": 5923
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h",
+      "sha256": "5e04612503919b48d0767ccd66c2a9a62020712645e753fac0500529c1eb2b59",
+      "bytes": 18842
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/include/newlib-freertos.h",
+      "sha256": "4f37a715d2b1a9e44acb6816fd407a5a5356cf4307df2302c3b5d40fa46bc68d",
+      "bytes": 2467
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/include/picolibc-freertos.h",
+      "sha256": "63f9b72093f0cb947f28e5a27d7cc73ae34923271a40f2ad4c16704f0a402a57",
+      "bytes": 4359
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/include/portable.h",
+      "sha256": "65429c17c9c92858d30410db486d2d6e44eada82cf3643db2f6dcc6f5d7ad4b2",
+      "bytes": 11355
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h",
+      "sha256": "ad7cbe1ab8f342f6176824e4224e3d820d25cbc37ee3bc19331d9e6e07b028e6",
+      "bytes": 6951
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/include/queue.h",
+      "sha256": "33950fea4caa4c7c68dc0f532c0d7e8ca2f32e1ebd9fb87bc9e6698a6d6b0fb9",
+      "bytes": 67574
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h",
+      "sha256": "8cb37f2e662d365e6a21437e1fd2ab8166f3c1ed95c46bc8c5609586c9a3dc81",
+      "bytes": 50160
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/include/StackMacros.h",
+      "sha256": "59ef7acd70f9c03d76f5760ea82083836530ad05a22aa71d0fa3d5c85b3823bf",
+      "bytes": 1574
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/include/stack_macros.h",
+      "sha256": "743425393d3919156b515da5f71769eb2edfc0cdf215c2cbbcb61669289c582c",
+      "bytes": 8567
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/include/stream_buffer.h",
+      "sha256": "70d9fc6bb35520e897d9ccff0a2fb3271268fdf43a7a7f02c4f4fc6f9c22cdc0",
+      "bytes": 43199
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/include/task.h",
+      "sha256": "bd1138bd2b2b2444cbac651641a908102125c510792a3aeaebc1d9f039977e2e",
+      "bytes": 142244
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/include/timers.h",
+      "sha256": "2bf6ece5c1b50889066190774f412751e31abc005ee9e153f0e05fac081dca99",
+      "bytes": 64378
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/portable/Common/mpu_wrappers_v2.c",
+      "sha256": "7dc6d21d382c0bb4d7014ab0361f83a52523a1b8edc868733b43a9fc7f4190f2",
+      "bytes": 209498
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c",
+      "sha256": "37426078a083b5fe4e76adb76dc6f0f109a10273c3b644dc786e29891cbe1bbc",
+      "bytes": 20671
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/port.c",
+      "sha256": "0da87899112df70bb87c3bc393fcf522c64485b6ffa9194ab8cc9ab2853e0dc5",
+      "bytes": 36261
+    },
+    {
+      "path": "Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h",
+      "sha256": "cef657a4f994a4a0c37e61fd635d20a60bd92d599972cd351294c7a52b92d7f8",
+      "bytes": 9799
+    },
+    {
+      "path": "tests/fixtures/factory_pi_reference.c",
+      "sha256": "b798342e192da557397f05953416b80fb939142287170181a2936af0c074ef8f",
+      "bytes": 3921
+    },
+    {
+      "path": "tests/fixtures/factory_pi_reference.h",
+      "sha256": "b3258bcd635a73b997a82b721d38d5c3d6035fac5be86becea488aa777a91813",
+      "bytes": 358
+    },
+    {
+      "path": "tests/fixtures/motor_control_reference.c",
+      "sha256": "a2ce162440acb2370b623e5c822a6aad741422478117576912a93289697319bb",
+      "bytes": 826
+    },
+    {
+      "path": "tests/fixtures/pre_optimization.axf",
+      "sha256": "a39eeb81b3f6444a89ecf0b5c8809ca45f789e5ee6d92872010a89c4ca9362d9",
+      "bytes": 790640
+    },
+    {
+      "path": "tests/fixtures/pre_optimization_motor_control.c",
+      "sha256": "84b3598e92bec79094102c637053d796af29c2c882b4fc10f1c12c26c34e85be",
+      "bytes": 10393
+    },
+    {
+      "path": "tests/rtos/FreeRTOS.h",
+      "sha256": "b359c56db9ddef2ad29e9c24e6c8e5f13e10801ddd05a25e23b59a65aabc9d25",
+      "bytes": 552
+    },
+    {
+      "path": "tests/rtos/rtos_mock_hal.h",
+      "sha256": "6b9d5a1084c6b90e3b9eda43787ae3cb61959790a80e4bf06bd8c89bc1853ff2",
+      "bytes": 657
+    },
+    {
+      "path": "tests/rtos/task.h",
+      "sha256": "e176b95f2452da309c09f3d9b87cac39b69b520948c3b73506d614c7e9bd5cb3",
+      "bytes": 627
+    }
+  ],
+  "empty_directories": [
+    "tests/__pycache__",
+    "tools/__pycache__",
+    "tests/keil_serial_capture_20261009",
+    "tests/keil_serial_recheck_120_20261009"
+  ],
+  "archive_sha256": "62b9f2fbb7d114928a0e3f32502de1354ee041a63dc816a1572f48dc331bf52d",
+  "counts": {
+    "archived": 122,
+    "disposable": 159,
+    "protected": 329,
+    "archived_original_bytes": 35082936,
+    "disposable_bytes": 3139037,
+    "archive_bytes": 28531595
+  },
+  "cleanup_result": {
+    "deleted_files": 281,
+    "removed_empty_directories": [
+      "tests/__pycache__",
+      "tools/__pycache__",
+      "tests/keil_serial_capture_20261009",
+      "tests/keil_serial_recheck_120_20261009"
+    ],
+    "protected_preflight_count": 329,
+    "net_payload_bytes_reclaimed": 9690378,
+    "no_hardware_actions": true
+  },
+  "verified_local": "2026-10-18T18:11:55.098572+08:00",
+  "verification": {
+    "protected_files_unchanged": 329,
+    "registered_project_files_present": 58,
+    "active_markdown_links_checked": 40,
+    "archive_crc_and_original_sha256": "PASSED",
+    "removed_targets_absent": 281,
+    "project_integration_check": "PASSED (tests/check_project.ps1)",
+    "firmware_unchanged": true,
+    "no_hardware_actions": true,
+    "errors": []
+  },
+  "current_document_sha256": {
+    "AGENTS.md": "09127e5dfaba4461264aebf19f6eb03094ff9c235a387724bf90748077bdde68",
+    "FreeRTOS四路控制与测试说明.md": "cd508ac9a5188b5092d40a82f1da5aaa5d3f6697c5460ae79094710c896e6017",
+    "README.md": "80ae09e457b367dd0d4f75f085c69ec92a677171b20c5de25f067e1bc2e82b47",
+    "VOFA串口波形使用说明.md": "193a4efd3c6be563e8c520acab3fe0501ac03326aff5a945fc72e060887fd33d",
+    "串口控制优化与验收_20261018.md": "d85777efd4c2cb10b7ea4ae8d0cf2904470370ceec05c88c08b634b0d00b903d",
+    "串口移动指令说明_20261008.md": "22db76c7f81c320ee8ccfc61205199ad5b18d893537c56bd6325055cb23c9906",
+    "四路驱动接线.md": "788442f30bbc8a580f6cc1d8330d203bcdf2c70bf94c6784dc69a716d34fad4b",
+    "当前状态与下一步.md": "d902ad3fd59bb10971770119be607291dc4d7227de9829ed92a7267fed309413",
+    "data/README.md": "a6955225a041b2032a67e8831e44f972f838985104eda1384ec6a6b797629edf",
+    "tests/validation_summary.md": "d5de9875ab700a2c01c4fc6049e22fd8210bf29bcba2c72d86786ee9118e7eac",
+    "archive/README.md": "e8e7befdb1c5a7b5897ae128304f0f92db447c246bbf66a223450e09719f5ce4"
+  }
+}

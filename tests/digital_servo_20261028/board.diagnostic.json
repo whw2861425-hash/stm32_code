@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-10-28 21:47:02",
+  "iteration": 1,
+  "project_path": "C:\\Users\\whw\\Desktop\\32\\TB6612\\MDK-ARM\\TB6612.uvprojx",
+  "status": "ASSERTION_FAILED",
+  "summary": "断言失败 C:\\Users\\whw\\Desktop\\32\\TB6612\\tools\\autodebug_servo_test.py:268 -> Servo/chassis park failed: No UART telemetry",
+  "signature": "ASSERT|autodebug_servo_test.py:268",
+  "compiler_errors": [],
+  "fault_diagnostics": {
+    "assertion": "Servo/chassis park failed: No UART telemetry",
+    "file": "C:\\Users\\whw\\Desktop\\32\\TB6612\\tools\\autodebug_servo_test.py",
+    "line": 268
+  },
+  "source_context": {
+    "file_path": "C:\\Users\\whw\\Desktop\\32\\TB6612\\tools\\autodebug_servo_test.py",
+    "line_number": 268,
+    "code_snippet": "     263 |                 'limitations': ['No external waveform or shaft-position measurement',\n     264 |                     'Angle/timed-move APIs verified by existing host tests; board phase uses pulse mailbox',\n     265 |                     'Disabling PWM does not switch servo power off']},\n     266 |                 indent=2, ensure_ascii=False), encoding='utf-8')\n     267 |             if cleanup_error:\n>>>  268 |                 raise RuntimeError('Servo/chassis park failed: ' + cleanup_error)\n     269 | \n     270 | \n     271 | def main():\n     272 |     parser = argparse.ArgumentParser(description=__doc__)\n     273 |     parser.add_argument('--output', default='tests/servo3_board_20261026.json')"
+  },
+  "serial_log_tail": "[TEST FAILED] servo bench: Servo/chassis park failed: No UART telemetry",
+  "next_actions": [
+    "检查 `C:\\Users\\whw\\Desktop\\32\\TB6612\\tools\\autodebug_servo_test.py` 第 268 行的断言条件，判断是被测逻辑错了还是断言写错了。",
+    "若断言来自 HAL assert_param，说明传给 HAL 的参数非法：核对外设句柄、通道号与分频值。",
+    "修好后重新运行闭环验证。"
+  ],
+  "repeated_failure": false,
+  "source_unchanged": false,
+  "ai_repair_prompt": "# STM32 断言失败报告（迭代 1）\n**断言**: `Servo/chassis park failed: No UART telemetry`\n**位置**: `C:\\Users\\whw\\Desktop\\32\\TB6612\\tools\\autodebug_servo_test.py:268`\n\n## 源码上下文\n```c\n     263 |                 'limitations': ['No external waveform or shaft-position measurement',\n     264 |                     'Angle/timed-move APIs verified by existing host tests; board phase uses pulse mailbox',\n     265 |                     'Disabling PWM does not switch servo power off']},\n     266 |                 indent=2, ensure_ascii=False), encoding='utf-8')\n     267 |             if cleanup_error:\n>>>  268 |                 raise RuntimeError('Servo/chassis park failed: ' + cleanup_error)\n     269 | \n     270 | \n     271 | def main():\n     272 |     parser = argparse.ArgumentParser(description=__doc__)\n     273 |     parser.add_argument('--output', default='tests/servo3_board_20261026.json')\n```\n\n## 串口日志（尾部）\n```\n[TEST FAILED] servo bench: Servo/chassis park failed: No UART telemetry\n```\n\n## 修复指令\n1. 检查 `C:\\Users\\whw\\Desktop\\32\\TB6612\\tools\\autodebug_servo_test.py` 第 268 行的断言条件，判断是被测逻辑错了还是断言写错了。\n2. 若断言来自 HAL assert_param，说明传给 HAL 的参数非法：核对外设句柄、通道号与分频值。\n3. 修好后重新运行闭环验证。"
+}

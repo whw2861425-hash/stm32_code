@@ -1,0 +1,7 @@
+Exception: C:\Users\whw\Desktop\32\TB6612\tests\check_project.ps1:14
+Line |
+  14 |  … match $pattern) { throw "Project integration check failed: $reason" }
+     |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Project integration check failed: HAL TIM7 priority must match IOC
+
+

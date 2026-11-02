@@ -1,0 +1,1597 @@
+{
+  "port": "COM3",
+  "baud": 921600,
+  "steps": [
+    [
+      0,
+      0,
+      1.0
+    ],
+    [
+      1,
+      0,
+      1.2
+    ],
+    [
+      0,
+      0,
+      0.6
+    ],
+    [
+      2,
+      0,
+      1.2
+    ],
+    [
+      0,
+      0,
+      0.6
+    ],
+    [
+      1,
+      0,
+      1.0
+    ],
+    [
+      0,
+      0,
+      0.4
+    ],
+    [
+      0,
+      1,
+      1.2
+    ],
+    [
+      0,
+      0,
+      0.6
+    ],
+    [
+      0,
+      2,
+      1.2
+    ],
+    [
+      0,
+      0,
+      0.4
+    ],
+    [
+      0,
+      1,
+      1.0
+    ],
+    [
+      0,
+      0,
+      0.4
+    ]
+  ],
+  "base_sample": {
+    "applied": [
+      1450,
+      1500,
+      0
+    ],
+    "gimbal_state": 1,
+    "gripper_state": 2,
+    "invalid": 0,
+    "ccr1": 1450,
+    "ccr2": 1500,
+    "wheels": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "final_sample": {
+    "applied": [
+      1000,
+      1500,
+      0
+    ],
+    "gimbal_state": 1,
+    "gripper_state": 1,
+    "invalid": 0,
+    "ccr1": 1000,
+    "ccr2": 1500,
+    "wheels": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "step": 12,
+    "servo": 0,
+    "mech": 0,
+    "t": 0.401
+  },
+  "samples": [
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 0,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.025
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 0,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.213
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 0,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.403
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 0,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.591
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 0,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.781
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 0,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.971
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 1,
+      "servo": 1,
+      "mech": 0,
+      "t": 0.022
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 1,
+      "servo": 1,
+      "mech": 0,
+      "t": 0.211
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 1,
+      "servo": 1,
+      "mech": 0,
+      "t": 0.399
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 1,
+      "servo": 1,
+      "mech": 0,
+      "t": 0.587
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 1,
+      "servo": 1,
+      "mech": 0,
+      "t": 0.776
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 1,
+      "servo": 1,
+      "mech": 0,
+      "t": 0.968
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 1,
+      "servo": 1,
+      "mech": 0,
+      "t": 1.157
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 2,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.024
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 2,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.215
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 2,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.404
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 2,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.595
+    },
+    {
+      "applied": [
+        1450,
+        1000,
+        0
+      ],
+      "gimbal_state": 2,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1000,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 3,
+      "servo": 2,
+      "mech": 0,
+      "t": 0.024
+    },
+    {
+      "applied": [
+        1450,
+        1000,
+        0
+      ],
+      "gimbal_state": 2,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1000,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 3,
+      "servo": 2,
+      "mech": 0,
+      "t": 0.212
+    },
+    {
+      "applied": [
+        1450,
+        1000,
+        0
+      ],
+      "gimbal_state": 2,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1000,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 3,
+      "servo": 2,
+      "mech": 0,
+      "t": 0.4
+    },
+    {
+      "applied": [
+        1450,
+        1000,
+        0
+      ],
+      "gimbal_state": 2,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1000,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 3,
+      "servo": 2,
+      "mech": 0,
+      "t": 0.591
+    },
+    {
+      "applied": [
+        1450,
+        1000,
+        0
+      ],
+      "gimbal_state": 2,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1000,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 3,
+      "servo": 2,
+      "mech": 0,
+      "t": 0.78
+    },
+    {
+      "applied": [
+        1450,
+        1000,
+        0
+      ],
+      "gimbal_state": 2,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1000,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 3,
+      "servo": 2,
+      "mech": 0,
+      "t": 0.968
+    },
+    {
+      "applied": [
+        1450,
+        1000,
+        0
+      ],
+      "gimbal_state": 2,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1000,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 3,
+      "servo": 2,
+      "mech": 0,
+      "t": 1.158
+    },
+    {
+      "applied": [
+        1450,
+        1000,
+        0
+      ],
+      "gimbal_state": 2,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1000,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 4,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.022
+    },
+    {
+      "applied": [
+        1450,
+        1000,
+        0
+      ],
+      "gimbal_state": 2,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1000,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 4,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.212
+    },
+    {
+      "applied": [
+        1450,
+        1000,
+        0
+      ],
+      "gimbal_state": 2,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1000,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 4,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.402
+    },
+    {
+      "applied": [
+        1450,
+        1000,
+        0
+      ],
+      "gimbal_state": 2,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1000,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 4,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.589
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 5,
+      "servo": 1,
+      "mech": 0,
+      "t": 0.022
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 5,
+      "servo": 1,
+      "mech": 0,
+      "t": 0.21
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 5,
+      "servo": 1,
+      "mech": 0,
+      "t": 0.398
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 5,
+      "servo": 1,
+      "mech": 0,
+      "t": 0.585
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 5,
+      "servo": 1,
+      "mech": 0,
+      "t": 0.775
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 5,
+      "servo": 1,
+      "mech": 0,
+      "t": 0.964
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 6,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.024
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 6,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.212
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 6,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.402
+    },
+    {
+      "applied": [
+        1000,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 1,
+      "invalid": 0,
+      "ccr1": 1000,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 7,
+      "servo": 0,
+      "mech": 1,
+      "t": 0.023
+    },
+    {
+      "applied": [
+        1000,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 1,
+      "invalid": 0,
+      "ccr1": 1000,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 7,
+      "servo": 0,
+      "mech": 1,
+      "t": 0.213
+    },
+    {
+      "applied": [
+        1000,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 1,
+      "invalid": 0,
+      "ccr1": 1000,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 7,
+      "servo": 0,
+      "mech": 1,
+      "t": 0.401
+    },
+    {
+      "applied": [
+        1000,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 1,
+      "invalid": 0,
+      "ccr1": 1000,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 7,
+      "servo": 0,
+      "mech": 1,
+      "t": 0.591
+    },
+    {
+      "applied": [
+        1000,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 1,
+      "invalid": 0,
+      "ccr1": 1000,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 7,
+      "servo": 0,
+      "mech": 1,
+      "t": 0.78
+    },
+    {
+      "applied": [
+        1000,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 1,
+      "invalid": 0,
+      "ccr1": 1000,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 7,
+      "servo": 0,
+      "mech": 1,
+      "t": 0.97
+    },
+    {
+      "applied": [
+        1000,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 1,
+      "invalid": 0,
+      "ccr1": 1000,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 7,
+      "servo": 0,
+      "mech": 1,
+      "t": 1.159
+    },
+    {
+      "applied": [
+        1000,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 1,
+      "invalid": 0,
+      "ccr1": 1000,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 8,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.023
+    },
+    {
+      "applied": [
+        1000,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 1,
+      "invalid": 0,
+      "ccr1": 1000,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 8,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.212
+    },
+    {
+      "applied": [
+        1000,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 1,
+      "invalid": 0,
+      "ccr1": 1000,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 8,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.399
+    },
+    {
+      "applied": [
+        1000,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 1,
+      "invalid": 0,
+      "ccr1": 1000,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 8,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.591
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 9,
+      "servo": 0,
+      "mech": 2,
+      "t": 0.023
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 9,
+      "servo": 0,
+      "mech": 2,
+      "t": 0.214
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 9,
+      "servo": 0,
+      "mech": 2,
+      "t": 0.403
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 9,
+      "servo": 0,
+      "mech": 2,
+      "t": 0.592
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 9,
+      "servo": 0,
+      "mech": 2,
+      "t": 0.784
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 9,
+      "servo": 0,
+      "mech": 2,
+      "t": 0.975
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 9,
+      "servo": 0,
+      "mech": 2,
+      "t": 1.163
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 10,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.023
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 10,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.211
+    },
+    {
+      "applied": [
+        1450,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 2,
+      "invalid": 0,
+      "ccr1": 1450,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 10,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.4
+    },
+    {
+      "applied": [
+        938,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 1,
+      "invalid": 0,
+      "ccr1": 1000,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 11,
+      "servo": 0,
+      "mech": 1,
+      "t": 0.024
+    },
+    {
+      "applied": [
+        1000,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 1,
+      "invalid": 0,
+      "ccr1": 1000,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 11,
+      "servo": 0,
+      "mech": 1,
+      "t": 0.212
+    },
+    {
+      "applied": [
+        1000,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 1,
+      "invalid": 0,
+      "ccr1": 1000,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 11,
+      "servo": 0,
+      "mech": 1,
+      "t": 0.401
+    },
+    {
+      "applied": [
+        1000,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 1,
+      "invalid": 0,
+      "ccr1": 1000,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 11,
+      "servo": 0,
+      "mech": 1,
+      "t": 0.59
+    },
+    {
+      "applied": [
+        1000,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 1,
+      "invalid": 0,
+      "ccr1": 1000,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 11,
+      "servo": 0,
+      "mech": 1,
+      "t": 0.78
+    },
+    {
+      "applied": [
+        1000,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 1,
+      "invalid": 0,
+      "ccr1": 1000,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 11,
+      "servo": 0,
+      "mech": 1,
+      "t": 0.969
+    },
+    {
+      "applied": [
+        1000,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 1,
+      "invalid": 0,
+      "ccr1": 1000,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 12,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.023
+    },
+    {
+      "applied": [
+        1000,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 1,
+      "invalid": 0,
+      "ccr1": 1000,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 12,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.212
+    },
+    {
+      "applied": [
+        1000,
+        1500,
+        0
+      ],
+      "gimbal_state": 1,
+      "gripper_state": 1,
+      "invalid": 0,
+      "ccr1": 1000,
+      "ccr2": 1500,
+      "wheels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 12,
+      "servo": 0,
+      "mech": 0,
+      "t": 0.401
+    }
+  ],
+  "state_frames": 558,
+  "crc_errors": 0,
+  "length_errors": 0,
+  "modes": [
+    0
+  ],
+  "voltage_mv": 11894,
+  "invalid_requests_delta": 0,
+  "passed": true,
+  "failures": []
+}

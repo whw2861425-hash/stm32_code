@@ -1,0 +1,12 @@
+Invalid coresight component, cidr=0x0
+Invalid coresight component, cidr=0x0
+Error attempting to probe CoreSight component referenced by ROM table entry #5: Memory transfer fault (read) @ 0xe00f0fd0-0xe00f0fff
+{"phase": "initial_STOP", "rpm": 0, "samples": 59, "parked": true}
+{"phase": "configured_parked", "rpm": 0, "samples": 21, "parked": true}
+{"phase": "pilot_forward_30_STOP", "rpm": 0, "samples": 56, "parked": true}
+{"movement": "pilot_forward_30", "mean_rpm": [7.806, 7.464, 7.205, 7.969], "encoder_motion_after_STOP": {"body_dx_m": 0.0231220737186959, "body_dy_m": -0.000497638582601212, "yaw_rad": -0.004940222871215446}}
+{"phase": "pilot_reverse_30_STOP", "rpm": 0, "samples": 55, "parked": true}
+{"movement": "pilot_reverse_30", "mean_rpm": [-6.194, -7.178, -6.507, -6.989], "encoder_motion_after_STOP": {"body_dx_m": -0.02200012632238213, "body_dy_m": 0.0008505089354002848, "yaw_rad": 0.0003153349314669154}}
+{"name": "control_overruns", "before": 0, "after": 0}
+{"phase": "final_STOP", "rpm": 0, "samples": 60, "parked": true}
+{"status": "GROUND_UART_COMPLETED", "exit_code": 0, "output": "C:\\Users\\whw\\Desktop\\32\\TB6612\\tests\\ground_pilot_attempt02_20261018.json"}

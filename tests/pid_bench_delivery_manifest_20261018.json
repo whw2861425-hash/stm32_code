@@ -1,0 +1,139 @@
+{
+  "date": "2026-10-18",
+  "timezone": "Asia/Shanghai",
+  "hardware_health_status": "TEST_PASSED; exit 0; faults=0; overruns=0; parked",
+  "performance_status": "Medium/high passed screening; low persistent settling insufficient; full quality_ok false",
+  "firmware_sha256_unchanged": "1fe65db341bd65baba5fe749049339b7e63a576e0341d0aad58a8daa128662a2",
+  "files": [
+    {
+      "path": "MDK-ARM\\diagnostic_report.json",
+      "size_bytes": 815,
+      "sha256": "a5e401443e41922604b46d5d461b5aef2ad1bb51f862f98a9be730a341ad8d87"
+    },
+    {
+      "path": "MDK-ARM\\TB6612\\TB6612.hex",
+      "size_bytes": 232207,
+      "sha256": "1fe65db341bd65baba5fe749049339b7e63a576e0341d0aad58a8daa128662a2"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 4238,
+      "sha256": "bfe9094c93706330df8e27bc72bf962ed76caf50e9a2027ed06218c2c72018df"
+    },
+    {
+      "path": "tests\\pid_bench_analysis_20261018.log",
+      "size_bytes": 8926,
+      "sha256": "3e2b25ceb62d2b0fa20d0746f21f29ab9aacea8fbd76367ed164ed8517fad286"
+    },
+    {
+      "path": "tests\\pid_bench_board_20261018.bin",
+      "size_bytes": 1497746,
+      "sha256": "69edb422f0ec47b804f36a26d34d42c0deb324ed722cf83da6a7e5a4a6bc8557"
+    },
+    {
+      "path": "tests\\pid_bench_board_20261018.csv",
+      "size_bytes": 4408321,
+      "sha256": "818c8ee425340d3ec4931ea9c464f9eb14645ba339a8ef83894192666d3e0365"
+    },
+    {
+      "path": "tests\\pid_bench_board_20261018.diagnostic.json",
+      "size_bytes": 815,
+      "sha256": "a5e401443e41922604b46d5d461b5aef2ad1bb51f862f98a9be730a341ad8d87"
+    },
+    {
+      "path": "tests\\pid_bench_board_20261018.json",
+      "size_bytes": 9670802,
+      "sha256": "8e7ed23b728a3d412256418529bbad52408129eee8b3d90fb65f79b64ac07a82"
+    },
+    {
+      "path": "tests\\pid_bench_board_20261018.previous_diagnostic.json",
+      "size_bytes": 815,
+      "sha256": "70cb62a99ab2102af0b4e0eac44c60c1c344dacbbe4bcd25c3fc0125c8878c18"
+    },
+    {
+      "path": "tests\\pid_bench_board_20261018.sha256.json",
+      "size_bytes": 589,
+      "sha256": "e377472c1c224c38ac93e5ead7f691aaa456e25b3607419b65594927f1863fed"
+    },
+    {
+      "path": "tests\\pid_bench_board_20261018_analysis.json",
+      "size_bytes": 11359,
+      "sha256": "9ad215f128ef32db3f3bb1348d03b44981fcf25a7b79f437abd61f3857c95f23"
+    },
+    {
+      "path": "tests\\pid_bench_board_20261018_analysis.md",
+      "size_bytes": 4491,
+      "sha256": "353ebcef00103639e5b55e83bf658df46f92e1a382b9a4f5786aec13140a9eb8"
+    },
+    {
+      "path": "tests\\pid_bench_board_20261018_analysis.png",
+      "size_bytes": 150217,
+      "sha256": "e08738b1b74022854706b7c0401b32a8df911e7c6a73f92b6d078d3931db7dd1"
+    },
+    {
+      "path": "tests\\pid_bench_board_20261018_analysis.svg",
+      "size_bytes": 1306263,
+      "sha256": "a9c09a3766e11cef5a4872834027c3479651425731e4dcb8486deddd28f7b6c1"
+    },
+    {
+      "path": "tests\\pid_bench_board_20261018_analysis_low_speed.png",
+      "size_bytes": 257015,
+      "sha256": "227f99e6d37c8c5a5c382ab6c2a5c4702c680559caa5e072efa744c2b086ef4b"
+    },
+    {
+      "path": "tests\\pid_bench_board_20261018_analysis_low_speed.svg",
+      "size_bytes": 52208,
+      "sha256": "cb950afe71df384c7d89bb2c9b071cb2d9da474734cdc101a17049eef4af6e60"
+    },
+    {
+      "path": "tests\\pid_bench_closed_loop_20261018.log",
+      "size_bytes": 7211,
+      "sha256": "5668d9e7e676d3f50df1fcaa483dcc8903ff2626bde8517f8f2ef3d7ab25113e"
+    },
+    {
+      "path": "tests\\pid_bench_device_check_20261018.log",
+      "size_bytes": 189,
+      "sha256": "1706c61d40d961a4939ef5f2ac148056010422e405dade6cb641d7f87c6996aa"
+    },
+    {
+      "path": "tests\\pid_bench_tool_checks_20261018.log",
+      "size_bytes": 1149,
+      "sha256": "7d3c816d20d9c66c32a53d7a3e3166e43e17e27344c6f06f960e818d5f69d75c"
+    },
+    {
+      "path": "tests\\test_pid_bench.py",
+      "size_bytes": 5252,
+      "sha256": "58e7b8bac08d1a0f5c4b7a912d93874252208a3cd56acd3ff7c6aecd423b077a"
+    },
+    {
+      "path": "tools\\analyze_pid_bench.py",
+      "size_bytes": 10636,
+      "sha256": "11fff837ce58f2c5d6fad99ec2fc9f77f8988ef44973154643209213229b8194"
+    },
+    {
+      "path": "tools\\autodebug_pid_test.py",
+      "size_bytes": 13744,
+      "sha256": "87b843b87adef1f55d2dfb9ae8a579be7a4e0be9afaf3739064a227739de74ed"
+    },
+    {
+      "path": "tools\\pid_bench_metrics.py",
+      "size_bytes": 4116,
+      "sha256": "90880cc80410ecb02b6e0d0b3c5141e00d383272a37cf088a9c34c9a7549dfe0"
+    },
+    {
+      "path": "四轮PI低中高速实测_20261018.md",
+      "size_bytes": 7080,
+      "sha256": "7b2f71a21a220930863d3ca88d4bd666fc574f8d098d220af4c0ff95a05e5739"
+    },
+    {
+      "path": "四轮PI分档测试准备_20261018.md",
+      "size_bytes": 4692,
+      "sha256": "180f342cf8b1172ebb382a358064bb91a2952eb2b1b049d2c4bb5ae1ff11403e"
+    },
+    {
+      "path": "当前状态与下一步.md",
+      "size_bytes": 9359,
+      "sha256": "1e8e8efd17f4fb1019370fdf3522155aabea134e551723ce0fb4e99e4877c516"
+    }
+  ]
+}

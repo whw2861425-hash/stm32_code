@@ -1,0 +1,21 @@
+; Native RTOS stacks/control/kernel state in 128 KiB DTCM.
+LR_IROM1 0x08000000 0x00200000 {
+  ER_IROM1 0x08000000 0x00200000 {
+    *.o (RESET, +First)
+    *(InRoot$$Sections)
+    .ANY (+RO)
+    .ANY (+XO)
+  }
+  RW_DTCM 0x20000000 0x00020000 {
+    startup_stm32h743xx.o (+RW +ZI)
+    app_rtos.o (+RW +ZI)
+    motor_driver.o (+RW +ZI)
+    motor_output.o (+RW +ZI)
+    tasks.o (+RW +ZI)
+  }
+  RW_AXI 0x24000000 0x00080000 {
+    control_uart.o (.dma_tx)
+    control_uart_rx.o (.dma_rx)
+    .ANY (+RW +ZI)
+  }
+}

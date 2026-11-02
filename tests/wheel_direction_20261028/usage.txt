@@ -1,0 +1,14 @@
+usage: autodebug_wheel_direction_test.py [-h] --wheels-lifted [--allow-vcp]
+                                         [--vcp-serial VCP_SERIAL] --output
+                                         OUTPUT
+
+Lifted-wheel diagnostic on current firmware using the AutoDebug probe/monitor.
+Runs the existing firmware's bounded one-wheel-at-a-time +/-200 permille test.
+No firmware edits, flash, reset or CPU halt. VCP requires prior approval.
+
+options:
+  -h, --help            show this help message and exit
+  --wheels-lifted
+  --allow-vcp
+  --vcp-serial VCP_SERIAL
+  --output OUTPUT

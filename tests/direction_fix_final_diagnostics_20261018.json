@@ -1,0 +1,20 @@
+{
+  "is_halted": false,
+  "rtos_overruns": 0,
+  "motor_faults": 0,
+  "motor_mode": 0,
+  "output_limits_permille": [
+    1000,
+    1000,
+    1000,
+    1000
+  ],
+  "encoder_signs": [
+    -1,
+    1,
+    1,
+    -1
+  ],
+  "CFSR": 0,
+  "HFSR": 0
+}

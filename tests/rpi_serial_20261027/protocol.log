@@ -1,0 +1,10 @@
+PROTO PASS 01 published downlink vector and independent Modbus check value
+PROTO PASS 02 exact 29-byte published uplink vector and packed sizes
+PROTO PASS 03 every split and byte-at-a-time reception
+PROTO PASS 04 coalesced frames, noise and overlapping AA headers
+PROTO PASS 05 CRC failure drops one byte and recovers an embedded valid frame
+PROTO PASS 06 oversized length, unknown types, empty and maximum payload
+PROTO PASS 07 partial timeout boundary and uint32 clock wrap
+PROTO PASS 08 signed extrema and semantic length/enum validation
+PROTO PASS 09 explicit endian encoding and reserved flag masking
+PROTO PASS 10 deterministic noise stress with bounded storage and valid frame recovery

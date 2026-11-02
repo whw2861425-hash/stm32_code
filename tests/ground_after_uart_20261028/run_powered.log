@@ -1,0 +1,4 @@
+{"serial_description": "USB 串行设备 (COM5)", "runtime_port": "COM5", "hwid": "USB VID:PID=0D28:4001 SER=123456 LOCATION=1-4:x.0"}
+{"phase": "initial_STOP", "rpm": 0, "samples": 60, "parked": true}
+{"phase": "configured_parked", "rpm": 0, "samples": 19, "parked": true}
+{"phase": "final_STOP", "rpm": 0, "samples": 55, "parked": true}

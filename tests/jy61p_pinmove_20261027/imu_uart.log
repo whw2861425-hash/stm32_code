@@ -1,0 +1,4 @@
+IMUUART PASS 01 three-way RX callback dispatch and independent sensor/command/debug rings
+IMUUART PASS 02 sensor errors invalidate its epoch without aborting either independent DMA TX
+IMUUART PASS 03 passive baud scan locks on valid angle data and sends no sensor commands
+IMUUART PASS 04 sensor overflow resynchronizes; healthy traffic prevents unnecessary reconfiguration

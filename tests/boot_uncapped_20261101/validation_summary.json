@@ -1,0 +1,42 @@
+{
+  "recorded_at": "2026-11-01T11:17:41+08:00",
+  "host_regression_exit_code": 0,
+  "test_groups": {
+    "SERVO": 54,
+    "PROTO": 11,
+    "RPI": 46,
+    "1KHZ": 11,
+    "COMMAND": 13,
+    "RTOS": 35
+  },
+  "motor_groups": 61,
+  "keil_exit_code": 0,
+  "keil": {
+    "status": "BUILD_OK",
+    "errors": [],
+    "warnings": 0,
+    "axf": "C:\\Users\\whw\\Desktop\\32\\TB6612\\MDK-ARM\\TB6612\\TB6612.axf",
+    "seconds": 6.2,
+    "failure_reason": ""
+  },
+  "rom_bytes": 100124,
+  "static_ram_bytes": 24360,
+  "boot_gripper_pulse_us": 1450,
+  "boot_gimbal_pulse_us": 1500,
+  "boot_gripper_state": 2,
+  "boot_gimbal_state": 1,
+  "boot_protocol_flags": 1,
+  "fixed_speed_cap_removed": true,
+  "preserved": [
+    "finite numeric representation",
+    "PWM +/-1000 permille",
+    "780 RPM/s slew",
+    "watchdog",
+    "fault protection",
+    "debug client time bounds"
+  ],
+  "flashed": false,
+  "board_tested": false,
+  "initial_failure": "Added host test reused the local name fast; renamed to high_targets; full regression rerun passed. Firmware build already passed and firmware semantics did not change afterward.",
+  "equivalence_scope": "Legacy +/-390 RPM accepted domain only; archived source untouched, wrapper defines its former limit locally."
+}

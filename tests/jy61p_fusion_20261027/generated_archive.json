@@ -1,0 +1,139 @@
+{
+  "archive": "archive/JY61P生成过程_20261027.zip",
+  "sha256": "51e813d5b9f312397ef463c83cb6d1dc665608bb54e5f4981be2ca60cf383d74",
+  "verified": true,
+  "original_files_retained": true,
+  "cleanup_note": "Automatic approval rejected broad cleanup of test outputs due to possible historical evidence; no deletion was executed.",
+  "files": [
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/generate.txt",
+      "bytes": 264,
+      "sha256": "a16f95de5f5a1b0ee5bd3fd22510ef611be2a062e63a624b56e1fd2c5b2d3585"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/TB6612.ioc",
+      "bytes": 19580,
+      "sha256": "b99289c3e85fa566c5324607e034ccb8312f98142fed48e8a816338cf3d93822"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Inc/adc.h",
+      "bytes": 1345,
+      "sha256": "0ac97025a4065f07b7b65a906bd0c45ea800215434ed43c287c1685507f3f612"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Inc/dma.h",
+      "bytes": 1393,
+      "sha256": "7cf6f7450a29d26303cbba5a3ca8c6cb24a02635d6a5ba4d05141fdfc75c4c49"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Inc/FreeRTOSConfig.h",
+      "bytes": 7761,
+      "sha256": "4bf863be9e3c15b30404dc47754950ee2fe4b40964ee82dc6c215aae3f140703"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Inc/gpio.h",
+      "bytes": 1313,
+      "sha256": "e2d62f964a0b7f238384ed6a20a181d09df9647240a268dc547acf5b35099f74"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Inc/main.h",
+      "bytes": 3268,
+      "sha256": "b6c737ed835fadd45c4ddfe9ae789f3fac2c5793d2f52c4ff51a80428ce43800"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Inc/stm32h7xx_hal_conf.h",
+      "bytes": 19596,
+      "sha256": "c04a4afb41320ef909a0c1991604a47463d190ac375309f729ba313dd4da02aa"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Inc/stm32h7xx_it.h",
+      "bytes": 2101,
+      "sha256": "5928597b41c4ffccbc2815dd88540e294e2b6d9d22ad050184fa1898b435f799"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Inc/tim.h",
+      "bytes": 1830,
+      "sha256": "29cab6f0dd5024d8b46f311c8acb0ae2fe4fc5a5695a7fb11a1d9ec731164a6d"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Inc/usart.h",
+      "bytes": 1504,
+      "sha256": "6295c53f36a77d18300beef8324e37fd3cd769d7f0b37488e6f7bcde75a0cec8"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Src/adc.c",
+      "bytes": 4507,
+      "sha256": "3ce9f8eb5711f044cb001b780a109a8ccf1e70fb7598042e6ab1acc2ef6352dd"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Src/dma.c",
+      "bytes": 1744,
+      "sha256": "695b8c37b70f5fa4f7c02d7c4cd4a470d57d416389607456e3d44249340a88e0"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Src/freertos.c",
+      "bytes": 4273,
+      "sha256": "d8d5fb785cef8e1aaf92595bf14896c67a68efb1bef91c1c811a0d95d205d69c"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Src/gpio.c",
+      "bytes": 3200,
+      "sha256": "a8c94eac578d0d53fd94e461eb2fbc2385bce8688a8bfaf1ec21fbd45bf10158"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Src/main.c",
+      "bytes": 8860,
+      "sha256": "d9b90b3dc06d04892d6d5f1849e5a4e4f8fdb243d1849688f2ac7823d282a20b"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Src/stm32h7xx_hal_msp.c",
+      "bytes": 2288,
+      "sha256": "5e1fa352b3bba02fde852e226c4d409bc4a5ba6979a5a17ada0cc3bf48dcad39"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Src/stm32h7xx_hal_timebase_tim.c",
+      "bytes": 4218,
+      "sha256": "4ef5ab3f40a5313d212a4b1253d868e794f50531e75be87335ff3128504b02f3"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Src/stm32h7xx_it.c",
+      "bytes": 7363,
+      "sha256": "825155b033984d422144de6c51fa1aa785b885a09f39b72f7087f911871fb374"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Src/tim.c",
+      "bytes": 21970,
+      "sha256": "890ae6ac77c169aa2ffac8464c0b1ed909146a90eb5770494741b2883e17f5d6"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx/Src/usart.c",
+      "bytes": 11668,
+      "sha256": "7419eb7598b09bda0b03af4683d6c7565d59365166234a8456d99d036bd1e872"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/cubemx.log",
+      "bytes": 122776,
+      "sha256": "f336d943ec290f5a69b7883548fb84cc02d2adf273b8ccb37a282d58bb378ccc"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/regression_initial.log",
+      "bytes": 5980,
+      "sha256": "56a00fc8407dcec0a395d1d081049ca6e1b97e15fbb7a0b0454b4d1207b925e4"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/regression_attempt1.log",
+      "bytes": 12005,
+      "sha256": "90e2332b2f9403b73c09bbfffb77ca57ae2c04c8cc0ff5a44edd74c937669209"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/regression.log",
+      "bytes": 19125,
+      "sha256": "95008612912c02246f72becaf821f850282f8b042ec2c4a3951e3d0bc05f1d1c"
+    },
+    {
+      "path": "tests/jy61p_fusion_20261027/recorder_tests.log",
+      "bytes": 108,
+      "sha256": "46a59d823d772c3809446eba836399e2612ba33924b6c71abe8e15b736b8f4b7"
+    }
+  ]
+}

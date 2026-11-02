@@ -1,0 +1,80 @@
+{
+  "date": "2026-10-28",
+  "mode": "wheel-only odometry",
+  "defaults": {
+    "JY61P_ENABLE": 0,
+    "JY61P_UART_PINMAP": "JY61P_UART_PB10_PB11"
+  },
+  "retained_interfaces": {
+    "imu": "USART3 PB10 TX / PB11 RX; alternate PC10 TX / PC11 RX via pin macro",
+    "pi": "USART1 PA9 TX / PA10 RX 921600",
+    "debug": "USART2 PD5 TX / PD6 RX 115200"
+  },
+  "disabled_behaviour": [
+    "No IMU RX is armed",
+    "No IMU baud scanning runs",
+    "Fresh or invalid sensor data cannot affect pose or distance",
+    "All translation and heading come from encoder deltas"
+  ],
+  "csv": {
+    "format_unchanged": true,
+    "quality_flags": 32,
+    "quality_flag_name": "ODOM_IMU_DISABLED",
+    "imu_age_ms": 4294967295,
+    "recording_and_stopped_reset_retained": true
+  },
+  "verification": {
+    "c_groups": 228,
+    "c_exit": 0,
+    "dedicated_wheel_only_groups": 5,
+    "rtos_groups": 33,
+    "retained_enabled_imu_uart_groups": 7,
+    "retained_enabled_fusion_groups": 15,
+    "keil_exit": 0,
+    "keil_errors": 0,
+    "keil_warnings": 0,
+    "synthetic_csv_decoder_acceptance": true,
+    "prior_python_tools_unchanged": true,
+    "prior_python_evidence": "tests/jy61p_config_20261028/validation.json",
+    "source_audit": "source_audit.json"
+  },
+  "flashed": false,
+  "hardware_tested": false,
+  "limitations": [
+    "No real vehicle or external distance verification performed",
+    "Wheel slip and calibration errors still affect wheel-only odometry",
+    "Runtime pose/mileage reset on MCU restart; only host CSV persists"
+  ],
+  "prechange_backup": "archive/纯里程计修改前_20261028.zip",
+  "historical_evidence_preserved": true,
+  "sha256": {
+    "Core/Inc/fused_odometry.h": "c4d9c823404510e897c92981eb7745c680e7144f0c90dcc6641a6222ba487788",
+    "Core/Inc/imu_uart.h": "0938e45e9aa730c1ee2c8c79b897415d341db1b6cbe0dd68f241031868fce5b3",
+    "Core/Inc/imu_uart_config.h": "f16c348d0f5b106e149985cc50146322eeb0ac74556326dd65d21da9745002a5",
+    "Core/Src/app_rtos.c": "0de7405effb6f55e2db19050972ba204ef171d51051ce934b4a1eaa8c54d2ff6",
+    "Core/Src/fused_odometry.c": "538b0e47664331832542bfc1ef26132a6399fc79e73cd09e76ab64132d6ac4ab",
+    "Core/Src/imu_uart.c": "e8d2b2fd8efcaa268ee877fa2613661bd40fe52214a4defa68a8c134e0b11069",
+    "Core/Src/main.c": "5108d23ecd2286254122a88f8c8fe9ee8c7dddd34e88b2efe7788130fd7f186d",
+    "Core/Src/mileage_log.c": "7e157d2ddc1e28d27ad3204e767b5e5e16abb2e7deef6c89ecf7bf98fcf3c12d",
+    "Core/Src/rpi_link.c": "9bea506d077f9925b332747cc8d3de34070c2e43b4672349a4fc7e06de51e54a",
+    "Core/Src/usart.c": "5a5350fb7b6e82dfb0aa24f8bd1b8f68582f82afa0c814e41124d817f862a326",
+    "JY61P融合与里程记录说明_20261027.md": "1697fce233b9aff6db79516feb6b1ca9922c43827bd17ac4be44e6f39f547c54",
+    "MDK-ARM/TB6612.uvprojx": "79a6edcde28649481474a844ea333832d7eacafe67db9f66a37a7e38e03ed666",
+    "MDK-ARM/TB6612/TB6612.axf": "4c1a613379017899313479f3d5135be8522b677d5a5df16f24fd84505fc5e1a0",
+    "MDK-ARM/TB6612/TB6612.hex": "d182cc33ff8a755e52f03a9d542172c08947ec1fd4b9a4d5da96f9346f52c11e",
+    "MDK-ARM/TB6612/TB6612.map": "062c3ef81b93ce4dd5001f6aff6d4cb3c6ca02f2a6ab2a51b3e0fdb5fe9c071f",
+    "README.md": "1fb22955386c0741d379b6c2861439e9f0c7f42edf32dff9dd19be6f1c7492c9",
+    "TB6612.ioc": "79befeefc52fa686c7c7e768466a842b4bc1edd5c32eb5a8dc91a9b272c6d263",
+    "VOFA串口波形使用说明.md": "84c0a7e72db396e5103d4b6c9ae7f16f05952bad725f9d9cbb17619979e51e46",
+    "archive/README.md": "7234d854ddde981423afb1c43d5a2d535a7a74c1e7b43ae4a444033e1123e3d9",
+    "tests/check_project.ps1": "fc536e30b87c60fbdfc97c888952ca18ebe595abd6ca04c44285d89bbf9d5aeb",
+    "tests/run_tests.ps1": "69f11ec69e4ed0c376ccc9a76d001c23417dbf434d93ce88de5ad40bc815d883",
+    "tests/test_rtos.c": "06e3c505e13f364200eef0b089e9fa7165810ed4e8fe4810ea58b100278dc42f",
+    "tests/test_wheel_only.c": "0562bc8169ee848a73701119ccb1f48a03030fb5564dbb10c35b5edada071e2b",
+    "tests/validation_summary.md": "595ce8e926dea595a67f61702355c50999f841832bbfef67107404513b567ab9",
+    "tools/integrate_freertos.py": "889de48a1879bcd2ece2e454dc7d3dee650575252e42b8b0e85da97aca11687a",
+    "tools/record_mileage.py": "cc43f50f35b0b7c49b925a8796f528231b9d6c105bb5806cad6b0953b3088862",
+    "串口通信协议与数据结构说明_20261026.md": "5bd7a107c1dbc4c954db7289a76a9ccf63b6130ec1e2060f31ca09ce47aa4d38",
+    "当前状态与下一步.md": "75a418932938dd664a2ca16ad7e96533c482c75882202daa01a97dd6c87303a7"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "kind": "rpi_link_drive",
+  "started": "2026-10-29T08:12:19",
+  "conditions": "user confirmed grounded chassis and free space; debugger not used",
+  "port": "COM3",
+  "baud": 921600,
+  "speed_mm_s": 50,
+  "duration_s": 2.0,
+  "phases": {
+    "stop_handshake": {
+      "dx_mm": 0,
+      "dy_mm": 0,
+      "dyaw_deg": 0.0,
+      "frames": 25,
+      "mean_v_mm_s": 0.0,
+      "peak_v_mm_s": 0
+    },
+    "forward": {
+      "dx_mm": 0,
+      "dy_mm": 0,
+      "dyaw_deg": 0.0,
+      "frames": 100,
+      "mean_v_mm_s": 0.0,
+      "peak_v_mm_s": 0
+    },
+    "pause_after_forward": {
+      "dx_mm": 0,
+      "dy_mm": 0,
+      "dyaw_deg": 0.0,
+      "frames": 50,
+      "mean_v_mm_s": 0.0,
+      "peak_v_mm_s": 0
+    },
+    "reverse": {
+      "dx_mm": 0,
+      "dy_mm": 0,
+      "dyaw_deg": 0.0,
+      "frames": 101,
+      "mean_v_mm_s": 0.0,
+      "peak_v_mm_s": 0
+    },
+    "final_stop": {
+      "dx_mm": 0,
+      "dy_mm": 0,
+      "dyaw_deg": 0.0,
+      "frames": 61,
+      "mean_v_mm_s": 0.0,
+      "peak_v_mm_s": 0
+    }
+  },
+  "checks": [
+    {
+      "name": "state_frames",
+      "passed": true,
+      "detail": "337 frames"
+    },
+    {
+      "name": "motion_mode_active",
+      "passed": false,
+      "detail": "state mode stayed PROTO_STOP: latched fault (power-cycle) or rejected command"
+    },
+    {
+      "name": "forward_direction",
+      "passed": false,
+      "detail": "dy=0mm expected +100mm"
+    },
+    {
+      "name": "forward_travel",
+      "passed": false,
+      "detail": "dy=0mm, tolerance +/-65mm"
+    },
+    {
+      "name": "forward_cross_axis",
+      "passed": true,
+      "detail": "dx=0mm"
+    },
+    {
+      "name": "forward_heading",
+      "passed": true,
+      "detail": "dyaw=0.0deg"
+    },
+    {
+      "name": "reverse_direction",
+      "passed": false,
+      "detail": "dy=0mm expected -100mm"
+    },
+    {
+      "name": "reverse_travel",
+      "passed": false,
+      "detail": "dy=0mm, tolerance +/-65mm"
+    },
+    {
+      "name": "idle_after_stop",
+      "passed": true,
+      "detail": "|v|<=2mm/s, got 0"
+    }
+  ],
+  "voltage_mv": {
+    "min": 11939,
+    "max": 11949,
+    "samples": 353
+  },
+  "sent_frames": 353,
+  "crc_errors": 0,
+  "length_errors": 0,
+  "passed": false,
+  "finished": "2026-10-29T08:12:26"
+}

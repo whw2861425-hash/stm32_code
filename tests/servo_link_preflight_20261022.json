@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-22",
+  "read_only": true,
+  "flashed": false,
+  "servo_command_sent": false,
+  "probe_opened": true,
+  "ports": [
+    {
+      "port": "COM3",
+      "description": "STMicroelectronics STLink Virtual COM Port (COM3)"
+    }
+  ],
+  "cpu_halted": false,
+  "cpuid": 1092600433,
+  "debug_idcode": 537093200,
+  "cfsr": 0,
+  "hfsr": 0,
+  "tim12_ccr_us": [
+    0,
+    0
+  ]
+}

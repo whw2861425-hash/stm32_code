@@ -1,0 +1,15 @@
+test_actual_c_producer_row (test_record_mileage.RecordingTests.test_actual_c_producer_row) ... ok
+test_capture_enters_and_leaves_csv_without_motion (test_record_mileage.RecordingTests.test_capture_enters_and_leaves_csv_without_motion) ... ok
+test_cleanup_failure_does_not_hide_read_error_and_flushes_csv (test_record_mileage.RecordingTests.test_cleanup_failure_does_not_hide_read_error_and_flushes_csv) ... ok
+test_cleanup_failure_is_reported_on_otherwise_successful_capture (test_record_mileage.RecordingTests.test_cleanup_failure_is_reported_on_otherwise_successful_capture) ... ok
+test_cleanup_on_read_error (test_record_mileage.RecordingTests.test_cleanup_on_read_error) ... ok
+test_crc_and_values (test_record_mileage.RecordingTests.test_crc_and_values) ... ok
+test_invalid_idle_timeout (test_record_mileage.RecordingTests.test_invalid_idle_timeout) ... ok
+test_no_rows_is_an_error_even_for_short_capture (test_record_mileage.RecordingTests.test_no_rows_is_an_error_even_for_short_capture) ... ok
+test_nonfinite_invalid_flags_and_negative_distance_are_rejected (test_record_mileage.RecordingTests.test_nonfinite_invalid_flags_and_negative_distance_are_rejected) ... ok
+test_timeout_after_first_record_and_retry_only_logging_commands (test_record_mileage.RecordingTests.test_timeout_after_first_record_and_retry_only_logging_commands) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+OK

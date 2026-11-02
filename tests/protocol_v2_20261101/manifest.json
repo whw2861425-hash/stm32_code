@@ -1,0 +1,119 @@
+{
+  "note": "Current inventory after validation, not an original-source backup.",
+  "reference_path": "C:\\Users\\whw\\Desktop\\工创赛\\stm32_protocol.md",
+  "reference_sha256": "d76438dbdb66669b1064e9cee431f8bd60364374e0a5a36aa50e11b2ae1ed0a2",
+  "files": [
+    {
+      "path": "Core/Inc/stm32_protocol.h",
+      "sha256": "434be02b0f15aa9157be7a170d3fcf78a286796854e9c446688090c5bd749592"
+    },
+    {
+      "path": "Core/Src/stm32_protocol.c",
+      "sha256": "ea1f8795c5927be56ab68ef8d487a508ed841cf85d634c73c8234453ab27fa36"
+    },
+    {
+      "path": "Core/Inc/rpi_link.h",
+      "sha256": "30927e0d37332ff0b269b14613b916b368e812cfef19ea511f53bcd475d9eb68"
+    },
+    {
+      "path": "Core/Src/rpi_link.c",
+      "sha256": "92c3b915b178ada21ad2c9f19ae48554f9b79fee60f9f96d6c7ff4a08368a942"
+    },
+    {
+      "path": "Core/Inc/servo.h",
+      "sha256": "468411093bc6b46e389101806fff071a089324ab28f235b6eda1129c651baee3"
+    },
+    {
+      "path": "Core/Src/servo.c",
+      "sha256": "b8137197c9d5c7b1df0939254d0e4beead28be7f01e4e28a7da2652e87d8cf1c"
+    },
+    {
+      "path": "Core/Inc/servo_config.h",
+      "sha256": "3edcc0491bbe0c1d2a100d56757fb2378aa0f1678a40aa22b4ff70cd93a96199"
+    },
+    {
+      "path": "Core/Src/usart.c",
+      "sha256": "a0f2be2c0e3dca256d0227d0726dfc0d8af7ac98dfa374aa1bbe099c9a99af7e"
+    },
+    {
+      "path": "tools/rpi_link_drive.py",
+      "sha256": "0645560ffb3fd8fa10a67cf96d7fe19c8a677dcb4aaa9818fcfecf6bb0463cdf"
+    },
+    {
+      "path": "tests/test_stm32_protocol.c",
+      "sha256": "d8c00826513ea5e6f24575f7945a383c6b7894267ff7a3a167865920109cc8c4"
+    },
+    {
+      "path": "tests/test_rpi_link.c",
+      "sha256": "2666f0b3cdf32cc347ef5b6bd44afec31b3dde8f7bab84541cf45c31c478b5d8"
+    },
+    {
+      "path": "tests/test_servo.c",
+      "sha256": "3a47908fe39177c05450f59194c78778d9b2b48555b05a2aefa47a81b2a244bc"
+    },
+    {
+      "path": "tests/test_rpi_protocol_v2.py",
+      "sha256": "e704ec08034469b867ccfcbc4f79159d79cf6f6449106b16498e41e70b8b26fd"
+    },
+    {
+      "path": "tests/run_tests.ps1",
+      "sha256": "1fe49cf63c83fc793c15208ae2665a991cd166ae595b89c0c3bbec681f07cf58"
+    },
+    {
+      "path": "树莓派串口协议.md",
+      "sha256": "31975df7e8442bb15c6bb8a638394146e2ee1a30b9fe1e7e6400ff20ce1ebd78"
+    },
+    {
+      "path": "通讯协议v2对齐_20261101.md",
+      "sha256": "8fe9b0b8eb04bf765e08c1c844d03dc784033cac6b0883055516e25206c04987"
+    },
+    {
+      "path": "夹爪与云台调试说明.md",
+      "sha256": "f1b5b794af89dc5fc1184f9fe1c7b3c705bbcdf8c59049e2e8dfb1a0afbb55e5"
+    },
+    {
+      "path": "当前状态与下一步.md",
+      "sha256": "26786f37895c481ef93d2f3837ebbc6cfab6257186ee356b186f53a2cb133eed"
+    },
+    {
+      "path": "README.md",
+      "sha256": "0320b788a5e584fafdd8a2eb792f4b5348badc58eb93c3d1079ad8761c618db7"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.axf",
+      "sha256": "0c818c69f48597c25933f2685750c18f1e958f82eac7f1b669b5d5cb47f20051"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.hex",
+      "sha256": "ca0417c1de561b7003e81c70114c8e44355307da5fadff05b6f5c146c2039b03"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.map",
+      "sha256": "1d500ca5c688cc8617a6e10ba62f396ab3c8682903a8546050d4b8b50673a84e"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.build_log.htm",
+      "sha256": "8c471769b22ccd555c3c0d9d30044aa6f619c3af9b14cbef41616aaf77ca1ae6"
+    },
+    {
+      "path": "tests\\protocol_v2_20261101\\keil_build.log",
+      "sha256": "f87ff6d14f1550817c4e78d54c83109968690dd9cf373e1950e6b20e2895f55d"
+    },
+    {
+      "path": "tests\\protocol_v2_20261101\\python_tools.log",
+      "sha256": "7a14a6b7a78ab0c73959601709b293818678a1cfb496728a9dcd17340f008027"
+    },
+    {
+      "path": "tests\\protocol_v2_20261101\\regression.log",
+      "sha256": "659e680faaa7c3bc8dac12e37b0e4f2acb3d4399b06a638141cd0ea1d19ff7e3"
+    },
+    {
+      "path": "tests\\protocol_v2_20261101\\servo_equal.log",
+      "sha256": "6b853235b56807891c879c99809c83f7560ebc36aa0c9648a4a57bbcb2e04694"
+    },
+    {
+      "path": "tests\\protocol_v2_20261101\\validation_summary.json",
+      "sha256": "c5b2c87f7e2b14a3264bf478c78d4f237a9f06fc265af66ebb017bb9172022cc"
+    }
+  ]
+}

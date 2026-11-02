@@ -1,0 +1,35 @@
+{
+  "before": {
+    "flash_bytes": 101304,
+    "static_ram_bytes": 29488
+  },
+  "after": {
+    "flash_bytes": 95136,
+    "static_ram_bytes": 21696
+  },
+  "saved": {
+    "flash_bytes": 6168,
+    "static_ram_bytes": 7792
+  },
+  "absent_from_linked_symbols": [
+    "ucHeap",
+    "defaultTaskStack",
+    "defaultTaskTCB",
+    "vApplicationGetTimerTaskMemory",
+    "Chassis_OdometryUpdate",
+    "llround"
+  ],
+  "rx_dma_address": "0x24000040",
+  "host_regression_exit_code": 0,
+  "host_pass_lines": 280,
+  "keil": {
+    "status": "BUILD_OK",
+    "errors": [],
+    "warnings": 0,
+    "axf": "C:\\Users\\whw\\Desktop\\32\\TB6612\\MDK-ARM\\TB6612\\TB6612.axf",
+    "seconds": 4.85,
+    "failure_reason": ""
+  },
+  "flashed": false,
+  "hardware_verified": false
+}

@@ -1,0 +1,51 @@
+{
+  "port": "COM3",
+  "baud": 921600,
+  "samples": [
+    {
+      "pin": "PB15",
+      "pulse_us": 1500,
+      "high": 0,
+      "low": 20,
+      "skipped": 1,
+      "mismatch": 4,
+      "expected_low": false,
+      "ccr": 1500,
+      "channel": 1
+    },
+    {
+      "pin": "PB15",
+      "pulse_us": 1000,
+      "high": 0,
+      "low": 20,
+      "skipped": 2,
+      "mismatch": 2,
+      "expected_low": true,
+      "ccr": 1000,
+      "channel": 1
+    },
+    {
+      "pin": "PB14",
+      "pulse_us": 1000,
+      "high": 0,
+      "low": 20,
+      "skipped": 1,
+      "mismatch": 0,
+      "expected_low": false,
+      "ccr": 1000,
+      "channel": 0
+    },
+    {
+      "pin": "PB14",
+      "pulse_us": 1450,
+      "high": 0,
+      "low": 20,
+      "skipped": 1,
+      "mismatch": 5,
+      "expected_low": true,
+      "ccr": 1450,
+      "channel": 0
+    }
+  ],
+  "crc_errors": 0
+}

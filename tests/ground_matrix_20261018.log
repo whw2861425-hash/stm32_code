@@ -1,0 +1,28 @@
+Invalid coresight component, cidr=0x0
+Invalid coresight component, cidr=0x0
+Error attempting to probe CoreSight component referenced by ROM table entry #5: Memory transfer fault (read) @ 0xe00f0fd0-0xe00f0fff
+{"phase": "initial_STOP", "rpm": 0, "samples": 60, "parked": true}
+{"phase": "configured_parked", "rpm": 0, "samples": 20, "parked": true}
+{"phase": "forward_60_STOP", "rpm": 0, "samples": 57, "parked": true}
+{"movement": "forward_60", "mean_rpm": [17.473, 17.713, 18.058, 17.178], "encoder_motion_after_STOP": {"body_dx_m": 0.12203668525035027, "body_dy_m": 0.0003460824809735641, "yaw_rad": 0.0012087807370666553}}
+{"phase": "reverse_60_STOP", "rpm": 0, "samples": 57, "parked": true}
+{"movement": "reverse_60", "mean_rpm": [-17.317, -17.796, -17.503, -17.626], "encoder_motion_after_STOP": {"body_dx_m": -0.1219416815583827, "body_dy_m": 0.0010382561740698293, "yaw_rad": -0.004278025797072306}}
+{"phase": "forward_100_STOP", "rpm": 0, "samples": 55, "parked": true}
+{"movement": "forward_100", "mean_rpm": [29.307, 29.264, 29.39, 29.334], "encoder_motion_after_STOP": {"body_dx_m": 0.21427164001215715, "body_dy_m": 8.369509305339307e-05, "yaw_rad": 0.0028695388895945907}}
+{"phase": "reverse_100_STOP", "rpm": 0, "samples": 55, "parked": true}
+{"movement": "reverse_100", "mean_rpm": [-28.932, -29.453, -29.184, -29.214], "encoder_motion_after_STOP": {"body_dx_m": -0.21207977045560256, "body_dy_m": 0.0007374080014415085, "yaw_rad": -0.006643029093849698}}
+{"phase": "final_STOP", "rpm": 0, "samples": 54, "parked": true}
+Traceback (most recent call last):
+  File "C:\Users\whw\Desktop\32\TB6612\tools\autodebug_ground_test.py", line 241, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\whw\Desktop\32\TB6612\tools\autodebug_ground_test.py", line 216, in main
+    GroundBench(probe,monitor,output,args.stage).run_ground()
+  File "C:\Users\whw\Desktop\32\TB6612\tools\autodebug_ground_test.py", line 159, in run_ground
+    self.move(*phase)
+  File "C:\Users\whw\Desktop\32\TB6612\tools\autodebug_ground_test.py", line 86, in move
+    for row in self.collect(label):
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\whw\Desktop\32\TB6612\tools\autodebug_ground_test.py", line 68, in collect
+    raise AssertionError('Ground feedback speed exceeded 90RPM')
+AssertionError: Ground feedback speed exceeded 90RPM

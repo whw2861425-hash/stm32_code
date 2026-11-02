@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "exit_code": 0,
+  "error": null,
+  "final_state": {
+    "cpu_halted": false,
+    "rtos_overruns": 0,
+    "cfsr": 0,
+    "hfsr": 0,
+    "motor_mode": 0,
+    "motor_faults": 0,
+    "motor_pwm": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "output_limits": [
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "encoder_signs": [
+      -1,
+      1,
+      1,
+      -1
+    ],
+    "servo_us": [
+      0,
+      0,
+      0
+    ]
+  },
+  "execution": "Attach without reset/halt/flash; existing firmware open-loop diagnostic",
+  "conditions": "User confirmed all four wheels lifted and fixed",
+  "device": {
+    "description": "USB 串行设备 (COM5)",
+    "serial_number": "123456",
+    "runtime_port": "COM5"
+  },
+  "max_output_permille": 200,
+  "wheel_order": [
+    "A rear-left",
+    "B rear-right",
+    "C front-right",
+    "D front-left"
+  ]
+}

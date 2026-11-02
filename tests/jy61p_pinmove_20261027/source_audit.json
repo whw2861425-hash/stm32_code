@@ -1,0 +1,253 @@
+{
+  "core_files_changed": [
+    "Core/Inc/debug_uart.h",
+    "Core/Inc/imu_uart.h",
+    "Core/Inc/main.h",
+    "Core/Src/usart.c"
+  ],
+  "other_core_byte_identical": 59,
+  "keil_project_unchanged": true,
+  "mcu_database_pin_support": true,
+  "helper_migration_and_idempotence": true,
+  "helper_conflict_refused_without_file_write": true,
+  "ioc_changes": {
+    "Mcu.Pin27": {
+      "before": "PA10",
+      "after": "PA14 (JTCK/SWCLK)"
+    },
+    "Mcu.Pin23": {
+      "before": "PD11",
+      "after": "PC7"
+    },
+    "Mcu.Pin16": {
+      "before": "PB10",
+      "after": "PB14"
+    },
+    "PC11.Mode": {
+      "before": null,
+      "after": "Asynchronous"
+    },
+    "Mcu.Pin17": {
+      "before": "PB11",
+      "after": "PB15"
+    },
+    "Mcu.Pin36": {
+      "before": "VP_SYS_VS_tim7",
+      "after": "VP_TIM16_VS_ClockSourceINT"
+    },
+    "Mcu.Pin21": {
+      "before": "PD9",
+      "after": "PD11"
+    },
+    "PB10.Locked": {
+      "before": "true",
+      "after": null
+    },
+    "Mcu.Pin33": {
+      "before": "PB7",
+      "after": "VP_FREERTOS_VS_CMSIS_V2"
+    },
+    "PB10.Signal": {
+      "before": "USART3_TX",
+      "after": null
+    },
+    "PC10.Locked": {
+      "before": null,
+      "after": "true"
+    },
+    "PC10.GPIO_PuPd": {
+      "before": null,
+      "after": "GPIO_PULLUP"
+    },
+    "Mcu.IP12": {
+      "before": "TIM5",
+      "after": "TIM3"
+    },
+    "Mcu.Pin29": {
+      "before": "PA14 (JTCK/SWCLK)",
+      "after": "PD6"
+    },
+    "PB10.Mode": {
+      "before": "Asynchronous",
+      "after": null
+    },
+    "Mcu.IP11": {
+      "before": "TIM4",
+      "after": "TIM16"
+    },
+    "Mcu.Pin35": {
+      "before": "VP_FREERTOS_VS_CMSIS_V2",
+      "after": "VP_TIM6_VS_ClockSourceINT"
+    },
+    "Mcu.Pin18": {
+      "before": "PB14",
+      "after": "PD8"
+    },
+    "Mcu.Pin25": {
+      "before": "PC7",
+      "after": "PA10"
+    },
+    "Mcu.Pin38": {
+      "before": "VP_TIM16_VS_ClockSourceINT",
+      "after": "PC10"
+    },
+    "PC11.GPIOParameters": {
+      "before": null,
+      "after": "GPIO_PuPd,GPIO_Label"
+    },
+    "PB10.GPIO_PuPd": {
+      "before": "GPIO_PULLUP",
+      "after": null
+    },
+    "PC10.Signal": {
+      "before": null,
+      "after": "USART3_TX"
+    },
+    "PC11.Locked": {
+      "before": null,
+      "after": "true"
+    },
+    "PB10.GPIOParameters": {
+      "before": "GPIO_PuPd,GPIO_Label",
+      "after": null
+    },
+    "Mcu.IP14": {
+      "before": "TIM8",
+      "after": "TIM5"
+    },
+    "Mcu.Pin20": {
+      "before": "PD8",
+      "after": "PD10"
+    },
+    "Mcu.Pin19": {
+      "before": "PB15",
+      "after": "PD9"
+    },
+    "Mcu.IP16": {
+      "before": "TIM16",
+      "after": "TIM8"
+    },
+    "PB10.GPIO_Label": {
+      "before": "IMU_TX",
+      "after": null
+    },
+    "Mcu.Pin24": {
+      "before": "PC6",
+      "after": "PA9"
+    },
+    "PC11.GPIO_PuPd": {
+      "before": null,
+      "after": "GPIO_PULLUP"
+    },
+    "Mcu.IP15": {
+      "before": "TIM12",
+      "after": "TIM6"
+    },
+    "Mcu.Pin28": {
+      "before": "PA13 (JTMS/SWDIO)",
+      "after": "PD5"
+    },
+    "PB11.GPIO_PuPd": {
+      "before": "GPIO_PULLUP",
+      "after": null
+    },
+    "Mcu.IP13": {
+      "before": "TIM6",
+      "after": "TIM4"
+    },
+    "Mcu.Pin31": {
+      "before": "PD6",
+      "after": "PB7"
+    },
+    "Mcu.Pin32": {
+      "before": "PB6",
+      "after": "PB8"
+    },
+    "Mcu.Pin34": {
+      "before": "PB8",
+      "after": "VP_SYS_VS_tim7"
+    },
+    "Mcu.Pin22": {
+      "before": "PD10",
+      "after": "PC6"
+    },
+    "Mcu.Pin39": {
+      "before": "VP_MEMORYMAP_VS_MEMORYMAP",
+      "after": "PC11"
+    },
+    "PB11.GPIO_Label": {
+      "before": "IMU_RX",
+      "after": null
+    },
+    "Mcu.Pin26": {
+      "before": "PA9",
+      "after": "PA13 (JTMS/SWDIO)"
+    },
+    "PC10.GPIO_Label": {
+      "before": null,
+      "after": "IMU_TX"
+    },
+    "PB11.Locked": {
+      "before": "true",
+      "after": null
+    },
+    "PC10.Mode": {
+      "before": null,
+      "after": "Asynchronous"
+    },
+    "PB11.Mode": {
+      "before": "Asynchronous",
+      "after": null
+    },
+    "Mcu.Pin37": {
+      "before": "VP_TIM6_VS_ClockSourceINT",
+      "after": "VP_MEMORYMAP_VS_MEMORYMAP"
+    },
+    "PB11.GPIOParameters": {
+      "before": "GPIO_PuPd,GPIO_Label",
+      "after": null
+    },
+    "Mcu.Pin30": {
+      "before": "PD5",
+      "after": "PB6"
+    },
+    "PB11.Signal": {
+      "before": "USART3_RX",
+      "after": null
+    },
+    "PC11.Signal": {
+      "before": null,
+      "after": "USART3_RX"
+    },
+    "PC11.GPIO_Label": {
+      "before": null,
+      "after": "IMU_RX"
+    },
+    "PC10.GPIOParameters": {
+      "before": null,
+      "after": "GPIO_PuPd,GPIO_Label"
+    },
+    "Mcu.IP10": {
+      "before": "TIM3",
+      "after": "TIM12"
+    }
+  },
+  "changed_backed_up_files": [
+    "TB6612.ioc",
+    "Core/Inc/debug_uart.h",
+    "Core/Inc/imu_uart.h",
+    "Core/Inc/main.h",
+    "Core/Src/usart.c",
+    "tools/configure_rpi_uart.py",
+    "JY61P融合与里程记录说明_20261027.md",
+    "README.md",
+    "VOFA串口波形使用说明.md",
+    "串口通信协议与数据结构说明_20261026.md",
+    "四路驱动接线.md",
+    "当前状态与下一步.md",
+    "树莓派与调试双串口说明_20261027.md",
+    "tests/check_project.ps1",
+    "MDK-ARM/TB6612/TB6612.axf",
+    "MDK-ARM/TB6612/TB6612.hex"
+  ]
+}

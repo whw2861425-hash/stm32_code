@@ -1,0 +1,72 @@
+# 测试记录索引
+
+更新于2026-11-02。前一新引脚配置版及匹配源码/固件保存在 `../archive/architecture_config_before_20261101.zip`。当前配置及后续事项见[工程状态](../当前状态与下一步.md)。本索引区分主机模拟、编译、板端通信/寄存器和机构实测；历史报告中的通过结论仅对相应版本和当次条件成立。
+
+## 最新固件与板端记录
+
+当前本地11-02 RX恢复修复版HEX SHA256：`3c6d64197f3888f1881fd2af4b97c91bcef95370f751e1a8d51d0eab5c69f6c9`。本轮没有烧录或板端访问；前一阶段“已烧录”只保留为历史记录。匹配固件与符号保存在 [firmware_3c6d6419.zip](communication_review_20261102/firmware_3c6d6419.zip)。
+
+本轮[独立复核摘要](communication_review_20261102/validation_summary.json)：7套通信C测试、RX DMA 13组及5项诊断测试通过；IOC拨码检查失败。11-02现存PC抓包状态帧均0，双向通信未验收。
+
+| 项目 | 报告/原始证据 | 已验证范围 |
+| --- | --- | --- |
+| 11-02通信独立复核 | [复盘](../通信问题复盘_20261102.md)、[摘要](communication_review_20261102/validation_summary.json) | 通信分项通过；全工程集成未通过、端到端未验收；本轮未操作硬件 |
+| 参数集中与架构整理 | [说明](../参数配置与架构说明.md)、[验证摘要](architecture_config_20261101/validation_summary.json) | 完整C主机回归、3项配置检查通过，Keil 0错误/0警告；ROM100376B、静态RAM24360B；未烧录 |
+| USART1 ORE接收恢复及烧录 | [修复报告](../树莓派串口接收死锁修复_20261101.md)、[check2.json](pi_link_ping_20261101/check2.json) | 报告记录烧录成功、向量读回一致；PC侧110帧、CRC/长度错误0，NAV模式出现；真实Pi未复测 |
+| 双舵机协议控制 | [报告](../舵机串口协议驱动测试_20261101.md)、[servo_both.json](pi_servo_20261101/servo_both.json) | 558帧、错误0，状态/输出脉宽/CCR匹配，轮PWM0；云台机械动作尚未确认 |
+| 舵机引脚采样 | [pins2.json](pi_servo_20261101/pins2.json) | GPIO高电平占比统计，不能当作示波器波形或机械到位证明 |
+| 最新引脚配置及编译 | [检查报告](../引脚配置与供电滤波检查_20261101.md)、[验证摘要](schematic_pin_config_20261101/validation_summary.json)、[Keil日志](schematic_pin_config_20261101/keil_final.log) | 完整主机回归及全部16种拨码组合通过，0错误/0警告；ROM100156B，静态RAM24360B；未烧录 |
+| 接收修复主机验证 | [修复报告](../树莓派串口接收死锁修复_20261101.md)、[零散输出归档](../archive/整理前接续与分项记录_20261101.zip) | 报告记录全量回归退出0；归档中 `tests/uart_rx_dma_results.txt` 为12组通过。未找到该次独立的全量回归合并日志，不虚构新运行记录 |
+
+`check.json`、`servo.json`、`pins.json`是同日早一轮记录，保留用于对照；使用上表明确列出的文件判断后续结果。所有串口号仅为当次记录，不固定复用。
+
+## 最近软件变更的阶段证据
+
+以下日期目录保留回归日志、编译日志、摘要和文件哈希。其HEX哈希属于当时版本；旧“未烧录”结论不会覆盖后续接收修复版的烧录记录。
+
+| 阶段 | 证据 | 范围 |
+| --- | --- | --- |
+| 最新原理图与GPIO配置 | [schematic_pin_config_20261101](schematic_pin_config_20261101/validation_summary.json) | 4路拨码输入、PE8先置低再输出、原始读取接口、IOC及完整回归/只编译；供电滤波为建议，实物未验收 |
+| 上电关闭/向上、取消固定速度限幅 | [boot_uncapped_20261101](boot_uncapped_20261101/validation_summary.json) | 完整主机回归和Keil编译；高目标机械速度未验收 |
+| v2协议、代码夹爪状态 | [protocol_v2_20261101](protocol_v2_20261101/validation_summary.json) | 字节布局、坐标、状态及主机工具验证 |
+| ATK-MS901M及零漂处理 | [ms901m_20261031](ms901m_20261031/validation_summary.json) | 主机算法/通信与编译；静止漂移改善未做实物量测 |
+| 树莓派主控与资源精简 | [pi_primary_20261031](pi_primary_20261031/validation_summary.json) | 主机回归、资源和编译；早期390RPM边界已被后续变更移除 |
+| DMA接收与2ms服务 | [response_optimization_20261031](response_optimization_20261031/validation_summary.json) | 主机测试及编译；实际延迟/CPU占用未测，ORE后续修复见上表 |
+| 舵机状态宏首次实现 | [servo_state_config_20261031](servo_state_config_20261031/) | 历史宏配置和编译检查；当前脉宽以源码为准 |
+
+## 历史实测与追溯
+
+| 主题 | 入口 | 限制 |
+| --- | --- | --- |
+| 双舵机直接跳转 | [servo_direct_20261031](servo_direct_20261031/summary.json)、[报告](../双舵机直接跳转测试_20261031.md) | 无软件缓动；实际转速、角度未测 |
+| 舵机归中、左右方向 | [servo_center_20261030](servo_center_20261030/center90.json)、[servo_direction_20261030](servo_direction_20261030/)、[报告](../舵机控制测试_20261030.md) | 用户确认当时角度增大向左；不代替当前云台未动问题的验收 |
+| 树莓派链路短程移动 | [rpi_link_drive_20261029d](rpi_link_drive_20261029d/)、[报告](../底盘树莓派链路移动测试_20261029.md) | 当时前后移动通过；同名前三轮失败记录保留，编码器位移非外部真值 |
+| 后续地面矩阵失败 | [ground_matrix_20261029](ground_matrix_20261029/)、[ground_matrix_20261029_retry](ground_matrix_20261029_retry/) | 独立测试条件下的失败不能被早一次通过覆盖 |
+| 地面短程/旋转与串口检查 | [短程复测报告](../底盘短程移动复测通过_20261028.md)、[旋转报告](../底盘原地旋转测试_20261028.md)、[实时串口报告](../串口实时收发检查_20261028.md) | `ground_*_20261028*`、`uart_live_receive_20261028`、`wheel_direction_20261028`原始数据全部保留 |
+| 数字舵机台架 | [digital_servo_20261028](digital_servo_20261028/summary.json)、[报告](../数字舵机实机测试_20261028.md) | 历史固件、历史接线与脉宽，不当作当前整体验收 |
+| PI、方向与地面修正 | [分档报告](../四轮PI低中高速实测_20261018.md)、[方向修正](../地面方向修正与复测_20261018.md)、[原始测量](../data/README.md) | 保留架空/地面差别与原始曲线；低速精度、定位未完成验收 |
+| 旧IMU/纯轮式与工程迁移 | `jy61p_*`、`wheel_only_*`、`rpi_serial_*`、`ioc_cleanup_*`、`third_servo_*`日期目录 | 仅供版本追溯，当前主动驱动为MS901M |
+
+`MDK-ARM/diagnostic_report.json`是2026-10-28串口超时的历史诊断文件，仍由部分工具读取，保留路径；它不表示2026-11-01链路仍失败。`MDK-ARM/.autodebug/`历史也保留。
+
+## 主机验证入口
+
+在工程根目录执行配置集成检查（只读，不连接硬件）：
+
+```powershell
+& .\tests\check_project.ps1
+```
+
+需要重新回归固件逻辑时执行下列命令，需已配置GCC与Python；它会重建测试EXE和分项输出：
+
+```powershell
+& .\tests\run_tests.ps1
+```
+
+`fixtures/`、`rtos/`、`mock_*.h`、测试C/Python源码、`synthetic_csv_wire.txt`均为输入依赖，不能当作临时文件删除。实际驱动电机/舵机的 `tools/` 工具与主机回归分开，按对应报告选择；本次整理没有运行硬件工具。
+
+## 本次整理
+
+[清理清单](../archive/cleanup_manifest_20261101.json)记录逐文件原路径、大小和SHA256；[整理检查](cleanup_20261101/validation.json)记录归档校验、保留文件校验及集成检查结果。
+
+删除范围为当前可重建测试EXE、Keil对象/依赖等中间文件、Python缓存，以及已完整归档的16份分项输出和1份旧工程备份。旧状态说明与README也保存在[整理前归档](../archive/整理前接续与分项记录_20261101.zip)。历史实机JSON/CSV、失败记录、测试输入、当前HEX/AXF/MAP与日志没有删除。后续测试应写新目录，避免覆盖已有证据。

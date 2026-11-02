@@ -1,0 +1,157 @@
+{
+  "date": "2026-10-18",
+  "timezone": "Asia/Shanghai",
+  "scope": "Ground pilot and four straight segments completed; left strafe aborted by host guard, user observed non-pure strafe; right strafe and rotations not executed",
+  "final_status": {
+    "is_halted": false,
+    "rtos_overruns": 0,
+    "motor_faults": 0,
+    "motor_mode": 0,
+    "output_limits_permille": [
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "CFSR": 0,
+    "HFSR": 0
+  },
+  "firmware_unchanged": "1fe65db341bd65baba5fe749049339b7e63a576e0341d0aad58a8daa128662a2",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "size_bytes": 813,
+      "sha256": "ec4d1c25d1e990ba0bcb48e2e9e80102a45b50a6d32938a8207f692a03bbc6c9"
+    },
+    {
+      "path": "MDK-ARM\\TB6612\\TB6612.hex",
+      "size_bytes": 232207,
+      "sha256": "1fe65db341bd65baba5fe749049339b7e63a576e0341d0aad58a8daa128662a2"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 4601,
+      "sha256": "af2480723dd669f22c723afcb382ca43337694bb132e78c768e7e4f106dcbdb1"
+    },
+    {
+      "path": "tests\\ground_final_diagnostics_20261018.json",
+      "size_bytes": 199,
+      "sha256": "14a157702268614d5fa8b4e1ac0a39e88d02d150885692ad632fabff6ef9a289"
+    },
+    {
+      "path": "tests\\ground_left_anomaly_20261018.png",
+      "size_bytes": 97408,
+      "sha256": "831d0c4d7b0d592e1e0e2db7f5735245d039c96b7e885762a0efca256e4a8489"
+    },
+    {
+      "path": "tests\\ground_left_anomaly_20261018.svg",
+      "size_bytes": 28608,
+      "sha256": "be653a10999ad4da65b73a5947e938d07456ca2cbf90f62bf8c1d90f87de6e40"
+    },
+    {
+      "path": "tests\\ground_link_diag_20261018.json",
+      "size_bytes": 991,
+      "sha256": "045239e597c6c6e5e354dd91679527940dca50046a0c1208d9d1efc3b0f8fd3f"
+    },
+    {
+      "path": "tests\\ground_matrix_20261018.bin",
+      "size_bytes": 183248,
+      "sha256": "a2cd550aa05a6f2f1be477ef230da47cf4e458799aa2e84c71f2aa2b0be82c14"
+    },
+    {
+      "path": "tests\\ground_matrix_20261018.csv",
+      "size_bytes": 550845,
+      "sha256": "214ebf934316f3de6805c15af132684a2b42ecd3ba6f2174c932a124e8bd52c8"
+    },
+    {
+      "path": "tests\\ground_matrix_20261018.json",
+      "size_bytes": 1306201,
+      "sha256": "d968f4ad78664b846a4737ea1745322bc60f9b674a9fbd6414696f723d19145b"
+    },
+    {
+      "path": "tests\\ground_matrix_20261018.log",
+      "size_bytes": 2375,
+      "sha256": "20ca6e7d4351ca552f4ec3b71fc7c0e7fe9b94f522db7a77059da66b3970c1b4"
+    },
+    {
+      "path": "tests\\ground_matrix_20261018.sha256.json",
+      "size_bytes": 491,
+      "sha256": "f693b5b73e8d01c78120d8dfb8e86ad4f3ea0017b31977d7a1e41b1a1eb7d34d"
+    },
+    {
+      "path": "tests\\ground_pilot_20261018.bin",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests\\ground_pilot_20261018.csv",
+      "size_bytes": 155,
+      "sha256": "e64a28a7b9ac751dbbdcad88a24f909da257c5a1e5c104f32361170f7325d0da"
+    },
+    {
+      "path": "tests\\ground_pilot_20261018.json",
+      "size_bytes": 1645,
+      "sha256": "811ac4b9856462a9a9718d5fc38a3ae02e21856dae56df4e5b6ba2a3cd1454c0"
+    },
+    {
+      "path": "tests\\ground_pilot_20261018.log",
+      "size_bytes": 1721,
+      "sha256": "dd60195c05b289c5d02baba0207f220d53d1e4f1d0f96137833c2307a9f17ff3"
+    },
+    {
+      "path": "tests\\ground_pilot_attempt01_manifest_20261018.json",
+      "size_bytes": 1204,
+      "sha256": "22b2a0265d4003bda923f888260bb52dbde6f62e3031ee570ecee538b977bb26"
+    },
+    {
+      "path": "tests\\ground_pilot_attempt02_20261018.bin",
+      "size_bytes": 86816,
+      "sha256": "935d32e0f04646b92b7a2d0e898c54716252472bd34fb2ae0b0fb266fbb47506"
+    },
+    {
+      "path": "tests\\ground_pilot_attempt02_20261018.csv",
+      "size_bytes": 233884,
+      "sha256": "eab79bd409ee23e421d5bf7cb0e32c02bcf1a30bb5cf633ecf5a540bf9e1038f"
+    },
+    {
+      "path": "tests\\ground_pilot_attempt02_20261018.json",
+      "size_bytes": 531874,
+      "sha256": "fc6fa1b8b68059638b138a6c4125bd03afa2a2da7c8007833dd6c5ea0d818baa"
+    },
+    {
+      "path": "tests\\ground_pilot_attempt02_20261018.log",
+      "size_bytes": 1201,
+      "sha256": "47234be470a9ed06b3836628cec390c733563cdd7a8e77cf076ea94a6bbc4304"
+    },
+    {
+      "path": "tests\\ground_pilot_attempt02_20261018.sha256.json",
+      "size_bytes": 518,
+      "sha256": "0302cf31350b8bfbdef70a8ecb378e870ae142f6be068732b0a48c0cdce4a183"
+    },
+    {
+      "path": "tests\\ground_tool_checks_20261018.log",
+      "size_bytes": 645,
+      "sha256": "22eb380011b5278ae72c668ccdf56823b3a5992035d326bf206cf19a40b63655"
+    },
+    {
+      "path": "tests\\test_ground_test.py",
+      "size_bytes": 3265,
+      "sha256": "8c817c21213bb427a929bfb9f24b97534dae6c1bba40fca854c00b1d206e695d"
+    },
+    {
+      "path": "tools\\autodebug_ground_test.py",
+      "size_bytes": 12136,
+      "sha256": "cedb3c5d459b8e0b821d9326d1efbaec8cf6409e61550695d233ece78865f01e"
+    },
+    {
+      "path": "地面测试与横移异常_20261018.md",
+      "size_bytes": 6115,
+      "sha256": "0fc40604e1aa8465050548e3d2213eb7ff86ab747e95a83d0214542061baa92b"
+    },
+    {
+      "path": "当前状态与下一步.md",
+      "size_bytes": 10696,
+      "sha256": "bdeb6f8ba59d3bb4cd2a529a7377c0631f9baec9377815ee8b95ec455ce16eeb"
+    }
+  ]
+}

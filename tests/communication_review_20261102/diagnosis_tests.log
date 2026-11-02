@@ -1,0 +1,10 @@
+test_acceptance_does_not_prove_return_path (__main__.LinkDiagnosisTests.test_acceptance_does_not_prove_return_path) ... ok
+test_counted_bytes_without_frames (__main__.LinkDiagnosisTests.test_counted_bytes_without_frames) ... ok
+test_error_storm_is_not_assigned_to_wiring (__main__.LinkDiagnosisTests.test_error_storm_is_not_assigned_to_wiring) ... ok
+test_parsed_rejected_commands (__main__.LinkDiagnosisTests.test_parsed_rejected_commands) ... ok
+test_silent_zero_counters_remain_undetermined (__main__.LinkDiagnosisTests.test_silent_zero_counters_remain_undetermined) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK

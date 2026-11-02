@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-28",
+  "result": "Valid STOP reception confirmed; notified immediately",
+  "port": "USART2 PD5 TX / PD6 RX, 115200 8N1",
+  "tx_dma": "DMA1 Stream1",
+  "rx_method": "HAL_UART_Receive_IT, 1-byte interrupt with ring buffer; no RX DMA",
+  "notification_event": {
+    "event": "MCU_COMMAND_RECEIVED",
+    "elapsed_s": 1.234,
+    "byte_delta": 12,
+    "accepted_delta": 1,
+    "sent_stop_frames": 3
+  },
+  "total_stop_frames_sent": 3,
+  "host_telemetry_bytes": 4096,
+  "final": {
+    "uwTick": 106883,
+    "g_uart2_rx_bytes": 12,
+    "g_uart2_rx_errors": 0,
+    "g_chassis_accepted": 1,
+    "g_chassis_rejected": 0,
+    "mode": 0,
+    "faults": 0,
+    "pwm": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cpu_halted": false
+  },
+  "firmware_changed": false,
+  "flashed": false,
+  "reset_or_halt_executed": false,
+  "first_attempt": "live.json ended after ST-Link DP error; retained",
+  "observed_board_restart": "First monitor uwTick about3266256ms; reconnect monitor baseline about106484ms. Board restart/power cycle inferred; not requested by the script.",
+  "limitations": [
+    "Confirms current valid CRC command reception, not sustained noise immunity or loaded motion",
+    "Reception recovery cannot be attributed solely to rewiring because a board restart also occurred"
+  ],
+  "firmware_hex_sha256": "d182cc33ff8a755e52f03a9d542172c08947ec1fd4b9a4d5da96f9346f52c11e"
+}

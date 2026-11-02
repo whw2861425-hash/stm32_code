@@ -1,0 +1,20 @@
+{"serial_description": "USB 串行设备 (COM5)", "runtime_port": "COM5", "hwid": "USB VID:PID=0D28:4001 SER=123456 LOCATION=1-4:x.0"}
+Invalid coresight component, cidr=0x0
+Invalid coresight component, cidr=0x0
+Error attempting to probe CoreSight component referenced by ROM table entry #5: Memory transfer fault (read) @ 0xe00f0fd0-0xe00f0fff
+{"phase": "initial_STOP", "rpm": 0, "samples": 59, "parked": true}
+{"phase": "configured_parked", "rpm": 0, "samples": 19, "parked": true}
+{"phase": "final_STOP", "rpm": 0, "samples": 54, "parked": true}
+Traceback (most recent call last):
+  File "C:\Users\whw\Desktop\32\TB6612\tools\autodebug_ground_test.py", line 362, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\whw\Desktop\32\TB6612\tools\autodebug_ground_test.py", line 337, in main
+    bench.run_ground()
+  File "C:\Users\whw\Desktop\32\TB6612\tools\autodebug_ground_test.py", line 257, in run_ground
+    self.move(*phase)
+  File "C:\Users\whw\Desktop\32\TB6612\tools\autodebug_ground_test.py", line 172, in move
+    direction_guard.observe(row)
+  File "C:\Users\whw\Desktop\32\TB6612\tools\autodebug_ground_test.py", line 79, in observe
+    raise AssertionError(f'Sustained opposite encoder direction, wheel {ch}')
+AssertionError: Sustained opposite encoder direction, wheel 2

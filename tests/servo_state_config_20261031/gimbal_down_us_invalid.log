@@ -1,0 +1,10 @@
+In file included from Core/Inc/servo.h:14,
+                 from Core/Src/servo.c:1:
+Core/Inc/servo_config.h:41:2: error: #error "Gimbal state pulse must be within SERVO_MIN_PULSE_US..SERVO_MAX_PULSE_US"
+ #error "Gimbal state pulse must be within SERVO_MIN_PULSE_US..SERVO_MAX_PULSE_US"
+  ^~~~~
+Core/Src/servo.c: In function 'Servo_SetGimbalState':
+<command-line>: warning: conversion from 'unsigned int' to 'uint16_t' {aka 'short unsigned int'} changes value from '65536' to '0' [-Woverflow]
+Core/Src/servo.c:137:62: note: in expansion of macro 'GIMBAL_DOWN_US'
+     case GIMBAL_DOWN: return Servo_SetPulseUs(SERVO_DIGITAL, GIMBAL_DOWN_US);
+                                                              ^~~~~~~~~~~~~~

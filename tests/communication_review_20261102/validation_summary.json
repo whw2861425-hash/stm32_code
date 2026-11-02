@@ -1,0 +1,119 @@
+{
+  "date": "2026-11-02",
+  "scope": "latest-change review, communication incident record, diagnostic verdict correction and private backup preparation",
+  "firmware_changed_this_review": false,
+  "flashed": false,
+  "hardware_access": false,
+  "accepted_baseline": "architecture_config_20261101",
+  "baseline_source_comparison": "source_comparison.json",
+  "firmware_hex_sha256": "3c6d64197f3888f1881fd2af4b97c91bcef95370f751e1a8d51d0eab5c69f6c9",
+  "scoped_c_suites_passed": 7,
+  "rx_dma_groups_passed": 13,
+  "diagnosis_tests_passed": 5,
+  "integration_exit_code": 1,
+  "integration_blocker": "TB6612.ioc lacks DIP_SW1 GPIO input configuration (PE8/PE12..15 missing); source still has GPIO setup",
+  "overall_checks_passed": false,
+  "board_results_this_turn": null,
+  "prior_board_counter_claim": "text report only; no saved raw delta output found",
+  "pc_captures": [
+    {
+      "path": "tests/link_check_20261102/ping1.json",
+      "state_frames": 0
+    },
+    {
+      "path": "tests/link_check_20261102/ping2.json",
+      "state_frames": 0
+    },
+    {
+      "path": "tests/pi_link_ping_20261102/check1.json",
+      "state_frames": 0
+    }
+  ],
+  "open_risks": [
+    "production-only forced DMA READY fallback not covered by host mock",
+    "rx_faulted early return may prevent recovery if DMA stays ABORT or abort persistently fails",
+    "zero PC state frames; no end-to-end communication acceptance",
+    "IOC regeneration mismatch"
+  ],
+  "firmware_bundle": "firmware_3c6d6419.zip",
+  "checks": {
+    "integration": {
+      "exit_code": 1,
+      "log": "integration_check.log"
+    },
+    "rx_dma": {
+      "compile": {
+        "exit_code": 0,
+        "log": "rx_dma_compile.log"
+      },
+      "run": {
+        "exit_code": 0,
+        "log": "rx_dma.log"
+      }
+    },
+    "serial_fallback": {
+      "compile": {
+        "exit_code": 0,
+        "log": "serial_fallback_compile.log"
+      },
+      "run": {
+        "exit_code": 0,
+        "log": "serial_fallback.log"
+      }
+    },
+    "dual_uart": {
+      "compile": {
+        "exit_code": 0,
+        "log": "dual_uart_compile.log"
+      },
+      "run": {
+        "exit_code": 0,
+        "log": "dual_uart.log"
+      }
+    },
+    "protocol_v2": {
+      "compile": {
+        "exit_code": 0,
+        "log": "protocol_v2_compile.log"
+      },
+      "run": {
+        "exit_code": 0,
+        "log": "protocol_v2.log"
+      }
+    },
+    "rpi_link": {
+      "compile": {
+        "exit_code": 0,
+        "log": "rpi_link_compile.log"
+      },
+      "run": {
+        "exit_code": 0,
+        "log": "rpi_link.log"
+      }
+    },
+    "rpi_actuators_disabled": {
+      "compile": {
+        "exit_code": 0,
+        "log": "rpi_actuators_disabled_compile.log"
+      },
+      "run": {
+        "exit_code": 0,
+        "log": "rpi_actuators_disabled.log"
+      }
+    },
+    "ascii_commands": {
+      "compile": {
+        "exit_code": 0,
+        "log": "ascii_commands_compile.log"
+      },
+      "run": {
+        "exit_code": 0,
+        "log": "ascii_commands.log"
+      }
+    },
+    "diagnosis": {
+      "exit_code": 0,
+      "log": "diagnosis_tests.log"
+    }
+  }
+}

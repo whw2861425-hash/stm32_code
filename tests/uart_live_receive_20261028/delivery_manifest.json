@@ -1,0 +1,18 @@
+{
+  "result": "MCU_COMMAND_RECEIVED",
+  "exit_code": 0,
+  "sha256": {
+    "tests/uart_live_receive_20261028/live.json": "e525b3738e37dee683f61b463404b3cf45d3959344c3a011471601846cb64711",
+    "tests/uart_live_receive_20261028/live.log": "a2efa2b3e6b40288f538aa212775deab5eabdfc39589daae30db536701e1e9b7",
+    "tests/uart_live_receive_20261028/live.sha256.json": "86f11cce7ba57cdbe6ce2bb23b5bb800c7e6a6be47b28e7fac7e851068894859",
+    "tests/uart_live_receive_20261028/live_retry.json": "e569aa3863a952aabf8475d68574b418793cf6edb9cc8489531adbb527a89f06",
+    "tests/uart_live_receive_20261028/live_retry.log": "3a1a9cfa8b93ca0938c87fe4b8ab814542fcfa2467689e9407926b36e7c259c4",
+    "tests/uart_live_receive_20261028/live_retry.sha256.json": "30a69193ac6fb23e98be3c42417004fbfcc57cccb08bddc36591027bbf4e6aa6",
+    "tests/uart_live_receive_20261028/summary.json": "5295d81634aded5d86d947ca86f0417551d2d0e86fc1601669e86a655d3f287d",
+    "串口实时收发检查_20261028.md": "10485682a688affc75f7afd7d27c222a200d7ec42ecb0f55978195b2c32b38dd",
+    "tools/watch_uart_receive.py": "3b8a79a7c63fa27a45b12736c8cfc6f10848a8a21b6e98cd662c773c49e79fd0",
+    "Core/Src/debug_uart.c": "c49308cc8b49bf3f5a6cae318b4369e567a5a486b9dc0b80581dedbcd9c422b8",
+    "Core/Src/usart.c": "5a5350fb7b6e82dfb0aa24f8bd1b8f68582f82afa0c814e41124d817f862a326",
+    "MDK-ARM/TB6612/TB6612.hex": "d182cc33ff8a755e52f03a9d542172c08947ec1fd4b9a4d5da96f9346f52c11e"
+  }
+}

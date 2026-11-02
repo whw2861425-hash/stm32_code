@@ -1,0 +1,8 @@
+Invalid coresight component, cidr=0x0
+Invalid coresight component, cidr=0x0
+Error attempting to probe CoreSight component referenced by ROM table entry #5: Memory transfer fault (read) @ 0xe00f0fd0-0xe00f0fff
+{"event": "STARTED", "elapsed_s": 0.937, "baseline": {"uwTick": 3266256, "g_uart2_rx_bytes": 3568, "g_uart2_rx_errors": 5631, "g_chassis_accepted": 135, "g_chassis_rejected": 0, "mode": 0, "faults": 0, "pwm": [0, 0, 0, 0], "cpu_halted": false}, "interval_ms": 200, "wire_hex": "24 53 54 4f 50 2a 41 46 32 45 0d 0a"}
+{"event": "CONNECTED", "elapsed_s": 0.953, "description": "USB 串行设备 (COM5)", "serial_number": "123456", "runtime_port": "COM5"}
+{"event": "SENDING_WAITING_RX", "elapsed_s": 0.984, "sent_stop_frames": 1, "host_rx_bytes": 0, "board_rx_delta": 0, "rx_error_delta": 0}
+{"event": "SENDING_WAITING_RX", "elapsed_s": 11.031, "sent_stop_frames": 41, "host_rx_bytes": 0, "board_rx_delta": 0, "rx_error_delta": 0}
+{"event": "ERROR", "elapsed_s": 20.375, "error": "STLink error (22): DP error"}

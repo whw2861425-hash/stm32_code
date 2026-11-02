@@ -1,0 +1,165 @@
+{
+  "note": "Current-file hashes after validation; not a backup of old code.",
+  "files": [
+    {
+      "path": "Core/Inc/servo.h",
+      "sha256": "efa583b178cfc3e7dfb733ce08355950757751ef5708f35691332ae86a3a2f25"
+    },
+    {
+      "path": "Core/Src/servo.c",
+      "sha256": "ee04125026041c03b4f5e9c98cd75f086985daa41a513d282714125fa0b42d43"
+    },
+    {
+      "path": "Core/Inc/servo_config.h",
+      "sha256": "c27b31e40596a985d9d354938453eda5476a3292d059dee3967684d6554ef15d"
+    },
+    {
+      "path": "Core/Inc/motor_control.h",
+      "sha256": "d9974d8796ad610d2431f70a5eb5c54627c2ec574c0f4194fd3a68000d366fab"
+    },
+    {
+      "path": "Core/Src/motor_control.c",
+      "sha256": "9b07964df4256b500e4d93d0aeef7e8d0e454d91a7b0b663de19b47d3a24f4f6"
+    },
+    {
+      "path": "Core/Inc/motor_driver.h",
+      "sha256": "fde4ed3dafce7a37fd2d1245947519b19aa2cb7e0390257bb83c118a4c5d6b08"
+    },
+    {
+      "path": "Core/Src/motor_driver.c",
+      "sha256": "7c3ceb061f53cf94c0f2b9b7f7c915428e5373778ef51af68207a3e15e71d221"
+    },
+    {
+      "path": "Core/Inc/chassis_command.h",
+      "sha256": "6b4dd69561eff86d6f24dcb2595cf68c79b85353134e7da925ff15b2c2b79e4c"
+    },
+    {
+      "path": "Core/Src/chassis_command.c",
+      "sha256": "0d6a3eb904010919b6cb81f9336b115ca63584d0f967e677d0d0d101823a6c15"
+    },
+    {
+      "path": "Core/Inc/chassis_serial.h",
+      "sha256": "b4aa33a11d1387abb7848aebff203bb2141fb7afaa21ae09e82a500f1474d4a7"
+    },
+    {
+      "path": "Core/Src/chassis_serial.c",
+      "sha256": "4a440b9198aa5da95a41acce3866bb8cb9df8dfea5543626ae648dead617b021"
+    },
+    {
+      "path": "Core/Inc/motor_tuning_example.h",
+      "sha256": "ec77e9c949bbb0c0021d0f6e97062d38b0e3c6eff561f2961ffcd188359983b1"
+    },
+    {
+      "path": "Core/Src/motor_tuning_example.c",
+      "sha256": "9d9ed286b7f1e7507c6305357969b6c5c4bbc91f67a078766ce72c91699db9e7"
+    },
+    {
+      "path": "Core/Inc/rpi_link.h",
+      "sha256": "aafceaac0b66d1377d3ecfc54bfeecfd4b256dc2ab2c76f82bee06cba8a7ea4e"
+    },
+    {
+      "path": "Core/Src/rpi_link.c",
+      "sha256": "92c3b915b178ada21ad2c9f19ae48554f9b79fee60f9f96d6c7ff4a08368a942"
+    },
+    {
+      "path": "tools/rpi_link_drive.py",
+      "sha256": "e317a0e1210406ed73cd7ee6b77f12a8b36574f61b1a970eace377756005768e"
+    },
+    {
+      "path": "tests/test_servo.c",
+      "sha256": "5ff24414542ea5cd8edf0614d509d6a8744a97b924ee795e6e6ca865119f11b3"
+    },
+    {
+      "path": "tests/test_motor.c",
+      "sha256": "080ccf1aff80c9ac49eb4d56cd395cd3f66a0eec91573112d628de3e02374a9e"
+    },
+    {
+      "path": "tests/test_motor_1khz.c",
+      "sha256": "d1f039df322e19a42bd5611d45ef11b7cfdfee82a2f03377353c4b285cd594bf"
+    },
+    {
+      "path": "tests/test_motor_equivalence.c",
+      "sha256": "1570565383b2576e8bbb26d486215a4fc3ee6107ebb1930f61d7a67ea5c08756"
+    },
+    {
+      "path": "tests/fixtures/motor_control_reference.c",
+      "sha256": "ae31fe547e0d1db7c68d7619be0be6c23acc5d6987f2b853121a1313af08f51e"
+    },
+    {
+      "path": "tests/fixtures/pre_optimization_motor_control.c",
+      "sha256": "84b3598e92bec79094102c637053d796af29c2c882b4fc10f1c12c26c34e85be"
+    },
+    {
+      "path": "tests/test_chassis.c",
+      "sha256": "8f8c07a5856cfc2759ed4e3d3786ec763920de292090e907d0d18c124184abde"
+    },
+    {
+      "path": "tests/test_chassis_serial.c",
+      "sha256": "6ec7fce2c5ac71ac2ee215a21691bb2347f81ed57d0751691a133243b68408e5"
+    },
+    {
+      "path": "tests/test_rtos.c",
+      "sha256": "0ce6ad9d6f65fbbd397bc5a434fe1891fc2bccfca960224e89ebe18404479c61"
+    },
+    {
+      "path": "tests/test_rpi_link.c",
+      "sha256": "563de9161cd7c6a02d2b7c938b3b2b4c68a10fa5fcb16dedb7a460fa579a16a6"
+    },
+    {
+      "path": "tests/run_tests.ps1",
+      "sha256": "1fe49cf63c83fc793c15208ae2665a991cd166ae595b89c0c3bbec681f07cf58"
+    },
+    {
+      "path": "上电状态与速度限幅调整_20261101.md",
+      "sha256": "100f9f90dc7fe56061fce07c4e3cfe16a4c04ddb9be98578c6e5e08287616110"
+    },
+    {
+      "path": "树莓派串口协议.md",
+      "sha256": "c52f86beaa9677f72acacded31a960cf474de1093b3f3c23813c92decb7f3138"
+    },
+    {
+      "path": "夹爪与云台调试说明.md",
+      "sha256": "8e2eabc29180d148adf5eae6e160e2a60324ac10353c81480f83c25fb67bd931"
+    },
+    {
+      "path": "当前状态与下一步.md",
+      "sha256": "ea9237110108df02fde5d2cc8591ea05e175d05ceef7624455a93293465d6cb9"
+    },
+    {
+      "path": "README.md",
+      "sha256": "0f56fdfdf54aa7a3bb37434e86ca11c90ae1c25d1ff8c7893627e3809e15fe58"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.axf",
+      "sha256": "c8e0cdce6bb3bea3f5aa0d81c2f740459786db17bbd4bea9e01fb2148e8ec561"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.hex",
+      "sha256": "4377080650328ea4e19902dea389eb62e93360f62607fd5b31c79c7a74a8c4c5"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.map",
+      "sha256": "2fc69b6d67f5e8fc3d55dc1c3fb065ca8018d5521b3a66af64f71ed064113f58"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.build_log.htm",
+      "sha256": "5656ae1018d2fc142952e8cc42f064ca00b5aa34e4417ec7fd794a55bea9b98e"
+    },
+    {
+      "path": "tests\\boot_uncapped_20261101\\keil_build.log",
+      "sha256": "9152e1a715d8813e4ea63755166e9cdb95341edecd38b01d837b40ddc37a1c3c"
+    },
+    {
+      "path": "tests\\boot_uncapped_20261101\\regression.log",
+      "sha256": "2d03fce161890a832d1b07fe8f84e5eb4dab0d86aa0bc4c539442f73103d4610"
+    },
+    {
+      "path": "tests\\boot_uncapped_20261101\\regression_initial.log",
+      "sha256": "e9598a96f460e3ae0be80cce540fa756a4ca22636b8d9126e0a71a947ee6966e"
+    },
+    {
+      "path": "tests\\boot_uncapped_20261101\\validation_summary.json",
+      "sha256": "004279d6f1a85c6d8ea4fb74db6ebe166464c47541715fbc73d838a4426938b2"
+    }
+  ]
+}

@@ -1,0 +1,1349 @@
+--- before/Core/Inc/chassis_serial.h
++++ after/Core/Inc/chassis_serial.h
+@@ -11,6 +11,11 @@
+ void Chassis_ReceiveBytes(const uint8_t *bytes, size_t length);
+ extern volatile uint32_t g_chassis_rx_bytes, g_chassis_accepted, g_chassis_rejected;
+ extern volatile uint32_t g_chassis_rx_resets, g_chassis_partial_timeouts;
++/* Accepted duplicate commands renew without reapplying targets. */
++extern volatile uint32_t g_chassis_target_updates, g_chassis_renewals;
++/* Additional CRC-framed commands: R,channel,rpm (0..3 single, 4 all;
++   integer +/-390 RPM; zero stops all), CLEAR (only stopped/coasted below
++   3 RPM). STOP/CLEAR discard trailing commands and never restart a target. */
+ extern volatile uint8_t g_chassis_serial_active;
+ extern volatile ChassisResult g_chassis_last_result;
+ #endif
+--- before/Core/Src/chassis_serial.c
++++ after/Core/Src/chassis_serial.c
+@@ -2,11 +2,17 @@
+ #include "motor_driver.h"
+ #include "motor_tuning_example.h"
+ #include <math.h>
++#include <string.h>
+ static uint8_t frame[CHASSIS_SERIAL_FRAME_CAPACITY];
+ static size_t used;
+ static uint32_t now, started, gap_seen, stop_seen;
++enum { SERIAL_VELOCITY, SERIAL_RPM, SERIAL_CLEAR };
++static uint8_t last_kind;
++static ChassisVelocity last_velocity;
++static float last_rpm[MOTOR_COUNT];
+ volatile uint32_t g_chassis_rx_bytes, g_chassis_accepted, g_chassis_rejected;
+ volatile uint32_t g_chassis_rx_resets, g_chassis_partial_timeouts;
++volatile uint32_t g_chassis_target_updates, g_chassis_renewals;
+ volatile uint8_t g_chassis_serial_active;
+ volatile ChassisResult g_chassis_last_result = CHASSIS_UNSUPPORTED;
+ 
+@@ -16,6 +22,7 @@
+   g_chassis_serial_active=0;
+   g_chassis_rx_bytes=g_chassis_accepted=g_chassis_rejected=0;
+   g_chassis_rx_resets=g_chassis_partial_timeouts=0;
++  g_chassis_target_updates=g_chassis_renewals=0;
+   g_chassis_last_result=CHASSIS_UNSUPPORTED;
+ }
+ void Chassis_SerialPoll(uint32_t now_ms, uint32_t rx_gap_epoch)
+@@ -36,20 +43,109 @@
+       (Motor_GetStatus(&s)!=MOTOR_OK || s.faults || s.mode!=MOTOR_SPEED))
+     g_chassis_serial_active=0;
+ }
++static ChassisResult available(MotorStatus *s)
++{
++  if (Motor_GetStatus(s)!=MOTOR_OK || s->faults) return CHASSIS_MOTOR_REJECTED;
++  if (g_tuning_state==MOTOR_TUNING_RUNNING || (g_test_state>=1 && g_test_state<=3) ||
++      (!g_chassis_serial_active && s->mode!=MOTOR_IDLE)) return CHASSIS_BUSY;
++  return CHASSIS_OK;
++}
++static ChassisResult renew(void)
++{
++  if (Motor_KeepAlive()!=MOTOR_OK) return CHASSIS_MOTOR_REJECTED;
++  ++g_chassis_renewals;
++  return CHASSIS_OK;
++}
++static void stop(void)
++{
++  Motor_StopAll(); stop_seen=g_motor_stop_generation;
++  g_chassis_serial_active=0;
++}
+ static ChassisResult apply(const ChassisVelocity *v)
+ {
+   MotorStatus s;
++  if (!isfinite(v->vx_mps) || !isfinite(v->vy_mps) || !isfinite(v->yaw_rad_s))
++    return CHASSIS_INVALID;
+   if (v->vx_mps==0 && v->vy_mps==0 && v->yaw_rad_s==0) {
+-    Motor_StopAll(); stop_seen=g_motor_stop_generation;
+-    g_chassis_serial_active=0;
++    stop();
+     return CHASSIS_OK; /* Stop cancels diagnostic clients; faults remain latched. */
+   }
+-  if (Motor_GetStatus(&s)!=MOTOR_OK || s.faults) return CHASSIS_MOTOR_REJECTED;
+-  if (g_tuning_state==MOTOR_TUNING_RUNNING || (g_test_state>=1 && g_test_state<=3) ||
+-      (!g_chassis_serial_active && s.mode!=MOTOR_IDLE)) return CHASSIS_BUSY;
++  ChassisResult status=available(&s);
++  if (status!=CHASSIS_OK) return status;
++  if (g_chassis_serial_active && s.mode==MOTOR_SPEED && last_kind==SERIAL_VELOCITY &&
++      v->vx_mps==last_velocity.vx_mps && v->vy_mps==last_velocity.vy_mps &&
++      v->yaw_rad_s==last_velocity.yaw_rad_s) return renew();
+   ChassisResult result=Chassis_SetVelocity(v);
+-  if (result==CHASSIS_OK) g_chassis_serial_active=1;
++  if (result==CHASSIS_OK) {
++    g_chassis_serial_active=1; last_kind=SERIAL_VELOCITY; last_velocity=*v;
++    ++g_chassis_target_updates;
++  }
+   return result;
++}
++static int checked_payload(const uint8_t *p, size_t n, size_t *end)
++{
++  if (n<8 || p[n-1]!='\n') return 0;
++  size_t at=n-1;
++  if (p[at-1]=='\r') --at;
++  if (at<7 || p[at-5]!='*') return 0;
++  *end=at-5;
++  uint16_t crc=0;
++  for (size_t i=at-4;i<at;++i) {
++    uint8_t c=p[i]; unsigned digit;
++    if (c>='0' && c<='9') digit=c-'0';
++    else if (c>='a' && c<='f') digit=c-'a'+10U;
++    else if (c>='A' && c<='F') digit=c-'A'+10U;
++    else return 0;
++    crc=(uint16_t)((crc<<4)|digit);
++  }
++  return crc==Chassis_CRC16(p+1,*end-1);
++}
++static ChassisResult rpm_command(const uint8_t *p, size_t n, uint8_t *stopped)
++{
++  size_t end, at=5;
++  int sign=1, number=0; unsigned digits=0;
++  if (!checked_payload(p,n,&end) || end<6 || p[2]!=',' ||
++      p[3]<'0' || p[3]>'4' || p[4]!=',') return CHASSIS_INVALID;
++  if (at<end && (p[at]=='-' || p[at]=='+')) {
++    if (p[at]=='-') sign=-1;
++    ++at;
++  }
++  while (at<end && p[at]>='0' && p[at]<='9') {
++    if (++digits>5) return CHASSIS_INVALID;
++    number=number*10+p[at++]-'0';
++    if (number>MOTOR_MAX_RPM) return CHASSIS_INVALID;
++  }
++  if (!digits || at!=end) return CHASSIS_INVALID;
++  if (!number) { stop(); *stopped=1; return CHASSIS_OK; }
++  MotorStatus s;
++  ChassisResult result=available(&s);
++  if (result!=CHASSIS_OK) return result;
++  float targets[MOTOR_COUNT]={0}; uint8_t channel=(uint8_t)(p[3]-'0');
++  for (uint8_t i=0;i<MOTOR_COUNT;++i)
++    if (channel==MOTOR_COUNT || channel==i) targets[i]=(float)(number*sign);
++  if (g_chassis_serial_active && s.mode==MOTOR_SPEED && last_kind==SERIAL_RPM &&
++      memcmp(targets,last_rpm,sizeof targets)==0) return renew();
++  if (Motor_SetTargetsRPM(targets)!=MOTOR_OK) return CHASSIS_MOTOR_REJECTED;
++  memcpy(last_rpm,targets,sizeof targets); last_kind=SERIAL_RPM;
++  g_chassis_serial_active=1; ++g_chassis_target_updates;
++  return CHASSIS_OK;
++}
++static ChassisResult clear_command(const uint8_t *p, size_t n, uint8_t *stopped)
++{
++  size_t end;
++  if (!checked_payload(p,n,&end) || end!=6 || memcmp(p+1,"CLEAR",5)!=0)
++    return CHASSIS_INVALID;
++  MotorSnapshot s;
++  if (Motor_GetFeedback(&s)!=MOTOR_OK) return CHASSIS_MOTOR_REJECTED;
++  if (s.mode!=MOTOR_IDLE) return CHASSIS_BUSY;
++  for (uint8_t i=0;i<MOTOR_COUNT;++i)
++    if (s.motor[i].target_rpm || s.motor[i].pwm_permille ||
++        !isfinite(s.motor[i].control_rpm) || fabsf(s.motor[i].control_rpm)>3.0f ||
++        !isfinite(s.motor[i].filtered_rpm) || fabsf(s.motor[i].filtered_rpm)>3.0f)
++      return CHASSIS_BUSY;
++  Motor_ClearFaults(); stop_seen=g_motor_stop_generation;
++  g_chassis_serial_active=0; *stopped=1;
++  return CHASSIS_OK;
+ }
+ void Chassis_ReceiveBytes(const uint8_t *p, size_t n)
+ {
+@@ -68,15 +164,25 @@
+     frame[used++]=c;
+     if (c=='\n') {
+       ChassisVelocity v = {NAN, NAN, NAN};
+-      g_chassis_last_result=Chassis_ParseBytes(frame,used,&v);
++      uint8_t stopped=0;
++      if (used>1 && frame[1]=='R')
++        g_chassis_last_result=rpm_command(frame,used,&stopped);
++      else if (used>1 && frame[1]=='C')
++        g_chassis_last_result=clear_command(frame,used,&stopped);
++      else {
++        g_chassis_last_result=Chassis_ParseBytes(frame,used,&v);
++        if (g_chassis_last_result==CHASSIS_OK) {
++          g_chassis_last_result=apply(&v);
++          stopped=(uint8_t)(g_chassis_last_result==CHASSIS_OK &&
++              v.vx_mps==0 && v.vy_mps==0 && v.yaw_rad_s==0);
++        }
++      }
+       used=0;
+-      if (g_chassis_last_result==CHASSIS_OK) g_chassis_last_result=apply(&v);
+       if (g_chassis_last_result==CHASSIS_OK) ++g_chassis_accepted;
+       else ++g_chassis_rejected;
+       /* STOP has priority over trailing commands already copied in this batch.
+          Service also flushes the unread ring on the stop-generation change. */
+-      if (g_chassis_last_result==CHASSIS_OK && v.vx_mps==0 &&
+-          v.vy_mps==0 && v.yaw_rad_s==0) return;
++      if (stopped) return;
+     }
+   }
+ }
+--- before/Core/Src/motor_telemetry.c
++++ after/Core/Src/motor_telemetry.c
+@@ -51,7 +51,7 @@
+           !isfinite(s.motor[i].control_rpm) || fabsf(s.motor[i].control_rpm) > 3.0f ||
+           !isfinite(s.motor[i].filtered_rpm) || fabsf(s.motor[i].filtered_rpm) > 3.0f) healthy = 0;
+     const char *line = healthy ?
+-        "\r\n[ALL TESTS PASSED] host RPM suite; firmware idle checks OK\r\n" :
++        "\r\n[ALL TESTS PASSED] host control suite; firmware idle checks OK\r\n" :
+         "\r\n[TEST FAILED] firmware idle/fault/output checks\r\n";
+     if (UART1_SendAsync((const uint8_t *)line, (uint16_t)strlen(line)) == HAL_OK) {
+       g_autodebug_report_result = healthy ? 0U : 1U;
+--- before/tools/motion_command.py
++++ after/tools/motion_command.py
+@@ -2,6 +2,24 @@
+ import argparse
+ import binascii
+ import sys
++
++
++def frame(payload):
++    crc = binascii.crc_hqx(payload.encode('ascii'), 0xFFFF)
++    return f'${payload}*{crc:04X}\r\n'.encode('ascii')
++
++
++def encode_rpm(channel=0, rpm=30):
++    """Channel 0..3 is one wheel; 4 is all. Zero stops all wheels."""
++    if type(channel) is not int or not 0 <= channel <= 4:
++        raise ValueError('Channel must be 0..3 or 4 (all)')
++    if type(rpm) is not int or abs(rpm) > 390:
++        raise ValueError('RPM must be an integer in -390..390')
++    return frame(f'R,{channel},{rpm}')
++
++
++def encode_clear():
++    return frame('CLEAR')
+ 
+ 
+ def encode(vx=0, vy=0, yaw=0, *, stop=False):
+@@ -13,8 +31,7 @@
+     if vx*vx+vy*vy > 150*150 or abs(yaw) > 500:
+         raise ValueError("Planar speed must be <=150 mm/s; |yaw| <=500 mrad/s")
+     payload = "STOP" if stop else f"V,{vx},{vy},{yaw}"
+-    crc = binascii.crc_hqx(payload.encode("ascii"), 0xFFFF)
+-    return f"${payload}*{crc:04X}\r\n".encode("ascii")
++    return frame(payload)
+ 
+ 
+ def main():
+@@ -22,17 +39,26 @@
+     parser.add_argument("--vx", type=int, default=0, help="forward mm/s")
+     parser.add_argument("--vy", type=int, default=0, help="left mm/s")
+     parser.add_argument("--yaw", type=int, default=0, help="counterclockwise mrad/s")
+-    parser.add_argument("--stop", action="store_true")
++    actions = parser.add_mutually_exclusive_group()
++    actions.add_argument("--stop", action="store_true")
++    actions.add_argument("--clear", action="store_true", help="clear faults only after stopping")
++    actions.add_argument("--rpm", type=int, help="single/all wheel integer RPM")
++    parser.add_argument("--channel", type=int, choices=range(5), default=0)
+     parser.add_argument("--hex", action="store_true", help="print full wire bytes as hex")
+     args = parser.parse_args()
+     try:
+-        frame = encode(args.vx, args.vy, args.yaw, stop=args.stop)
++        if args.clear or args.rpm is not None:
++            if args.vx or args.vy or args.yaw:
++                raise ValueError('Do not combine body velocity and RPM/CLEAR')
++            wire = encode_clear() if args.clear else encode_rpm(args.channel, args.rpm)
++        else:
++            wire = encode(args.vx, args.vy, args.yaw, stop=args.stop)
+     except ValueError as error:
+         parser.error(str(error))
+     if args.hex:
+-        print(frame.hex(" ").upper())
++        print(wire.hex(" ").upper())
+     else:
+-        sys.stdout.buffer.write(frame)
++        sys.stdout.buffer.write(wire)
+ 
+ 
+ if __name__ == "__main__":
+--- before/tools/serial_control.py
++++ after/tools/serial_control.py
+@@ -0,0 +1,74 @@
++"""Send CRC-framed serial motor commands, bounded duration, STOP on every exit."""
++import argparse
++import math
++import time
++from motion_command import encode, encode_clear, encode_rpm
++
++
++def stream(port, wire, duration=3.0, period=.05, *, clock=time.monotonic, sleep=time.sleep):
++    if not math.isfinite(duration) or not 0 < duration <= 60:
++        raise ValueError('Duration must be 0..60 seconds, exclusive of zero')
++    if not math.isfinite(period) or not .02 <= period <= .2:
++        raise ValueError('Period must be .02..0.2 seconds')
++    deadline = clock()+duration
++    next_send = clock()
++    try:
++        while clock() < deadline:
++            now = clock()
++            if now >= next_send:
++                port.write(wire)
++                port.flush()
++                next_send = now+period  # Skip missed sends; do not replay a burst.
++            waiting = getattr(port, 'in_waiting', 0)
++            if waiting:
++                port.read(min(waiting, 4096))
++            sleep(.005)
++    finally:
++        port.write(encode(stop=True))
++        port.flush()
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--port', default='COM5')
++    parser.add_argument('--seconds', type=float, default=3)
++    parser.add_argument('--period', type=float, default=.05)
++    action = parser.add_mutually_exclusive_group()
++    action.add_argument('--rpm', type=int)
++    action.add_argument('--stop', action='store_true')
++    action.add_argument('--clear', action='store_true')
++    parser.add_argument('--channel', type=int, choices=range(5), default=0)
++    parser.add_argument('--vx', type=int, default=0)
++    parser.add_argument('--vy', type=int, default=0)
++    parser.add_argument('--yaw', type=int, default=0)
++    args = parser.parse_args()
++    if (args.rpm is not None or args.clear or args.stop) and (args.vx or args.vy or args.yaw):
++        parser.error('Do not combine body velocity and RPM/STOP/CLEAR')
++    try:
++        wire = encode_clear() if args.clear else encode_rpm(args.channel, args.rpm) \
++               if args.rpm is not None else encode(args.vx, args.vy, args.yaw, stop=args.stop)
++        # Validate before opening the port or sending the first motion frame.
++        if not math.isfinite(args.seconds) or not 0 < args.seconds <= 60:
++            raise ValueError('Seconds must be >0 and <=60')
++        if not math.isfinite(args.period) or not .02 <= args.period <= .2:
++            raise ValueError('Period must be .02..0.2 seconds')
++    except ValueError as error:
++        parser.error(str(error))
++    import serial
++    print(f'{args.port} 115200/8N1: {wire.decode().strip()}', flush=True)
++    with serial.Serial(args.port, 115200, timeout=.01, write_timeout=.2) as port:
++        if args.clear or args.stop or (args.rpm is not None and args.rpm == 0) or \
++                (args.rpm is None and not (args.vx or args.vy or args.yaw)):
++            port.write(wire)
++            port.flush()
++            time.sleep(.1)
++        else:
++            try:
++                stream(port, wire, args.seconds, args.period)
++            except KeyboardInterrupt:
++                pass
++    print('发送结束；运动测试退出时已发送STOP。')
++
++
++if __name__ == '__main__':
++    main()
+--- before/tools/autodebug_serial_test.py
++++ after/tools/autodebug_serial_test.py
+@@ -0,0 +1,269 @@
++"""Build/flash with AutoDebug, then exercise COM5 control using actual UART TX.
++
++SWD is used only for a temporary 200-permille output cap, telemetry setup,
++parked diagnostics and the final idle-report request. Every motion, STOP and
++fault-clear command below is sent over UART. Run with all four wheels lifted.
++"""
++import argparse
++import csv
++import json
++import math
++import struct
++import sys
++import time
++import traceback
++
++from autodebug_motor_test import (ROOT, BinaryMonitor, MotorBench,
++    AutoDebugConfig, AutoDebugEngine, SerialTestResult)
++from motion_command import encode, encode_clear, encode_rpm
++
++
++class SerialBench(MotorBench):
++    def __init__(self, probe, monitor, output):
++        super().__init__(probe, monitor, output)
++        self.transmissions = []
++        self.last_frame_count = 0
++        self.last_receive = time.monotonic()
++
++    def send(self, wire):
++        count = self.monitor._ser.write(wire)
++        self.monitor._ser.flush()
++        assert count == len(wire), 'short UART command write'
++        self.transmissions.append({'host_monotonic': time.monotonic(),
++                                   'wire': wire.decode('ascii')})
++
++    def latest(self, label, expected_fault=0):
++        with self.monitor._lock:
++            count = len(self.monitor.frames)
++            frame = self.monitor.frames[-1] if count else None
++        if count != self.last_frame_count:
++            self.last_receive = time.monotonic()
++            self.last_frame_count = count
++        assert time.monotonic()-self.last_receive < .8, 'stale/missing UART telemetry'
++        if frame is None:
++            return None
++        row = {'label': label, 'time_ms': round(frame[0]*1000),
++               'faults': int(frame[25]), 'mode': int(frame[27]),
++               'target': [frame[1+6*i] for i in range(4)],
++               'rpm': [frame[3+6*i] for i in range(4)],
++               'filtered_rpm': [frame[4+6*i] for i in range(4)],
++               'pwm': [frame[5+6*i] for i in range(4)],
++               'distance_m': list(frame[32:36])}
++        self.rows.append(row)
++        if expected_fault is not None:
++            assert row['faults'] == expected_fault, f'unexpected fault: {row}'
++        assert max(map(abs, row['pwm'])) <= 200, f'output cap: {row}'
++        assert max(map(abs, row['rpm'])) <= 180, f'excessive speed: {row}'
++        return row
++
++    def phase(self, label, wire, seconds, targets=None, fault=0, repeat=True):
++        start = time.monotonic()
++        next_send = start
++        rows = []
++        last_board_time = -1
++        while time.monotonic()-start < seconds:
++            now = time.monotonic()
++            if wire and now >= next_send:
++                self.send(wire)
++                next_send = now+.05 if repeat else float('inf')
++            row = self.latest(label, fault if now-start > .25 else None)
++            if row and row['time_ms'] != last_board_time:
++                last_board_time = row['time_ms']
++                # Ignore queued telemetry from before this transition, then
++                # require exact coherent targets for every remaining sample.
++                if now-start > .25:
++                    if targets is not None:
++                        assert all(abs(a-b) < .002 for a,b in zip(row['target'], targets)), \
++                            f'{label}: wrong target vector {row}'
++                    rows.append(row)
++            time.sleep(.01)
++        assert len(rows) >= 3, f'{label}: insufficient fresh UART samples'
++        return rows
++
++    def stop(self, fault=0, coast=.65):
++        self.phase('UART_STOP', encode(stop=True), coast, [0]*4, fault)
++
++    @staticmethod
++    def mean_rpm(rows, channel):
++        tail = [r for r in rows if r['time_ms'] >= rows[-1]['time_ms']-400]
++        first, last = tail[0], tail[-1]
++        assert last['time_ms'] > first['time_ms'], 'stale encoder interval'
++        return ((last['distance_m'][channel]-first['distance_m'][channel]) /
++                (math.pi*.065)*60000/(last['time_ms']-first['time_ms']))
++
++    def clear(self):
++        self.send(encode_clear())
++        self.phase('UART_CLEAR_stopped', None, .6, [0]*4)
++        assert self.rows[-1]['mode'] == 0, 'CLEAR restarted motors'
++
++    def run(self):
++        passed, error, cleanup_error = False, None, None
++        try:
++            self.put('g_telemetry_units', 0, '<B')
++            self.put('g_telemetry_enabled', 1, '<B')
++            self.put('g_telemetry_motion_enabled', 1, '<B')
++            self.put('g_telemetry_pose_enabled', 1, '<B')
++            # Only configure a stopped, freshly flashed controller.
++            self.wait(lambda: len(self.monitor.frames) >= 5, 2)
++            self.stop()
++            for channel in range(4):
++                data = bytes(self.t.read_memory_block8(self.s['control']+16*channel, 16))
++                self.saved.append(data)
++                limited = bytearray(data)
++                struct.pack_into('<h', limited, 12, 200)
++                self.configure(channel, limited)
++            self.clear()
++            self.record('UART_boot_STOP_CLEAR', port=self.monitor.port)
++
++            for channel in range(4):
++                segments = []
++                for rpm, duration in ((30, 1.6), (12, 1.1), (-30, 1.5)):
++                    target = [rpm if i == channel else 0 for i in range(4)]
++                    segments.append(self.phase(f'R{channel}_{rpm}', encode_rpm(channel,rpm),
++                                               duration, target))
++                self.phase('R_zero_stops_all', encode_rpm(channel,0), .65, [0]*4)
++                means = [self.mean_rpm(rows, channel) for rows in segments]
++                self.record('UART_single_wheel_RPM', channel=channel, targets=[30,12,-30],
++                            measured_tail_means=means)
++                assert 15 < means[0] < 50, f'channel {channel}: 30 RPM tracking'
++                assert 2 < means[1] < 25 and means[1] < means[0]-3, \
++                    f'channel {channel}: 12 RPM speed reduction'
++                assert -50 < means[2] < -15, f'channel {channel}: reverse tracking'
++            all_rows = self.phase('R_all30', encode_rpm(4,30), 1.5, [30]*4)
++            means = [self.mean_rpm(all_rows,i) for i in range(4)]
++            assert all(15 < v < 50 for v in means), f'all-wheel RPM tracking: {means}'
++            self.stop()
++            self.record('UART_all_wheel_RPM', measured_tail_means=means)
++
++            before_updates = self.u32('g_chassis_target_updates')
++            before_renewals = self.u32('g_chassis_renewals')
++            for vx,vy,yaw in ((100,0,0),(-100,0,0),(0,100,0),(0,-100,0),
++                              (0,0,200),(0,0,-200)):
++                turn = .2152*yaw
++                expected = [v/(math.pi*65/60) for v in
++                            (vx+vy-turn,vx-vy+turn,vx+vy+turn,vx-vy-turn)]
++                duration = 6.0 if (vx,vy,yaw) == (100,0,0) else 1.5
++                rows = self.phase(f'V_{vx}_{vy}_{yaw}', encode(vx,vy,yaw), duration, expected)
++                means = [self.mean_rpm(rows,i) for i in range(4)]
++                assert all(a*b > 0 and abs(a) > 2 for a,b in zip(means,expected)), \
++                    f'body wheel direction: {means} vs {expected}'
++                board_span = rows[-1]['time_ms']-rows[0]['time_ms']
++                self.stop()
++                self.record('UART_body_velocity', vx=vx, vy=vy, yaw=yaw,
++                            measured_tail_means=means, sampled_board_span_ms=board_span)
++                if duration == 6:
++                    assert board_span > 5500, 'serial run unexpectedly stopped at five seconds'
++                    updates = self.u32('g_chassis_target_updates')-before_updates
++                    renewals = self.u32('g_chassis_renewals')-before_renewals
++                    assert updates == 1 and renewals >= 90, 'duplicate commands resubmitted targets'
++                    self.record('UART_duplicate_renewal_6_seconds', updates=updates, renewals=renewals)
++
++            # A CRC-invalid stream must NOT renew a previously valid command.
++            self.phase('watchdog_armed', encode(100,0,0), .45, [100/(math.pi*65/60)]*4)
++            self.send(b'$V,100,0,0*0000\r\n')
++            start = time.monotonic()
++            timeout_rows = []
++            next_send = start
++            while time.monotonic()-start < .85:
++                if time.monotonic() >= next_send:
++                    self.send(b'$V,100,0,0*0000\r\n')
++                    next_send = time.monotonic()+.05
++                with self.monitor._lock:
++                    fault = int(self.monitor.frames[-1][25])
++                assert fault in (0,1), f'unexpected watchdog fault {fault}'
++                row = self.latest('invalid_CRC_watchdog', fault)
++                timeout_rows.append(row)
++                time.sleep(.01)
++            assert timeout_rows[-1]['faults'] == 1, 'invalid CRC renewed watchdog'
++            assert timeout_rows[-1]['target'] == [0]*4 and timeout_rows[-1]['pwm'] == [0]*4
++            self.phase('fault_blocks_valid_move', encode_rpm(4,30), .6, [0]*4, 1)
++            self.stop(fault=1)
++            assert self.rows[-1]['faults'] == 1, 'STOP unexpectedly cleared fault'
++            self.clear()
++            self.phase('explicit_restart_after_CLEAR', encode_rpm(4,12), 1.1, [12]*4)
++            self.stop()
++            self.record('UART_CRC_watchdog_latch_CLEAR_restart', timeout_fault=1)
++
++            # Same-buffer STOP/CLEAR priority is covered by the C/service tests.
++            # UART is a byte stream: one host write can span several 2ms polls,
++            # so it is not evidence that two frames shared a firmware batch.
++            assert self.t.read32(self.s['g_rtos_stats']+8) == 0, 'RTOS control overrun'
++            self.record('RTOS_no_control_overrun', overruns=0)
++            passed = True
++        except BaseException as exc:
++            error = str(exc)
++            raise
++        finally:
++            try:
++                # UART STOP works even if SWD diagnostics fail; no SWD move/stop/clear.
++                self.send(encode(stop=True))
++                time.sleep(.8)
++                with self.monitor._lock:
++                    last = self.monitor.frames[-1] if self.monitor.frames else None
++                assert last is not None and last[27] == 0
++                assert all(last[1+6*i] == 0 and last[5+6*i] == 0 for i in range(4))
++                for channel, data in enumerate(self.saved):
++                    self.configure(channel,data)
++            except BaseException as exc:
++                cleanup_error = str(exc)
++            self.output.parent.mkdir(exist_ok=True)
++            self.output.write_text(json.dumps({'passed':passed and not cleanup_error,
++                'error':error,'cleanup_error':cleanup_error,'transport':'UART COM5 115200 8N1',
++                'temporary_output_limit_permille':200,'checks':self.checks,
++                'transmissions':self.transmissions,'samples':self.rows},
++                ensure_ascii=False,indent=2),encoding='utf-8')
++            if cleanup_error:
++                raise RuntimeError('UART park/config restore failed: '+cleanup_error)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--output', default='tests/serial_control_board_20261018.json')
++    args = parser.parse_args()
++    config = AutoDebugConfig.load(str(ROOT/'autodebug.config.yaml'))
++    monitor = BinaryMonitor(config.serial)
++    engine = AutoDebugEngine(config)
++    engine.serial_mon = monitor
++    output = ROOT/args.output
++    original_wait = monitor.wait_for_result
++
++    def wait_after_serial_checks(**kwargs):
++        bench = SerialBench(engine.probe,monitor,output)
++        try:
++            bench.run()
++        except BaseException as exc:
++            traceback.print_exc()
++            tb = traceback.extract_tb(exc.__traceback__)[-1]
++            return SerialTestResult(False,False,f'[TEST FAILED] host UART suite: {exc}',
++                port=monitor.port,matched_keyword='[TEST FAILED]',
++                assertion_error=str(exc),assert_file=tb.filename,assert_line=tb.lineno)
++        bench.put('g_telemetry_enabled',0,'<B')
++        seq = (bench.u32('g_autodebug_report_request_seq')+1) & 0xffffffff
++        bench.put('g_autodebug_report_request_seq',seq)
++        try:
++            result = original_wait(**kwargs)
++            if result.passed:
++                assert bench.u32('g_autodebug_report_ack_seq') == seq
++                assert bench.u32('g_autodebug_report_result') == 0
++            return result
++        finally:
++            bench.put('g_telemetry_enabled',1,'<B')
++
++    monitor.wait_for_result = wait_after_serial_checks
++    try:
++        result = engine.run_closed_loop(str(ROOT/'MDK-ARM/TB6612.uvprojx'))
++        print(json.dumps({'status':result.final_status,'exit_code':result.exit_code,
++                          'report_path':result.report_path},ensure_ascii=False))
++        return result.exit_code
++    finally:
++        output.with_suffix('.bin').write_bytes(monitor.raw)
++        with monitor._lock:
++            frames = list(monitor.frames)
++        with output.with_suffix('.csv').open('w',newline='',encoding='utf-8') as stream:
++            writer = csv.writer(stream)
++            writer.writerow([f'I{i}' for i in range(41)])
++            writer.writerows(frames)
++
++
++if __name__ == '__main__':
++    sys.exit(main())
+--- before/tests/test_chassis_serial.c
++++ after/tests/test_chassis_serial.c
+@@ -8,7 +8,7 @@
+ volatile uint32_t g_motor_stop_generation, g_test_state, g_tuning_state;
+ static MotorSnapshot snapshot;
+ static MotorResult motor_result=MOTOR_OK, snapshot_result=MOTOR_OK;
+-static unsigned submits,stops,groups;
++static unsigned submits,stops,groups,renewals,clears,rpm_submits;
+ static float wheels[4];
+ MotorResult Motor_GetStatus(MotorStatus *s)
+ {
+@@ -23,6 +23,12 @@
+ }
+ void Motor_StopAll(void)
+ { ++stops; ++g_motor_stop_generation; snapshot.mode=MOTOR_IDLE; memset(wheels,0,sizeof wheels); }
++MotorResult Motor_KeepAlive(void) { ++renewals; return motor_result; }
++MotorResult Motor_SetTargetsRPM(const float v[4])
++{ ++rpm_submits; if(motor_result!=MOTOR_OK) return motor_result;
++  memcpy(wheels,v,sizeof wheels); snapshot.mode=MOTOR_SPEED; return MOTOR_OK; }
++MotorResult Motor_GetFeedback(MotorSnapshot *s) { *s=snapshot; return snapshot_result; }
++void Motor_ClearFaults(void) { ++clears; Motor_StopAll(); snapshot.faults=snapshot.fault_channels=0; }
+ static void pass(const char *s) { printf("COMMAND PASS %02u %s\n",++groups,s); }
+ static size_t make(char *out,const char *payload)
+ { return (size_t)sprintf(out,"$%s*%04X\r\n",payload,Chassis_CRC16((const uint8_t *)payload,strlen(payload))); }
+@@ -32,6 +38,7 @@
+ {
+   memset(&snapshot,0,sizeof snapshot); snapshot.mode=MOTOR_IDLE;
+   g_tuning_state=g_test_state=0; submits=stops=0; motor_result=snapshot_result=MOTOR_OK;
++  renewals=clears=rpm_submits=0;
+   Chassis_SerialInit(); Chassis_SerialPoll(0,0);
+ }
+ int main(void)
+@@ -58,7 +65,7 @@
+   const char *bad[]={"V,151,0,0","V,0,-151,0","V,150,150,0","V,91,120,0","V,0,0,501",
+     "V,0,0,-501","V,0.1,0,0","V,1e2,0,0","V,nan,0,0","V,Inf,0,0","V,,0,0",
+     "V,-,0,0","V,1,0","V,1,0,0,0","V,000001,0,0","V,32768,0,0","V,-99999,0,0",
+-    "V, 1,0,0","V,1,0,0 ","v,1,0,0","STOP,0","CLEAR","V,0,0,+"};
++    "V, 1,0,0","V,1,0,0 ","v,1,0,0","STOP,0","CLEAR,1","V,0,0,+"};
+   for(unsigned i=0;i<sizeof bad/sizeof bad[0];++i) {
+     size_t n=make(wire,bad[i]); v=(ChassisVelocity){7,8,9};
+     assert(Chassis_ParseBytes((const uint8_t *)wire,n,&v)==CHASSIS_INVALID);
+@@ -71,9 +78,9 @@
+   reset(); size_t n=make(wire,"V,100,0,0");
+   for(size_t split=1;split<n;++split) {
+     Chassis_ReceiveBytes((const uint8_t *)wire,split);
+-    assert(submits==split-1);
++    assert(g_chassis_accepted==split-1);
+     Chassis_ReceiveBytes((const uint8_t *)wire+split,n-split);
+-    assert(submits==split && g_chassis_accepted==split);
++    assert(submits==1 && g_chassis_accepted==split);
+   }
+   reset();
+   for(size_t i=0;i<n;++i) Chassis_ReceiveBytes((const uint8_t *)wire+i,1);
+@@ -81,7 +88,7 @@
+   char two[128]; size_t first=make(two,"V,0,100,0"); size_t second=make(two+first,"V,0,0,300");
+   Chassis_ReceiveBytes((const uint8_t *)two,first+second);
+   assert(submits==3 && g_chassis_accepted==3 && wheels[0]<0 && wheels[2]>0);
+-  pass("every possible split, byte-at-a-time and multiple coalesced frames execute each command once");
++  pass("every possible split, byte-at-a-time and coalesced frames accept once; duplicate frames renew");
+ 
+   reset(); n=make(wire,"V,100,0,0");
+   /* Every single bit flip: only hex-letter case changes preserve the frame. */
+@@ -105,7 +112,7 @@
+   Chassis_ReceiveBytes((const uint8_t *)wire,n); assert(submits==1);
+   char long_frame[90]; memset(long_frame,'9',sizeof long_frame); long_frame[0]='$';
+   Chassis_ReceiveBytes((const uint8_t *)long_frame,sizeof long_frame);
+-  Chassis_ReceiveBytes((const uint8_t *)wire,n); assert(submits==2);
++  Chassis_ReceiveBytes((const uint8_t *)wire,n); assert(submits==1 && g_chassis_accepted==2);
+   pass("all single-bit payload/checksum corruptions rejected; hex case accepted; noise/start-marker/overlong recovery");
+ 
+   reset(); n=make(wire,"V,100,0,0");
+@@ -135,6 +142,55 @@
+   snapshot.faults=MOTOR_FAULT_TIMING; Chassis_SerialPoll(0,0); assert(!g_chassis_serial_active);
+   snapshot.faults=0; snapshot_result=MOTOR_BUSY; feed("V,100,0,0"); assert(submits==2);
+   pass("debug/manual/raw-client exclusion, STOP override, latched faults and failed motor submissions");
++  reset(); feed("V,100,0,0");
++  for(unsigned i=0;i<50;++i) feed("V,100,0,0");
++  assert(submits==1 && renewals==50 && g_chassis_target_updates==1 && g_chassis_renewals==50);
++  feed("V,50,0,0"); assert(submits==2 && g_chassis_target_updates==2);
++  motor_result=MOTOR_FAULT; feed("V,50,0,0");
++  assert(g_chassis_last_result==CHASSIS_MOTOR_REJECTED && g_chassis_renewals==50);
++  pass("unchanged velocity renews watchdog only; changed targets apply once and renewal errors remain visible");
++
++  reset();
++  for(unsigned channel=0;channel<=4;++channel) {
++    char payload[32]; sprintf(payload,"R,%u,30",channel); feed(payload);
++    for(unsigned i=0;i<4;++i) assert(wheels[i]==((channel==4 || channel==i)?30:0));
++    feed(payload); assert(g_chassis_renewals==channel+1);
++    sprintf(payload,"R,%u,-12",channel); feed(payload);
++    for(unsigned i=0;i<4;++i) assert(wheels[i]==((channel==4 || channel==i)?-12:0));
++  }
++  assert(rpm_submits==10 && g_chassis_target_updates==10);
++  feed("R,0,0"); assert(!g_chassis_serial_active && snapshot.mode==MOTOR_IDLE);
++  pass("serial RPM selects A-D or all, commits signed updates, renews duplicates and zero stops all");
++
++  reset();
++  const char *bad_rpm[]={"R,5,30","R,-1,30","R,00,30","R,A,30","R,0,391","R,0,-391", "R,0,nan","R,0,1.5","R,0,1e2","R,0,","R,0,+","R,0,30,0","R,0,000001","R,0, 30","CLEAR,0"};
++  for(unsigned i=0;i<sizeof bad_rpm/sizeof bad_rpm[0];++i) feed(bad_rpm[i]);
++  assert(!rpm_submits && !clears && !renewals && !g_chassis_accepted);
++  size_t rpm_n=make(wire,"R,4,30"); wire[rpm_n-3]^=1;
++  Chassis_ReceiveBytes((const uint8_t *)wire,rpm_n);
++  assert(!rpm_submits);
++  rpm_n=make(wire,"R,0,390");
++  for(size_t split=1;split<rpm_n;++split) {
++    Chassis_ReceiveBytes((const uint8_t *)wire,split);
++    Chassis_ReceiveBytes((const uint8_t *)wire+split,rpm_n-split);
++  }
++  assert(g_chassis_accepted==rpm_n-1 && rpm_submits==1);
++  pass("RPM/clear grammar, CRC, limits and every frame split reject malformed commands without side effects");
++
++  reset(); snapshot.faults=MOTOR_FAULT_TIMEOUT;
++  feed("R,0,30"); assert(g_chassis_last_result==CHASSIS_MOTOR_REJECTED && !rpm_submits);
++  feed("CLEAR"); assert(clears==1 && !snapshot.faults && snapshot.mode==MOTOR_IDLE);
++  assert(!g_chassis_serial_active && !rpm_submits);
++  feed("R,0,30"); assert(rpm_submits==1);
++  feed("CLEAR"); assert(g_chassis_last_result==CHASSIS_BUSY && clears==1);
++  Motor_StopAll(); snapshot.motor[0].control_rpm=3.01f; feed("CLEAR"); assert(clears==1);
++  snapshot.motor[0].control_rpm=NAN; feed("CLEAR"); assert(clears==1);
++  snapshot.motor[0].control_rpm=0; snapshot.motor[1].filtered_rpm=4; feed("CLEAR"); assert(clears==1);
++  snapshot.motor[1].filtered_rpm=0; snapshot.faults=MOTOR_FAULT_NO_FEEDBACK;
++  char clear_batch[96]; size_t clear_n=make(clear_batch,"CLEAR"); clear_n+=make(clear_batch+clear_n,"R,4,30");
++  Chassis_ReceiveBytes((const uint8_t *)clear_batch,clear_n);
++  assert(clears==2 && !snapshot.faults && !g_chassis_serial_active && rpm_submits==1);
++  pass("CLEAR only when idle and coasted; explicit fault recovery cannot restart or execute trailing moves");
+   printf("ALL %u COMMAND TEST GROUPS PASSED\n",groups);
+   return 0;
+ }
+--- before/tests/test_chassis_serial_hooks.c
++++ after/tests/test_chassis_serial_hooks.c
+@@ -11,6 +11,10 @@
+ MotorResult Motor_SetTargetsMPS(const float *w)
+ { (void)w; ++submits; return MOTOR_OK; }
+ void Motor_StopAll(void) { ++stops; ++g_motor_stop_generation; }
++MotorResult Motor_KeepAlive(void) { return MOTOR_OK; }
++MotorResult Motor_SetTargetsRPM(const float *w) { (void)w; ++submits; return MOTOR_OK; }
++MotorResult Motor_GetFeedback(MotorSnapshot *s) { *s=(MotorSnapshot){0}; return MOTOR_OK; }
++void Motor_ClearFaults(void) { Motor_StopAll(); }
+ ChassisResult Chassis_MapWheels(const ChassisVelocity *v,float *w)
+ { for(unsigned i=0;i<4;++i) w[i]=v->vx_mps; return CHASSIS_OK; }
+ ChassisResult Chassis_ParseBytes(const uint8_t *p,size_t n,ChassisVelocity *v)
+--- before/tests/test_rtos.c
++++ after/tests/test_rtos.c
+@@ -519,6 +519,55 @@
+   assert(!g_chassis_serial_active); targets_are(0); forced();
+   Motor_ClearFaults(); service(); assert(feedback().mode==MOTOR_IDLE);
+   puts("RTOS PASS 22 live serial renewals preserve missing-wheel-feedback all-output stop and explicit fault-clear semantics");
++}
++static void serial_rpm_tests(uint16_t counts[4])
++{
++  const int zero[4]={0};
++  Motor_ClearFaults(); service();
++  for(unsigned channel=0;channel<=4;++channel) {
++    char payload[32]; sprintf(payload,"R,%u,30",channel); wire_command(payload);
++    assert(g_chassis_serial_active && g_chassis_last_result==CHASSIS_OK);
++    for(unsigned i=0;i<4;++i)
++      assert(feedback().motor[i].target_rpm==((channel==4 || channel==i)?30:0));
++    uint32_t updates=g_chassis_target_updates, renewals=g_chassis_renewals;
++    int delta[4]={0};
++    for(unsigned i=0;i<4;++i) if(channel==4 || channel==i) delta[i]=11;
++    for(unsigned k=1;k<=600;++k) {
++      tuning_tick(counts,delta);
++      if(k%50==0) wire_command(payload); else if(k%10==0) service();
++    }
++    assert(!feedback().faults && g_chassis_target_updates==updates && g_chassis_renewals==renewals+12);
++    sprintf(payload,"R,%u,-12",channel); wire_command(payload);
++    for(unsigned i=0;i<4;++i)
++      assert(feedback().motor[i].target_rpm==((channel==4 || channel==i)?-12:0));
++    wire_command("R,0,0"); targets_are(0); forced();
++  }
++  puts("RTOS PASS 30 serial single/all RPM selection, live signed updates, duplicate-only renewal and zero stop");
++
++  wire_command("R,4,30");
++  wire_command("CLEAR"); assert(g_chassis_last_result==CHASSIS_BUSY); targets_are(30);
++  const int moving[4]={11,11,11,11};
++  for(unsigned k=1;k<=500;++k) {
++    tuning_tick(counts,moving);
++    if(k%50==0) wire_command("R,4,391"); else if(k%10==0) service();
++    if(k<500) assert(!feedback().faults);
++  }
++  assert(feedback().faults==MOTOR_FAULT_TIMEOUT); targets_are(0); forced();
++  wire_command("R,4,30"); assert(g_chassis_last_result==CHASSIS_MOTOR_REJECTED);
++  wire_command("CLEAR"); assert(g_chassis_last_result==CHASSIS_BUSY);
++  for(unsigned k=1;k<=500;++k) { tuning_tick(counts,zero); if(k%10==0) service(); }
++  wire_command("CLEAR"); assert(g_chassis_last_result==CHASSIS_OK && !feedback().faults);
++  assert(!g_chassis_serial_active && feedback().mode==MOTOR_IDLE); targets_are(0); forced();
++  puts("RTOS PASS 31 serial RPM watchdog cannot be renewed by invalid frames; CLEAR requires coasted idle and leaves zero targets");
++
++  char batch[96]; size_t n=(size_t)sprintf(batch,"$CLEAR*%04X\r\n",Chassis_CRC16((const uint8_t *)"CLEAR",5));
++  n+=(size_t)sprintf(batch+n,"$R,4,30*%04X\r\n",Chassis_CRC16((const uint8_t *)"R,4,30",6));
++  memcpy(rx_pending,batch,n); rx_length=(uint16_t)n; service();
++  assert(!rx_length && !g_chassis_serial_active && feedback().mode==MOTOR_IDLE); forced();
++  wire_command("R,0,30"); assert(g_chassis_serial_active);
++  ++g_tuning_request_seq; service(); assert(g_tuning_result==MOTOR_BUSY);
++  wire_command("STOP"); targets_are(0); forced();
++  puts("RTOS PASS 32 CLEAR discards trailing moves; fresh serial RPM starts, excludes debugger clients and STOP cancels it");
+ }
+ int main(void)
+ {
+@@ -567,6 +616,7 @@
+   all_tuning_tests(counts);
+   body_tests(counts);
+   serial_motion_tests(counts);
++  serial_rpm_tests(counts);
+   rpm_update_tests(counts);
+   uint32_t sampled_at=g_rtos_stats.stack_sample_ms, samples=g_rtos_stats.stack_samples;
+   unsigned scans=watermark_calls;
+@@ -582,6 +632,6 @@
+   ++mock_time_ms; AppRTOS_TestServiceStep(); assert(watermark_calls==scans+3);
+   assert(g_rtos_stats.stack_sample_ms==mock_time_ms);
+   puts("RTOS PASS 23 stack diagnostics: initial sample, once-per-second boundary and timestamp wrap; control/RX/service still run every pass");
+-  puts("ALL 29 RTOS TEST GROUPS PASSED");
++  puts("ALL 32 RTOS TEST GROUPS PASSED");
+   return 0;
+ }
+--- before/tests/test_motion_command.py
++++ after/tests/test_motion_command.py
+@@ -3,6 +3,7 @@
+ import subprocess
+ import sys
+ import unittest
++import binascii
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ SCRIPT = ROOT / "tools" / "motion_command.py"
+@@ -12,6 +13,21 @@
+ 
+ 
+ class MotionCommandTests(unittest.TestCase):
++    def test_rpm_and_clear_frames(self):
++        for channel in range(5):
++            for rpm in (0,30,-30,390,-390):
++                wire=module.encode_rpm(channel,rpm)
++                payload=f'R,{channel},{rpm}'.encode()
++                self.assertEqual(wire,b'$'+payload+b'*'+f'{binascii.crc_hqx(payload,0xffff):04X}'.encode()+b'\r\n')
++        self.assertEqual(module.encode_clear(),module.frame('CLEAR'))
++        for channel,rpm in ((5,30),(-1,30),(0,391),(0,1.5),(True,30)):
++            with self.assertRaises(ValueError): module.encode_rpm(channel,rpm)
++
++    def test_extended_cli(self):
++        wire=subprocess.check_output([sys.executable,str(SCRIPT),'--rpm','30','--channel','0'])
++        self.assertEqual(wire,module.encode_rpm(0,30))
++        wire=subprocess.check_output([sys.executable,str(SCRIPT),'--clear'])
++        self.assertEqual(wire,module.encode_clear())
+     def test_golden_frames(self):
+         vectors = [((100, 0, 0), b"$V,100,0,0*2E8D\r\n"),
+                    ((-100, 0, 0), b"$V,-100,0,0*4165\r\n"),
+--- before/tests/test_serial_control.py
++++ after/tests/test_serial_control.py
+@@ -0,0 +1,38 @@
++import sys
++import unittest
++from pathlib import Path
++sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
++from serial_control import stream
++from motion_command import encode,encode_rpm
++
++
++class FakePort:
++    in_waiting=0
++    def __init__(self,fail=False): self.writes=[];self.fail=fail
++    def write(self,data):
++        self.writes.append(data)
++        if self.fail and len(self.writes)==2: raise RuntimeError('simulated write failure')
++    def flush(self): pass
++
++
++class SenderTests(unittest.TestCase):
++    def run_stream(self,port):
++        now=[0.0]
++        def sleep(dt): now[0]+=dt
++        stream(port,encode_rpm(0,30),.3,.05,clock=lambda:now[0],sleep=sleep)
++
++    def test_periodic_send_and_final_stop(self):
++        port=FakePort(); self.run_stream(port)
++        self.assertGreaterEqual(port.writes.count(encode_rpm(0,30)),5)
++        self.assertEqual(port.writes[-1],encode(stop=True))
++
++    def test_write_error_still_attempts_stop(self):
++        port=FakePort(True)
++        with self.assertRaises(RuntimeError): self.run_stream(port)
++        self.assertEqual(port.writes[-1],encode(stop=True))
++
++    def test_invalid_duration_never_sends(self):
++        port=FakePort()
++        for duration in (0,-1,61,float('nan')):
++            with self.assertRaises(ValueError): stream(port,encode_rpm(),duration)
++        self.assertEqual(port.writes,[])
+--- before/README.md
++++ after/README.md
+@@ -1,6 +1,6 @@
+ # STM32H743 / D24A 四路电机控制
+ 
+-当前入口：**`MDK-ARM/TB6612.uvprojx`**。CubeMX配置：`TB6612.ioc`。A左后、B右后、C右前、D左前，轴距204mm、中心轮距226.4mm。2026-10-18用STM32 AutoDebug完成烧录和架空实机修复：四轮反馈符号修正，逐轮30→12→−30→0RPM、五秒停止及COM5串口STOP通过，最终TEST_PASSED/退出码0。137组固件及9项工具检查通过，Keil 0错误0警告，当前已停车。完整证据与局限见[上板修复与验收](AutoDebug上板修复与验收_20261018.md)。保留700/370、780RPM/s、FreeRTOS/DMA、CRC串口及41通道采集；落地移动与厘米级定位仍待验证。
++当前入口：**`MDK-ARM/TB6612.uvprojx`**。CubeMX配置：`TB6612.ioc`。A左后、B右后、C右前、D左前，轴距204mm、中心轮距226.4mm。2026-10-18串口控制优化已烧录并完成COM5架空实测：新增单轮/四轮RPM与停车清故障指令，重复目标只续期；逐轮30→12→−30→0RPM、四轮同步、六方向映射、连续6秒、CRC错误断流停车及显式恢复通过。AutoDebug TEST_PASSED/退出码0，144组固件及14项Python检查通过，Keil 0错误0警告。当前四轮停车、COM5已释放，直接按[串口指令说明](串口移动指令说明_20261008.md)验收；完整证据见[本次报告](串口控制优化与验收_20261018.md)。保留700/370、780RPM/s及41通道采集；落地移动与厘米级定位仍待验证。
+ 
+ RPM调试入口默认只选A（channel=0）；mode=0运行时，同一通道可修改`g_tuning_rpm`后增加`g_tuning_request_seq`实时提交，零速停车，仍从首次启动起五秒全停。新增已接受RPM和剩余时间读回；目标低于30RPM时也执行高输出无反馈停机。[RPM软件修复记录](RPM调试与低速保护修复_20261018.md)保留上板前阶段，当前反馈符号及实测以本次上板报告为准。
+ 
+@@ -29,11 +29,21 @@
+ 
+ 上电停止。500ms未收到有效目标更新或续期会四路停止并锁定故障；无效指令不续期。任一活动通道在本次及前次PWM绝对值均≥200‰、经过启动/换向300ms宽限后，持续500ms没有计数变化会锁定无反馈故障，包含低于30RPM的目标。换向至少空白1ms，PI有积分保护。漏控制周期或采样中断间隔超过1.5ms会触发时序故障。清除故障不会恢复旧目标。
+ 
+-`Chassis_SetVelocity`与`Chassis_MapWheels`已按X型布局启用；串口接收`$V,vx,vy,yaw*CRC16`（整数mm/s、mrad/s）或`$STOP*CRC16`，以CRLF/LF结束。每50～100ms发送完整帧续期，初期平移合速度≤150mm/s、转速绝对值≤500mrad/s。RX与调试客户端由10ms服务任务统一处理，串口运行时调试器不能续期或替换目标；STOP丢弃积压命令。`g_tuning_mode=1`保留手动车体五秒测试，mode=0保留原RPM入口。I32～I35仍按接口A/B/C/D上传，现对应左后/右后/右前/左前；I36～I40为编码器X/Y、航向、时间和有效标志。未加入闭环导航或陀螺/外部定位。当前尺寸记录见`data/chassis_geometry_20261018.json`，旧尺寸JSON保留作历史。
++`Chassis_SetVelocity`与`Chassis_MapWheels`按X型布局启用；串口接收`$V,vx,vy,yaw*CRC16`（整数mm/s、mrad/s）、`$R,channel,rpm*CRC16`（0～3单轮、4四轮，整数±390RPM）、STOP及CLEAR，以CRLF/LF结束。每50～100ms发送完整移动帧续期，重复值只续期；车体平移合速度≤150mm/s、转速绝对值≤500mrad/s。RX与调试客户端由10ms服务任务统一处理，串口运行时调试器不能续期或替换目标；STOP及成功CLEAR丢弃当时积压命令。CLEAR仅停车且速度≤3RPM时接受，清除后需另发移动帧。`g_tuning_mode=1`保留手动车体五秒测试，mode=0保留原RPM入口。I32～I35按接口A/B/C/D上传，现对应左后/右后/右前/左前；I36～I40为编码器X/Y、航向、时间和有效标志。未加入闭环导航或外部定位。尺寸记录见`data/chassis_geometry_20261018.json`。
+ 
+ 本轮将四路默认Kp由370改为700、斜坡由390改为780RPM/s，Ki保持370。D路历史数据拟合的近似模型中，390RPM进入并持续保持滤波±2%的时间估计从1.74s降至1.40s；这不是实测改善。较慢模型中提高Ki会增加超调，故未采用。参数依据、对照测试与回退方法见 [参数优化说明](参数优化说明_20261007.md)。
+ 
+-## 下一步简测
++## 串口验收
++
++当前HEX已经下载，四轮停车。COM5设115200/8N1，文本发送追加真实CRLF，保持架空：
++
++1. 每50～100ms发送`$R,4,30*0571`，四轮30RPM；改为`$R,4,12*4351`应降速，改为`$R,4,-30*1AC7`应反转。
++2. 关闭定时移动发送，再发送`$STOP*AF2E`停车。若停止发送后触发故障1，待轮子停稳发送`$CLEAR*7D0F`，之后重新发送移动帧。
++3. 车体前进用`$V,100,0,0*2E8D`，同样周期续期；其他方向、单轮指令和可直接运行的发送工具见[完整说明](串口移动指令说明_20261008.md)。VOFA与发送工具不能同时独占打开COM5。
++
++本轮结束时上传单位设为RPM/‰，41通道50Hz已恢复；重新上电后默认回到m/s/参考PWM计数。上板测试临时限幅200‰，结束时恢复原配置1000‰。
++
++## Keil调试入口
+ 
+ 1. 退出Keil调试并关闭旧工程，打开 `MDK-ARM/TB6612.uvprojx`，**Rebuild → Download → Debug → Run**。保持底盘架空。
+ 2. 先空闲运行10秒：`g_motor_feedback.faults=0`、PWM=0、`g_rtos_stats.overruns=0`，采样及完成序号持续增加。
+@@ -46,7 +56,8 @@
+ 
+ ## 文件和维护
+ 
+-- [AutoDebug上板修复与验收](AutoDebug上板修复与验收_20261018.md)：当前反馈符号、实机证据、技能闭环状态及使用方法。
++- [串口控制优化与验收](串口控制优化与验收_20261018.md)：本次UART运动实测、故障恢复、重复指令优化和交付清单。
++- [AutoDebug上板修复与验收](AutoDebug上板修复与验收_20261018.md)：此前反馈符号修复、RPM调试器入口与实机证据。
+ - [RPM调试与低速保护修复](RPM调试与低速保护修复_20261018.md)：运行中RPM提交、默认A单轮、读回变量、低速无反馈保护及上板前135组检查记录。
+ - [轮位与尺寸调整说明](轮位与尺寸调整说明_20261018.md)：此前整组换插、0～3单轮接口、新尺寸、方向标定及当时126组检查记录。
+ - [四路驱动接线](四路驱动接线.md)：电机、编码器、舵机、串口、STBY及ADC连接。
+@@ -62,7 +73,7 @@
+ - [串口移动指令说明](串口移动指令说明_20261008.md)：PA10接收、CRC/单位/续期、可复制六方向指令和STOP、互斥及同步VOFA采集。
+ - [代码优化说明](代码优化说明_20261009.md)：400→16字节状态快照、换算缓存、诊断1Hz、逐位行为对照及编译资源变化。
+ - `Core`：应用及外设源码；`Drivers`：STM32 HAL/CMSIS；`Libs/FreeRTOS`：实际参与编译的内核与CMSIS适配层。
+-- `tests`：模拟测试源码、夹具、最新验证记录；`tests/run_tests.ps1`为137组固件检查（含三个周期的原实现对照；新低速保护另有专项断言），`tests/test_motion_capture.py`为5项CSV兼容检查，`tests/test_motion_command.py`为4项指令工具检查。
++- `tests`：模拟测试源码、夹具、最新验证记录；`tests/run_tests.ps1`为144组固件检查（含三个周期原实现对照及保护专项），Python工具检查共14项：CSV兼容5、指令生成6、实际发送工具3。
+ - `data`：历史实测数据和分析报告，保持当时单位解释。
+ - `archive/历史备份_20261007.zip`：历史源码备份、被合并的旧说明、清理前源码/配置和HEX；压缩包已校验。
+ 
+--- before/FreeRTOS四路控制与测试说明.md
++++ after/FreeRTOS四路控制与测试说明.md
+@@ -0,0 +1,108 @@
++# STM32H743 四路控制：FreeRTOS / 1kHz 版本
++
++当前轮位：A左后、B右后、C右前、D左前；轴距204mm、中心轮距226.4mm，反馈符号+1/−1/−1/+1。2026-10-18最新串口控制优化已烧录：V车体速度、R单轮/四轮RPM、STOP和停车CLEAR；重复目标只续期。144组固件及14项Python检查通过，Keil 0错误0警告；COM5运动自测与AutoDebug闭环退出码0，结束停车并释放串口。操作与证据见[本次验收报告](串口控制优化与验收_20261018.md)。此前反馈修复与五秒调试测试见[上板修复说明](AutoDebug上板修复与验收_20261018.md)；下面2026-10-09段落保留当时优化范围。
++
++2026-10-09更新：已接入CRC串口移动，并完成轻量状态快照、控制换算缓存及诊断降频。125组固件检查及9项Python检查通过，完整编译0错误0警告，尚未烧录或实测；具体开销、对照证据和资源变化见[代码优化说明](代码优化说明_20261009.md)。原FreeRTOS CMSIS-RTOS2、USART1 TX DMA以及 **Kp=700、Ki=370、斜坡780RPM/s** 保持。引脚、四路方向、65mm轮径、22569计数/圈、上电停止和手动测试入口保持。参数选择及回退见[参数优化说明](参数优化说明_20261007.md)。
++
++## 运行架构
++
++| 项目 | 本版设置 |
++|---|---|
++| CPU | 400MHz，VOS1，HSI→PLL；I/D Cache 开启 |
++| AHB / APB | 200MHz / 100MHz；APB 定时器时钟 200MHz |
++| TIM5 四路 PWM | 20kHz，PSC=0，ARR=9999 |
++| TIM6 编码器采样和控制触发 | 1kHz，PSC=199，ARR=999 |
++| TIM12 双舵机 | 保持 50Hz，PSC=199，ARR=19999 |
++| FreeRTOS tick | 1kHz；SysTick 由 CMSIS-RTOS2 适配层提供 |
++| HAL 毫秒计时 | TIM7 独立 1kHz，IRQ优先级4，不调用 RTOS API |
++| USART1 TX | DMA1 Stream0，Normal，字节传输，内存递增；DMA与USART中断均启用 |
++| USART1 RX | 逐字节中断→256字节环形缓冲→服务任务，CRC车体速度、RPM、STOP、停车CLEAR |
++| motor_1kHz 任务 | 优先级5，TIM6 直接通知，依次计算四路并提交输出 |
++| serial 任务 | 优先级2，每2ms处理DMA发送调度；VOFA仍为50Hz |
++| service 任务 | 优先级1，每10ms处理最多128字节RX、调试器、旧测试、位置、舵机、电压 |
++
++采用本机 STM32Cube H7 V1.13.0 所带 FreeRTOS **V10.6.2**，使用兼容 ARMclang 的 Cortex-M7 GCC 语法移植层。CubeMX 的 `osKernelInitialize → MX_FREERTOS_Init → osKernelStart` 是唯一启动流程；三个应用任务在 `AppRTOS_Init` 中用原生静态接口创建。CubeMX生成的静态 `defaultTask` 启动后立即退出；内核保留静态 idle/timer 任务。为兼容 CMSIS-RTOS2，内核同时支持动态分配，预留4KiB堆；当前应用任务不用堆。任务栈、四路控制状态和内核任务状态放入 DTCM，链接脚本为 `MDK-ARM/rtos_memory.sct`。
++
++`SVC_Handler`、`PendSV_Handler` 仅由 `port.c` 提供，`SysTick_Handler` 仅由 `cmsis_os2.c` 提供；`stm32h7xx_it.c` 不再定义它们。TIM6/TIM7 共用 main.c 中的 HAL 定时器回调，分别派发控制采样和 HAL 计时。
++
++厂家 `Balance_task` 在100Hz任务中依次采集和控制四路，PI为 `Pwm += Kp*(error-last_error)+Ki*error`。本版沿用四路共用一个任务、每路独立 PI 状态的设计，以硬件定时器通知代替软件延时触发，并将周期缩短为1ms。
++
++选择400MHz是为了覆盖较早的 H743 修订版本；480MHz须先确认支持该频率的芯片修订版并调整供电等级。依据 [ST 数据手册](https://www.st.com/resource/en/datasheet/stm32h743vi.pdf) 的 rev Y / rev V 频率说明。Flash等待采用保守的4周期。
++
++## 控制算法和数据含义
++
++- 默认 `kp=700`，保留厂家“参考PWM计数/(m/s)”单位；`ki=370` 保留“每10ms的离散增益”参数单位。1ms更新时实际使用 `ki*0.001/0.010=37`。修改周期时不能把370直接当作每次积分增益。四路控制初值与调试配置初值共用头文件中的默认参数。
++- `raw_rpm` 是每1ms的瞬时计数速度。新增 `control_rpm` 是末尾最多5ms的计数平均，PI使用它，降低短周期整数计数量化。启动时按实际已有的1～5个样本换算，停车时仍采集编码器。
++- `filtered_rpm` 为显示滤波，系数从原0.25/10ms换成约0.02836/1ms，维持相同物理时间常数；它没有进入 PI。
++- 390RPM 对应 **146.6985计数/ms**；5ms对应733.4925计数。理想恒速整数计数模拟中，5ms估计误差小于0.54RPM；这不是实物精度承诺。
++- 默认斜坡780RPM/s，390RPM指令理论爬升时间为0.50s；实际电机收敛时间需测量。保留 ±390RPM 目标、±1000‰ 输出、条件积分保护、停止/换向清零积分、完整1ms换向空白、500ms指令超时、300ms启动宽限和500ms无反馈保护。
++- VOFA为115200/8N1、JustFloat、50Hz，默认41通道；I0～I35保留，I36～I40新增编码器X/Y/航向及位置时间/有效标志。pose开关置0可选36，motion开关置0可选32。原始速度槽是1ms瞬时速度，PI反馈看`control_rpm`；距离使用累计计数，不积分抽样速度。
++- 服务任务10ms更新编码器位置估计，三角函数与积分在开中断状态运行，仅最终小快照发布短暂关中断；新计算不进入1kHz控制段。位置时间单独上传，实际栈余量、耗时和调度仍需板端采集确认。
++- 41通道50Hz占物理带宽约72.9%，单帧约14.58ms；1kHz控制不会把VOFA上传提高到1kHz，当前波特率无法承载1kHz完整数据流。
++
++TIM6中断只采集计数、检查时序并通知任务。上个采样未完成，或定时中断间隔超过1.5ms时，中断立即强制四路PWM低并锁定 **故障4（控制时序故障）**。旧故障1=指令超时、2=无反馈，多个故障可按位组合。故障清除不恢复旧目标。该检测需要中断能够执行，不能代替独立硬件断电保护；电压检测仍只检测电源电压，STBY继续由跳线帽使能。
++
++## 修改参数和底盘接口
++
++代码中的停车后参数接口仍为 `Motor_GetConfig(channel,&p)`、`Motor_Configure(channel,&p)`；配置包含 `kp`、`ki`、`slew_rpm_s`、`output_limit`、`encoder_sign`。这些参数按路独立，运行中修改该路会被拒绝。四路目标通过 `Motor_SetTargetsRPM()` 或 `Motor_SetTargetsMPS()` 一次提交；`Motor_KeepAlive()`续期，`Motor_GetFeedback()`读取完整一致快照，`Motor_GetStatus()`读取16字节时间/故障/模式快照且不续期。栈水位在第一次服务后每1000ms扫描一次，`stack_sample_ms/stack_samples`记录更新时刻和次数；1kHz控制、100Hz服务与位置更新频率保持。
++
++调试器配置顺序：
++
++1. 写 `g_motor_stop_request=1`，等待四路停止、五秒测试结束。
++2. 选择 `g_motor_config_channel`，填写 `g_motor_config_request` 全部字段。2026-10-18上板修正后A/D反馈符号=+1，B/C=−1；选择通道不会自动载入该通道配置。
++3. 将 `g_motor_config_seq` 增加1，检查 `g_motor_config_ack` 和 `g_motor_last_result=0`。
++4. 设置目标数组后增加 `g_motor_submit_seq` 才会启动；超过500ms不续期仍停机。五秒测试入口会自行续期，简测优先使用它。`g_tuning_mode=0`时channel默认0（A单轮），0～3选择单轮，显式设4一次提交四轮同RPM目标。运行中同通道修改RPM并增加`g_tuning_request_seq`可调速，零速提交停车，更新不延长五秒；其他通道或mode请求仍BUSY且被消耗。具体VOFA记录流程见 [四轮同步测试与数据采集](四轮同步测试与数据采集.md)。
++
++底盘入口位于 `Core/Inc/chassis_command.h` / `Core/Src/chassis_command.c`：
++
++- `ChassisVelocity`：`vx_mps`向前、`vy_mps`向左、`yaw_rad_s`逆时针。
++- `Chassis_SetVelocity()`：调用运动学映射、验证四路速度，再一次提交；不会静默截断超限速度。
++- `Chassis_MapWheels()`：弱函数，当前默认实现按X型布局及204mm轴距、226.4mm中心轮距映射，轮序A左后、B右后、C右前、D左前；旋转系数215.2mm。2026-10-18整组换插和标定迁移见[调整说明](轮位与尺寸调整说明_20261018.md)。
++- `Chassis_ParseBytes()`：弱函数，默认验证单个完整ASCII/CRC16速度帧或STOP。跨块状态和100ms半帧期限由`chassis_serial.c`处理，任意字节及非法帧不能启动或续期电机。
++- `Chassis_SerialPoll()`与`Chassis_ReceiveBytes()`均由服务任务调用，所有串口/调试/测试客户端单一任务管理，防止异步争抢目标。串口运行期间调试目标、续期和测试请求返回BUSY；500ms无有效移动帧仍四路全停。具体协议、单位、校验和例子见[串口移动指令说明](串口移动指令说明_20261008.md)。
++
++USART1 波形上传已使用 DMA。256字节发送缓冲区位于 DMA 可访问的 AXI SRAM，按32字节对齐，每次复制数据后清理缓存，再启动发送。100ms发送超时采用非阻塞中止，完成中止前不复用缓冲区；串口接收继续使用中断。DMA只减少发送中断开销，不改变115200波特率带宽。
++
++## Keil简要测试
++
++1. 退出当前调试，关闭旧工程，打开新入口 **`MDK-ARM/TB6612.uvprojx`**，Rebuild，确认0错误0警告，再下载新版。当前仅保留这一个工程入口；关闭旧工程再重开可避免使用缓存的旧选项。底盘架空，测试时保持Run；先发停机请求再暂停、单步或打断点。
++2. Watch添加 `g_rtos_stats`、`g_motor_feedback`、`g_tuning_mode`、`g_tuning_channel`、`g_tuning_rpm`、`g_tuning_request_seq`、`g_tuning_ack_seq`、`g_tuning_state`、`g_tuning_result`、`g_tuning_applied_rpm`、`g_tuning_applied_channel`、`g_tuning_remaining_ms`、`g_motor_stop_request`、`g_motor_clear_request`。applied系列为读回值；反馈结构由控制任务持续覆盖，勿写它来设置目标。
++3. 上电空闲运行10秒：检查 `core_clock_hz=400000000`，`sample_seq`/`completed_seq`持续增加（读取瞬间可差1），`overruns=0`、`faults=0`、实际PWM=0，三项 `*_stack_words`不为0。
++   同时打开 VOFA（115200、8N1、JustFloat），检查 `g_uart1_tx_frames`持续增加（约50帧/秒），`g_uart1_tx_errors=0`、`g_uart1_tx_timeouts=0`。`g_uart1_tx_active`周期性为1是正常发送状态。观察TX用 `huart1.hdmatx`，它应指向 `hdma_usart1_tx`，实例为 `DMA1_Stream0`。
++4. 四轮一起测试时，选择 `g_tuning_channel=4`，停车后设 `g_telemetry_units=0` 并让VOFA先记录2秒，再设RPM并增加请求序号。先四轮 **+30、-30、+60、-60RPM**，每次约5秒全停后再记录1秒。单轮测试仍选择0/1/2/3。正常运行 `state=1`，完成 `state=2`；若故障为4，先检查暂停/断点和时序数据，停机后清故障，再发新序号。
++5. 四路正常后，仅对D路复测上一批 **±300、-350、-380、-390RPM**，每次5秒。先在同一固件停车配置为370/370、390RPM/s取得基线，再停车配置为700/370、780RPM/s取得对照，保持其他条件一致并保存VOFA CSV。参数只能停车后修改，配置前读取并保留该路encoder_sign。旧正反向计数检查仍可用 `g_test_request=1`，与闭环简测互斥。
++
++本次请记录：
++
++| 数据 | 用途 |
++|---|---|
++| 每路目标、斜坡、实际/滤波RPM、PWM、故障 | 比较启动、超调、稳态误差和抖动 |
++| 到达目标±5%、±2%的时间 | 首次进入后至测试结束保持在带内；新斜坡理论0.50s。优先与同一固件基线比较，旧D路数据约1.50s/1.76s |
++| `control_max_cycles`、`latency_max_cycles`、`overruns` | 确认1kHz能及时完成；周期数÷400得到微秒 |
++| 三项 `*_stack_words` | 剩余栈水位，单位32位字；乘4得到字节 |
++
++`control_max_cycles/400000*100%`是最坏控制计算与输出占一个1ms周期的比例，未包含全部中断、通信和调度开销，不能当作整机CPU使用率。应有明显周期余量，`overruns`必须保持0。没有实测这些值之前不继续提高控制频率。
++
++## 验证记录
++
++- 当前串口优化版：144组固件与14项Python检查通过，包含重复指令续期、RPM选择/调速/换向/零速、CLEAR状态约束、实际服务任务断流/互斥及尾随命令丢弃。Keil 0错误0警告，COM5架空运动和AutoDebug闭环退出码0。见[本次验收](串口控制优化与验收_20261018.md)。
++- 此前实时开销优化版：125组固件检查与5项CSV、4项指令工具检查通过，新增状态快照、栈诊断周期与时间环绕、弱解析器漏字段拒绝及三种周期的逐位对照。Keil 0错误0警告，日志`MDK-ARM/code_optimization_20261009.log`。见[代码优化说明](代码优化说明_20261009.md)。
++- 此前累计位移版：95组固件检查与4项CSV检查通过，36通道帧、单位独立的正负位移及计数保留均通过。Keil日志`MDK-ARM/encoder_distance_20261007.log`，这是此前36通道版本的验证记录。
++- 此前四轮同步版：在原86组基础上新增6组实际1ms配置的RTOS/驱动联合测试，共92组通过。四轮±30/60/150/300/390RPM、同周期启动斜坡、五秒停止、运行中请求拒绝、取消、全路超时及单路无反馈全停均通过；单轮兼容及原32通道上传回归通过。Keil Rebuild 0错误0警告，日志 `MDK-ARM/four_wheel_tuning_20261007.log`。此为32通道历史版本记录，软件结果不代表带载性能。
++- 原10ms配置下56组回归，核对厂家PI轨迹与原接口。
++- 串口DMA12组；实际1ms配置8组；底盘默认拒绝及扩展实现2组；RTOS硬件模拟6组，连同原56组，共84组通过。DMA测试覆盖复制数据、32字节对齐、缓存清理顺序、延期中止期间缓冲区保护及错误恢复。
++- 参数调整后以上84组再次通过，另加2组近似模型响应检查，共86组；响应检查覆盖648种通道/方向/目标/模型组合，最坏滤波超调估计4.776%、最坏±2%时间回退20ms，高速平均改善约0.284s。该结果依赖模型，不是芯片或负载验证。
++- RTOS模拟覆盖启动顺序、中断仅采样、任务提交、任务漏周期、延迟中断、故障锁定/清除和DWT计数回绕；未在主机模拟FreeRTOS实际上下文切换。
++- 主工程和CubeMX重新生成、自动恢复应用集成的副本：0错误、0警告；发送缓冲区在链接图中的地址为 `0x24000020`，大小256字节，三个RTOS异常入口均只有一份实现。
++- 编译/运行测试记录：`MDK-ARM/rtos_dma_release_20261007.log`、`tests/serial_results.txt`、`tests/1khz_results.txt`、`tests/rtos_results.txt`；CubeMX记录为 `tests/cubemx_rtos_dma_hook_verified.log`，重新生成后的编译记录为 `tests/rtos_dma_regeneration_build_20261007.log`。
++- 参数优化版Keil Rebuild为0错误0警告，日志为 `MDK-ARM/parameter_optimization_20261007.log`。未进行本版实物测试，不能据模型估计声称实际稳态时间已经缩短；负载响应、稳定性和RTOS时序需实测确认。
++
++## CubeMX重新生成
++
++打开根目录 `TB6612.ioc`，可在 Middleware and Software Packs → FREERTOS 中看到 CMSIS_V2，System Core → SYS 的 Timebase Source 为 TIM7，Connectivity → USART1 → DMA Settings 中存在 USART1_TX / DMA1 Stream0 / Normal。无需额外手工开启第二套RTOS启动。
++
++CubeMX负责时钟、引脚、外设和 CMSIS-RTOS2 启动；应用任务使用原生静态接口。库放在 `Libs/FreeRTOS`，避开CubeMX可能清理的`Middlewares`目录。Project Manager → Advanced Settings 中配置生成后运行 `tools/post_generate_rtos_dma.cmd`，自动恢复用户模块、单一CM7移植层、包含目录、完整浮点校验和DTCM/AXI链接布局。本机隔离副本已验证自动脚本执行并重新编译通过。
++
++生成后关闭旧Keil工程再重新打开，并Rebuild。若项目移动或本机Python路径改变，更新生成后脚本路径及脚本内Python路径；可手动双击 `tools/post_generate_rtos_dma.cmd` 补做集成，再运行 `tests/check_project.ps1`。不要在 `stm32h7xx_it.c` 中另加 SVC/PendSV/SysTick 定义。
++
++库来自本机已安装的STM32Cube包，附带源文件许可头保留。历史备份已校验压缩到 `archive/历史备份_20261007.zip`；实测记录整理在 `data`。当前总览和目录说明见 [README](README.md)。
+--- before/串口移动指令说明_20261008.md
++++ after/串口移动指令说明_20261008.md
+@@ -0,0 +1,96 @@
++# 串口移动指令与同步采集
++
++USART1接收CRC完整帧控制指令，VOFA同时接收41通道JustFloat数据。2026-10-18新增串口单轮/四轮RPM调速及停车清故障入口；重复有效目标只续期。上板证据与验收范围见[串口控制优化与验收](串口控制优化与验收_20261018.md)，编码器位置精度仍待落地校准。
++
++当前轮序为A左后、B右后、C右前、D左前，轴距204mm、中心轮距226.4mm、旋转系数215.2mm，X型65mm麦克纳姆轮。四轮反馈符号已按实机修正为+1/−1/−1/+1，电气输出方向为−1/−1/+1/+1；此前修复证据见[上板修复记录](AutoDebug上板修复与验收_20261018.md)。
++
++## 接线和串口设置
++
++使用3.3V USB-TTL模块：模块TX→PA10（小车RX），模块RX→PA9（小车TX），GND共地。USART1为115200、8N1、无流控。普通RS-232电平不能直接接到这两个引脚。
++
++接收沿用逐字节中断和256字节环形缓冲，ISR只存字节；100Hz服务任务每次最多读取128字节并解析、提交四轮目标。完整短帧正常调度下约在下一次10ms服务周期处理，实际时延和1kHz控制调度需板端验证。波形上传继续由独立通信任务调度DMA1 Stream0，50Hz。接收不占用发送DMA缓冲。
++
++## 指令格式
++
++```text
++$V,vx,vy,yaw*CCCC\r\n
++$R,channel,rpm*CCCC\r\n
++$STOP*CCCC\r\n
++$CLEAR*CCCC\r\n
++```
++
++`vx`、`vy`、`yaw`为十进制整数：vx正向前，vy正向左，yaw正为逆时针旋转。vx/vy单位**mm/s**，yaw单位**mrad/s**。例如100mm/s=0.10m/s，300mrad/s=0.30rad/s。`+`或`-`号均可；不接受小数、空格、科学计数法、NaN或Inf。命令名称为大写。
++
++初期平移合速度`vx²+vy² ≤ 150²`，角速度`|yaw| ≤ 500`，即0.15m/s及0.5rad/s。超限拒绝整帧，不截断单个分量；四轮映射仍验证±390RPM限制。串口限值在`Core/Inc/chassis_command.h`，以后可在落地验证后调整；通用SDK和原RPM测试范围不受这些串口限值约束。
++
++CCCC为四位十六进制**CRC-16/CCITT-FALSE**（poly=0x1021，init=0xFFFF，不反射，xorout=0），覆盖`$`与`*`之间的ASCII字节，两个标记和行尾不参与。校验码字母大小写均可。标准测试字符串`123456789`的校验值为29B1。最长64字节，必须以LF结束，支持CRLF；`\r\n`在上面表示真正的回车换行字节0D 0A，不能发送反斜杠和字母r/n。
++
++下面每行校验码已计算，可复制进串口软件，启用追加CRLF；如果输入已经包含行尾，关闭额外追加即可。
++
++| 动作 | 完整文本（后接CRLF） |
++|---|---|
++| 前进0.10m/s | `$V,100,0,0*2E8D` |
++| 后退0.10m/s | `$V,-100,0,0*4165` |
++| 左移0.10m/s | `$V,0,100,0*794F` |
++| 右移0.10m/s | `$V,0,-100,0*5DC7` |
++| 逆时针0.30rad/s | `$V,0,0,300*98C5` |
++| 顺时针0.30rad/s | `$V,0,0,-300*114F` |
++| 停车 | `$STOP*AF2E` |
++
++`$R`中的channel为0=A左后、1=B右后、2=C右前、3=D左前、4=四轮。rpm是−390～390的整数。选择单轮时，其他三轮目标同时置零；rpm=0使四轮停车。相同入口可在运行中调速、换向或切换所选轮子，四路目标一次提交。RPM指令是直接轮速接口，不受车体速度的150mm/s限值约束；首次验收从30RPM开始。
++
++| 动作 | 完整文本（后接CRLF） |
++|---|---|
++| A左后30RPM | `$R,0,30*CF80` |
++| B右后30RPM | `$R,1,30*B934` |
++| C右前30RPM | `$R,2,30*22E8` |
++| D左前30RPM | `$R,3,30*545C` |
++| 四轮30RPM | `$R,4,30*0571` |
++| 四轮12RPM | `$R,4,12*4351` |
++| 四轮−30RPM | `$R,4,-30*1AC7` |
++| 四轮零速停车 | `$R,4,0*547C` |
++| 停车后清故障 | `$CLEAR*7D0F` |
++
++任意速度帧可用`python tools/motion_command.py --vx 80 --vy 60 --yaw 200`生成；`--rpm 30 --channel 4`生成四轮RPM帧，`--stop`/`--clear`生成停车/清故障帧，`--hex`输出含行尾的十六进制字节。这个工具只打印指令。
++
++需要直接发送时，使用已安装pyserial的Python运行`tools/serial_control.py`：
++
++```powershell
++& 'C:\Users\whw\.codex\skills\stm32-autodebug\.venv\Scripts\python.exe' tools/serial_control.py --port COM5 --rpm 30 --channel 4 --seconds 3
++& 'C:\Users\whw\.codex\skills\stm32-autodebug\.venv\Scripts\python.exe' tools/serial_control.py --port COM5 --vx 100 --seconds 3
++& 'C:\Users\whw\.codex\skills\stm32-autodebug\.venv\Scripts\python.exe' tools/serial_control.py --port COM5 --clear
++```
++
++发送工具默认每50ms发送，限定时长结束或Ctrl+C退出时发送STOP；清故障与停车只发送一次。运行目录为工程根目录。运行前关闭VOFA等占用COM5的程序；需要同时采集时，直接使用VOFA的定时文本发送功能。
++
++## 续期、停车和故障
++
++- 移动期间**每50～100ms重发一次完整有效V或R帧**。相同目标只调用续期，不重复映射或提交目标；改变目标才重新提交，原PI状态和斜坡连续运行。持续更新可连续运行，串口入口没有原调试测试的五秒截止时间。仅发一次将在500ms看门狗到期时停止并锁定超时故障；非法帧、半帧、噪声和调试器续期不会续期串口控制。
++- 有效STOP或有效全零速度帧立即提交四轮输出归零，取消调试测试。机械惯性仍可能使轮子滑行；收到STOP的当前读取批次后续字节与未读缓冲被丢弃，避免积压移动命令重新启动。外部停止、清故障也丢弃积压命令。需要再次移动时，在停车处理完成后发送新帧。
++- CRC或字段错误不改变目标；等待下一帧或由原看门狗停车。半帧从`$`起总计100ms未完成即丢弃，超长帧丢弃，遇到新`$`重新同步。UART错误/溢出清空缓冲并改变连续性编号，不能把缺字节前后的半帧拼接成指令。接收重新启动失败时，服务任务继续尝试恢复接收。
++- 串口控制与原五秒调试测试、逐轮正反转诊断互斥。调试测试进行中移动帧返回BUSY，STOP仍可取消；串口控制期间调试器目标、续期和测试请求被消费并拒绝，不排队、不延长串口续期。
++- 指令超时、无反馈、控制时序故障由1kHz控制路径锁定并四轮全停。STOP保留故障。先关闭定时移动发送、发送STOP，等待轮子停稳，再发`$CLEAR*7D0F`；CLEAR只接受空闲、四路目标/PWM均为0且控制/滤波速度绝对值均≤3RPM的状态，否则返回BUSY。清除后仍停车，随后另发新移动帧。CLEAR同样丢弃当时已缓冲的尾随命令。一个上位机write可能跨多次板端解析，不能把“CLEAR与移动拼在一起发送”当作清除后重启握手。
++
++## VOFA采集和首次验证
++
++1. 在Keil打开`MDK-ARM/TB6612.uvprojx`，Rebuild并下载最新HEX；底盘先架空，保持Run。先空闲10秒，确认四路输出0、faults=0、overruns=0、RX/TX错误不增加。
++2. VOFA串口设置115200/8N1、JustFloat，默认41通道50Hz。用同一串口软件的ASCII定时发送功能，每50～100ms发上表前进帧，启用CRLF，同时记录目标/实际速度、PWM、轮周累计位移及X/Y/航向。一个串口由一个上位机程序打开；另开串口助手可能争用端口。
++3. 先每个方向运行约1～2秒，发送STOP并停止定时发送，继续记录至少2秒直到位移稳定。确认方向与轮序，随后低速落地做距离、横移和转角校准。
++4. 人为停止定时发送，确认最后有效更新后500ms触发故障1并四轮输出归零；恢复发送不应自行清除故障。完成此验证后排查并显式清故障，再发新帧。
++
++MCU发送端只上传JustFloat二进制，**没有文本ACK**，避免干扰波形。可用四轮目标通道确认执行结果；Keil Watch中查看：
++
++| 变量 | 含义 |
++|---|---|
++| `g_chassis_accepted` / `g_chassis_rejected` | 已执行命令数 / 完整帧或半帧等拒绝数 |
++| `g_chassis_target_updates` / `g_chassis_renewals` | 新目标提交数 / 重复有效移动帧续期数 |
++| `g_chassis_last_result` | 0成功，1非法，2未支持/尚无结果，3电机拒绝，4忙 |
++| `g_chassis_serial_active` | 串口拥有速度控制时为1 |
++| `g_chassis_rx_bytes` | 进入帧解析器的字节数，含噪声及STOP批次丢弃字节 |
++| `g_chassis_partial_timeouts` / `g_chassis_rx_resets` | 半帧超时 / 接收连续性改变次数 |
++| `g_uart1_rx_errors` / `g_uart1_rx_dropped` | HAL接收错误 / 丢弃字节数（含显式停止清空） |
++| `g_uart1_rx_gap_epoch` | 错误、溢出或主动清空后的接收连续性编号 |
++
++实现：`chassis_command.c`负责纯帧校验与X型运动学，`chassis_serial.c`负责跨块状态、限时与控制互斥，`control_uart.c`负责中断缓冲与连续性，`app_rtos.c`在服务任务统一处理RX和调试客户端。生成后集成脚本已注册新模块，原参数700/370、780RPM/s保持。
++
++当前串口优化证据见`tests/validation_summary.md`、`tests/serial_control_manifest_20261018.json`及[验收报告](串口控制优化与验收_20261018.md)。本次修改前93文件备份为`archive/串口控制优化前_20261018.zip`。2026-10-08/09清单与调试记录保留为历史，不能替代当前HEX与实机结果。
+--- before/串口控制优化与验收_20261018.md
++++ after/串口控制优化与验收_20261018.md
+@@ -0,0 +1,75 @@
++# 串口控制优化与实机验收
++
++2026-10-18完成本地修改、Keil编译、烧录及COM5实机自测，AutoDebug最终 **TEST_PASSED / 退出码0**。当前四轮停车、故障0，串口已释放，可直接验收。
++
++## 控制行为
++
++- 车体速度V协议兼容原指令；新增`R,channel,rpm`直接控制单轮或四轮，运行中可调速、换向、切换轮子，零速四轮停车。channel 0/1/2/3/4分别为A左后/B右后/C右前/D左前/四轮。
++- 重复的有效V/R目标仅调用KeepAlive，不重复计算映射和提交目标；改变目标才提交，PI与斜坡继续运行。新增`g_chassis_target_updates`、`g_chassis_renewals`供读回。
++- 新增`CLEAR`串口恢复入口：仅在空闲、四轮目标和PWM为0、控制及滤波速度绝对值≤3RPM时接受。清故障不启动，须随后另发移动帧。运行中CLEAR返回BUSY。
++- 保留500ms有效指令看门狗、错误CRC不续期、故障锁定、STOP优先、无反馈及控制时序保护。STOP和成功CLEAR丢弃当时已缓冲的尾随命令；串口是字节流，一个上位机write不保证对应一个板端处理批次。
++- 保留Kp=700、Ki=370（按10ms定义）、斜坡780RPM/s、原轮序/尺寸/极性、FreeRTOS任务与41通道上传布局。未调整PI增益或新增自动导航。
++
++## 直接验收
++
++COM5，115200、8N1，ASCII文本，每条追加真正的CRLF（0D 0A）。移动帧每50～100ms重复发送。保持四轮架空。
++
++| 动作 | 完整文本，另追加CRLF |
++|---|---|
++| A左后30RPM | `$R,0,30*CF80` |
++| B右后30RPM | `$R,1,30*B934` |
++| C右前30RPM | `$R,2,30*22E8` |
++| D左前30RPM | `$R,3,30*545C` |
++| 四轮30RPM | `$R,4,30*0571` |
++| 四轮12RPM | `$R,4,12*4351` |
++| 四轮−30RPM | `$R,4,-30*1AC7` |
++| 车体前进100mm/s | `$V,100,0,0*2E8D` |
++| 停车 | `$STOP*AF2E` |
++| 停稳后清故障 | `$CLEAR*7D0F` |
++
++先周期发送四轮30RPM，再换12RPM、−30RPM。结束时关闭周期移动发送并发STOP。仅发一次移动帧会在500ms断流后锁定故障1；这时待停稳发CLEAR，随后重新发移动帧。
++
++本次结束时VOFA为41通道50Hz，单位RPM/‰，I25为故障、I27为模式；I1/7/13/19为四轮目标，I3/9/15/21为原始RPM，I5/11/17/23为PWM。重启后单位默认恢复m/s/参考PWM计数。固件无文本ACK，以目标、模式及故障通道确认结果。
++
++也可在工程根目录运行发送工具，默认每50ms、运行指定秒数、结束及Ctrl+C时发STOP：
++
++```powershell
++& 'C:\Users\whw\.codex\skills\stm32-autodebug\.venv\Scripts\python.exe' tools/serial_control.py --port COM5 --rpm 30 --channel 4 --seconds 3
++```
++
++VOFA与这个工具不能同时独占COM5；同时采集时使用VOFA内置的定时文本发送。更多方向、CRC规则和生成工具见[串口说明](串口移动指令说明_20261008.md)。
++
++## 已执行的验证
++
++144组固件检查、14项Python工具检查通过。固件检查包括60组电机、18组UART/DMA、10组生产1kHz、7组运动学/里程计、1组运动学钩子、10组命令、1组命令钩子、32组RTOS、2组近似响应模型和3组原控制对照；原路径605338次逐位状态对照一致。模型结果仍仅为估计。Python检查为5项CSV、6项指令生成、3项发送工具退出/错误处理。
++
++Keil Armclang6.24完整编译0错误、0警告，Code=80888、RO-data=1572、RW-data=336、ZI-data=26444。固件由[stm32-autodebug技能](C:/Users/whw/.codex/skills/stm32-autodebug/SKILL.md)工具链完成“烧录保持halt→打开COM5→resume”。验收使用`tools/autodebug_serial_test.py`：运动、停车、清故障均真实写入UART；SWD仅设置临时输出限幅、采集单位、读取停车诊断和请求最终空闲自检令牌。
++
++本次测试临时输出限幅200‰，记录的PWM绝对峰值99‰；结束后通过配置邮箱成功回执恢复原配置（默认1000‰）。普通41通道上传已恢复，板子持续运行且停车，未保留运动发送进程。
++
++15项实机验收项通过，包括逐轮调速/换向、四轮同步、六方向轮速映射、连续6秒、错误CRC不续期、超时锁定后有效移动仍被拒绝、STOP保留故障、停车CLEAR与新帧重启，以及RTOS overruns=0。
++
++| 单轮测试 | +30RPM末段均值 | +12RPM末段均值 | −30RPM末段均值 |
++|---|---:|---:|---:|
++| A左后 | 31.14 | 13.70 | −29.66 |
++| B右后 | 31.05 | 13.03 | −29.61 |
++| C右前 | 30.10 | 13.16 | −29.47 |
++| D左前 | 29.61 | 13.32 | −29.21 |
++
++均值来自每阶段末约400ms累计编码器位移差和板端时间，阶段分别约1.6/1.1/1.5秒，属于短时动态检查。四轮同步+30RPM末段均值为29.47、29.35、29.45、29.39RPM。车体前进连续发送约6秒，丢弃初始采集过渡后的板端有效区间5680ms；只提交1次新目标、95次重复续期。主机请求发送周期50ms，Windows实际调度约60～65ms，仍在50～100ms续期范围内。
++
++六方向指令对应的四轮目标及反馈符号均通过；架空条件下没有实测底盘位移。旋转+200mrad/s短段的四轮均值为−18.08、14.36、12.70、−12.77RPM，名义绝对目标约12.65RPM，表明低速瞬态/轮间差异仍存在，不能将本次“方向和控制入口通过”理解为低速精度标定完成。
++
++测试最终目标/PWM/故障均为0，四轮原始RPM均为0。固件健康空闲检查通过后才输出令牌；工具进一步测得HAL/RTOS时基1002.3/1004.3Hz，期望1000Hz，最终进程退出0。
++
++本任务首次运行在停车CLEAR阶段因上位机采样窗口过短而失败，保存于`tests/serial_control_attempt01_20261018.log/.json`及工具历史；仅延长主机观察窗口，第二次通过。未把失败记录删除或当作固件故障处理。
++
++## 证据与边界
++
++- [最终诊断](MDK-ARM/diagnostic_report.json)、[完整闭环日志](tests/serial_control_closed_loop_20261018.log)、[固件回归日志](tests/serial_control_regression_20261018.log)。
++- [板端验收JSON](tests/serial_control_board_20261018.json)含15项检查、720次串口发送、4306次主机轮询。轮询包含重复读取，不能当作独立采样数。
++- [41通道CSV](tests/serial_control_board_20261018.csv)共2379帧，前24帧为适配器中复位前残留数据；从板端时间回到0.019秒起为本轮2355帧。原始二进制保留在同名`.bin`中，没有删改原始证据。
++- [交付校验清单](tests/serial_control_manifest_20261018.json)、[相对修改前备份的差异](tests/serial_control_changes_20261018.diff)。本次修改前备份`archive/串口控制优化前_20261018.zip`含93文件，SHA256=942ced5901cd01079068ce2982fad2040f41bfe5161f8bb39523c5f003ab9f05。
++- 已烧录HEX：`MDK-ARM/TB6612/TB6612.hex`，SHA256=`1fe65db341bd65baba5fe749049339b7e63a576e0341d0aad58a8daa128662a2`。
++
++四轮架空条件沿用用户此前确认。编码器方向和RPM换算基于现有22569计数/圈及65mm轮径；未使用外部转速计校准。尚未验证带载、高转速、落地轨迹和厘米级定位，编码器里程计也不能补偿麦克纳姆轮滑移。
+--- before/tests/validation_summary.md
++++ after/tests/validation_summary.md
+@@ -0,0 +1,102 @@
++## 2026-10-18 串口控制优化：当前版本
++
++- 新增R单轮/四轮RPM和停车CLEAR，重复有效V/R仅续期，改变目标才提交；STOP/CLEAR丢弃当时已缓冲的尾随命令，500ms断流故障仍锁定。
++- 144组固件检查通过：电机60、串口18、生产1kHz10、底盘7、钩子1、命令10、命令钩子1、RTOS32、模型2、控制对照3；14项Python检查通过（CSV5、生成6、发送3），605338次原路径逐位对照通过。
++- Keil 0错误0警告，Code=80888、RO=1572、RW=336、ZI=26444；已烧录。AutoDebug本任务第2轮TEST_PASSED/退出码0，HAL/RTOS时基1002.3/1004.3Hz。本任务第1轮为上位机停车采样窗口过短的断言失败，保留日志，修正脚本后通过，未因此改动固件。
++- 通过COM5实际发送720批命令；四轮分别30→12→−30→0RPM、四轮同步、六方向目标/反馈符号、前进持续6秒、错误CRC不续期、超时故障阻止重启、STOP保留故障、停车CLEAR及新帧重启通过。6秒重复目标提交1次/续期95次，overruns=0，结束目标/PWM/故障均为0。15项板端验收项通过。
++- 测试临时限幅200‰，随后通过配置邮箱确认恢复原配置，普通41通道上传启用，单位保持RPM/‰；COM5已关闭。CSV有2379帧，前24帧为复位前适配器残留，本次新时间段2355帧；JSON含4306次轮询（含重复读取）及720次发送，不把轮询数当独立采样数。
++- 证据：`serial_control_regression_20261018.log`、`serial_control_closed_loop_20261018.log`、`serial_control_board_20261018.json`及bin/csv、`serial_control_manifest_20261018.json`、`../MDK-ARM/diagnostic_report.json`。HEX SHA256=1fe65db341bd65baba5fe749049339b7e63a576e0341d0aad58a8daa128662a2。完整报告`../串口控制优化与验收_20261018.md`。
++- 架空短时动态测试不证明落地轨迹、负载/高转速性能或厘米级定位精度；PI保持700/370，斜坡780RPM/s。
++
++## 2026-10-18 AutoDebug上板反馈极性修复：此前版本
++
++- 实测四轮正输出计数均负，反输出均正；编码器符号由−1/+1/+1/−1修正为+1/−1/−1/+1，输出符号、PI、尺寸保持。手动自检现在拒绝整组反向反馈，避免“两次符号相反即通过”的误判。
++- 137组固件检查通过（电机60、串口18、1kHz10、底盘7、底盘钩子1、命令6、命令钩子1、RTOS29、响应模型2、控制参考3），9项Python工具检查通过；既有605338次控制对照通过，新行为另有专项断言。Keil 0错误0警告，Code=78168、RO=1504、RW=336、ZI=26408。
++- 已烧录并按20%限幅逐轮实测30→12→−30→0RPM：四轮均能降速、反转、停车；五秒停止、COM5 STOP/CRC、零故障及overruns=0通过。末约400ms累计位移得到的+30/+12/−30实测分别为A 29.88/13.40/−30.22、B 28.30/14.32/−28.18、C 29.80/13.51/−29.31、D 29.61/13.82/−28.96RPM，属于短时动态测试，不作为稳态精度标定。
++- 技能第5轮TEST_PASSED/退出码0，收到固件通过令牌；HAL/RTOS时基1002.0/1004.0Hz，期望1000Hz。最终停车，测试前限幅参数已恢复，普通41通道上传恢复。HEX SHA256=a5498b3ec00d45a1446b926c7e5d8bed2a8e04eed086650ca3b7b2bbb00db63e。
++- 当前证据：`../MDK-ARM/diagnostic_report.json`、`autodebug_verified_20261018.log`、`autodebug_motor_verified_20261018.json`及同名bin/csv；软件`autodebug_firmware_regression_20261018.log`、`autodebug_python_20261018.log`；清单`autodebug_manifest_20261018.json`，完整说明`../AutoDebug上板修复与验收_20261018.md`。此前DP/IDCODE和串口断流报告留在`.autodebug`历史中，未冒充通过。
++- 新增故障追踪与手动请求的空闲验收令牌；未注入HardFault、未进行落地/带载/高转速或厘米级定位验收。正常上电仍不自动启动或输出验收文字。
++
++## 2026-10-18 RPM调试与低速保护：上板前版本
++
++- 确认旧活动测试无条件BUSY，拒绝用户RPM+序号更新；成功续期还会掩盖结果。现允许RPM模式的同通道运行中提交，零速停机、非法值停机拒绝，其他所有权/通道/模式仍互斥；五秒截止保持。默认channel=0，只选A，新增已接受值及剩余时间读回。
++- 删除低于30RPM时的无反馈检测豁免；保留当前/前次输出≥200‰、启动/换向300ms宽限及连续500ms零脉冲条件。错误的非零方向/比例未纳入本次检测。
++- 135组固件检查通过：电机59、串口17、生产1kHz 10、底盘7、钩子1、命令6、命令钩子1、RTOS29、响应模型2、控制参考对照3。原夹具保持不变，已有对照路径605338次逐位一致，新低速保护行为由专项断言验证。9项Python检查通过。
++- Keil Armclang6.24编译0错误0警告，Code=74296、RO-data=1488、RW-data=336、ZI-data=26392；HEX SHA256=e9c47d31c1510868c79110f946d30ff735e6c8146242517c800aa586ac100060。700/370、780RPM/s和输出上限保持。
++- 完整日志`rpm_debug_test_run_20261018.log`；RTOS初次日志汇总文字误写23（有29条PASS），修正并单独重编/重跑后见`rpm_debug_rtos_final_20261018.log`。工具日志`rpm_debug_python_20261018.log`，构建`../MDK-ARM/rpm_debug_build_20261018.log`，清单`rpm_debug_manifest_20261018.json`，说明`../RPM调试与低速保护修复_20261018.md`。
++- COM5约3秒只读接收0字节，未写入指令。Keil仅查看编辑界面；本次未下载、未开始调试或启动电机。实机过快原因和本次调速效果尚未确认，未新增稳态或定位实测；此前连接问题不能视为已修复。
++
++## 2026-10-18 轮位、整组换插和底盘尺寸：此前版本
++
++- 用户确认原B/C/D/A整组电机及编码器接到新A/B/C/D；现为A左后、B右后、C右前、D左前。输出符号迁移为−1/−1/+1/+1，编码器符号为−1/+1/+1/−1；板上字母接口GPIO不变。
++- 轴距204mm、轮内距196mm、轮宽30.4mm，中心轮距226.4mm、旋转系数215.2mm；速度分配和编码器里程计逆解同步，保留X型65mm轮及45°滚子假设。
++- 126组固件检查及9项Python检查通过；新增每路正负实际GPIO断言，六方向/复合速度和位置积分使用新物理轮位。控制参考夹具保持原文件，仅在对照初始化时显式匹配新编码器配置；605338次相同配置下逐位状态比较通过。
++- 修改前与当前RTOS模拟程序均复现本机Windows栈展开异常；仅在MinGW/Win64测试桩采用配对GCC内建跳转后，完整回归脚本退出0，不改变MCU的RTOS实现。
++- Keil 0错误0警告，Code=73960、RO-data=1488、RW-data=336、ZI-data=26364；已生成HEX，未下载或操作电机。当前清单`wheel_layout_manifest_20261018.json`、软件日志`wheel_layout_test_run_20261018.log`、构建日志`../MDK-ARM/wheel_layout_build_20261018.log`、说明`../轮位与尺寸调整说明_20261018.md`。此前记录保留旧轮位及其验证范围。
++
++## 2026-10-09 控制与服务代码优化：历史版本
++
++- 新增16字节`Motor_GetStatus`替代命令/测试管理的400字节完整反馈读取；空闲管理省去诊断快照。固定单位和速度窗口系数初始化计算，停止轴在状态转换时清零，栈诊断首次及每1000ms更新。1kHz控制、100Hz RX/位置、50Hz采集及原700/370、780RPM/s、协议与保护保持。
++- 125组固件检查通过：电机57、串口17、生产1kHz 8、位置/映射7、弱钩子1、串口协议6、串口扩展1、RTOS23、近似响应模型2、控制等价对照3。新检查验证状态快照不续期/中断状态/故障一致性，水位首次/1000ms/时间环绕，弱解析器缺字段拒绝；实际RTOS串口六方向、停止丢弃积压、看门狗和单轮反馈缺失全停回归通过。
++- 修改前控制源来自90文件备份。三种周期（1/2/10ms）各100000随机控制步，含参数配置、方向、无效输入、停止/清故障与时钟环绕；另有长时间断流、无反馈、空闲滑行和换向路径。总605338次逐位反馈/PI/配置/计数与保护状态对照一致。5项CSV、4项指令工具检查通过。
++- Keil Armclang6.24最终完整编译0错误0警告，Code=73928、RO-data=1488、RW-data=336、ZI-data=26364。对比优化前Code增加400字节、ZI增加48字节。静态服务栈1176→1080字节，通信栈1032字节；仍分配2048/3072字节，未知路径及运行时余量待板端核对。
++- 最终ARM控制函数的VDIV静态指令位置8→2，固定比例缓存消除了重复除法；这不是执行时间百分比。保持`-ffp-mode=full`及原变量计算顺序，NaN/Inf验证继续生效。主日志`code_optimization_test_run_20261009.log`，构建日志`../MDK-ARM/code_optimization_20261009.log`，对照片段`code_optimization_tick_before_20261009.txt`与`code_optimization_tick_after_20261009.txt`，当前清单`code_optimization_manifest_20261009.json`。
++- 尚未下载固件、未操作实物。软件行为对照与编译证明本次局部开销优化，CPU运行时间、稳态时间和厘米级定位没有新增实测数据；下载后按`../代码优化说明_20261009.md`复核。修改前备份`../archive/代码优化前_20261008.zip`。
++
++## 2026-10-08 串口移动指令：代码优化前版本
++
++- USART1接收CRC-16/CCITT-FALSE文本速度帧及STOP；整数mm/s、mrad/s，初期合平移速度≤150mm/s、角速度绝对值≤500mrad/s。保留RX中断缓冲和TX DMA，VOFA仍为41通道50Hz。服务任务每10ms最多读取128字节，统一处理串口、调试器和测试客户端。完整指令必须每50～100ms重发；串口无自动续期及五秒截止。
++- 119组固件检查通过：电机56、串口17、生产1kHz 8、运动学/里程计7、弱钩子1、串口协议6、RTOS硬件模拟22、近似响应模型2。新增覆盖每个拆包位置、逐字节/多帧、CRC已知值、字段/整数溢出/限幅、单比特损坏、100ms半帧超时和时钟环绕、UART连续性断点、溢出/重启失败恢复、六方向实际驱动目标、连续运行6秒、客户端互斥、500ms断流边界、停止丢弃当前批次及缓冲的旧移动帧、无反馈四轮全停。无效帧和调试器续期不能延长串口看门狗。
++- 5项既有CSV兼容检查及4项指令生成工具检查通过；固定前进帧`$V,100,0,0*2E8D`与STOP帧`$STOP*AF2E`通过独立生成工具和固件解码器验证。工具只打印指令，不开串口或操作硬件。
++- Keil Armclang6.24最终完整编译0错误0警告，Code=73528、RO-data=1488、RW-data=336、ZI-data=26316。静态调用图服务任务最大已知栈1176/2048字节、通信任务1032/3072字节；未计未知调用和板端上下文实际余量，仍需检查栈水位及调度。软件日志`serial_motion_test_run_20261008.log`、构建日志`../MDK-ARM/serial_motion_20261008.log`，源码/HEX与备份校验见`serial_motion_manifest_20261008.json`。
++- 本次未下载固件、未连接串口或操作电机。原700/370、780RPM/s及定位算法保持；实际落地运动、串口时延、全双工采集和厘米级定位仍待验证。STOP使输出立即归零，不代表机械速度瞬间为零。操作见`../串口移动指令说明_20261008.md`。
++
++## 2026-10-08 X型麦克纳姆运动学、位置估计与车体测试：串口修改前版本
++
++- 用户确认X型65mm麦克纳姆轮。名义L=0.171m、W=0.2414m，标准45°滚子和对称矩形布局假设，旋转系数0.2062m。A/B/C/D=左前/左后/右后/右前；x前、y左、逆时针yaw正。运动学已启用，串口字节解析仍拒绝未指定协议。
++- 106组固件软件检查通过：电机56、串口16、实际1kHz 8、运动学/里程计7+扩展钩子1、RTOS 16、近似响应模型2。新增覆盖六个物理方向、已知组合目标、解析圆弧/采样分段一致性、计数超过2^53仍保留微增量、时间/角度环绕、非法计数和显式恢复，以及六方向五秒测试、续期/请求互斥/取消/超时/单轮反馈丢失全停。
++- `g_tuning_mode=0`保留原RPM模式；1为手动车体速度五秒测试，平移合速度≤0.15m/s、角速度绝对值≤0.5rad/s，默认仍mode=0且上电不运行。`g_chassis_pose`由100Hz服务任务发布，基于累计整数增量，double内部积分；短暂关中断只用于快照发布，三角函数在开中断状态运行。停车后可请求局部位置归零，保持编码器累计计数。
++- 默认41通道50Hz，I0～I35保留，I36～I40新增X/Y/航向、位置时间和有效标志；可选36/32通道。帧168字节，84000bit/s，占115200/8N1的72.9%。5项CSV兼容检查通过，包含41通道姿态单位和I40状态检查。软件记录`mecanum_test_run_20261008.log`。
++- Keil Armclang6.24完整编译0错误0警告，Code=70728、RO-data=1488、RW-data=336、ZI-data=26216，日志`../MDK-ARM/mecanum_odometry_20261008.log`。源码/HEX验证清单`mecanum_odometry_manifest_20261008.json`，修改前备份`../archive/麦克纳姆运动学修改前_20261008.zip`。
++- 未下载固件、未操作实物。以上为软件模拟及编译结果，板端栈余量、1kHz调度和41通道发送仍需验证；编码器估计未包含打滑/陀螺校正，厘米级定位尚未验收，未加入到点闭环导航。
++
++## 2026-10-07 四轮累计编码器位移：运动学修改前版本
++
++- 默认36通道、50Hz；原I0～I31保留，新增I32～I35为A/B/C/D累计编码器轮周位移（始终米），来自同一快照的64位计数。停止/清故障不清零，停止滑行继续累计，初始化归零。`g_telemetry_motion_enabled=0`可退回旧32通道；切换时停车并开始新记录。
++- 95组固件软件检查通过：电机56、串口15、实际1kHz 8、底盘默认/扩展2、RTOS 12、近似响应模型2。新增3组串口检查覆盖36通道帧长/帧尾/DMA复制、正负64位距离/停车移动/单计数分辨率和32通道兼容；原映射/状态与单位回归通过。扩展1kHz停机检查确认真实累计计数保留、闲置计数、清故障不归零和初始化归零。
++- 另4项CSV兼容检查通过：32/36布局、速度单位独立的米位置、错误/错序表头拒绝、无效位置导致断段、复位断段。执行`test_motion_capture.py`。
++- Keil Armclang6.24完整Rebuild：0错误0警告，Code=64648、RO-data=1192、RW-data=336、ZI-data=26076，日志`../MDK-ARM/encoder_distance_20261007.log`，当前HEX`../MDK-ARM/TB6612/TB6612.hex`。源码/HEX哈希及数据复核见`encoder_distance_manifest_20261007.json`；修改前备份`../archive/累计位移采集修改前_20261007.zip`。
++- 本次未下载固件、未操作实物。36通道一帧148字节，50Hz约74000bit/s（115200/8N1的64.2%），板端发送及调度仍待验证。PI参数保持700/370、斜坡780RPM/s，下一步为低速落地距离校准；未假定底盘尺寸或启用X/Y/航向映射。
++- 最新CSV仍是32通道实测：4100帧、两组+90/−90/−180/+300RPM，故障0、PWM峰值679‰；空闲段有2.6秒缺口，各测试连续。周期位移为拟合模型估计，厘米级定位尚未实测验收。报告`../data/reports/四轮新测试与移动定位影响_20261007.md`。
++
++## 2026-10-07 四轮同步测试：累计位移修改前版本
++
++- `g_tuning_channel=4` 为新增默认四轮同步选择，0～3单轮入口保留；一次原子提交同RPM目标，每路独立PI。默认30RPM，手动增加请求序号才启动，五秒自动全停，每100ms续期；运行中新请求不延时、不排队。
++- 全部92组软件测试通过：原86组，加6组实际1ms RTOS/驱动联合检查。新增覆盖四轮±30/60/150/300/390RPM、同一首周期斜坡、五秒边界、非法输入、重复请求、停止/清故障取消、500ms全路超时、C路反馈丢失全路停止。原单轮和32通道串口映射/单位测试通过。
++- Keil Armclang6.24完整Rebuild：0错误0警告，Code=64036、RO-data=1192、RW-data=336、ZI-data=26076。日志 `../MDK-ARM/four_wheel_tuning_20261007.log`；源码/HEX清单 `four_wheel_tuning_manifest_20261007.json`。
++- 当前轮次未下载或操作实物电机；VOFA采集保持50Hz/32通道，具体步骤见 `../四轮同步测试与数据采集.md`。此前C/D单轮实测归于参数修改后报告，不代表新增四轮模式已实测。
++- 修改前相关文件与HEX备份 `../archive/四轮同步测试修改前_20261007.zip`。
++
++## 2026-10-07 参数优化：四轮同步修改前版本
++
++- 四路默认Kp=700、Ki=370（每10ms），1ms实际积分增益37；默认斜坡780RPM/s。控制初值和调试配置初值共用 `MOTOR_DEFAULT_SLEW_RPM_S`，原目标范围、限幅和保护逻辑保持。
++- 原84组回归全部通过，另加2组响应模型检查，共86组。648种通道/方向/目标/近似模型组合中，最坏超调估计4.776%，最坏±2%时间回退20ms；高速平均改善约0.284s。单路拟合模型390RPM的±5%/±2%时间估计为1.16s/1.40s，原参数同模型为1.50s/1.74s。
++- 历史D路数据训练预测RMSE约0.79RPM；保留-350/-380/-390RPM验证段，RMSE约1.07/1.33/1.15RPM。拟合记录 `motor_dynamics_fit_20261007.json`；候选与慢模型记录 `motor_parameter_*.csv`。
++- Keil Armclang6.24完整Rebuild：0错误0警告，Code=64004、RO-data=1192、RW-data=304、ZI-data=26080。日志 `../MDK-ARM/parameter_optimization_20261007.log`；新固件与源码清单 `parameter_optimization_manifest_20261007.json`。
++- 本次未烧录、未启动电机；模型结果不证明实机改善。优化前源码/配置/固件已校验备份至 `../archive/参数优化前_20261007.zip`。对照和回退见 `../参数优化说明_20261007.md`。
++
++## 2026-10-07 FreeRTOS入口修复与USART1 TX DMA：优化前版本
++
++- SVC/PendSV只在CM7 port中定义；SysTick由CMSIS-RTOS2提供，HAL独立使用TIM7。IOC已启用FREERTOS/CMSIS_V2及USART1_TX DMA1 Stream0。
++- 三个应用任务仍静态分配；CubeMX静态defaultTask启动后退出，idle/timer静态分配，内核为CMSIS2兼容预留4KiB动态堆。
++- DMA发送缓冲区32字节对齐、256字节、AXI SRAM地址0x24000020；发送前清Cache，异步超时中止完成前保持缓冲区所有权。USART接收仍为IT。
++- 原电机56组、串口DMA12组、1kHz 8组、底盘2组、RTOS模拟6组，共84组通过；工程配置检查通过。软件模拟不证明芯片实际DMA或上下文切换性能。
++- 主工程和真实CubeMX重新生成后自动执行集成脚本的副本，Keil Armclang6.24均0错误0警告，Code=63988、RO-data=1192、RW-data=304、ZI-data=26080。
++- 日志：../MDK-ARM/rtos_dma_release_20261007.log、cubemx_rtos_dma_hook_verified.log、rtos_dma_regeneration_build_20261007.log。源码/HEX清单：rtos_dma_release_manifest_20261007.json。
++- HEX SHA256：225C8CB876E33A3AC25510C079AADBCFACD37976F1D75F896C091B3F561A0F48. 修改前源码/配置备份：../archive/历史备份_20261007.zip。
++- 本版未烧录、未进行实物测试；详见../README.md。历史验证记录已归档。
++
++
++## 工程清理验证
++
++仅保留 `MDK-ARM/TB6612.uvprojx` 工程入口。55个注册源码全部存在；清理后84组测试通过、完整Keil Rebuild 0错误0警告，HEX哈希保持不变。历史备份压缩校验后按用户确认删除原目录；实测数据移动到data，内容未改。约删除171.8MiB冗余文件，归档约24.1MiB，净减少约147.7MiB。删除范围与归档哈希见cleanup_manifest_20261007.json。

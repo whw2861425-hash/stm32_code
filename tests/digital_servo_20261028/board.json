@@ -1,0 +1,22 @@
+{
+  "passed": false,
+  "error": "mailbox acknowledgement/postcondition timed out",
+  "cleanup_error": "No UART telemetry",
+  "execution": "AutoDebug engine build/flash/halt/open UART/resume",
+  "command_transport": "SWD production servo mailboxes; UART wheel STOP only",
+  "pulse_bounds_us": [
+    1400,
+    1600
+  ],
+  "checks": [],
+  "selected_channels": [
+    1
+  ],
+  "samples": [],
+  "final_state": null,
+  "limitations": [
+    "No external waveform or shaft-position measurement",
+    "Angle/timed-move APIs verified by existing host tests; board phase uses pulse mailbox",
+    "Disabling PWM does not switch servo power off"
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "before": {
+    "cpu_halted": false,
+    "uwTick": 285420,
+    "g_uart2_tx_frames": 14269,
+    "g_uart2_tx_bytes": 2397192,
+    "g_uart2_tx_busy": 0,
+    "g_uart2_tx_errors": 0,
+    "g_uart2_tx_timeouts": 0,
+    "g_uart2_rx_bytes": 207,
+    "g_uart2_rx_errors": 669,
+    "g_telemetry_frames": 14271,
+    "g_telemetry_dropped": 0,
+    "g_telemetry_errors": 0,
+    "g_vofa_invalid": 0,
+    "g_telemetry_enabled": 1,
+    "g_chassis_csv_enabled": 0,
+    "g_uart2_tx_active": 0,
+    "g_servo_request_us": [
+      0,
+      0,
+      0
+    ],
+    "g_servo_applied_us": [
+      0,
+      0,
+      0
+    ],
+    "rtos": [
+      285450,
+      285450,
+      0,
+      1065,
+      1587,
+      1862,
+      705,
+      510,
+      212,
+      400000000,
+      285010,
+      286
+    ],
+    "faults": {
+      "cfsr": 0,
+      "hfsr": 0
+    },
+    "tim12": {
+      "cnt": 10257,
+      "psc": 199,
+      "arr": 19999,
+      "ccr1": 0,
+      "ccr2": 0
+    },
+    "tim16_ccr1": 0,
+    "gpiob_idr": 3152,
+    "gpiod": {
+      "moder": 4283821055,
+      "idr": 64,
+      "afrl": 124780544
+    },
+    "usart2": {
+      "cr1": 45,
+      "cr3": 1,
+      "brr": 868,
+      "isr": 6426640
+    }
+  },
+  "after": {
+    "cpu_halted": false,
+    "uwTick": 286610,
+    "g_uart2_tx_frames": 14329,
+    "g_uart2_tx_bytes": 2407272,
+    "g_uart2_tx_busy": 0,
+    "g_uart2_tx_errors": 0,
+    "g_uart2_tx_timeouts": 0,
+    "g_uart2_rx_bytes": 219,
+    "g_uart2_rx_errors": 669,
+    "g_telemetry_frames": 14330,
+    "g_telemetry_dropped": 0,
+    "g_telemetry_errors": 0,
+    "g_vofa_invalid": 0,
+    "g_telemetry_enabled": 1,
+    "g_chassis_csv_enabled": 0,
+    "g_uart2_tx_active": 1,
+    "g_servo_request_us": [
+      0,
+      0,
+      0
+    ],
+    "g_servo_applied_us": [
+      0,
+      0,
+      0
+    ],
+    "rtos": [
+      286640,
+      286640,
+      0,
+      1138,
+      1587,
+      1862,
+      705,
+      510,
+      178,
+      400000000,
+      286010,
+      287
+    ],
+    "faults": {
+      "cfsr": 0,
+      "hfsr": 0
+    },
+    "tim12": {
+      "cnt": 122,
+      "psc": 199,
+      "arr": 19999,
+      "ccr1": 0,
+      "ccr2": 0
+    },
+    "tim16_ccr1": 0,
+    "gpiob_idr": 3152,
+    "gpiod": {
+      "moder": 4283821055,
+      "idr": 64,
+      "afrl": 124780544
+    },
+    "usart2": {
+      "cr1": 45,
+      "cr3": 129,
+      "brr": 868,
+      "isr": 6426832
+    }
+  },
+  "uart_bytes": 13568,
+  "runtime_device": {
+    "device": "COM5",
+    "description": "USB 串行设备 (COM5)",
+    "serial_number": "123456"
+  },
+  "operations": "Attach without reset/halt; read memory/registers; serial STOP only; no servo activation"
+}

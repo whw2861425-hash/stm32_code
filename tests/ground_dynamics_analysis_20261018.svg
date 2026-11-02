@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1120" height="790" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1120 790" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1120" height="790"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-790)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="65" y="760" style="font-family: Helvetica-Bold; font-size: 18px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1520) scale(1,-1)">Ground steady travel and short-pulse repeatability</text>
+			<text x="65" y="738" style="font-family: Times-Roman; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1476) scale(1,-1)">Encoder-derived quantities only; external distance and angle were not measured</text>
+			<g transform="">
+				<g transform="">
+					<g transform="">
+						<path d="M 65,435 L 1065,435 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 182.647059,435 L 182.647059,430 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 476.764706,435 L 476.764706,430 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 770.882353,435 L 770.882353,430 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 1065,435 L 1065,430 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,182.647059,430)">
+							<text x="-2.5" y="-10.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-20) scale(1,-1)">5</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,476.764706,430)">
+							<text x="-5.0" y="-10.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-20) scale(1,-1)">10</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,770.882353,430)">
+							<text x="-5.0" y="-10.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-20) scale(1,-1)">15</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,1065,430)">
+							<text x="-5.0" y="-10.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-20) scale(1,-1)">20</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 65,435 L 65,675 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 65,435 L 60,435 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 65,495 L 60,495 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 65,555 L 60,555 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 65,615 L 60,615 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 65,675 L 60,675 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,60,435)">
+							<text x="-15.0" y="-4.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">140</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,60,495)">
+							<text x="-15.0" y="-4.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">145</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,60,555)">
+							<text x="-15.0" y="-4.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">150</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,60,615)">
+							<text x="-15.0" y="-4.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">155</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,60,675)">
+							<text x="-15.0" y="-4.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">160</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<polyline points="70.88092 565.9386, 76.76901 558.3102, 82.64993 566.7533, 88.53085 588.7483, 94.41176 586.8434, 100.2927 575.985, 106.1808 562.1063, 112.0617 559.1491, 117.9426 552.6387, 123.8235 564.5828, 129.7044 560.2366, 135.5925 533.6311, 141.4735 563.7672, 147.3544 549.1081, 153.2353 527.9295, 159.1162 540.6892, 165.0043 563.7301, 170.8852 559.6964, 176.7661 565.9386, 182.6471 548.2925, 188.528 532.5441, 194.4161 557.2241, 200.297 538.2478, 206.1779 529.5571, 212.0588 564.0391, 217.9397 536.6167, 223.8278 555.8664, 229.7088 551.8249, 235.5897 538.5161, 241.4706 536.3448, 247.3515 553.1807, 253.2396 546.1055, 259.1205 556.7077, 265.0014 570.283, 270.8824 549.6518, 276.7633 552.9052, 282.6514 539.328, 288.5323 558.8791, 294.4132 545.3038, 300.2941 577.0725, 306.175 555.6239, 312.0631 552.6134, 317.944 572.4544, 323.825 578.4282, 329.7059 577.3479, 335.5868 595.5341, 341.4749 571.0525, 347.3558 558.3389, 353.2367 571.3669, 359.1176 553.1807, 364.9986 570.0076, 370.8867 565.3611, 376.7676 538.2496, 382.6485 565.3895, 388.5294 546.1229, 394.4103 550.4692, 400.2984 566.4401, 406.1793 589.0166, 412.0603 572.7262, 417.9412 575.173, 423.8221 569.1991, 429.7102 524.4098, 435.5911 560.7821, 441.472 555.8886, 447.3529 545.8511, 453.2339 559.1581, 459.122 563.7319, 465.0029 555.8921, 470.8838 557.7988, 476.7647 559.6911, 482.6456 548.8344, 488.5337 540.9518, 494.4146 559.9701, 500.2956 546.9314, 506.1765 529.2889, 512.0574 518.9652, 517.9455 505.7026, 523.8264 531.7321, 529.7073 559.1509, 535.5882 553.9891, 541.4692 571.6459, 547.3572 572.6782, 553.2382 560.7821, 559.1191 573.0017, 565 596.0779, 570.8809 581.6834, 576.769 569.97, 582.6499 535.5274, 588.5308 506.2127, 594.4118 537.4305, 600.2927 531.4602, 606.1808 548.0045, 612.0617 570.8268, 617.9426 542.3133, 623.8235 552.1004, 629.7044 551.0022, 635.5925 533.0917, 641.4735 551.5459, 647.3544 562.957, 653.2353 554.8047, 659.1162 552.1039, 665.0043 540.9446, 670.8852 526.0193, 676.7661 537.1658, 682.6471 556.4466, 688.528 570.0112, 694.4161 551.2486, 700.297 565.3966, 706.1779 557.5269, 712.0588 541.2365, 717.9397 550.7303, 723.8278 560.202, 729.7088 557.7988, 735.5897 567.3068, 741.4706 559.6803, 747.3515 560.7821, 753.2396 549.3693, 759.1205 551.0022, 765.0014 560.7893, 770.8824 561.8624, 776.7633 565.1248, 782.6514 576.744, 788.5323 559.4228, 794.4132 555.6239, 800.2941 555.8957, 806.175 571.3633, 812.0631 569.1697, 817.944 566.4769, 823.825 569.1956, 829.7059 549.1134, 835.5868 565.3895, 841.4749 557.2223, 847.3558 546.3948, 853.2367 558.8791, 859.1176 554.5364, 864.9986 547.7541, 870.8867 552.0632, 876.7676 546.6667, 882.6485 561.0468, 888.5294 566.7631, 894.4103 564.302, 900.2984 547.4614, 906.1793 574.3681, 912.0603 556.9832, 917.9412 556.4251, 923.8221 569.7465, 929.7102 550.1696, 935.5911 549.6572, 941.472 572.7298, 947.3529 553.1699, 953.2339 549.3781, 959.122 557.4938, 965.0029 565.9404, 970.8838 535.2627, 976.7647 571.0986, 982.6456 556.976, 988.5337 530.9194, 994.4146 570.0112, 1000.296 548.5697, 1006.176 537.967, 1012.057 548.5697, 1017.945 537.429, 1023.826 537.4376, 1029.707 546.6595, 1035.588 559.4228, 1041.469 547.4751, 1047.357 565.3539, 1053.238 579.5192, 1059.119 575.9922" style="stroke: rgb(0%,49%,49%); stroke-linecap: round; stroke-width: 1; fill: None; fill-rule: evenodd;"/>
+					<polyline points="70.88092 543.39, 76.76901 573.5071, 82.64993 555.8886, 88.53085 519.2442, 94.41176 597.4336, 100.2927 583.0463, 106.1808 550.977, 112.0617 578.4318, 117.9426 573.0017, 123.8235 529.5536, 129.7044 570.0112, 135.5925 563.4675, 141.4735 544.4918, 147.3544 578.9683, 153.2353 551.2812, 159.1162 551.274, 165.0043 564.2821, 170.8852 540.421, 176.7661 562.9499, 182.6471 584.1266, 188.528 552.0896, 194.4161 566.9903, 200.297 565.1176, 206.1779 539.0616, 212.0588 568.1224, 217.9397 585.4859, 223.8278 557.4938, 229.7088 580.0558, 235.5897 585.2141, 241.4706 555.8957, 247.3515 560.5102, 253.2396 558.8586, 259.1205 547.1961, 265.0014 564.3163, 270.8824 566.4841, 276.7633 549.371, 282.6514 543.9315, 288.5323 551.2883, 294.4132 554.5364, 300.2941 564.0445, 306.175 559.4121, 312.0631 555.0607, 317.944 589.8286, 323.825 582.5062, 329.7059 555.0766, 335.5868 551.2812, 341.4749 553.1529, 347.3558 537.4305, 353.2367 550.1937, 359.1176 553.4525, 364.9986 529.0098, 370.8867 526.8607, 376.7676 562.678, 382.6485 526.0229, 388.5294 551.8249, 394.4103 579.7875, 400.2984 551.7988, 406.1793 552.0932, 412.0603 538.5179, 417.9412 510.2835, 423.8221 529.829, 429.7102 508.1429, 435.5911 515.9783, 441.472 538.2461, 447.3529 533.6351, 453.2339 560.5067, 459.122 582.7141, 465.0029 559.9629, 470.8838 588.201, 476.7647 605.3141, 482.6456 589.0166, 488.5337 556.9543, 494.4146 548.0224, 500.2956 542.5887, 506.1765 546.9278, 512.0574 529.8326, 517.9455 536.0749, 523.8264 536.8867, 529.7073 544.2199, 535.5882 561.5977, 541.4692 564.8493, 547.3572 563.4639, 553.2382 555.8921, 559.1191 577.888, 565 585.2141, 570.8809 537.7059, 576.769 559.934, 582.6499 559.6947, 588.5308 528.7451, 594.4118 565.9368, 600.2927 556.7113, 606.1808 554.5141, 612.0617 578.4246, 617.9426 589.5639, 623.8235 534.1681, 629.7044 545.0391, 635.5925 571.5956, 641.4735 540.6892, 647.3544 543.6762, 653.2353 567.5715, 659.1162 544.2163, 665.0043 560.4771, 670.8852 570.8268, 676.7661 564.0409, 682.6471 575.4413, 688.528 571.6423, 694.4161 570.781, 700.297 591.1897, 706.1779 571.1022, 712.0588 561.8642, 717.9397 573.2717, 723.8278 548.0009, 729.7088 526.0301, 735.5897 569.7411, 741.4706 562.6834, 747.3515 551.5495, 753.2396 565.9024, 759.1205 539.3299, 765.0014 511.0973, 770.8824 548.2907, 776.7633 572.9981, 782.6514 531.7322, 788.5323 572.1861, 794.4132 557.5233, 800.2941 536.3448, 806.175 556.9814, 812.0631 541.4949, 817.944 542.8606, 823.825 564.0409, 829.7059 539.8737, 835.5868 551.0075, 841.4749 546.6468, 847.3558 512.1847, 853.2367 559.9647, 859.1176 578.7019, 864.9986 536.3448, 870.8867 540.6803, 876.7676 561.5977, 882.6485 553.7226, 888.5294 540.1491, 894.4103 555.3475, 900.2984 557.4956, 906.1793 551.5504, 912.0603 568.3836, 917.9412 554.5355, 923.8221 549.65, 929.7102 564.8162, 935.5911 572.728, 941.472 568.1126, 947.3529 588.4728, 953.2339 541.2339, 959.122 567.528, 965.0029 569.4683, 970.8838 520.0562, 976.7647 543.948, 982.6456 567.026, 988.5337 536.0723, 994.4146 570.0116, 1000.296 562.9525, 1006.176 538.2469, 1012.057 556.9805, 1017.945 581.3583, 1023.826 547.2055, 1029.707 572.1843, 1035.588 570.8272, 1041.469 543.4048, 1047.357 552.3421, 1053.238 551.0071, 1059.119 532.2731" style="stroke: rgb(71%,36%,16%); stroke-linecap: round; stroke-width: 1; fill: None; fill-rule: evenodd;"/>
+					<polyline points="65 555, 1065 555" style="stroke: rgb(48%,51%,56%); stroke-linecap: round; stroke-width: 1; fill: None; fill-rule: evenodd;"/>
+				</g>
+			</g>
+			<text x="65" y="694" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1388) scale(1,-1)">Steady speed (100 ms count intervals, mm/s; reverse plotted as magnitude)</text>
+			<path d="M 65,405 L 87,405 Z" style="stroke: rgb(0%,49%,49%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="95" y="401" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,802) scale(1,-1)">Forward</text>
+			<path d="M 330,405 L 352,405 Z" style="stroke: rgb(71%,36%,16%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="360" y="401" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,802) scale(1,-1)">Reverse</text>
+			<path d="M 595,405 L 617,405 Z" style="stroke: rgb(48%,51%,56%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="625" y="401" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,802) scale(1,-1)">Target 150 mm/s</text>
+			<text x="850" y="400" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,800) scale(1,-1)">Time since first active sample (s)</text>
+			<g transform="">
+				<g transform="">
+					<g transform="">
+						<path d="M 65,95 L 1065,95 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 65,95 L 65,90 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 292.272727,95 L 292.272727,90 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 519.545455,95 L 519.545455,90 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 746.818182,95 L 746.818182,90 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 974.090909,95 L 974.090909,90 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,65,90)">
+							<text x="-2.5" y="-10.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-20) scale(1,-1)">0</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,292.272727,90)">
+							<text x="-6.25" y="-10.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-20) scale(1,-1)">0.5</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,519.545455,90)">
+							<text x="-2.5" y="-10.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-20) scale(1,-1)">1</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,746.818182,90)">
+							<text x="-6.25" y="-10.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-20) scale(1,-1)">1.5</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,974.090909,90)">
+							<text x="-2.5" y="-10.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-20) scale(1,-1)">2</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 65,95 L 65,330 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 65,95 L 60,95 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 65,150.078125 L 60,150.078125 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 65,205.15625 L 60,205.15625 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 65,260.234375 L 60,260.234375 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 65,315.3125 L 60,315.3125 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,60,95)">
+							<text x="-5.0" y="-4.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">0</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,60,150.078125)">
+							<text x="-10.0" y="-4.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">75</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,60,205.15625)">
+							<text x="-15.0" y="-4.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">150</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,60,260.234375)">
+							<text x="-15.0" y="-4.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">225</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,60,315.3125)">
+							<text x="-15.0" y="-4.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">300</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<polyline points="292.2727 117.8999, 519.5455 170.3142, 974.0909 280.2853" style="stroke: rgb(0%,49%,49%); stroke-linecap: round; stroke-width: 1.5; fill: None; fill-rule: evenodd;"/>
+					<polyline points="292.2727 118.4747, 519.5455 171.291, 974.0909 281.6521" style="stroke: rgb(71%,36%,16%); stroke-linecap: round; stroke-width: 1.5; fill: None; fill-rule: evenodd;"/>
+					<polyline points="292.2727 150.0781, 519.5455 205.1562, 974.0909 315.3125" style="stroke: rgb(48%,51%,56%); stroke-linecap: round; stroke-width: 1.5; fill: None; fill-rule: evenodd;"/>
+				</g>
+			</g>
+			<path d="M 292.272727,117.382213 L 292.272727,118.417679 Z" style="stroke: rgb(0%,49%,49%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 287.272727,117.382213 L 297.272727,117.382213 Z" style="stroke: rgb(0%,49%,49%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 287.272727,118.417679 L 297.272727,118.417679 Z" style="stroke: rgb(0%,49%,49%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 292.272727,117.880495 L 292.272727,119.068913 Z" style="stroke: rgb(71%,36%,16%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 287.272727,117.880495 L 297.272727,117.880495 Z" style="stroke: rgb(71%,36%,16%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 287.272727,119.068913 L 297.272727,119.068913 Z" style="stroke: rgb(71%,36%,16%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 519.545455,170.058766 L 519.545455,170.569644 Z" style="stroke: rgb(0%,49%,49%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 514.545455,170.058766 L 524.545455,170.058766 Z" style="stroke: rgb(0%,49%,49%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 514.545455,170.569644 L 524.545455,170.569644 Z" style="stroke: rgb(0%,49%,49%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 519.545455,170.790669 L 519.545455,171.791253 Z" style="stroke: rgb(71%,36%,16%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 514.545455,170.790669 L 524.545455,170.790669 Z" style="stroke: rgb(71%,36%,16%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 514.545455,171.791253 L 524.545455,171.791253 Z" style="stroke: rgb(71%,36%,16%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 974.090909,279.821705 L 974.090909,280.748915 Z" style="stroke: rgb(0%,49%,49%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 969.090909,279.821705 L 979.090909,279.821705 Z" style="stroke: rgb(0%,49%,49%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 969.090909,280.748915 L 979.090909,280.748915 Z" style="stroke: rgb(0%,49%,49%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 974.090909,280.793499 L 974.090909,282.51071 Z" style="stroke: rgb(71%,36%,16%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 969.090909,280.793499 L 979.090909,280.793499 Z" style="stroke: rgb(71%,36%,16%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 969.090909,282.51071 L 979.090909,282.51071 Z" style="stroke: rgb(71%,36%,16%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="65" y="350" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,700) scale(1,-1)">Stopped encoder travel (mm), five repetitions; error bars = sample standard deviation</text>
+			<path d="M 65,62 L 87,62 Z" style="stroke: rgb(0%,49%,49%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="95" y="58" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,116) scale(1,-1)">Forward mean</text>
+			<path d="M 330,62 L 352,62 Z" style="stroke: rgb(71%,36%,16%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="360" y="58" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,116) scale(1,-1)">Reverse mean</text>
+			<path d="M 595,62 L 617,62 Z" style="stroke: rgb(48%,51%,56%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="625" y="58" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,116) scale(1,-1)">Ideal 150 mm/s x time</text>
+			<text x="905" y="35" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,70) scale(1,-1)">Command duration (s)</text>
+		</g>
+	</g>
+</svg>

@@ -1,0 +1,15 @@
+FUSION PASS 01 boot/reset anchors counts, pose, distance and heading without movement
+FUSION PASS 02 forward/back path accumulates positive distance while net displacement cancels
+FUSION PASS 03 sideways mecanum displacement contributes to center path length
+FUSION PASS 04 pure in-place yaw has zero center path length
+FUSION PASS 05 exact constant-curvature arc in encoder-only fallback
+FUSION PASS 06 arbitrary absolute IMU angle anchors without a jump; gyro/angle aids subsequent heading
+FUSION PASS 07 +179 to -179 degree wrap produces a small continuous rotation
+FUSION PASS 08 stale sensor falls back to wheel yaw; reconnect reanchors without position/heading reset
+FUSION PASS 09 abrupt sensor yaw reset/spike is rejected and reanchored
+FUSION PASS 10 quiescent encoder/commands and low gyro drift freeze yaw and learn bias
+FUSION PASS 11 excessive tilt and nonfinite attitude cannot contaminate planar odometry
+FUSION PASS 12 angle-only output still provides slow heading correction without a gyro packet
+FUSION PASS 13 subtracting int64 counts before double conversion preserves small increments above 2^53
+FUSION PASS 14 millisecond clock wrap retains correct distance integration
+FUSION PASS 15 impossible timestamps/count overflow latch invalid until explicit reset

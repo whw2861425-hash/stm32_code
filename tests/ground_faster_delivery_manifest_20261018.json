@@ -1,0 +1,97 @@
+{
+  "date_local": "2026-10-18",
+  "timezone": "Asia/Shanghai",
+  "status": "12 faster ground phases completed; user confirmed increased speed and normal directions; parked",
+  "limitations": "Encoder estimates only; 0.5rad/s short phase not steady-state acceptance",
+  "final_diagnostics": {
+    "is_halted": false,
+    "rtos_overruns": 0,
+    "motor_faults": 0,
+    "motor_mode": 0,
+    "output_limits_permille": [
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "CFSR": 0,
+    "HFSR": 0
+  },
+  "files": [
+    {
+      "path": "archive\\地面提速前工具_20261018.zip",
+      "size_bytes": 12779,
+      "sha256": "724345e76935b697cac5811d8a452910a82a6b53d23feb38938f4a6c9214b888"
+    },
+    {
+      "path": "MDK-ARM\\TB6612\\TB6612.hex",
+      "size_bytes": 232207,
+      "sha256": "4c57d9a06b4a9eaef7a651de5034d82e522358515b0ea36f13a5253c5f1c61a2"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 5073,
+      "sha256": "92982ff4c2ef0ce1f290edcfa11488c6b3ca0816370551ec785a807d8dad3c5a"
+    },
+    {
+      "path": "tests\\ground_faster_20261018.bin",
+      "size_bytes": 367208,
+      "sha256": "4d75864170d432c92cc97ab96946f2f0e480d34febc80c65e22df1207f22b65a"
+    },
+    {
+      "path": "tests\\ground_faster_20261018.csv",
+      "size_bytes": 1123056,
+      "sha256": "abb09ad3b29b7bee2e9ef72ff90f6367aaed6ebec9ab00d188c1eeb33c23b907"
+    },
+    {
+      "path": "tests\\ground_faster_20261018.json",
+      "size_bytes": 2768679,
+      "sha256": "396a91355a7b00245995e91756d3398adceeb22f85bade9e3775b3351ee73263"
+    },
+    {
+      "path": "tests\\ground_faster_20261018.log",
+      "size_bytes": 3881,
+      "sha256": "e86709475b31bc50c2f479155ab21106eb9070e8ae579758e60b755179d8f5e5"
+    },
+    {
+      "path": "tests\\ground_faster_20261018.sha256.json",
+      "size_bytes": 491,
+      "sha256": "39a5d77e5090a71fd07513fe7d5cc3444bdc3b3cc555cf9a35a6fbc2dcd9e2bf"
+    },
+    {
+      "path": "tests\\ground_faster_final_diagnostics_20261018.json",
+      "size_bytes": 199,
+      "sha256": "14a157702268614d5fa8b4e1ac0a39e88d02d150885692ad632fabff6ef9a289"
+    },
+    {
+      "path": "tests\\ground_faster_summary_20261018.json",
+      "size_bytes": 6708,
+      "sha256": "ff92ccf5a8c517233764238e062370b43eb313f453c3b4b304b0d62a462253a2"
+    },
+    {
+      "path": "tests\\ground_faster_tool_checks_20261018.log",
+      "size_bytes": 1065,
+      "sha256": "6e58e8878561d3ba08f2f07aefb41d40a46ba6108fe55e916819603374688a9c"
+    },
+    {
+      "path": "tests\\test_ground_test.py",
+      "size_bytes": 4746,
+      "sha256": "b63a866efe75dd3ed3a8d80c0fdeb26160f293c8b32163b450e2d9345357b760"
+    },
+    {
+      "path": "tools\\autodebug_ground_test.py",
+      "size_bytes": 14828,
+      "sha256": "ba3e2af669420a503c19e9635ed8104b17a7a0970a53f31de1730feff11ac238"
+    },
+    {
+      "path": "地面提速测试_20261018.md",
+      "size_bytes": 4412,
+      "sha256": "d8dcafa67c21c6c672b070d2d41a7a52514b2be806f69bce8200456ff15df7ff"
+    },
+    {
+      "path": "当前状态与下一步.md",
+      "size_bytes": 12793,
+      "sha256": "109dbbfebf8d4a0c185e2c20b8dd34b32804cd723c54b308c6755930dcd4bf3b"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+RX DMA PASS 01 short frames delivered without IDLE/byte interrupts; stale cache replaced
+RX DMA PASS 02 bounded reads preserve unread data; zero capacity and null output are safe
+RX DMA PASS 03 physical ring wrap copies two aligned cache ranges in order
+RX DMA PASS 04 18400 continuous simulated bytes: no loss, no restart, no HT/TC interrupts
+RX DMA PASS 05 unread backlog overflow discards the discontinuous stream, then recovers
+RX DMA PASS 06 missed poll and exact deadline reject ambiguous full revolutions
+RX DMA PASS 07 HAL tick wrap and explicit STOP discard maintain continuity epochs
+RX DMA PASS 08 RX error during an unmasked copy rejects all copied bytes and restarts in task
+RX DMA PASS 09 DMA overwrite/preemption during copy is detected before publishing data
+RX DMA PASS 10 a stale enabled stream is aborted before the task re-arms it
+RX DMA PASS 11 receive-start failure retries; per-call work is bounded to 256 bytes
+RX DMA PASS 12 overrun with a stale enabled stream recovers on the next read
+ALL RX DMA TESTS PASSED (12 groups)

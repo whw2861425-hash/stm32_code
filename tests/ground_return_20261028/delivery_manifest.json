@@ -1,0 +1,33 @@
+{
+  "result": "NOT_STARTED / UART_RX_LINK_UNAVAILABLE",
+  "device_attempt_exit_codes": [
+    1,
+    1
+  ],
+  "sha256": {
+    "tests/ground_return_20261028/board.bin": "0309e6104f52a83b40666f809203c061ebe5985a0e135ec89625236698854a6c",
+    "tests/ground_return_20261028/board.csv": "9fb7f5f2ca70657af317b5e10bc81cb1371748bde13a65ef217dc00556d12c16",
+    "tests/ground_return_20261028/board.json": "a6995ca1a9be79be2625ced5fd5c14766e03b5d1a83c2de5a92a90cbfb4ecba6",
+    "tests/ground_return_20261028/board.sha256.json": "748f9aa48805468ed04e3b71b587d507e41b9312590e890313070b4640a3dfc3",
+    "tests/ground_return_20261028/board_postwire.bin": "965b2754397312620c9e15cf7b7f7da023a4e18315767ad2c4790e763cfa345e",
+    "tests/ground_return_20261028/board_postwire.csv": "671201a53e226b639d847a562ab9a8b24dd9c3cdc5dd3977540edd60ac2eddb6",
+    "tests/ground_return_20261028/board_postwire.sha256.json": "92779045b9c22e2185552f9951636c575a23462b2fb0dcf90156c2ce35d260a9",
+    "tests/ground_return_20261028/check_stop_link.py": "2e37926ed4b60fc04074464f85a6e709cedc5815d2fa9c0fb78b561012d9dd28",
+    "tests/ground_return_20261028/command_state.json": "15921404f93759ca393d8d0efd7e9023d0dbb3ca83d412561eebf066efc52b64",
+    "tests/ground_return_20261028/command_state.log": "7a6e0dbaf6d7d6dea406ecb51124ba5a0addbb92547a6a6c70ca8af5d67a5fa0",
+    "tests/ground_return_20261028/diagnose_commands.py": "f8583f7c16316316232eb49473ffc09dcd3091647f30a5b6501d5fb6d77b0445",
+    "tests/ground_return_20261028/read_uart_state.py": "a94dca41aa9f672a49d3f8a904c6a6ed95be5b6625e026bbb7521b5aaaf1cb8a",
+    "tests/ground_return_20261028/run.log": "6d3b4a6488dff0e1c1396054385f67bf89b124af1376b8fc9e34952520d4fd03",
+    "tests/ground_return_20261028/run_postwire.log": "5d799869b259bb14ba420090f96cdc431dd66dafb9a93c9aa907c0f5b10d6349",
+    "tests/ground_return_20261028/stop_link.json": "e4ea4a9ca94db524026fd55de8989ba42a05faea111d163703dbda5fdf13c3ea",
+    "tests/ground_return_20261028/stop_link.log": "b21bbca8303690b01b68f5c9c8531724fb223101de03fca12b4e31c4a8c541f5",
+    "tests/ground_return_20261028/summary.json": "d8d85a8c156c8496cfc6713172e29bc9dcd504506aab0891a6ec9a87c9ceda5d",
+    "tests/ground_return_20261028/tool_checks.log": "b44f87c825f36e30a8f82ff78e5294aa79f7dff0528c64d85673288bf4541256",
+    "tests/ground_return_20261028/uart_state.json": "173ae5394549d4cc39c2adfb32ba99223955ed3ae009fad2c1ff919ff443dddb",
+    "tests/ground_return_20261028/uart_state.log": "0998df63be2b97b9830582c6476a339defbda773138d5dca304764c98014a82d",
+    "底盘移动复测与串口检查_20261028.md": "2167981d6e67c92a33e19057722f6b6488c89323ea593fddcbd168595f35bb12",
+    "tools/autodebug_ground_test.py": "58e3740a2ee81f24879dbdb0114bb1f0a3cd37ac805e1e97a960e9e99d50a57e",
+    "tests/test_ground_test.py": "3a88c8c625e0670021b3271b9c563d978e6973eada7c082a231beada7195d7af",
+    "MDK-ARM/TB6612/TB6612.hex": "d182cc33ff8a755e52f03a9d542172c08947ec1fd4b9a4d5da96f9346f52c11e"
+  }
+}

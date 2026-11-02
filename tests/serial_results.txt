@@ -1,0 +1,19 @@
+SERIAL PASS 01 reference wire format: little-endian floats, exact footer, completion statistics
+SERIAL PASS 02 32 channels fit; copied packet survives caller changes and busy retries
+SERIAL PASS 03 36-channel distance frame fits DMA buffer with exact footer and immutable payload
+SERIAL PASS 04 invalid lengths, non-finite values and ISR calls cannot start a transfer
+SERIAL PASS 05 FireWater formatting and exact capacity boundary reject truncation safely
+SERIAL PASS 06 HAL start errors release ownership; callbacks from other UARTs are ignored
+SERIAL PASS 07 100 ms TX timeout across tick wrap recovers while preserving RX and PRIMASK
+SERIAL PASS 08 RX overflow flush, coherent continuity epoch, mask restoration and error recovery concurrent with TX
+SERIAL PASS 09 50 Hz, coherent four-axis mapping, voltage/status channels and busy-drop recovery
+SERIAL PASS 10 stale voltage validity, disabled stream, unavailable feedback and scheduler tick wrap
+SERIAL PASS 11 native and RPM/permille mappings preserve the original 32 slots; appended distance stays metres
+SERIAL PASS 12 signed 64-bit counts, idle/coasting distance and single-count resolution at calibration distances
+SERIAL PASS 13 optional legacy 32-channel recording and return to 36 channels preserve status layout
+SERIAL PASS 14 41-channel pose/timestamp/validity, stale or future pose rejected; 32/36 compatibility maintained
+SERIAL PASS 15 DMA abort is asynchronous: copied buffer stays owned, stale completion ignored, RX remains armed
+SERIAL PASS 16 DMA transfer error releases packet, records TX error and permits next send
+SERIAL PASS 17 stop flush preserves interrupt mask; failed RX rearm discards bytes and service retries recover reception
+SERIAL PASS 18 opt-in AutoDebug report: idle checks, DMA-busy retry, one-shot acknowledgement and active-target rejection
+ALL 18 SERIAL TEST GROUPS PASSED

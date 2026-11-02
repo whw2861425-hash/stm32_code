@@ -1,0 +1,162 @@
+{
+  "archive": "archive/树莓派串口生成过程_20261027.zip",
+  "sha256": "7bdeb9c3317ec0677f9e5c91f3e3a4a16ebc295e078ae937c3c3d4952046a05b",
+  "verified": true,
+  "files": [
+    {
+      "path": "tests/rpi_serial_20261027/cubemx_final.log",
+      "sha256": "4a6280716e39a5141ba262c598da4854b3c22f6c48988977d479baedf30fd052",
+      "bytes": 119767
+    },
+    {
+      "path": "tests/rpi_serial_20261027/cubemx_verified.log",
+      "sha256": "baec4a941500e783da2c073f61e0313df94251f9e7743f452a98e4e2d3d1d1c3",
+      "bytes": 122440
+    },
+    {
+      "path": "tests/rpi_serial_20261027/cubemx.log",
+      "sha256": "6a98f94a6a91bdf6a842005f3d676dfada0b708bf9673fe51cff1d8364e89dfa",
+      "bytes": 119599
+    },
+    {
+      "path": "tests/rpi_serial_20261027/cubemx/generate.txt",
+      "sha256": "9179968d947bf87710bb36950487f4488468f2522662c16c97e5b27086be8aed",
+      "bytes": 261
+    },
+    {
+      "path": "tests/rpi_serial_20261027/cubemx/Inc/adc.h",
+      "sha256": "0ac97025a4065f07b7b65a906bd0c45ea800215434ed43c287c1685507f3f612",
+      "bytes": 1345
+    },
+    {
+      "path": "tests/rpi_serial_20261027/cubemx/Inc/dma.h",
+      "sha256": "7cf6f7450a29d26303cbba5a3ca8c6cb24a02635d6a5ba4d05141fdfc75c4c49",
+      "bytes": 1393
+    },
+    {
+      "path": "tests/rpi_serial_20261027/cubemx/Inc/FreeRTOSConfig.h",
+      "sha256": "4bf863be9e3c15b30404dc47754950ee2fe4b40964ee82dc6c215aae3f140703",
+      "bytes": 7761
+    },
+    {
+      "path": "tests/rpi_serial_20261027/cubemx/Inc/gpio.h",
+      "sha256": "e2d62f964a0b7f238384ed6a20a181d09df9647240a268dc547acf5b35099f74",
+      "bytes": 1313
+    },
+    {
+      "path": "tests/rpi_serial_20261027/cubemx/Inc/main.h",
+      "sha256": "642e8e9eaeee80b0818241afe611fed625e2a63579b97a550be7d65724fa039e",
+      "bytes": 3142
+    },
+    {
+      "path": "tests/rpi_serial_20261027/cubemx/Inc/stm32h7xx_hal_conf.h",
+      "sha256": "c04a4afb41320ef909a0c1991604a47463d190ac375309f729ba313dd4da02aa",
+      "bytes": 19596
+    },
+    {
+      "path": "tests/rpi_serial_20261027/cubemx/Inc/stm32h7xx_it.h",
+      "sha256": "29ab856cf4de186524a6cb3dbbd25c6811625978d24412b22f5ca0c66568b852",
+      "bytes": 2070
+    },
+    {
+      "path": "tests/rpi_serial_20261027/cubemx/Inc/tim.h",
+      "sha256": "29cab6f0dd5024d8b46f311c8acb0ae2fe4fc5a5695a7fb11a1d9ec731164a6d",
+      "bytes": 1830
+    },
+    {
+      "path": "tests/rpi_serial_20261027/cubemx/Inc/usart.h",
+      "sha256": "3dc2ec279591a20819b36419b075a99365ed78692bafa63dc252c93cfb5c2c2e",
+      "bytes": 1434
+    },
+    {
+      "path": "tests/rpi_serial_20261027/cubemx/Src/adc.c",
+      "sha256": "3ce9f8eb5711f044cb001b780a109a8ccf1e70fb7598042e6ab1acc2ef6352dd",
+      "bytes": 4507
+    },
+    {
+      "path": "tests/rpi_serial_20261027/cubemx/Src/dma.c",
+      "sha256": "695b8c37b70f5fa4f7c02d7c4cd4a470d57d416389607456e3d44249340a88e0",
+      "bytes": 1744
+    },
+    {
+      "path": "tests/rpi_serial_20261027/cubemx/Src/freertos.c",
+      "sha256": "d8d5fb785cef8e1aaf92595bf14896c67a68efb1bef91c1c811a0d95d205d69c",
+      "bytes": 4273
+    },
+    {
+      "path": "tests/rpi_serial_20261027/cubemx/Src/gpio.c",
+      "sha256": "a8c94eac578d0d53fd94e461eb2fbc2385bce8688a8bfaf1ec21fbd45bf10158",
+      "bytes": 3200
+    },
+    {
+      "path": "tests/rpi_serial_20261027/cubemx/Src/main.c",
+      "sha256": "d17d301d04ff953a050c45e317617f91a5eab76286ab0080c5dcd46c56e344d4",
+      "bytes": 8834
+    },
+    {
+      "path": "tests/rpi_serial_20261027/cubemx/Src/stm32h7xx_hal_msp.c",
+      "sha256": "5e1fa352b3bba02fde852e226c4d409bc4a5ba6979a5a17ada0cc3bf48dcad39",
+      "bytes": 2288
+    },
+    {
+      "path": "tests/rpi_serial_20261027/cubemx/Src/stm32h7xx_hal_timebase_tim.c",
+      "sha256": "4ef5ab3f40a5313d212a4b1253d868e794f50531e75be87335ff3128504b02f3",
+      "bytes": 4218
+    },
+    {
+      "path": "tests/rpi_serial_20261027/cubemx/Src/stm32h7xx_it.c",
+      "sha256": "2097888d66f2a7f15728c77586d20ebcf93885c0e782e02a5d57141e1c5cd24a",
+      "bytes": 7031
+    },
+    {
+      "path": "tests/rpi_serial_20261027/cubemx/Src/tim.c",
+      "sha256": "890ae6ac77c169aa2ffac8464c0b1ed909146a90eb5770494741b2883e17f5d6",
+      "bytes": 21970
+    },
+    {
+      "path": "tests/rpi_serial_20261027/cubemx/Src/usart.c",
+      "sha256": "2f4e555d9f893af4230285ebba2bb0a971b64b39345af6041c8e3a18aaa95e33",
+      "bytes": 8754
+    },
+    {
+      "path": "tests/rpi_serial_20261027/cubemx/TB6612.ioc",
+      "sha256": "0770d89986fe0040af3d69128131e13558ca65f1fc0bb709c7f6f5a2bf2662c3",
+      "bytes": 18990
+    },
+    {
+      "path": "tests/rpi_serial_20261027/first_roundtrip.ioc",
+      "sha256": "45b662682e97684453d06fe313d7695a024089be4857e3c66e40cfd2562adfec",
+      "bytes": 17629
+    },
+    {
+      "path": "tests/rpi_serial_20261027/generated_dma.c.diff",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tests/rpi_serial_20261027/generated_final_dma.c.diff",
+      "sha256": "c3bf5497202e5d90a5192e9d4b3cf16c311a6dad928080e1063669dbccb3e964",
+      "bytes": 353
+    },
+    {
+      "path": "tests/rpi_serial_20261027/generated_final_gpio.c.diff",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tests/rpi_serial_20261027/generated_final_usart.c.diff",
+      "sha256": "41b0ce97e6259c1f82b05f59e48de73d00f8ec0469f5304351b2f97a8ad961b7",
+      "bytes": 4752
+    },
+    {
+      "path": "tests/rpi_serial_20261027/generated_gpio.c.diff",
+      "sha256": "3ab119d73a953215f88bc7976ffceaf47beb278f2fc1bd2ce506ff2b0bd23c2c",
+      "bytes": 1011
+    },
+    {
+      "path": "tests/rpi_serial_20261027/generated_usart.c.diff",
+      "sha256": "0363e049644f16b017ab8f6f431dc3f509550d5d39c02776c51fca8600a1d86b",
+      "bytes": 332
+    }
+  ]
+}

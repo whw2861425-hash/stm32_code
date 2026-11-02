@@ -1,0 +1,1 @@
+CHASSIS PASS hooks: atomic validated wheels, uncapped speed, motor fault, complete/invalid frames

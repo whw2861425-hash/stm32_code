@@ -1,0 +1,7 @@
+{
+  "baseline_ioc_migration_and_idempotence": true,
+  "pinmap_adapter_idempotence": true,
+  "pi_and_debug_msp_unchanged": true,
+  "adapter_applied_to_prior_native_cubemx_fixture": true,
+  "new_cubemx_generation_executed": false
+}

@@ -1,0 +1,32 @@
+{
+  "recorded_at": "2026-11-01T11:01:00+08:00",
+  "protocol_version": "2.0",
+  "reference_original_user_path": "C:/Users/whw/Desktop/stm32_protocol.md",
+  "reference_current_path": "C:\\Users\\whw\\Desktop\\工创赛\\stm32_protocol.md",
+  "reference_sha256": "d76438dbdb66669b1064e9cee431f8bd60364374e0a5a36aa50e11b2ae1ed0a2",
+  "reference_note": "Original user path was readable at task start but absent at finalization. Located same-named v2.0 in Desktop/工创赛, with matching fields and literal test vectors; hash belongs to this currently located file.",
+  "host_regression_exit_code": 0,
+  "protocol_groups": 11,
+  "rpi_groups_each_variant": 22,
+  "servo_groups_each_variant": 18,
+  "equal_pulse_followup_exit_code": 0,
+  "python_tests": 7,
+  "python_exit_code": 0,
+  "keil_exit_code": 0,
+  "keil": {
+    "status": "BUILD_OK",
+    "errors": [],
+    "warnings": 0,
+    "axf": "C:\\Users\\whw\\Desktop\\32\\TB6612\\MDK-ARM\\TB6612\\TB6612.axf",
+    "seconds": 5.66,
+    "failure_reason": ""
+  },
+  "rom_bytes": 101596,
+  "static_ram_bytes": 24360,
+  "flashed": false,
+  "board_tested": false,
+  "flags_semantics": "Applied software command state, per explicit user request; no position sensor.",
+  "motion_vector_crc": "0x9B13",
+  "state_vector_crc": "0x9D4E",
+  "validation_scope_note": "Full regression passed before adding the separately passed equal-pulse test to run_tests.ps1. No firmware logic changed after build/regression."
+}

@@ -1,0 +1,6 @@
+{
+  "sensitive_filenames": [],
+  "credential_marker_paths": [],
+  "scope": "staged text files only; archives are historical project snapshots, not recursively scanned",
+  "git_staged_file_count_before_refresh": 1079
+}

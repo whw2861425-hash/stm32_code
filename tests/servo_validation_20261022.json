@@ -1,0 +1,108 @@
+{
+  "date": "2026-10-22",
+  "scope": "two PWM servo code, host tests and compile only",
+  "pins": {
+    "analog": "PB14 / TIM12_CH1 / index 0",
+    "digital": "PB15 / TIM12_CH2 / index 1"
+  },
+  "reference": "User confirmed 工创赛/SG90舵机 STM32 examples, 20ms, 500/1500/2500us = logical 0/90/180deg",
+  "host_test_exit_code": 0,
+  "servo_test_groups": 12,
+  "existing_regression_groups": 144,
+  "total_test_groups": 156,
+  "build_exit_code": 0,
+  "build_errors": 0,
+  "build_warnings": 0,
+  "flashed": false,
+  "hardware_tested": false,
+  "prior_board_hex_sha256": "4c57d9a06b4a9eaef7a651de5034d82e522358515b0ea36f13a5253c5f1c61a2",
+  "limitations": [
+    "Actual servo model and mechanical travel uncalibrated",
+    "No waveform, shaft angle, load or physical speed measurement",
+    "Digital channel uses user-confirmed PWM example; no bus protocol",
+    "Existing MDK-ARM/diagnostic_report.json is prior board evidence, not this compile-only result"
+  ],
+  "environment_notes": "Initial sandbox DLL/UV4 launch errors; same local toolchains passed outside sandbox.",
+  "files": [
+    {
+      "path": "Core/Inc/servo.h",
+      "bytes": 2035,
+      "sha256": "bfb6f4e58ffb32960997572a2ffff67b9d14543b5b2d16759e371a29c2867a6c"
+    },
+    {
+      "path": "Core/Src/servo.c",
+      "bytes": 5033,
+      "sha256": "66e74cdaf3d34cd557d1bd45861d0153fab2d62912c78dc1ef26a663afb8ad90"
+    },
+    {
+      "path": "tests/mock_servo_hal.h",
+      "bytes": 740,
+      "sha256": "411ae5c67abb412d590dadd267b65679ef03a15652a71a37ba778b8e6f7ba5ab"
+    },
+    {
+      "path": "tests/test_servo.c",
+      "bytes": 6338,
+      "sha256": "49da00691272ffd59e0aa7279f60826b44b92aa63d69c0b3f91eae490629747b"
+    },
+    {
+      "path": "tests/run_tests.ps1",
+      "bytes": 5149,
+      "sha256": "6933632104a54b884103dec47433517721da68aebde95b92f6492bb0145bc23c"
+    },
+    {
+      "path": "tests/check_project.ps1",
+      "bytes": 8678,
+      "sha256": "438c46ebdca3f904ac6df44cc5faee6e9ebca2403c8ceb4dcd927a9c93431d33"
+    },
+    {
+      "path": "tests/servo_regression_20261022.log",
+      "bytes": 14389,
+      "sha256": "f93e7f60f77a7ef1c4e8cd9cc83ed594647c7cd04d33ff9cbf4cc5f6874633fa"
+    },
+    {
+      "path": "tests/servo_build_20261022.htm",
+      "bytes": 3746,
+      "sha256": "c3f8297cc840ed3213d7d8e318dc24fbd0e291980e402e93bfe6f2a37a0bd5aa"
+    },
+    {
+      "path": "tests/servo_results.txt",
+      "bytes": 941,
+      "sha256": "50873539ab1d737afca441a5b016abdc30b14dc678898303d2396a37da0fadb3"
+    },
+    {
+      "path": "MDK-ARM/TB6612.uvprojx",
+      "bytes": 29780,
+      "sha256": "d4510548681bf1123fa3eac17758f9fd92240f027cbeec35c300cf3fbd57a61f"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.hex",
+      "bytes": 232747,
+      "sha256": "da6d0313791763664efbfd99ab73063c9481c1498547013b86e5d437c34e2b11"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.axf",
+      "bytes": 829720,
+      "sha256": "5859df1d797bf9873d09c9ab291f4586cf812fdc5a5f4716126f432f2b475291"
+    },
+    {
+      "path": "archive/双舵机控制修改前_20261022.zip",
+      "bytes": 505271,
+      "sha256": "06c770280ebb1adae98a8db2596f389ec55dc3322264abf7bfea7ffce60d09ba"
+    },
+    {
+      "path": "双舵机控制说明_20261022.md",
+      "bytes": 5782,
+      "sha256": "764a41b76d6fe9d3541655dd87e21e9057ccc333e28aed1c0273f2abae939530"
+    },
+    {
+      "path": "当前状态与下一步.md",
+      "bytes": 16052,
+      "sha256": "2226e6a51d648cff206282314d5749d7b91ccb4836f5d766ed8123a6cd7abf28"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6247,
+      "sha256": "d55eb33fcbb796efd56e19de835877247f0c57da0fccf53d24cb5b1014f5df72"
+    }
+  ]
+}

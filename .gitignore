@@ -1,0 +1,34 @@
+# Keil MDK 构建产物
+MDK-ARM/TB6612/*.o
+MDK-ARM/TB6612/*.d
+MDK-ARM/TB6612/*.crf
+MDK-ARM/TB6612/*.lnp
+MDK-ARM/TB6612/*.map
+MDK-ARM/TB6612/*.htm
+MDK-ARM/TB6612/*.dep
+MDK-ARM/TB6612/*.lst
+MDK-ARM/TB6612/*.axf
+MDK-ARM/TB6612/*.build_log.htm
+MDK-ARM/TB6612/*.__i
+MDK-ARM/TB6612/*.sct
+MDK-ARM/TB6612/*.iex
+MDK-ARM/TB6612/*.bak
+MDK-ARM/Objects/
+MDK-ARM/Listings/
+*.uvguix.*
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 操作系统 / 编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 可重建的主机测试程序；原始测试数据与日志保留
+tests/**/*.exe
+
+# 本地工作流状态及离线仓库备份（避免自包含）
+.model-desk/
+backups/

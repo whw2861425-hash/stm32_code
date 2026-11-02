@@ -1,0 +1,1 @@
+const d=await eda.dmt_SelectControl.getCurrentDocumentInfo();if(d.uuid!=="9105a00101e5f26f")throw Error("Wrong PCB");const pours=await eda.pcb_PrimitivePour.getAll();for(const p of pours){await p.rebuildCopperRegion();}return {saved:await eda.pcb_Document.save(),drc:await eda.pcb_Drc.check(false,false,true)};

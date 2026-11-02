@@ -1,0 +1,383 @@
+{
+  "date": "2026-10-27",
+  "reference": {
+    "path": "C:/Users/whw/Desktop/工创赛/stm32_protocol.md",
+    "sha256": "67e61cb2a1f990292174459c4af536708213122ba545cd956ffd3126b4a4ec03"
+  },
+  "ports": {
+    "rpi": {
+      "peripheral": "USART1",
+      "tx": "PA9",
+      "rx": "PA10",
+      "baudrate": 921600,
+      "protocol": "binary AA55 / Modbus CRC16",
+      "tx_dma": "DMA1_Stream0"
+    },
+    "debug": {
+      "peripheral": "USART3",
+      "tx": "PB10",
+      "rx": "PB11",
+      "baudrate": 115200,
+      "protocol": "legacy CRC ASCII / VOFA JustFloat / crash text",
+      "tx_dma": "DMA1_Stream1"
+    }
+  },
+  "confirmed_preferences": {
+    "position_axes": "x right, y forward; x_wire=-y_internal, y_wire=x_internal",
+    "heading": "boot-forward zero, CCW positive; original yaw retained",
+    "servo": "PB15 digital; protocol action disabled pending calibration",
+    "mech": "PB14 analog; protocol action disabled pending calibration",
+    "PB8": "unused by Pi actions"
+  },
+  "safety": {
+    "watchdog_ms": 200,
+    "watchdog_context": "1kHz timer ISR, measured in host boundary tests only",
+    "motion_speed_limit_mm_s": 150,
+    "yaw_limit_mrad_s": 500,
+    "stop_handshake_required": true,
+    "debug_motion_blocked_during_rpi_lease": true,
+    "physical_claw_flags_available": false,
+    "current_measurement_available": false
+  },
+  "verification": {
+    "c_groups": 183,
+    "c_regression_exit_code": 0,
+    "python_checks": 19,
+    "python_exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "keil_exit_code": 0,
+    "keil_errors": 0,
+    "keil_warnings": 0,
+    "cubemx_roundtrip_and_native_uart_sources_match": true,
+    "registered_source_paths": 61,
+    "protected_original_files": 16,
+    "dma_buffers": {
+      "control_uart": "0x24000040",
+      "debug_uart": "0x24000140"
+    },
+    "post_cleanup_integration": "passed",
+    "generated_archive_crc_and_hashes": "passed",
+    "generator_registration_path_separator_check": "passed"
+  },
+  "flashed": false,
+  "hardware_tested": false,
+  "limitations": [
+    "No real Raspberry Pi UART interoperability, cable disconnect timing or 10-minute run measured",
+    "Servo/mech actions intentionally disabled by user; no mechanical calibration or current/claw feedback",
+    "Historical diagnostic_report.json remains two-servo hardware evidence from 2026-10-22"
+  ],
+  "backup_scope": "Core, Keil project/artifacts, tools, test source files and key documents. Shared libraries and mcu_support were not captured in this pre-edit ZIP.",
+  "files": [
+    {
+      "path": "Core/Inc/chassis_serial.h",
+      "sha256": "5bdf540c7d67863fea2bd7f6ee3ec73ad17aaf3bdf9b8b0a0ff9710b590b920a"
+    },
+    {
+      "path": "Core/Inc/control_uart.h",
+      "sha256": "1893dd50e3d1bc8cb5bbb2853c1e0355672afc37916e5930861b5729d3b765b5"
+    },
+    {
+      "path": "Core/Inc/debug_uart.h",
+      "sha256": "1819ca31639a706b535ce02591ebad0f12c237490380d6a909a6ab4a63e63be3"
+    },
+    {
+      "path": "Core/Inc/main.h",
+      "sha256": "9e08676e6f1d1f1e4836cf4d2b5e70c89df1fa8cee6f303f93e6a18ec6aa8cbc"
+    },
+    {
+      "path": "Core/Inc/rpi_link.h",
+      "sha256": "cf36e9a49a1211ebad01d0edba3297d7019bf7452e4d653d1cddc62bfa380b3d"
+    },
+    {
+      "path": "Core/Inc/stm32_protocol.h",
+      "sha256": "b8fa3364a40b2302c4c2e8c00ee1ab76557e058fa1e82fc4858c8dbd713252b5"
+    },
+    {
+      "path": "Core/Inc/stm32h7xx_it.h",
+      "sha256": "191197ca7cef61f5eea2063d59082cd3ea8a5f5a768cefec8d3f99be38051232"
+    },
+    {
+      "path": "Core/Inc/usart.h",
+      "sha256": "3dc2ec279591a20819b36419b075a99365ed78692bafa63dc252c93cfb5c2c2e"
+    },
+    {
+      "path": "Core/Inc/vofa.h",
+      "sha256": "220086c22f775b4e0e345021c54bd807d9a49465868c9161139085a8ea26c6a0"
+    },
+    {
+      "path": "Core/Src/app_rtos.c",
+      "sha256": "32ff57f2425952f5fa5ba1a22272e47381f5805921200189e53abb1ac43c7b3d"
+    },
+    {
+      "path": "Core/Src/chassis_serial.c",
+      "sha256": "5bea2d744cbb9a86b379aee839d5081eab7f8e3bef688d4d56b2552a63616bbc"
+    },
+    {
+      "path": "Core/Src/control_uart.c",
+      "sha256": "a789a20c8f0c3b7fcc32f86b53096cb69d11207c94aa0835e017dc5874ec4cd1"
+    },
+    {
+      "path": "Core/Src/debug_uart.c",
+      "sha256": "f783bb593a752639a932feaa245640beb5e941597dc3516e413a58d553ad2a26"
+    },
+    {
+      "path": "Core/Src/dma.c",
+      "sha256": "695b8c37b70f5fa4f7c02d7c4cd4a470d57d416389607456e3d44249340a88e0"
+    },
+    {
+      "path": "Core/Src/main.c",
+      "sha256": "1b51fee54ea140f07391d91fde59160618e08ec1350bf1b9c2884462e930b2f7"
+    },
+    {
+      "path": "Core/Src/motor_driver.c",
+      "sha256": "466ce69a0f7f0e2ddf605a2e0d5db2e9fda98a2457f13338a249ed9baccc5cf3"
+    },
+    {
+      "path": "Core/Src/motor_telemetry.c",
+      "sha256": "3de2d229802a963064d8eaa837f1e809c93f6287674914d524685dddbc7aeb3f"
+    },
+    {
+      "path": "Core/Src/rpi_link.c",
+      "sha256": "98f59d0118caa62db84df3531ae8125ca6f66272535731fe0ad6b7856b5ea968"
+    },
+    {
+      "path": "Core/Src/servo.c",
+      "sha256": "f583a07fa92ca79ba9f179d2b3c9e399041c5630daafcbb2707b01e03868e40a"
+    },
+    {
+      "path": "Core/Src/stm32_protocol.c",
+      "sha256": "587b961a797f7c477a81766c2406129373357f397a7547b3cc1fa1a2ce177729"
+    },
+    {
+      "path": "Core/Src/stm32h7xx_it.c",
+      "sha256": "6b25d11ed8da829b60fe12969719dda0abee4780e7db1d19732ab2999bb6aa78"
+    },
+    {
+      "path": "Core/Src/tim.c",
+      "sha256": "890ae6ac77c169aa2ffac8464c0b1ed909146a90eb5770494741b2883e17f5d6"
+    },
+    {
+      "path": "Core/Src/usart.c",
+      "sha256": "2f4e555d9f893af4230285ebba2bb0a971b64b39345af6041c8e3a18aaa95e33"
+    },
+    {
+      "path": "Core/Src/vofa.c",
+      "sha256": "b14896da60011268b7978cea5df117529ebcbc523d94ba097266654361f3f24c"
+    },
+    {
+      "path": "MDK-ARM/TB6612.uvprojx",
+      "sha256": "3b52fae0fee35b76ea71af6b8b69790c773750ee85579949bcdaac553b70a9b5"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.axf",
+      "sha256": "7ef2fd84c01642d1c58170dab135451cdf86a0071bfcd3ed4a6048ee9b232913"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.hex",
+      "sha256": "fc41f7b4bacc7de328c9adb06bc2ca12bda04770937fdf7bb2d1eafb299ded60"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.map",
+      "sha256": "a6d822d37c19bf1db8f85d3688cded387334d7865ff4ecef26e540f6fbc7ce15"
+    },
+    {
+      "path": "MDK-ARM/rtos_memory.sct",
+      "sha256": "fefa33959aec736d9a3a4a37c09b91ad9cde9603243055052fa3b2772f917c7d"
+    },
+    {
+      "path": "README.md",
+      "sha256": "3d3f78f7d94c95be9b824a807162b76be617d7afec8267f548e947be4aa8173a"
+    },
+    {
+      "path": "TB6612.ioc",
+      "sha256": "0770d89986fe0040af3d69128131e13558ca65f1fc0bb709c7f6f5a2bf2662c3"
+    },
+    {
+      "path": "VOFA串口波形使用说明.md",
+      "sha256": "8f91826680592c261522f560238f55b11e920077ac1f57425f731ff3e5d9103b"
+    },
+    {
+      "path": "archive/README.md",
+      "sha256": "1a4db9825bb564003377c74f55f7befeed82c7c1fe0436f6cd38e5431c724ea0"
+    },
+    {
+      "path": "archive/树莓派串口修改前_20261027.zip",
+      "sha256": "edda1f871cd8ae61b19b8842112e42c00d71d4c8129a70f53f73ffac7b2e0833"
+    },
+    {
+      "path": "archive/树莓派串口生成过程_20261027.zip",
+      "sha256": "7bdeb9c3317ec0677f9e5c91f3e3a4a16ebc295e078ae937c3c3d4952046a05b"
+    },
+    {
+      "path": "mcu_support/cm_backtrace_port.c",
+      "sha256": "3c766f9b3fe5ce9c581ba94c6d1823726043e8469f48ff7c6fff874f767d9d61"
+    },
+    {
+      "path": "tests/check_project.ps1",
+      "sha256": "eafcc156f8da66f5b8c6ebeacb7412b68c0e386318fe2eae461bdd145a0fe635"
+    },
+    {
+      "path": "tests/mock_rpi_platform.h",
+      "sha256": "6ea44bddba0b2e1489dcedee83203401f9e30af9c5ed46a5635b392e10aac9cf"
+    },
+    {
+      "path": "tests/mock_uart_hal.h",
+      "sha256": "728bcba9937c92ed7b3a891a0ce1bb7bdbdce75b9e65883f3d963ed846c53c79"
+    },
+    {
+      "path": "tests/rpi_serial_20261027/changes.diff",
+      "sha256": "75df34254b4f3529cdd469f20e839ef5ff5eb4fbeb1e667c407c085ba5e5c6ea"
+    },
+    {
+      "path": "tests/rpi_serial_20261027/compile.log",
+      "sha256": "2fdce8f9b738bf40b779ccac204d74c1d66a468520ae1564a1a5eeeac1113d7a"
+    },
+    {
+      "path": "tests/rpi_serial_20261027/debug_ownership.log",
+      "sha256": "6452fb7ef322da015b02aa83b13c4bed926e7f2dc23613f0a8887a4ff0d1977f"
+    },
+    {
+      "path": "tests/rpi_serial_20261027/debug_uart.log",
+      "sha256": "e0b623b9032d3160f62d79a9ea00e3a4a5a5543ae8c4a62ef8e7cb53ce4c1baf"
+    },
+    {
+      "path": "tests/rpi_serial_20261027/generated_archive.json",
+      "sha256": "d0db75f39a2b071f5d13554e59c525152d16f129ae3cff0fcb5ac5c22ce5cc49"
+    },
+    {
+      "path": "tests/rpi_serial_20261027/generator_helper_check.log",
+      "sha256": "a5a143a7e32ffef97316df95c2e9339c8b6e8dd6a7775e17b7ad41ee72e4f98c"
+    },
+    {
+      "path": "tests/rpi_serial_20261027/integration.log",
+      "sha256": "0a07880159e308d53f8ea1b2156e0a0e02a2220c8531e70262f39c9749164aed"
+    },
+    {
+      "path": "tests/rpi_serial_20261027/keil_build.htm",
+      "sha256": "5cb05d1db45d41b1a2fe0c9fa6dde070dc1ab1fc3adea12dedc5a76ce46d37e6"
+    },
+    {
+      "path": "tests/rpi_serial_20261027/link.log",
+      "sha256": "52029137be375a8eb4e186bf2932c5ae74c6031a02b870f7e384e56f1b0d1511"
+    },
+    {
+      "path": "tests/rpi_serial_20261027/post_cleanup_check.log",
+      "sha256": "0a07880159e308d53f8ea1b2156e0a0e02a2220c8531e70262f39c9749164aed"
+    },
+    {
+      "path": "tests/rpi_serial_20261027/protocol.log",
+      "sha256": "e5e8947982d7db49088e4b172b207f828f9d9b3d7185ded8e616c0d96d256c9c"
+    },
+    {
+      "path": "tests/rpi_serial_20261027/regression.log",
+      "sha256": "c576e6d32e4de591719404b8b2fe9a818a19cae41e2ff8da25852e2238cc7543"
+    },
+    {
+      "path": "tests/rpi_serial_20261027/source_audit.json",
+      "sha256": "3e166ac3af9afe4eba51f36fea0aad2b19b817c07127a2c856606c532c0f3da7"
+    },
+    {
+      "path": "tests/rpi_serial_20261027/temporary_files_removed.json",
+      "sha256": "9fee5690dda22f37dce043d3c98d4c4f43176913ede25eb609cd96cdda3deb32"
+    },
+    {
+      "path": "tests/rpi_serial_20261027/tool_motion.log",
+      "sha256": "168618f1f7e89413d8e27a03c30f6214fbe0d34d169218e91eccd7583ca9414b"
+    },
+    {
+      "path": "tests/rpi_serial_20261027/tool_serial.log",
+      "sha256": "b952dcfedeb098924df82657c0a7eaafc54599572fb5786304cccc5bc23a2a67"
+    },
+    {
+      "path": "tests/rpi_serial_20261027/tool_servo.log",
+      "sha256": "aac8d2bb7cbffdd5f4ef5efdaee0ff548b68afa6ed548eaa8b2b074af47465dc"
+    },
+    {
+      "path": "tests/rtos/rtos_mock_hal.h",
+      "sha256": "682fd026c9a121d3fc64d06b92ae204c7aa82470a5cd2b9fb030e2086f2cca17"
+    },
+    {
+      "path": "tests/run_tests.ps1",
+      "sha256": "454eaea3466c2c1cb13f84fb19ed10124f83b3993c2ce08a59f5b2bb4abf32bc"
+    },
+    {
+      "path": "tests/test_chassis_serial.c",
+      "sha256": "8e8d13a466e83a4f412f2d798cd082f4a7d0911c468c251ee0a0eb9001763868"
+    },
+    {
+      "path": "tests/test_dual_uart.c",
+      "sha256": "26f4b3ec963299c0424438bdf2319e232591b5092938e3e38f3ab0cd0132da33"
+    },
+    {
+      "path": "tests/test_rpi_link.c",
+      "sha256": "b2ce5b5e742fcc38141c2fd78ba6d90d0bbf06f247b6f6dbd612be62cba7c004"
+    },
+    {
+      "path": "tests/test_rtos.c",
+      "sha256": "693571a25e10c374f79696fdfc6b3e0ebba43f6e2785a5c738d9e5e10abef458"
+    },
+    {
+      "path": "tests/test_serial.c",
+      "sha256": "77cfcb4a39070c7bc71ef336193919ac81fe48cdeef0bfaf95c6c84222ad520b"
+    },
+    {
+      "path": "tests/test_serial_control.py",
+      "sha256": "66a9c57f61813f8e8a31a834389389b650c095ee2a0d9e0996af37df958c5be0"
+    },
+    {
+      "path": "tests/test_stm32_protocol.c",
+      "sha256": "2ee8aaec9186c9ac3e9613260b33254bdcce53a8f842e6716e0ace672007903d"
+    },
+    {
+      "path": "tools/autodebug_motor_test.py",
+      "sha256": "038f5d00a4378306e47de642a78300b8d7349c7ff51c2cc642dc57d7155d615d"
+    },
+    {
+      "path": "tools/autodebug_pid_test.py",
+      "sha256": "be6ef6ed784a82e1bfe66076920efc4ed50553110850e1bc6f0be8d3970aca37"
+    },
+    {
+      "path": "tools/autodebug_serial_test.py",
+      "sha256": "7b1081f8411b683c948c7ce229c856dcb59bd0ffe38d322207dafb29c3d7448d"
+    },
+    {
+      "path": "tools/configure_rpi_uart.py",
+      "sha256": "e7beabd0556946281b84c7e4483db1b6127c0b8e2743bef7c0796577b60bf1bf"
+    },
+    {
+      "path": "tools/configure_rtos_dma.py",
+      "sha256": "8d4eeb3831f79c761e83ea2fc0f28abbd949a34382c36fcae9b37c9dac517730"
+    },
+    {
+      "path": "tools/integrate_freertos.py",
+      "sha256": "1e634d82a818393cd50fa41470ad342cb88e04cb1f4430fba27dc96f2db75f64"
+    },
+    {
+      "path": "tools/serial_control.py",
+      "sha256": "60736b076e322ead4a6b7e308045c5c45af80a8ffa3059fcd60e822b1cc14154"
+    },
+    {
+      "path": "串口移动指令说明_20261008.md",
+      "sha256": "9ede8cca846b9036ea446bea5b5be624e4263b59eda585698520ee07cee6dae6"
+    },
+    {
+      "path": "串口通信协议与数据结构说明_20261026.md",
+      "sha256": "0a1e53621b915bc69f7896de5c83cdda09c0f94e11a7e42d037a43dc1694ceee"
+    },
+    {
+      "path": "四路驱动接线.md",
+      "sha256": "99c38a06c2eabfe2cf290ccd2535515d97daede4763b221d58af26bccbbcedf4"
+    },
+    {
+      "path": "当前状态与下一步.md",
+      "sha256": "27c45d47e09a3f1d41a987138fc38c20da406131c9ce577c5010fb126194eebe"
+    },
+    {
+      "path": "树莓派与调试双串口说明_20261027.md",
+      "sha256": "2570e8265c9e570babb317489a640c9713f8c43751de9b6db6c70a0f28253aca"
+    }
+  ]
+}

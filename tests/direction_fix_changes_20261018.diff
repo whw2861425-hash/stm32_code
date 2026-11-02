@@ -1,0 +1,1423 @@
+--- before/Core/Src/motor_control.c
++++ after/Core/Src/motor_control.c
+@@ -41,11 +41,10 @@
+ }
+ void MotorControl_Init(MotorControl *c, const uint16_t counts[MOTOR_COUNT])
+ {
+-  /* 2026-10-18 board test: +PWM produced negative feedback on all four
+-     migrated pairs. Raw +command counts are +,-,-,+; correct the feedback
+-     signs, keeping the installed electrical output directions unchanged.
+-     Order: rear-left, rear-right, front-right, front-left. */
+-  static const int8_t encoder_sign[MOTOR_COUNT] = {1, -1, -1, 1};
++  /* Ground observation corrected the physical forward direction. Change
++     feedback signs together with motor_output.c, preserving negative
++     feedback and forward-positive odometry. A RL, B RR, C FR, D FL. */
++  static const int8_t encoder_sign[MOTOR_COUNT] = {-1, 1, 1, -1};
+   memset(c, 0, sizeof(*c));
+   c->display_alpha = 1.0f - powf(0.75f, MOTOR_PERIOD_S / MOTOR_REFERENCE_PERIOD_S);
+   c->period_s = MOTOR_PERIOD_S;
+--- before/Core/Src/motor_output.c
++++ after/Core/Src/motor_output.c
+@@ -9,11 +9,11 @@
+ static const uint16_t in1[4] = {MOTOR_AIN1_Pin, MOTOR_BIN1_Pin, MOTOR_CIN1_Pin, MOTOR_DIN1_Pin};
+ static const uint16_t in2[4] = {MOTOR_AIN2_Pin, MOTOR_BIN2_Pin, MOTOR_CIN2_Pin, MOTOR_DIN2_Pin};
+ /* Wheel order: A rear-left, B rear-right, C front-right, D front-left.
+-   User moved motor AND encoder plugs old B/C/D/A -> new A/B/C/D.
+-   Migrate the existing per-motor calibration: A/B electrical negative,
+-   C/D electrical positive for chassis forward.
++   2026-10-18 ground observation: the previous logical +command moved the
++   vehicle backward. Reverse all four physical outputs together with the
++   encoder calibration: A/B electrical positive, C/D negative = forward.
+    Electrical positive = IN1 high, IN2 low. */
+-static const int8_t output_sign[4] = {-1, -1, 1, 1};
++static const int8_t output_sign[4] = {1, 1, -1, -1};
+ static int8_t direction[4];
+ static uint8_t forced[4];
+ 
+--- before/Core/Src/motor_driver.c
++++ after/Core/Src/motor_driver.c
+@@ -25,9 +25,9 @@
+ volatile uint32_t g_motor_feedback_seq;
+ volatile uint32_t g_motor_config_seq, g_motor_config_ack, g_motor_config_channel;
+ /* Staging request initially describes A. Selecting another channel does NOT
+-   reload this buffer; B/C need encoder_sign=-1, while A/D need +1. */
++   reload this buffer; B/C need encoder_sign=+1, while A/D need -1. */
+ volatile MotorConfig g_motor_config_request = {MOTOR_DEFAULT_KP, MOTOR_DEFAULT_KI, MOTOR_DEFAULT_SLEW_RPM_S,
+-                                            MOTOR_DEFAULT_OUTPUT_LIMIT, 1};
++                                            MOTOR_DEFAULT_OUTPUT_LIMIT, -1};
+ 
+ /* Manual diagnostic: 0 idle, 1 forward, 2 pause, 3 reverse, 4 done, 5 aborted. */
+ volatile uint32_t g_test_request, g_test_state, g_test_current_motor, g_test_result_mask;
+--- before/Core/Inc/motor_control.h
++++ after/Core/Inc/motor_control.h
+@@ -33,7 +33,7 @@
+   float ki;                    /* reference PWM counts / (m/s), per 10 ms update */
+   float slew_rpm_s;
+   int16_t output_limit;         /* 1..1000 permille */
+-  int8_t encoder_sign;          /* raw -> command-positive; bench A/B/C/D=+1/-1/-1/+1 */
++  int8_t encoder_sign;          /* raw -> physical forward; A/B/C/D=-1/+1/+1/-1 */
+ } MotorConfig;
+ typedef struct {
+   uint16_t raw_count;
+--- before/Core/Inc/motor_output.h
++++ after/Core/Inc/motor_output.h
+@@ -2,7 +2,7 @@
+ #define MOTOR_OUTPUT_H
+ #include <stdint.h>
+ void MotorOutput_Init(void);
+-/* Logical duty: positive = chassis forward. B/C electrical output is inverted. */
++/* Logical duty: positive = chassis forward. C/D electrical output is inverted. */
+ void MotorOutput_Apply(uint8_t motor, int16_t duty);
+ void MotorOutput_StopAll(void);
+ #endif
+--- before/Core/Inc/motor_driver.h
++++ after/Core/Inc/motor_driver.h
+@@ -2,7 +2,7 @@
+ #define MOTOR_DRIVER_H
+ #include "motor_control.h"
+ /* Channel 0=A rear-left, 1=B rear-right, 2=C front-right, 3=D front-left.
+-   Positive RPM/duty = forward: A/B electrical negative, C/D positive. */
++   Positive RPM/duty = physical forward: A/B electrical positive, C/D negative. */
+ /* Call after GPIO/TIM1/3/4/5/6/8 initialization; starts TIM6 interrupt. */
+ void Motor_Init(void);
+ /* Native reference units; bounds +/-390 RPM converted with the 65 mm wheel. */
+--- before/tools/autodebug_ground_test.py
++++ after/tools/autodebug_ground_test.py
+@@ -6,6 +6,7 @@
+ truth. Pilot and matrix are separate runs so physical direction can be checked.
+ """
+ import argparse
++from collections import deque
+ import csv
+ import hashlib
+ import json
+@@ -23,6 +24,38 @@
+ LEVER_M = .2152
+ 
+ 
++class GroundSpeedGuard:
++    """Record 1ms peaks; stop for >120RPM sustained over >=150ms.
++
++    Speed is checked using >=100ms encoder intervals and display feedback.
++    The inherited 520RPM emergency raw bound remains independent.
++    """
++    def __init__(self):
++        self.window = deque()
++        self.fast_since = [None]*4
++        self.raw_peaks = []
++
++    def observe(self, row):
++        now = row['time_s']
++        if max(map(abs,row['raw_rpm'])) > 90:
++            self.raw_peaks.append({'time_s':now,'phase':row['phase'],
++                                   'raw_rpm':row['raw_rpm']})
++        self.window.append(row)
++        while len(self.window)>2 and now-self.window[1]['time_s']>=.099:
++            self.window.popleft()
++        if now-self.window[0]['time_s']<.099:
++            return
++        for ch in range(4):
++            rpm=count_speed(self.window[0],row,ch)
++            fast=max(abs(rpm),abs(row['filtered_rpm'][ch]))>120
++            if not fast:
++                self.fast_since[ch]=None
++            elif self.fast_since[ch] is None:
++                self.fast_since[ch]=now
++            elif now-self.fast_since[ch]>=.149:
++                raise AssertionError(f'Ground sustained encoder speed >120RPM, wheel {ch}')
++
++
+ def wheel_targets(vx, vy, yaw):
+     turn = LEVER_M*yaw
+     return [v/(PERIMETER_M*1000/60) for v in
+@@ -38,7 +71,8 @@
+ def validate_phase(vx, vy, yaw, seconds):
+     if any(type(v) is not int for v in (vx, vy, yaw)):
+         raise ValueError('Velocity fields must be integers')
+-    if not 0 < seconds <= 3 or math.hypot(vx, vy) > 100 or abs(yaw) > 200:
++    if (not 0 < seconds <= 6 or math.hypot(vx, vy) > 100 or abs(yaw) > 200 or
++            math.hypot(vx,vy)*seconds > 300 or abs(yaw)*seconds > 600):
+         raise ValueError('Ground phase exceeds bounded time/velocity')
+     if yaw and (vx or vy):
+         raise ValueError('This floor test separates translation and rotation')
+@@ -60,12 +94,14 @@
+     def __init__(self, probe, monitor, output, stage):
+         super().__init__(probe, monitor, output)
+         self.stage, self.saved, self.overruns_before = stage, [], None
++        self.speed_guard = GroundSpeedGuard()
++        self.execution = 'Attach to current firmware; no build/flash/reset/halt; UART motion and STOP'
++        self.health_scope = 'Ground script exit status only; not a new AutoDebug full-build result'
+ 
+     def collect(self, label):
+         rows = super().collect(label)
+         for row in rows:
+-            if max(map(abs, row['raw_rpm'])) > 90:
+-                raise AssertionError('Ground feedback speed exceeded 90RPM')
++            self.speed_guard.observe(row)
+             with self.monitor._lock:
+                 frame = self.monitor.frames[row['frame_index']]
+             row['pose'] = {'x_m': frame[36], 'y_m': frame[37], 'yaw_rad': frame[38],
+@@ -136,7 +172,8 @@
+             for ch in range(4):
+                 data = bytes(self.t.read_memory_block8(self.s['control']+16*ch, 16))
+                 kp, ki, slew, limit, sign = struct.unpack('<fffhb', data[:15])
+-                if (kp,ki,slew,limit) != (700.,370.,780.,1000):
++                if ((kp,ki,slew,limit) != (700.,370.,780.,1000) or
++                        sign != (-1,1,1,-1)[ch]):
+                     raise AssertionError(f'Unexpected firmware configuration, channel {ch}')
+                 self.saved.append(data)
+                 limited = bytearray(data)
+@@ -146,7 +183,11 @@
+                     'slew_rpm_s':slew,'output_limit_permille':300,'original_limit_permille':limit,
+                     'encoder_sign':sign})
+             super().phase('configured_parked', 0, .4)
+-            if self.stage == 'pilot':
++            if self.stage == 'forward':
++                plan = [('verify_forward_50_long',50,0,0,5.)]
++            elif self.stage == 'reverse':
++                plan = [('verify_reverse_50_long',-50,0,0,5.)]
++            elif self.stage == 'pilot':
+                 plan = [('pilot_forward_30',30,0,0,1.5), ('pilot_reverse_30',-30,0,0,1.5)]
+             else:
+                 plan = [('forward_60',60,0,0,2.5),('reverse_60',-60,0,0,2.5),
+@@ -177,9 +218,12 @@
+             payload = {'completed': completed and cleanup_error is None, 'stage':self.stage,
+                 'error':error, 'cleanup_error':cleanup_error,
+                 'conditions':'User confirmed ground, attended clear floor >=~1m',
+-                'execution':'Attach to current firmware; no build/flash/reset/halt; UART motion and STOP',
+-                'firmware_health_scope':'Ground script exit status only; not a new AutoDebug full-build result',
++                'execution':self.execution,
++                'firmware_health_scope':self.health_scope,
+                 'temporary_output_limit_permille':300,'original_config_restored':restored,
++                'speed_guard':'Raw >90RPM recorded; stop if >=100ms count/display speed '
++                    '>120RPM for >=150ms; inherited raw emergency 520RPM retained',
++                'raw_peak_observations':self.speed_guard.raw_peaks,
+                 'configurations':self.configurations, 'checks':self.checks,
+                 'phases':self.phases,'transmissions':self.transmissions,'samples':self.rows,
+                 'final_parked':self.rows[-1] if self.rows else None,
+@@ -193,7 +237,7 @@
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--ground-ready', action='store_true',required=True)
+-    parser.add_argument('--stage',choices=('pilot','matrix'),default='pilot')
++    parser.add_argument('--stage',choices=('forward','reverse','pilot','matrix'),default='pilot')
+     parser.add_argument('--output',required=True)
+     args = parser.parse_args()
+     output = (ROOT/args.output).resolve()
+--- before/tests/test_motor.c
++++ after/tests/test_motor.c
+@@ -1,85 +1,85 @@
+-#include "motor_driver.h"
+-#include "motor_output.h"
+-#include "mock_hal.h"
+-#include "motor_tuning_example.h"
+-#include "factory_pi_reference.h"
+-#include <assert.h>
+-#include <math.h>
+-#include <stdio.h>
+-#include <string.h>
+-
+-static unsigned groups;
+-static MotorControl c;
+-static uint16_t counts[4];
+-static void init_at_counts(void)
+-{
+-  MotorControl_Init(&c, counts);
+-  /* Generic math tests explicitly use +1. The installed board's defaults
+-     is tested separately against the user's actual measured counts below. */
+-  for (unsigned i=0;i<4;++i) {
+-    MotorConfig p=c.config[i]; p.encoder_sign=1;
+-    assert(MotorControl_Configure(&c,(uint8_t)i,&p)==MOTOR_OK);
+-  }
+-}
+-static void init(void) { memset(counts,0,sizeof counts); init_at_counts(); }
+-static void tick(int a, int b, int cc, int d)
+-{
+-  const int delta[4] = {a,b,cc,d};
+-  for (unsigned i=0; i<4; ++i) counts[i] = (uint16_t)(counts[i]+delta[i]);
+-  MotorControl_Tick(&c, counts);
+-}
+-static void near(float x, float y, float tolerance) { assert(fabsf(x-y) <= tolerance); }
+-static void pass(const char *name) { ++groups; printf("PASS %02u %s\n", groups, name); }
+-static void stopped(void)
+-{
+-  assert(c.feedback.mode == MOTOR_IDLE);
+-  for (unsigned i=0; i<4; ++i) {
+-    assert(c.feedback.motor[i].pwm_permille == 0);
+-    assert(c.feedback.motor[i].target_rpm == 0);
+-    assert(c.feedback.motor[i].integral == 0);
+-    assert(c.pi[i].output == 0 && c.pi[i].previous_error == 0 && c.pi[i].integral == 0);
+-    assert(c.feedback.motor[i].pi_output == 0 && c.feedback.motor[i].previous_error == 0);
+-    assert(c.feedback.motor[i].target_mps == 0 && c.feedback.motor[i].ramp_mps == 0);
+-    assert(c.feedback.motor[i].integral_counts == 0 && c.feedback.motor[i].pi_output_counts == 0);
+-    assert(c.feedback.motor[i].previous_error_mps == 0 && c.feedback.motor[i].pwm_reference_counts == 0);
+-  }
+-}
+-static void core_tests(void)
+-{
+-  memset(counts,0,sizeof counts); MotorControl_Init(&c,counts); stopped();
+-  const int expected_encoder_sign[4]={1,-1,-1,1};
+-  for (unsigned i=0;i<4;++i) assert(c.config[i].encoder_sign==expected_encoder_sign[i]);
+-  /* Replay raw counts derived from this board's 2026-10-18 open-loop test:
+-     old logical signs -,+,+,- gave negative +PWM deltas on every axis.
+-     Keep the historical measurement files unchanged. */
+-  const int forward_raw[4]={23206,-23696,-25739,25136};
+-  const int reverse_raw[4]={-22172,23877,26037,-25408};
+-  int previous_raw[4]={0};
+-  for (int k=1;k<=100;++k) {
+-    int step[4];
+-    for (unsigned i=0;i<4;++i) {
+-      int now=forward_raw[i]*k/100;
+-      step[i]=now-previous_raw[i]; previous_raw[i]=now;
+-    }
+-    tick(step[0],step[1],step[2],step[3]);
+-  }
+-  for (unsigned i=0;i<4;++i)
+-    assert(c.feedback.motor[i].total_count==forward_raw[i]*expected_encoder_sign[i] &&
+-           c.feedback.motor[i].total_count>0);
+-  memset(counts,0,sizeof counts); MotorControl_Init(&c,counts);
+-  memset(previous_raw,0,sizeof previous_raw);
+-  for (int k=1;k<=100;++k) {
+-    int step[4];
+-    for (unsigned i=0;i<4;++i) {
+-      int now=reverse_raw[i]*k/100;
+-      step[i]=now-previous_raw[i]; previous_raw[i]=now;
+-    }
+-    tick(step[0],step[1],step[2],step[3]);
+-  }
+-  for (unsigned i=0;i<4;++i)
+-    assert(c.feedback.motor[i].total_count==reverse_raw[i]*expected_encoder_sign[i] &&
+-           c.feedback.motor[i].total_count<0);
+-  pass("board-calibrated encoder defaults: replay measured positive/negative PWM count signs");
++#include "motor_driver.h"
++#include "motor_output.h"
++#include "mock_hal.h"
++#include "motor_tuning_example.h"
++#include "factory_pi_reference.h"
++#include <assert.h>
++#include <math.h>
++#include <stdio.h>
++#include <string.h>
++
++static unsigned groups;
++static MotorControl c;
++static uint16_t counts[4];
++static void init_at_counts(void)
++{
++  MotorControl_Init(&c, counts);
++  /* Generic math tests explicitly use +1. The installed board's defaults
++     is tested separately against the user's actual measured counts below. */
++  for (unsigned i=0;i<4;++i) {
++    MotorConfig p=c.config[i]; p.encoder_sign=1;
++    assert(MotorControl_Configure(&c,(uint8_t)i,&p)==MOTOR_OK);
++  }
++}
++static void init(void) { memset(counts,0,sizeof counts); init_at_counts(); }
++static void tick(int a, int b, int cc, int d)
++{
++  const int delta[4] = {a,b,cc,d};
++  for (unsigned i=0; i<4; ++i) counts[i] = (uint16_t)(counts[i]+delta[i]);
++  MotorControl_Tick(&c, counts);
++}
++static void near(float x, float y, float tolerance) { assert(fabsf(x-y) <= tolerance); }
++static void pass(const char *name) { ++groups; printf("PASS %02u %s\n", groups, name); }
++static void stopped(void)
++{
++  assert(c.feedback.mode == MOTOR_IDLE);
++  for (unsigned i=0; i<4; ++i) {
++    assert(c.feedback.motor[i].pwm_permille == 0);
++    assert(c.feedback.motor[i].target_rpm == 0);
++    assert(c.feedback.motor[i].integral == 0);
++    assert(c.pi[i].output == 0 && c.pi[i].previous_error == 0 && c.pi[i].integral == 0);
++    assert(c.feedback.motor[i].pi_output == 0 && c.feedback.motor[i].previous_error == 0);
++    assert(c.feedback.motor[i].target_mps == 0 && c.feedback.motor[i].ramp_mps == 0);
++    assert(c.feedback.motor[i].integral_counts == 0 && c.feedback.motor[i].pi_output_counts == 0);
++    assert(c.feedback.motor[i].previous_error_mps == 0 && c.feedback.motor[i].pwm_reference_counts == 0);
++  }
++}
++static void core_tests(void)
++{
++  memset(counts,0,sizeof counts); MotorControl_Init(&c,counts); stopped();
++  const int expected_encoder_sign[4]={-1,1,1,-1};
++  for (unsigned i=0;i<4;++i) assert(c.config[i].encoder_sign==expected_encoder_sign[i]);
++  /* Ground observation identified historical logical reverse as physical
++     forward. Replay those archived counts without rewriting the captures;
++     both output pins and encoder defaults must follow the corrected frame. */
++  const int forward_raw[4]={-22172,23877,26037,-25408};
++  const int reverse_raw[4]={23206,-23696,-25739,25136};
++  int previous_raw[4]={0};
++  for (int k=1;k<=100;++k) {
++    int step[4];
++    for (unsigned i=0;i<4;++i) {
++      int now=forward_raw[i]*k/100;
++      step[i]=now-previous_raw[i]; previous_raw[i]=now;
++    }
++    tick(step[0],step[1],step[2],step[3]);
++  }
++  for (unsigned i=0;i<4;++i)
++    assert(c.feedback.motor[i].total_count==forward_raw[i]*expected_encoder_sign[i] &&
++           c.feedback.motor[i].total_count>0);
++  memset(counts,0,sizeof counts); MotorControl_Init(&c,counts);
++  memset(previous_raw,0,sizeof previous_raw);
++  for (int k=1;k<=100;++k) {
++    int step[4];
++    for (unsigned i=0;i<4;++i) {
++      int now=reverse_raw[i]*k/100;
++      step[i]=now-previous_raw[i]; previous_raw[i]=now;
++    }
++    tick(step[0],step[1],step[2],step[3]);
++  }
++  for (unsigned i=0;i<4;++i)
++    assert(c.feedback.motor[i].total_count==reverse_raw[i]*expected_encoder_sign[i] &&
++           c.feedback.motor[i].total_count<0);
++  pass("board-calibrated encoder defaults: replay measured positive/negative PWM count signs");
+   init(); stopped();
+   for (unsigned i=0;i<4;++i) assert(c.config[i].output_limit==1000);
+   assert(g_motor_config_request.output_limit==1000);
+@@ -98,275 +98,275 @@
+   assert(!c.feedback.faults);
+   MotorControl_Stop(&c); stopped();
+   pass("four-axis speed PI exceeds old cap in both directions and stays within full range");
+-  /* Native units agree with one original reference update, not Ki*dt. */
+-  const float reference_bias=70.0f*(3.14159265358979f*.065f/60.0f);
++  /* Native units agree with one original reference update, not Ki*dt. */
++  const float reference_bias=70.0f*(3.14159265358979f*.065f/60.0f);
+   const float reference_pwm_counts=1070.0f*reference_bias;
+-  assert(MOTOR_PERIOD_MS==10);
+-  near(MOTOR_MPS_PER_RPM*70.0f,.2382373f,.000001f);
+-  for (unsigned i=0;i<4;++i) {
++  assert(MOTOR_PERIOD_MS==10);
++  near(MOTOR_MPS_PER_RPM*70.0f,.2382373f,.000001f);
++  for (unsigned i=0;i<4;++i) {
+     near(c.config[i].kp,700,.000001f);
+     near(c.config[i].ki,370,.000001f);
+-    MotorPIState native={0};
+-    near(MotorPI_UpdateDiscrete(&native,reference_bias,c.config[i].kp,
+-                               c.config[i].ki,5040),reference_pwm_counts,.0001f);
+-  }
+-  near(g_motor_config_request.kp,c.config[0].kp,.000001f);
+-  near(g_motor_config_request.ki,c.config[0].ki,.000001f);
++    MotorPIState native={0};
++    near(MotorPI_UpdateDiscrete(&native,reference_bias,c.config[i].kp,
++                               c.config[i].ki,5040),reference_pwm_counts,.0001f);
++  }
++  near(g_motor_config_request.kp,c.config[0].kp,.000001f);
++  near(g_motor_config_request.ki,c.config[0].ki,.000001f);
+   pass("native 65 mm wheel, 10 ms period, m/s error, 700/370 discrete counts gains");
+-  counts[0]=65530; counts[1]=5; init_at_counts();
+-  tick(16,-16,0,0); assert(c.feedback.motor[0].delta==16 && c.feedback.motor[1].delta==-16);
+-  assert(c.feedback.motor[0].total_count==16 && c.feedback.motor[1].total_count==-16);
+-  tick(-16,16,0,0); assert(c.feedback.motor[0].delta==-16 && c.feedback.motor[1].delta==16);
+-  pass("16-bit wrap in both directions");
+-  init(); c.feedback.motor[0].total_count=2147483640LL;
+-  tick(733,0,0,0); assert(c.feedback.motor[0].total_count==2147484373LL); pass("64-bit accumulation");
+-  init();
+-  for (unsigned k=1; k<=200; ++k) {
+-    int total=(int)llround(1466.985*(double)k);
+-    tick(total-(int)c.feedback.motor[0].total_count,0,0,0);
+-  }
+-  assert(c.feedback.motor[0].total_count==293397);
+-  near((float)c.feedback.motor[0].total_count*60.0f/(22569.0f*2.0f),390,0.0001f);
+-  pass("390 RPM accumulated quantization (1466.985 counts / 10 ms)");
+-  init(); tick(733,0,0,0);
+-  near(c.feedback.motor[0].raw_rpm,733.0f*6000.0f/22569.0f,0.001f);
+-  near(c.feedback.motor[0].filtered_rpm,c.feedback.motor[0].raw_rpm*.25f,0.001f);
+-  pass("RPM conversion and alpha 0.25");
+-  init(); MotorConfig p=c.config[1]; p.encoder_sign=-1;
+-  assert(MotorControl_Configure(&c,1,&p)==MOTOR_OK); tick(10,10,-10,-10);
+-  assert(c.feedback.motor[0].delta==10 && c.feedback.motor[1].delta==-10);
+-  assert(c.feedback.motor[2].delta==-10 && c.feedback.motor[3].delta==-10); pass("independent encoder signs");
+-  init(); float rpm[4]={30,-60,120,-390}; assert(MotorControl_SetTargets(&c,rpm)==MOTOR_OK);
+-  tick(0,0,0,0);
++  counts[0]=65530; counts[1]=5; init_at_counts();
++  tick(16,-16,0,0); assert(c.feedback.motor[0].delta==16 && c.feedback.motor[1].delta==-16);
++  assert(c.feedback.motor[0].total_count==16 && c.feedback.motor[1].total_count==-16);
++  tick(-16,16,0,0); assert(c.feedback.motor[0].delta==-16 && c.feedback.motor[1].delta==16);
++  pass("16-bit wrap in both directions");
++  init(); c.feedback.motor[0].total_count=2147483640LL;
++  tick(733,0,0,0); assert(c.feedback.motor[0].total_count==2147484373LL); pass("64-bit accumulation");
++  init();
++  for (unsigned k=1; k<=200; ++k) {
++    int total=(int)llround(1466.985*(double)k);
++    tick(total-(int)c.feedback.motor[0].total_count,0,0,0);
++  }
++  assert(c.feedback.motor[0].total_count==293397);
++  near((float)c.feedback.motor[0].total_count*60.0f/(22569.0f*2.0f),390,0.0001f);
++  pass("390 RPM accumulated quantization (1466.985 counts / 10 ms)");
++  init(); tick(733,0,0,0);
++  near(c.feedback.motor[0].raw_rpm,733.0f*6000.0f/22569.0f,0.001f);
++  near(c.feedback.motor[0].filtered_rpm,c.feedback.motor[0].raw_rpm*.25f,0.001f);
++  pass("RPM conversion and alpha 0.25");
++  init(); MotorConfig p=c.config[1]; p.encoder_sign=-1;
++  assert(MotorControl_Configure(&c,1,&p)==MOTOR_OK); tick(10,10,-10,-10);
++  assert(c.feedback.motor[0].delta==10 && c.feedback.motor[1].delta==-10);
++  assert(c.feedback.motor[2].delta==-10 && c.feedback.motor[3].delta==-10); pass("independent encoder signs");
++  init(); float rpm[4]={30,-60,120,-390}; assert(MotorControl_SetTargets(&c,rpm)==MOTOR_OK);
++  tick(0,0,0,0);
+   near(c.feedback.motor[0].ramp_rpm,7.80f,.0001f);
+   near(c.feedback.motor[1].ramp_rpm,-7.80f,.0001f);
+-  assert(c.feedback.motor[0].pi_output>0 && c.feedback.motor[1].pi_output<0);
+-  /* Retain sub-permille float history while mapping to integer duty. */
+-  for (unsigned k=0;k<3;++k) tick(0,0,0,0);
+-  assert(c.feedback.motor[0].pwm_permille>0 && c.feedback.motor[1].pwm_permille<0);
+-  for (unsigned k=0;k<50;++k) { MotorControl_KeepAlive(&c); tick(20,-40,80,-260); }
+-  assert(c.feedback.motor[0].target_rpm==30 && c.feedback.motor[3].target_rpm==-390);
+-  assert(c.feedback.motor[0].total_count==1000 && c.feedback.motor[1].total_count==-2000);
+-  pass("atomic four-axis commands and independent PI / slew");
+-  init(); p=c.config[0]; p.kp=1000; p.ki=370; p.output_limit=1;
+-  assert(MotorControl_Configure(&c,0,&p)==MOTOR_OK); MotorControl_SetTarget(&c,0,390);
+-  for (unsigned k=0;k<90;++k) { MotorControl_KeepAlive(&c); tick(1,0,0,0); }
+-  assert(c.feedback.motor[0].pwm_permille==1);
+-  assert(c.feedback.motor[0].integral_counts==0);
+-  pass("PI saturation blocks outward integration");
+-  init(); p=c.config[0]; p.kp=0; p.ki=2;
+-  MotorControl_Configure(&c,0,&p); MotorControl_SetTarget(&c,0,30); tick(0,0,0,0);
++  assert(c.feedback.motor[0].pi_output>0 && c.feedback.motor[1].pi_output<0);
++  /* Retain sub-permille float history while mapping to integer duty. */
++  for (unsigned k=0;k<3;++k) tick(0,0,0,0);
++  assert(c.feedback.motor[0].pwm_permille>0 && c.feedback.motor[1].pwm_permille<0);
++  for (unsigned k=0;k<50;++k) { MotorControl_KeepAlive(&c); tick(20,-40,80,-260); }
++  assert(c.feedback.motor[0].target_rpm==30 && c.feedback.motor[3].target_rpm==-390);
++  assert(c.feedback.motor[0].total_count==1000 && c.feedback.motor[1].total_count==-2000);
++  pass("atomic four-axis commands and independent PI / slew");
++  init(); p=c.config[0]; p.kp=1000; p.ki=370; p.output_limit=1;
++  assert(MotorControl_Configure(&c,0,&p)==MOTOR_OK); MotorControl_SetTarget(&c,0,390);
++  for (unsigned k=0;k<90;++k) { MotorControl_KeepAlive(&c); tick(1,0,0,0); }
++  assert(c.feedback.motor[0].pwm_permille==1);
++  assert(c.feedback.motor[0].integral_counts==0);
++  pass("PI saturation blocks outward integration");
++  init(); p=c.config[0]; p.kp=0; p.ki=2;
++  MotorControl_Configure(&c,0,&p); MotorControl_SetTarget(&c,0,30); tick(0,0,0,0);
+   near(c.feedback.motor[0].integral,2*7.80f*MOTOR_MPS_PER_RPM*1000/16800,.00001f);
+-  c.pi[0].integral=5040; c.pi[0].output=5040; tick(733,0,0,0);
+-  assert(c.feedback.motor[0].integral<300); pass("discrete integral per 10 ms update and saturation recovery");
+-  MotorControl_SetTarget(&c,0,0); stopped(); pass("zero target immediately resets integral and output");
+-  init(); MotorControl_SetOpen(&c,0,300); tick(1,0,0,0);
+-  assert(c.feedback.motor[0].pwm_permille==300);
+-  MotorControl_SetOpen(&c,0,-300); tick(-1,0,0,0);
+-  assert(c.feedback.motor[0].pwm_permille==0 && c.feedback.motor[0].reversing);
+-  assert(c.feedback.motor[0].direction==1);
+-  tick(-1,0,0,0); assert(c.feedback.motor[0].pwm_permille==-300 && c.feedback.motor[0].direction==-1);
+-  pass("reversal blank lasts a full control cycle");
+-  init(); MotorControl_SetTarget(&c,0,60); tick(0,0,0,0);
+-  c.pi[0].integral=100;
+-  MotorControl_SetTarget(&c,0,-60); assert(c.feedback.motor[0].integral==0);
+-  assert(c.pi[0].output==0 && c.pi[0].previous_error==0 && c.pi[0].integral==0);
+-  pass("target reversal clears integral");
+-  init(); rpm[0]=60; rpm[1]=NAN; rpm[2]=0; rpm[3]=0;
+-  assert(MotorControl_SetTargets(&c,rpm)==MOTOR_INVALID); stopped();
+-  assert(MotorControl_SetTarget(&c,4,30)==MOTOR_INVALID);
+-  assert(MotorControl_SetTarget(&c,0,391)==MOTOR_INVALID);
+-  assert(MotorControl_SetTarget(&c,0,-391)==MOTOR_INVALID);
+-  assert(MotorControl_SetTarget(&c,0,INFINITY)==MOTOR_INVALID);
+-  assert(MotorControl_SetTargets(&c,NULL)==MOTOR_INVALID);
+-  pass("NaN / infinity / bounds / null reject atomically");
+-  p=c.config[0]; p.ki=NAN; assert(MotorControl_Configure(&c,0,&p)==MOTOR_INVALID);
+-  p=c.config[0]; p.output_limit=1001; assert(MotorControl_Configure(&c,0,&p)==MOTOR_INVALID);
+-  p=c.config[0]; p.encoder_sign=0; assert(MotorControl_Configure(&c,0,&p)==MOTOR_INVALID);
+-  p=c.config[0]; p.slew_rpm_s=0; assert(MotorControl_Configure(&c,0,&p)==MOTOR_INVALID);
+-  MotorControl_SetTarget(&c,0,30); p=c.config[0];
+-  assert(MotorControl_Configure(&c,0,&p)==MOTOR_BUSY);
+-  assert(MotorControl_Configure(&c,1,&p)==MOTOR_OK); pass("config validation and per-axis stopped-only edits");
+-  assert(MotorControl_SetOpen(&c,1,100)==MOTOR_BUSY);
++  c.pi[0].integral=5040; c.pi[0].output=5040; tick(733,0,0,0);
++  assert(c.feedback.motor[0].integral<300); pass("discrete integral per 10 ms update and saturation recovery");
++  MotorControl_SetTarget(&c,0,0); stopped(); pass("zero target immediately resets integral and output");
++  init(); MotorControl_SetOpen(&c,0,300); tick(1,0,0,0);
++  assert(c.feedback.motor[0].pwm_permille==300);
++  MotorControl_SetOpen(&c,0,-300); tick(-1,0,0,0);
++  assert(c.feedback.motor[0].pwm_permille==0 && c.feedback.motor[0].reversing);
++  assert(c.feedback.motor[0].direction==1);
++  tick(-1,0,0,0); assert(c.feedback.motor[0].pwm_permille==-300 && c.feedback.motor[0].direction==-1);
++  pass("reversal blank lasts a full control cycle");
++  init(); MotorControl_SetTarget(&c,0,60); tick(0,0,0,0);
++  c.pi[0].integral=100;
++  MotorControl_SetTarget(&c,0,-60); assert(c.feedback.motor[0].integral==0);
++  assert(c.pi[0].output==0 && c.pi[0].previous_error==0 && c.pi[0].integral==0);
++  pass("target reversal clears integral");
++  init(); rpm[0]=60; rpm[1]=NAN; rpm[2]=0; rpm[3]=0;
++  assert(MotorControl_SetTargets(&c,rpm)==MOTOR_INVALID); stopped();
++  assert(MotorControl_SetTarget(&c,4,30)==MOTOR_INVALID);
++  assert(MotorControl_SetTarget(&c,0,391)==MOTOR_INVALID);
++  assert(MotorControl_SetTarget(&c,0,-391)==MOTOR_INVALID);
++  assert(MotorControl_SetTarget(&c,0,INFINITY)==MOTOR_INVALID);
++  assert(MotorControl_SetTargets(&c,NULL)==MOTOR_INVALID);
++  pass("NaN / infinity / bounds / null reject atomically");
++  p=c.config[0]; p.ki=NAN; assert(MotorControl_Configure(&c,0,&p)==MOTOR_INVALID);
++  p=c.config[0]; p.output_limit=1001; assert(MotorControl_Configure(&c,0,&p)==MOTOR_INVALID);
++  p=c.config[0]; p.encoder_sign=0; assert(MotorControl_Configure(&c,0,&p)==MOTOR_INVALID);
++  p=c.config[0]; p.slew_rpm_s=0; assert(MotorControl_Configure(&c,0,&p)==MOTOR_INVALID);
++  MotorControl_SetTarget(&c,0,30); p=c.config[0];
++  assert(MotorControl_Configure(&c,0,&p)==MOTOR_BUSY);
++  assert(MotorControl_Configure(&c,1,&p)==MOTOR_OK); pass("config validation and per-axis stopped-only edits");
++  assert(MotorControl_SetOpen(&c,1,100)==MOTOR_BUSY);
+   MotorControl_Stop(&c); p=c.config[1]; p.output_limit=300;
+   assert(MotorControl_Configure(&c,1,&p)==MOTOR_OK);
+   assert(MotorControl_SetOpen(&c,1,900)==MOTOR_OK); tick(0,1,0,0);
+-  assert(c.feedback.motor[1].pwm_permille==300);
+-  assert(MotorControl_SetTarget(&c,0,30)==MOTOR_BUSY);
+-  assert(MotorControl_SetOpen(&c,0,1001)==MOTOR_INVALID);
+-  pass("diagnostic / PI exclusion and shared output limit");
+-  init(); MotorControl_SetTarget(&c,0,30);
+-  for (unsigned k=0;k<49;++k) tick(1,0,0,0);
+-  assert(c.feedback.faults==0);
+-  assert(MotorControl_SetTarget(&c,0,NAN)==MOTOR_INVALID);
+-  tick(1,0,0,0); assert(c.feedback.faults==MOTOR_FAULT_TIMEOUT); stopped();
+-  pass("500 ms timeout boundary; invalid update does not renew");
+-  assert(MotorControl_SetTarget(&c,0,30)==MOTOR_FAULT);
+-  assert(MotorControl_KeepAlive(&c)==MOTOR_FAULT);
+-  MotorControl_ClearFaults(&c); tick(1,0,0,0); stopped(); assert(!c.feedback.faults);
+-  pass("fault latching and clear does not restart");
+-  init(); MotorControl_SetTarget(&c,0,30); MotorControl_SetTarget(&c,1,30);
+-  for (unsigned k=0;k<50;++k) { MotorControl_SetTarget(&c,1,30); tick(1,1,0,0); }
+-  assert(c.feedback.faults==MOTOR_FAULT_TIMEOUT && c.feedback.fault_channels==1); stopped();
+-  pass("single-channel update cannot hide another channel timeout");
+-  init(); c.feedback.time_ms=UINT32_MAX-249; MotorControl_SetOpen(&c,0,50);
+-  for (unsigned k=0;k<49;++k) tick(1,0,0,0);
+-  assert(!c.feedback.faults); tick(1,0,0,0); assert(c.feedback.faults==MOTOR_FAULT_TIMEOUT);
+-  pass("watchdog survives uint32 clock wrap");
+-  init(); MotorControl_SetOpen(&c,0,200);
+-  for (unsigned k=0;k<79;++k) { MotorControl_KeepAlive(&c); tick(0,0,0,0); }
+-  assert(!c.feedback.faults && c.no_feedback_ms[0]==490);
+-  MotorControl_KeepAlive(&c); tick(0,0,0,0);
+-  assert(c.feedback.faults==MOTOR_FAULT_NO_FEEDBACK && c.feedback.fault_channels==1); stopped();
+-  pass("300 ms grace + 500 ms no-feedback, diagnostic path");
+-  init(); p=c.config[3]; p.kp=1000; p.ki=10000;
+-  MotorControl_Configure(&c,3,&p); MotorControl_SetTarget(&c,3,60);
+-  for (unsigned k=0;k<78;++k) { MotorControl_KeepAlive(&c); tick(0,0,0,0); }
+-  assert(!c.feedback.faults); tick(0,0,0,1); assert(c.no_feedback_ms[3]==0);
+-  for (unsigned k=0;k<49;++k) { MotorControl_KeepAlive(&c); tick(0,0,0,0); }
+-  assert(!c.feedback.faults); MotorControl_KeepAlive(&c); tick(0,0,0,0);
+-  assert(c.feedback.faults==MOTOR_FAULT_NO_FEEDBACK && c.feedback.fault_channels==8); stopped();
+-  pass("speed-loop no-feedback detector and movement resets its timer");
+-  init(); p=c.config[0]; p.kp=1000; p.ki=10000; MotorControl_Configure(&c,0,&p); MotorControl_SetTarget(&c,0,29);
+-  for (unsigned k=0;k<125;++k) { MotorControl_KeepAlive(&c); tick(0,0,0,0); }
+-  assert(c.feedback.faults==MOTOR_FAULT_NO_FEEDBACK && c.feedback.fault_channels==1); stopped();
+-  pass("29 RPM with high output and missing feedback faults and stops all axes");
+-  MotorControl_ClearFaults(&c); MotorControl_SetOpen(&c,0,199);
+-  for (unsigned k=0;k<125;++k) { MotorControl_KeepAlive(&c); tick(0,0,0,0); }
+-  assert(!c.feedback.faults); pass("output below 20 percent does not trigger no-feedback");
+-  init(); MotorControl_SetOpen(&c,0,200);
+-  for (unsigned k=0;k<70;++k) { MotorControl_KeepAlive(&c); tick(0,0,0,0); }
+-  assert(c.no_feedback_ms[0]>0); MotorControl_SetOpen(&c,0,-200);
+-  tick(0,0,0,0); tick(0,0,0,0); assert(c.no_feedback_ms[0]==0);
+-  for (unsigned k=0;k<29;++k) { MotorControl_KeepAlive(&c); tick(0,0,0,0); }
+-  assert(!c.feedback.faults && c.no_feedback_ms[0]==0);
+-  pass("reversal restarts no-feedback grace");
+-}
+-
+-static void port_tests(void)
+-{
+-  /* Compare against the EXTRACTED manufacturer functions, not a rewrite of
+-     MotorPI_Update. Keep this trace below saturation and without reversals,
+-     where the factory recurrence must agree with the protected port. */
+-  init();
+-  const float targets[4]={30,60,90,120};
+-  MotorConfig p=c.config[0]; p.kp=370; p.ki=370; p.slew_rpm_s=3900;
+-  for (unsigned i=0;i<4;++i) assert(MotorControl_Configure(&c,(uint8_t)i,&p)==MOTOR_OK);
+-  assert(MotorControl_SetTargets(&c,targets)==MOTOR_OK);
+-  for (unsigned k=0;k<20;++k) {
+-    MotorControl_KeepAlive(&c);
+-    tick(3+(int)(k%7),5+(int)(k%11),7+(int)(k%5),11+(int)(k%13));
+-    for (unsigned i=0;i<4;++i) {
+-      const MotorFeedback *f=&c.feedback.motor[i];
+-      FactoryPI_Update(i,f->raw_mps,f->ramp_mps,p.kp,p.ki);
+-      near(f->pi_output_counts,factory_observed_output[i],.001f);
+-      near(f->error_rpm*MOTOR_MPS_PER_RPM,f->error_mps,.000001f);
+-      assert(f->pi_output_counts>0 && f->pi_output_counts<5040 && !f->reversing);
+-    }
+-  }
+-  pass("four-axis unsaturated trace agrees with extracted WHEELTEC PI bodies");
+-
+-  MotorPIState a={0}, b={0};
+-  for (unsigned k=0;k<100;++k) MotorPI_Update(&a,10,1,2,.01f,300);
+-  for (unsigned k=0;k<200;++k) MotorPI_Update(&b,10,1,2,.005f,300);
+-  near(a.output,30,.001f); near(b.output,30,.001f); near(a.output,b.output,.001f);
+-  pass("100 Hz / 200 Hz match for one second using explicit Ki period scaling");
+-
+-  MotorPI_Reset(&a);
+-  near(MotorPI_Update(&a,400,1,0,.005f,300),300,.0001f);
+-  near(MotorPI_Update(&a,350,1,0,.005f,300),250,.0001f);
+-  assert(a.previous_error==350);
+-  pass("saturated PWM history follows incremental recurrence, not position PI");
+-
+-  MotorPI_Reset(&a); MotorPI_Reset(&b);
+-  for (unsigned k=0;k<100;++k) {
+-    near(MotorPI_Update(&a,450,1,2,.005f,300),300,.0001f);
+-    near(MotorPI_Update(&b,-450,1,2,.005f,300),-300,.0001f);
+-    assert(a.integral==0 && b.integral==0);
+-  }
+-  near(MotorPI_Update(&a,400,1,2,.005f,300),254,.0001f);
+-  near(MotorPI_Update(&b,-400,1,2,.005f,300),-254,.0001f);
+-  assert(a.integral==4 && b.integral==-4);
+-  pass("positive / negative anti-windup and recovery from saturation");
+-
+-  MotorPI_Reset(&a);
+-  for (unsigned k=0;k<200;++k) MotorPI_Update(&a,1,0,1,.005f,300);
+-  near(a.output,1,.0001f); near(a.integral,1,.0001f);
+-  pass("sub-permille integral increments survive hardware output quantization");
+-
+-  MotorPI_Reset(&a);
+-  for (unsigned k=0;k<500;++k) MotorPI_Update(&a,1,0,100,.005f,10);
+-  near(a.output,10,.0001f); near(a.integral,10,.0001f);
+-  MotorPI_Reset(&a); assert(a.output==0 && a.integral==0 && a.previous_error==0);
+-  pass("integral contribution limit and complete PI history reset");
+-
+-  init(); p=c.config[0]; p.kp=0; p.ki=0;
+-  assert(MotorControl_Configure(&c,0,&p)==MOTOR_OK);
+-  assert(MotorControl_SetTarget(&c,0,60)==MOTOR_OK);
+-  for (unsigned k=0;k<90;++k) { MotorControl_KeepAlive(&c); tick(0,0,0,0); }
+-  assert(c.feedback.motor[0].pwm_permille==0 && c.feedback.motor[0].pi_output==0);
+-  assert(c.feedback.motor[0].integral==0 && !c.feedback.faults);
+-  pass("zero gains produce no accumulated PWM");
+-}
+-
+-static TIM_TypeDef regs[6];
+-TIM_HandleTypeDef htim1={&regs[0]}, htim3={&regs[1]}, htim4={&regs[2]};
+-TIM_HandleTypeDef htim5={&regs[3]}, htim6={&regs[4]}, htim8={&regs[5]};
+-GPIO_TypeDef mock_gpio_c, mock_gpio_d;
+-uint32_t mock_primask, mock_time_ms;
+-static uint32_t low_since[4];
+-static int8_t last_dir[4];
+-static unsigned starts_pwm, starts_encoder, starts_base;
+-static uint32_t channel_mode(unsigned i)
+-{
+-  uint32_t reg=i<2 ? htim5.Instance->CCMR1 : htim5.Instance->CCMR2;
+-  return (reg >> ((i&1)*8)) & TIM_CCMR1_OC1M;
+-}
+-void HAL_GPIO_WritePin(GPIO_TypeDef *port, uint16_t pin, GPIO_PinState value)
+-{
+-  const uint16_t one[4]={1,4,256,1024}, two[4]={2,8,512,2048};
+-  for (unsigned i=0;i<4;++i) {
+-    if (port != (i<2 ? GPIOC : GPIOD) || !(pin & (one[i]|two[i]))) continue;
+-    assert(channel_mode(i)==TIM_OCMODE_FORCED_INACTIVE);
+-    if (value==GPIO_PIN_RESET && (port->ODR & (one[i]|two[i]))) low_since[i]=mock_time_ms;
+-    if (value==GPIO_PIN_SET) {
+-      int8_t dir=pin & one[i] ? 1 : -1;
+-      if (last_dir[i] && dir!=last_dir[i]) assert((uint32_t)(mock_time_ms-low_since[i])>=MOTOR_PERIOD_MS);
+-      last_dir[i]=dir;
+-    }
+-  }
+-  if (value) port->ODR |= pin; else port->ODR &= ~pin;
+-}
+-HAL_StatusTypeDef HAL_TIM_PWM_Start(TIM_HandleTypeDef *t,uint32_t ch)
+-{ assert(t==&htim5 && ch<=12 && ch%4==0); ++starts_pwm; return HAL_OK; }
+-HAL_StatusTypeDef HAL_TIM_Encoder_Start(TIM_HandleTypeDef *t,uint32_t ch)
+-{ assert(t!=&htim5 && ch==TIM_CHANNEL_ALL); ++starts_encoder; return HAL_OK; }
+-HAL_StatusTypeDef HAL_TIM_Base_Start_IT(TIM_HandleTypeDef *t)
+-{ assert(t==&htim6); ++starts_base; return HAL_OK; }
+-void Error_Handler(void) { assert(0); }
+-static MotorSnapshot snapshot(void)
+-{ MotorSnapshot s; assert(Motor_GetFeedback(&s)==MOTOR_OK); return s; }
+-static void hardware_tick(int a,int b,int cc,int d)
+-{
+-  /* Raw +command signs measured on the current board: {+1,-1,-1,+1}. */
+-  htim3.Instance->CNT=(uint16_t)(htim3.Instance->CNT+a);
+-  htim1.Instance->CNT=(uint16_t)(htim1.Instance->CNT-b);
+-  htim8.Instance->CNT=(uint16_t)(htim8.Instance->CNT-cc);
+-  htim4.Instance->CNT=(uint16_t)(htim4.Instance->CNT+d);
+-  mock_time_ms+=MOTOR_PERIOD_MS;
+-  HAL_TIM_PeriodElapsedCallback(&htim6);
+-}
+-static void all_forced(void)
+-{
+-  for (unsigned i=0;i<4;++i) assert(channel_mode(i)==TIM_OCMODE_FORCED_INACTIVE);
+-  assert(mock_gpio_c.ODR==0 && mock_gpio_d.ODR==0);
+-}
+-static void driver_tests(void)
+-{
+-  memset(regs,0,sizeof regs); htim5.Instance->ARR=11999;
+-  htim5.Instance->CCMR1=htim5.Instance->CCMR2=0x6868;
+-  Motor_Init(); all_forced();
+-  assert(starts_pwm==4 && starts_encoder==4 && starts_base==1);
++  assert(c.feedback.motor[1].pwm_permille==300);
++  assert(MotorControl_SetTarget(&c,0,30)==MOTOR_BUSY);
++  assert(MotorControl_SetOpen(&c,0,1001)==MOTOR_INVALID);
++  pass("diagnostic / PI exclusion and shared output limit");
++  init(); MotorControl_SetTarget(&c,0,30);
++  for (unsigned k=0;k<49;++k) tick(1,0,0,0);
++  assert(c.feedback.faults==0);
++  assert(MotorControl_SetTarget(&c,0,NAN)==MOTOR_INVALID);
++  tick(1,0,0,0); assert(c.feedback.faults==MOTOR_FAULT_TIMEOUT); stopped();
++  pass("500 ms timeout boundary; invalid update does not renew");
++  assert(MotorControl_SetTarget(&c,0,30)==MOTOR_FAULT);
++  assert(MotorControl_KeepAlive(&c)==MOTOR_FAULT);
++  MotorControl_ClearFaults(&c); tick(1,0,0,0); stopped(); assert(!c.feedback.faults);
++  pass("fault latching and clear does not restart");
++  init(); MotorControl_SetTarget(&c,0,30); MotorControl_SetTarget(&c,1,30);
++  for (unsigned k=0;k<50;++k) { MotorControl_SetTarget(&c,1,30); tick(1,1,0,0); }
++  assert(c.feedback.faults==MOTOR_FAULT_TIMEOUT && c.feedback.fault_channels==1); stopped();
++  pass("single-channel update cannot hide another channel timeout");
++  init(); c.feedback.time_ms=UINT32_MAX-249; MotorControl_SetOpen(&c,0,50);
++  for (unsigned k=0;k<49;++k) tick(1,0,0,0);
++  assert(!c.feedback.faults); tick(1,0,0,0); assert(c.feedback.faults==MOTOR_FAULT_TIMEOUT);
++  pass("watchdog survives uint32 clock wrap");
++  init(); MotorControl_SetOpen(&c,0,200);
++  for (unsigned k=0;k<79;++k) { MotorControl_KeepAlive(&c); tick(0,0,0,0); }
++  assert(!c.feedback.faults && c.no_feedback_ms[0]==490);
++  MotorControl_KeepAlive(&c); tick(0,0,0,0);
++  assert(c.feedback.faults==MOTOR_FAULT_NO_FEEDBACK && c.feedback.fault_channels==1); stopped();
++  pass("300 ms grace + 500 ms no-feedback, diagnostic path");
++  init(); p=c.config[3]; p.kp=1000; p.ki=10000;
++  MotorControl_Configure(&c,3,&p); MotorControl_SetTarget(&c,3,60);
++  for (unsigned k=0;k<78;++k) { MotorControl_KeepAlive(&c); tick(0,0,0,0); }
++  assert(!c.feedback.faults); tick(0,0,0,1); assert(c.no_feedback_ms[3]==0);
++  for (unsigned k=0;k<49;++k) { MotorControl_KeepAlive(&c); tick(0,0,0,0); }
++  assert(!c.feedback.faults); MotorControl_KeepAlive(&c); tick(0,0,0,0);
++  assert(c.feedback.faults==MOTOR_FAULT_NO_FEEDBACK && c.feedback.fault_channels==8); stopped();
++  pass("speed-loop no-feedback detector and movement resets its timer");
++  init(); p=c.config[0]; p.kp=1000; p.ki=10000; MotorControl_Configure(&c,0,&p); MotorControl_SetTarget(&c,0,29);
++  for (unsigned k=0;k<125;++k) { MotorControl_KeepAlive(&c); tick(0,0,0,0); }
++  assert(c.feedback.faults==MOTOR_FAULT_NO_FEEDBACK && c.feedback.fault_channels==1); stopped();
++  pass("29 RPM with high output and missing feedback faults and stops all axes");
++  MotorControl_ClearFaults(&c); MotorControl_SetOpen(&c,0,199);
++  for (unsigned k=0;k<125;++k) { MotorControl_KeepAlive(&c); tick(0,0,0,0); }
++  assert(!c.feedback.faults); pass("output below 20 percent does not trigger no-feedback");
++  init(); MotorControl_SetOpen(&c,0,200);
++  for (unsigned k=0;k<70;++k) { MotorControl_KeepAlive(&c); tick(0,0,0,0); }
++  assert(c.no_feedback_ms[0]>0); MotorControl_SetOpen(&c,0,-200);
++  tick(0,0,0,0); tick(0,0,0,0); assert(c.no_feedback_ms[0]==0);
++  for (unsigned k=0;k<29;++k) { MotorControl_KeepAlive(&c); tick(0,0,0,0); }
++  assert(!c.feedback.faults && c.no_feedback_ms[0]==0);
++  pass("reversal restarts no-feedback grace");
++}
++
++static void port_tests(void)
++{
++  /* Compare against the EXTRACTED manufacturer functions, not a rewrite of
++     MotorPI_Update. Keep this trace below saturation and without reversals,
++     where the factory recurrence must agree with the protected port. */
++  init();
++  const float targets[4]={30,60,90,120};
++  MotorConfig p=c.config[0]; p.kp=370; p.ki=370; p.slew_rpm_s=3900;
++  for (unsigned i=0;i<4;++i) assert(MotorControl_Configure(&c,(uint8_t)i,&p)==MOTOR_OK);
++  assert(MotorControl_SetTargets(&c,targets)==MOTOR_OK);
++  for (unsigned k=0;k<20;++k) {
++    MotorControl_KeepAlive(&c);
++    tick(3+(int)(k%7),5+(int)(k%11),7+(int)(k%5),11+(int)(k%13));
++    for (unsigned i=0;i<4;++i) {
++      const MotorFeedback *f=&c.feedback.motor[i];
++      FactoryPI_Update(i,f->raw_mps,f->ramp_mps,p.kp,p.ki);
++      near(f->pi_output_counts,factory_observed_output[i],.001f);
++      near(f->error_rpm*MOTOR_MPS_PER_RPM,f->error_mps,.000001f);
++      assert(f->pi_output_counts>0 && f->pi_output_counts<5040 && !f->reversing);
++    }
++  }
++  pass("four-axis unsaturated trace agrees with extracted WHEELTEC PI bodies");
++
++  MotorPIState a={0}, b={0};
++  for (unsigned k=0;k<100;++k) MotorPI_Update(&a,10,1,2,.01f,300);
++  for (unsigned k=0;k<200;++k) MotorPI_Update(&b,10,1,2,.005f,300);
++  near(a.output,30,.001f); near(b.output,30,.001f); near(a.output,b.output,.001f);
++  pass("100 Hz / 200 Hz match for one second using explicit Ki period scaling");
++
++  MotorPI_Reset(&a);
++  near(MotorPI_Update(&a,400,1,0,.005f,300),300,.0001f);
++  near(MotorPI_Update(&a,350,1,0,.005f,300),250,.0001f);
++  assert(a.previous_error==350);
++  pass("saturated PWM history follows incremental recurrence, not position PI");
++
++  MotorPI_Reset(&a); MotorPI_Reset(&b);
++  for (unsigned k=0;k<100;++k) {
++    near(MotorPI_Update(&a,450,1,2,.005f,300),300,.0001f);
++    near(MotorPI_Update(&b,-450,1,2,.005f,300),-300,.0001f);
++    assert(a.integral==0 && b.integral==0);
++  }
++  near(MotorPI_Update(&a,400,1,2,.005f,300),254,.0001f);
++  near(MotorPI_Update(&b,-400,1,2,.005f,300),-254,.0001f);
++  assert(a.integral==4 && b.integral==-4);
++  pass("positive / negative anti-windup and recovery from saturation");
++
++  MotorPI_Reset(&a);
++  for (unsigned k=0;k<200;++k) MotorPI_Update(&a,1,0,1,.005f,300);
++  near(a.output,1,.0001f); near(a.integral,1,.0001f);
++  pass("sub-permille integral increments survive hardware output quantization");
++
++  MotorPI_Reset(&a);
++  for (unsigned k=0;k<500;++k) MotorPI_Update(&a,1,0,100,.005f,10);
++  near(a.output,10,.0001f); near(a.integral,10,.0001f);
++  MotorPI_Reset(&a); assert(a.output==0 && a.integral==0 && a.previous_error==0);
++  pass("integral contribution limit and complete PI history reset");
++
++  init(); p=c.config[0]; p.kp=0; p.ki=0;
++  assert(MotorControl_Configure(&c,0,&p)==MOTOR_OK);
++  assert(MotorControl_SetTarget(&c,0,60)==MOTOR_OK);
++  for (unsigned k=0;k<90;++k) { MotorControl_KeepAlive(&c); tick(0,0,0,0); }
++  assert(c.feedback.motor[0].pwm_permille==0 && c.feedback.motor[0].pi_output==0);
++  assert(c.feedback.motor[0].integral==0 && !c.feedback.faults);
++  pass("zero gains produce no accumulated PWM");
++}
++
++static TIM_TypeDef regs[6];
++TIM_HandleTypeDef htim1={&regs[0]}, htim3={&regs[1]}, htim4={&regs[2]};
++TIM_HandleTypeDef htim5={&regs[3]}, htim6={&regs[4]}, htim8={&regs[5]};
++GPIO_TypeDef mock_gpio_c, mock_gpio_d;
++uint32_t mock_primask, mock_time_ms;
++static uint32_t low_since[4];
++static int8_t last_dir[4];
++static unsigned starts_pwm, starts_encoder, starts_base;
++static uint32_t channel_mode(unsigned i)
++{
++  uint32_t reg=i<2 ? htim5.Instance->CCMR1 : htim5.Instance->CCMR2;
++  return (reg >> ((i&1)*8)) & TIM_CCMR1_OC1M;
++}
++void HAL_GPIO_WritePin(GPIO_TypeDef *port, uint16_t pin, GPIO_PinState value)
++{
++  const uint16_t one[4]={1,4,256,1024}, two[4]={2,8,512,2048};
++  for (unsigned i=0;i<4;++i) {
++    if (port != (i<2 ? GPIOC : GPIOD) || !(pin & (one[i]|two[i]))) continue;
++    assert(channel_mode(i)==TIM_OCMODE_FORCED_INACTIVE);
++    if (value==GPIO_PIN_RESET && (port->ODR & (one[i]|two[i]))) low_since[i]=mock_time_ms;
++    if (value==GPIO_PIN_SET) {
++      int8_t dir=pin & one[i] ? 1 : -1;
++      if (last_dir[i] && dir!=last_dir[i]) assert((uint32_t)(mock_time_ms-low_since[i])>=MOTOR_PERIOD_MS);
++      last_dir[i]=dir;
++    }
++  }
++  if (value) port->ODR |= pin; else port->ODR &= ~pin;
++}
++HAL_StatusTypeDef HAL_TIM_PWM_Start(TIM_HandleTypeDef *t,uint32_t ch)
++{ assert(t==&htim5 && ch<=12 && ch%4==0); ++starts_pwm; return HAL_OK; }
++HAL_StatusTypeDef HAL_TIM_Encoder_Start(TIM_HandleTypeDef *t,uint32_t ch)
++{ assert(t!=&htim5 && ch==TIM_CHANNEL_ALL); ++starts_encoder; return HAL_OK; }
++HAL_StatusTypeDef HAL_TIM_Base_Start_IT(TIM_HandleTypeDef *t)
++{ assert(t==&htim6); ++starts_base; return HAL_OK; }
++void Error_Handler(void) { assert(0); }
++static MotorSnapshot snapshot(void)
++{ MotorSnapshot s; assert(Motor_GetFeedback(&s)==MOTOR_OK); return s; }
++static void hardware_tick(int a,int b,int cc,int d)
++{
++  /* Physical-forward raw counts after paired output/feedback correction. */
++  htim3.Instance->CNT=(uint16_t)(htim3.Instance->CNT-a);
++  htim1.Instance->CNT=(uint16_t)(htim1.Instance->CNT+b);
++  htim8.Instance->CNT=(uint16_t)(htim8.Instance->CNT+cc);
++  htim4.Instance->CNT=(uint16_t)(htim4.Instance->CNT-d);
++  mock_time_ms+=MOTOR_PERIOD_MS;
++  HAL_TIM_PeriodElapsedCallback(&htim6);
++}
++static void all_forced(void)
++{
++  for (unsigned i=0;i<4;++i) assert(channel_mode(i)==TIM_OCMODE_FORCED_INACTIVE);
++  assert(mock_gpio_c.ODR==0 && mock_gpio_d.ODR==0);
++}
++static void driver_tests(void)
++{
++  memset(regs,0,sizeof regs); htim5.Instance->ARR=11999;
++  htim5.Instance->CCMR1=htim5.Instance->CCMR2=0x6868;
++  Motor_Init(); all_forced();
++  assert(starts_pwm==4 && starts_encoder==4 && starts_base==1);
+   assert(snapshot().mode==MOTOR_IDLE); pass("actual driver boot: four PWM + four encoders + TIM6 start");
+   assert(Motor_SetOpenLoop(0,1000)==MOTOR_OK); hardware_tick(1,0,0,0);
+   assert(snapshot().motor[0].pwm_permille==1000 && htim5.Instance->CCR1==12000);
+@@ -376,224 +376,224 @@
+   assert(snapshot().motor[1].pwm_permille==-1000 && htim5.Instance->CCR2==12000);
+   Motor_StopAll(); all_forced();
+   pass("hardware maps full positive/negative duty to ARR+1 and stop forces low");
+-  /* Connector pins stay fixed while the physical motors change channels. */
+-  const uint16_t forward_pin[4]={2,8,256,1024}, reverse_pin[4]={1,4,512,2048};
+-  for(unsigned i=0;i<4;++i) {
+-    GPIO_TypeDef *port=i<2 ? GPIOC : GPIOD;
+-    for(int direction=1;direction>=-1;direction-=2) {
+-      assert(Motor_SetOpenLoop((uint8_t)i,(int16_t)(direction*200))==MOTOR_OK);
+-      hardware_tick(0,0,0,0); hardware_tick(0,0,0,0);
+-      assert(port->ODR==(direction>0 ? forward_pin[i] : reverse_pin[i]));
+-      assert(snapshot().motor[i].pwm_permille==direction*200);
+-      Motor_StopAll(); all_forced();
+-    }
+-  }
+-  pass("rewired motor polarity: A/B forward use IN2, C/D forward use IN1; reverse and stop verified");
+-  /* Isolate this new direction sweep from subsequent boot-state scenarios. */
+-  Motor_Init(); all_forced();
+-  g_motor_target_rpm[0]=30; Motor_Process(); hardware_tick(0,0,0,0);
+-  assert(snapshot().mode==MOTOR_IDLE);
+-  ++g_motor_submit_seq; Motor_Process(); hardware_tick(1,0,0,0);
+-  assert(snapshot().mode==MOTOR_SPEED && g_motor_ack_seq==g_motor_submit_seq);
+-  pass("debugger array alone cannot start; sequence commits");
+-  Motor_StopAll(); all_forced();
+-  const float native_targets[4]={.1f,-.2f,.3f,-MOTOR_MAX_RPM*MOTOR_MPS_PER_RPM};
+-  assert(Motor_SetTargetsMPS(native_targets)==MOTOR_OK);
+-  MotorSnapshot native_snapshot=snapshot();
+-  for (unsigned i=0;i<4;++i) near(native_snapshot.motor[i].target_mps,native_targets[i],.000001f);
+-  float invalid_mps[4]={.2f,NAN,0,0};
+-  assert(Motor_SetTargetsMPS(invalid_mps)==MOTOR_INVALID);
+-  assert(Motor_SetTargetsMPS(NULL)==MOTOR_INVALID);
+-  assert(Motor_SetTargetMPS(4,0)==MOTOR_INVALID);
+-  assert(Motor_SetTargetMPS(0,INFINITY)==MOTOR_INVALID);
+-  assert(Motor_SetTargetMPS(0,MOTOR_MAX_RPM*MOTOR_MPS_PER_RPM+.001f)==MOTOR_INVALID);
+-  assert(snapshot().motor[0].target_rpm==native_snapshot.motor[0].target_rpm);
+-  Motor_StopAll();
+-  assert(Motor_SetTargetMPS(0,MOTOR_MAX_RPM*MOTOR_MPS_PER_RPM)==MOTOR_OK);
+-  near(snapshot().motor[0].target_rpm,390,.0001f);
+-  Motor_StopAll();
+-  pass("native m/s public API: atomic four-axis conversion, physical endpoint and invalid inputs");
+-  float rpm[4]={60,-60,90,-90}; assert(Motor_SetTargetsRPM(rpm)==MOTOR_OK);
+-  mock_primask=1; MotorSnapshot s=snapshot(); assert(mock_primask==1); mock_primask=0;
+-  for (unsigned i=0;i<4;++i) assert(s.motor[i].target_rpm==rpm[i]);
+-  assert(!(g_motor_feedback_seq&1)); pass("coherent snapshot and PRIMASK restoration");
+-  Motor_StopAll(); assert(Motor_SetOpenLoop(0,300)==MOTOR_OK); hardware_tick(1,0,0,0);
+-  assert(htim5.Instance->CCR1==3600 && channel_mode(0)==TIM_OCMODE_PWM1);
+-  uint32_t other=htim5.Instance->CCMR1 & (TIM_CCMR1_OC1M << 8);
+-  assert(Motor_SetOpenLoop(0,-300)==MOTOR_OK); hardware_tick(-1,0,0,0);
+-  assert(channel_mode(0)==TIM_OCMODE_FORCED_INACTIVE && snapshot().motor[0].pwm_permille==0);
+-  assert((htim5.Instance->CCMR1 & (TIM_CCMR1_OC1M << 8))==other);
+-  hardware_tick(-1,0,0,0); assert(channel_mode(0)==TIM_OCMODE_PWM1 && htim5.Instance->CCR1==3600);
+-  assert(snapshot().motor[0].pwm_permille==-300);
+-  pass("real output module: forced-low before GPIO reversal, preload restored, other channel preserved");
+-  Motor_StopAll(); assert(g_motor_target_rpm[0]==0); hardware_tick(0,0,0,0); all_forced();
+-  pass("stop immediately forces low and discards debugger targets");
+-  assert(Motor_SetTargetRPM(0,60)==MOTOR_OK);
+-  for (unsigned k=0;k<49;++k) hardware_tick(1,0,0,0);
+-  assert(!snapshot().faults); hardware_tick(1,0,0,0);
+-  assert(snapshot().faults==MOTOR_FAULT_TIMEOUT); all_forced();
+-  /* Pending stale debugger submit is consumed by clear, never restarted. */
+-  g_motor_target_rpm[0]=60; ++g_motor_submit_seq; Motor_ClearFaults(); Motor_Process();
+-  hardware_tick(0,0,0,0); assert(!snapshot().faults && snapshot().mode==MOTOR_IDLE); all_forced();
+-  pass("hardware timeout stops all; clear discards pending commands");
+-  MotorConfig p={1000,10000,390,300,1}; assert(Motor_Configure(3,&p)==MOTOR_OK);
+-  assert(Motor_SetTargetRPM(3,60)==MOTOR_OK);
+-  assert(Motor_SetTargetRPM(0,60)==MOTOR_OK);
+-  for (unsigned k=0;k<80;++k) { Motor_KeepAlive(); hardware_tick(1,0,0,0); }
+-  assert(snapshot().faults==MOTOR_FAULT_NO_FEEDBACK && snapshot().fault_channels==8); all_forced();
+-  pass("late-axis no-feedback fault also zeroes earlier-axis hardware outputs");
+-  Motor_ClearFaults();
+-  g_motor_config_request=(MotorConfig){3,4,390,250,-1}; g_motor_config_channel=2;
+-  ++g_motor_config_seq; Motor_Process(); assert(g_motor_last_result==MOTOR_OK);
+-  assert(Motor_GetConfig(2,&p)==MOTOR_OK && p.encoder_sign==-1 && p.output_limit==250);
+-  assert(g_motor_config_ack==g_motor_config_seq); pass("debugger configuration mailbox");
+-  g_test_request=1; Motor_Process(); hardware_tick(1,0,0,0); Motor_Process();
+-  assert(g_test_state==1); Motor_StopAll(); Motor_Process(); hardware_tick(0,0,0,0);
+-  assert(g_test_state==5 && snapshot().mode==MOTOR_IDLE); all_forced();
+-  pass("manual diagnostic remains stopped after explicit stop");
+-  /* Delivered bounded tuning client: manually requested, never auto-started. */
+-  Motor_ClearFaults();
+-  MotorTuningExample_Process(); hardware_tick(0,0,0,0);
+-  assert(snapshot().mode==MOTOR_IDLE);
+-  g_tuning_channel=0; g_tuning_rpm=30; ++g_tuning_request_seq;
+-  MotorTuningExample_Process();
+-  for (unsigned k=0;k<500;++k) { hardware_tick(113,0,0,0); MotorTuningExample_Process(); }
+-  assert(snapshot().mode==MOTOR_IDLE && !snapshot().faults); all_forced();
+-  pass("optional tuning client: manual start, 100 ms renewal, automatic five-second stop");
+-  ++g_tuning_request_seq; MotorTuningExample_Process(); hardware_tick(1,0,0,0);
+-  Motor_StopAll(); MotorTuningExample_Process();
+-  for (unsigned k=0;k<75;++k) { hardware_tick(0,0,0,0); MotorTuningExample_Process(); }
+-  assert(snapshot().mode==MOTOR_IDLE && !snapshot().faults); all_forced();
+-  pass("optional tuning client never restarts after stop");
+-  ++g_tuning_request_seq; MotorTuningExample_Process();
+-  for (unsigned k=0;k<50;++k) hardware_tick(1,0,0,0);
+-  assert(snapshot().faults==MOTOR_FAULT_TIMEOUT); MotorTuningExample_Process();
+-  Motor_ClearFaults(); MotorTuningExample_Process(); hardware_tick(0,0,0,0);
+-  assert(snapshot().mode==MOTOR_IDLE); all_forced();
+-  pass("tuning-client absence still triggers watchdog; clear cannot resume it");
+-  g_tuning_channel=0; g_tuning_rpm=30;
+-  unsigned diagnostic_phases=0;
+-  g_test_request=1; Motor_Process(); MotorTuningExample_Process();
+-  for (unsigned k=0;k<1150 && g_test_state!=4;++k) {
+-    s=snapshot();
+-    int delta[4];
+-    for (unsigned i=0;i<4;++i) delta[i]=s.motor[i].pwm_permille>0 ? 1 : (s.motor[i].pwm_permille<0 ? -1 : 0);
+-    hardware_tick(delta[0],delta[1],delta[2],delta[3]); Motor_Process();
+-    if (g_test_state>=1 && g_test_state<=3 &&
+-        !(diagnostic_phases & (1U<<g_test_state))) {
+-      diagnostic_phases |= 1U<<g_test_state;
+-      ++g_tuning_request_seq; MotorTuningExample_Process();
+-      assert(g_tuning_result==MOTOR_BUSY && g_tuning_state==MOTOR_TUNING_REJECTED);
+-      assert(g_tuning_ack_seq==g_tuning_request_seq);
+-    } else MotorTuningExample_Process();
+-    s=snapshot();
+-    for (unsigned i=0;i<4;++i) assert(s.motor[i].target_rpm==0);
+-  }
+-  assert(g_test_state==4 && g_test_result_mask==0 && !snapshot().faults);
+-  for (unsigned i=0;i<4;++i) {
+-    assert(g_test_forward_ticks[i]>0 && g_test_reverse_ticks[i]<0);
+-  }
+-  all_forced(); pass("full manual A-D forward / pause / reverse diagnostic completes and stops");
+-  assert(diagnostic_phases==14U);
+-  pass("integrated tuning client rejects manual forward, idle pause and reverse phases");
+-  for (unsigned i=0;i<4;++i) assert(Motor_SetOpenLoop((uint8_t)i,200)==MOTOR_OK);
+-  hardware_tick(1,1,1,1); hardware_tick(1,1,1,1);
+-  s=snapshot();
+-  for (unsigned i=0;i<4;++i) assert(s.motor[i].pwm_permille==200 && s.motor[i].delta==1);
+-  assert(mock_gpio_c.ODR==(2U|8U) && mock_gpio_d.ODR==(256U|1024U));
+-  for (unsigned i=0;i<4;++i) assert(Motor_SetOpenLoop((uint8_t)i,-200)==MOTOR_OK);
+-  hardware_tick(-1,-1,-1,-1); all_forced();
+-  hardware_tick(-1,-1,-1,-1); s=snapshot();
+-  for (unsigned i=0;i<4;++i) assert(s.motor[i].pwm_permille==-200 && s.motor[i].delta==-1);
+-  assert(mock_gpio_c.ODR==(1U|4U) && mock_gpio_d.ODR==(512U|2048U));
+-  Motor_StopAll(); all_forced();
+-  pass("migrated motor pairs: forward/reverse GPIO, feedback and 10 ms reversal blank");
+-
+-  /* A stop or clear must cancel even a request not yet processed by the
+-     tuning client; mode==IDLE alone cannot distinguish that stale request. */
+-  g_tuning_channel=0; g_tuning_rpm=30; ++g_tuning_request_seq;
+-  Motor_StopAll(); MotorTuningExample_Process();
+-  assert(g_tuning_ack_seq==g_tuning_request_seq && g_tuning_state==MOTOR_TUNING_CANCELLED);
+-  for (unsigned k=0;k<60;++k) { hardware_tick(0,0,0,0); MotorTuningExample_Process(); }
+-  assert(snapshot().mode==MOTOR_IDLE && !snapshot().faults); all_forced();
+-  pass("pending tuning request is discarded by explicit stop");
+-  ++g_tuning_request_seq; Motor_ClearFaults(); MotorTuningExample_Process();
+-  assert(g_tuning_ack_seq==g_tuning_request_seq && g_tuning_state==MOTOR_TUNING_CANCELLED);
+-  assert(snapshot().mode==MOTOR_IDLE); all_forced();
+-  pass("fault clear discards a pending tuning request, requiring a new sequence");
+-
++  /* Connector pins stay fixed while the physical motors change channels. */
++  const uint16_t forward_pin[4]={1,4,512,2048}, reverse_pin[4]={2,8,256,1024};
++  for(unsigned i=0;i<4;++i) {
++    GPIO_TypeDef *port=i<2 ? GPIOC : GPIOD;
++    for(int direction=1;direction>=-1;direction-=2) {
++      assert(Motor_SetOpenLoop((uint8_t)i,(int16_t)(direction*200))==MOTOR_OK);
++      hardware_tick(0,0,0,0); hardware_tick(0,0,0,0);
++      assert(port->ODR==(direction>0 ? forward_pin[i] : reverse_pin[i]));
++      assert(snapshot().motor[i].pwm_permille==direction*200);
++      Motor_StopAll(); all_forced();
++    }
++  }
++  pass("ground-corrected polarity: A/B forward use IN1, C/D use IN2; reverse and stop verified");
++  /* Isolate this new direction sweep from subsequent boot-state scenarios. */
++  Motor_Init(); all_forced();
++  g_motor_target_rpm[0]=30; Motor_Process(); hardware_tick(0,0,0,0);
++  assert(snapshot().mode==MOTOR_IDLE);
++  ++g_motor_submit_seq; Motor_Process(); hardware_tick(1,0,0,0);
++  assert(snapshot().mode==MOTOR_SPEED && g_motor_ack_seq==g_motor_submit_seq);
++  pass("debugger array alone cannot start; sequence commits");
++  Motor_StopAll(); all_forced();
++  const float native_targets[4]={.1f,-.2f,.3f,-MOTOR_MAX_RPM*MOTOR_MPS_PER_RPM};
++  assert(Motor_SetTargetsMPS(native_targets)==MOTOR_OK);
++  MotorSnapshot native_snapshot=snapshot();
++  for (unsigned i=0;i<4;++i) near(native_snapshot.motor[i].target_mps,native_targets[i],.000001f);
++  float invalid_mps[4]={.2f,NAN,0,0};
++  assert(Motor_SetTargetsMPS(invalid_mps)==MOTOR_INVALID);
++  assert(Motor_SetTargetsMPS(NULL)==MOTOR_INVALID);
++  assert(Motor_SetTargetMPS(4,0)==MOTOR_INVALID);
++  assert(Motor_SetTargetMPS(0,INFINITY)==MOTOR_INVALID);
++  assert(Motor_SetTargetMPS(0,MOTOR_MAX_RPM*MOTOR_MPS_PER_RPM+.001f)==MOTOR_INVALID);
++  assert(snapshot().motor[0].target_rpm==native_snapshot.motor[0].target_rpm);
++  Motor_StopAll();
++  assert(Motor_SetTargetMPS(0,MOTOR_MAX_RPM*MOTOR_MPS_PER_RPM)==MOTOR_OK);
++  near(snapshot().motor[0].target_rpm,390,.0001f);
++  Motor_StopAll();
++  pass("native m/s public API: atomic four-axis conversion, physical endpoint and invalid inputs");
++  float rpm[4]={60,-60,90,-90}; assert(Motor_SetTargetsRPM(rpm)==MOTOR_OK);
++  mock_primask=1; MotorSnapshot s=snapshot(); assert(mock_primask==1); mock_primask=0;
++  for (unsigned i=0;i<4;++i) assert(s.motor[i].target_rpm==rpm[i]);
++  assert(!(g_motor_feedback_seq&1)); pass("coherent snapshot and PRIMASK restoration");
++  Motor_StopAll(); assert(Motor_SetOpenLoop(0,300)==MOTOR_OK); hardware_tick(1,0,0,0);
++  assert(htim5.Instance->CCR1==3600 && channel_mode(0)==TIM_OCMODE_PWM1);
++  uint32_t other=htim5.Instance->CCMR1 & (TIM_CCMR1_OC1M << 8);
++  assert(Motor_SetOpenLoop(0,-300)==MOTOR_OK); hardware_tick(-1,0,0,0);
++  assert(channel_mode(0)==TIM_OCMODE_FORCED_INACTIVE && snapshot().motor[0].pwm_permille==0);
++  assert((htim5.Instance->CCMR1 & (TIM_CCMR1_OC1M << 8))==other);
++  hardware_tick(-1,0,0,0); assert(channel_mode(0)==TIM_OCMODE_PWM1 && htim5.Instance->CCR1==3600);
++  assert(snapshot().motor[0].pwm_permille==-300);
++  pass("real output module: forced-low before GPIO reversal, preload restored, other channel preserved");
++  Motor_StopAll(); assert(g_motor_target_rpm[0]==0); hardware_tick(0,0,0,0); all_forced();
++  pass("stop immediately forces low and discards debugger targets");
++  assert(Motor_SetTargetRPM(0,60)==MOTOR_OK);
++  for (unsigned k=0;k<49;++k) hardware_tick(1,0,0,0);
++  assert(!snapshot().faults); hardware_tick(1,0,0,0);
++  assert(snapshot().faults==MOTOR_FAULT_TIMEOUT); all_forced();
++  /* Pending stale debugger submit is consumed by clear, never restarted. */
++  g_motor_target_rpm[0]=60; ++g_motor_submit_seq; Motor_ClearFaults(); Motor_Process();
++  hardware_tick(0,0,0,0); assert(!snapshot().faults && snapshot().mode==MOTOR_IDLE); all_forced();
++  pass("hardware timeout stops all; clear discards pending commands");
++  MotorConfig p={1000,10000,390,300,-1}; assert(Motor_Configure(3,&p)==MOTOR_OK);
++  assert(Motor_SetTargetRPM(3,60)==MOTOR_OK);
++  assert(Motor_SetTargetRPM(0,60)==MOTOR_OK);
++  for (unsigned k=0;k<80;++k) { Motor_KeepAlive(); hardware_tick(1,0,0,0); }
++  assert(snapshot().faults==MOTOR_FAULT_NO_FEEDBACK && snapshot().fault_channels==8); all_forced();
++  pass("late-axis no-feedback fault also zeroes earlier-axis hardware outputs");
++  Motor_ClearFaults();
++  g_motor_config_request=(MotorConfig){3,4,390,250,1}; g_motor_config_channel=2;
++  ++g_motor_config_seq; Motor_Process(); assert(g_motor_last_result==MOTOR_OK);
++  assert(Motor_GetConfig(2,&p)==MOTOR_OK && p.encoder_sign==1 && p.output_limit==250);
++  assert(g_motor_config_ack==g_motor_config_seq); pass("debugger configuration mailbox");
++  g_test_request=1; Motor_Process(); hardware_tick(1,0,0,0); Motor_Process();
++  assert(g_test_state==1); Motor_StopAll(); Motor_Process(); hardware_tick(0,0,0,0);
++  assert(g_test_state==5 && snapshot().mode==MOTOR_IDLE); all_forced();
++  pass("manual diagnostic remains stopped after explicit stop");
++  /* Delivered bounded tuning client: manually requested, never auto-started. */
++  Motor_ClearFaults();
++  MotorTuningExample_Process(); hardware_tick(0,0,0,0);
++  assert(snapshot().mode==MOTOR_IDLE);
++  g_tuning_channel=0; g_tuning_rpm=30; ++g_tuning_request_seq;
++  MotorTuningExample_Process();
++  for (unsigned k=0;k<500;++k) { hardware_tick(113,0,0,0); MotorTuningExample_Process(); }
++  assert(snapshot().mode==MOTOR_IDLE && !snapshot().faults); all_forced();
++  pass("optional tuning client: manual start, 100 ms renewal, automatic five-second stop");
++  ++g_tuning_request_seq; MotorTuningExample_Process(); hardware_tick(1,0,0,0);
++  Motor_StopAll(); MotorTuningExample_Process();
++  for (unsigned k=0;k<75;++k) { hardware_tick(0,0,0,0); MotorTuningExample_Process(); }
++  assert(snapshot().mode==MOTOR_IDLE && !snapshot().faults); all_forced();
++  pass("optional tuning client never restarts after stop");
++  ++g_tuning_request_seq; MotorTuningExample_Process();
++  for (unsigned k=0;k<50;++k) hardware_tick(1,0,0,0);
++  assert(snapshot().faults==MOTOR_FAULT_TIMEOUT); MotorTuningExample_Process();
++  Motor_ClearFaults(); MotorTuningExample_Process(); hardware_tick(0,0,0,0);
++  assert(snapshot().mode==MOTOR_IDLE); all_forced();
++  pass("tuning-client absence still triggers watchdog; clear cannot resume it");
++  g_tuning_channel=0; g_tuning_rpm=30;
++  unsigned diagnostic_phases=0;
++  g_test_request=1; Motor_Process(); MotorTuningExample_Process();
++  for (unsigned k=0;k<1150 && g_test_state!=4;++k) {
++    s=snapshot();
++    int delta[4];
++    for (unsigned i=0;i<4;++i) delta[i]=s.motor[i].pwm_permille>0 ? 1 : (s.motor[i].pwm_permille<0 ? -1 : 0);
++    hardware_tick(delta[0],delta[1],delta[2],delta[3]); Motor_Process();
++    if (g_test_state>=1 && g_test_state<=3 &&
++        !(diagnostic_phases & (1U<<g_test_state))) {
++      diagnostic_phases |= 1U<<g_test_state;
++      ++g_tuning_request_seq; MotorTuningExample_Process();
++      assert(g_tuning_result==MOTOR_BUSY && g_tuning_state==MOTOR_TUNING_REJECTED);
++      assert(g_tuning_ack_seq==g_tuning_request_seq);
++    } else MotorTuningExample_Process();
++    s=snapshot();
++    for (unsigned i=0;i<4;++i) assert(s.motor[i].target_rpm==0);
++  }
++  assert(g_test_state==4 && g_test_result_mask==0 && !snapshot().faults);
++  for (unsigned i=0;i<4;++i) {
++    assert(g_test_forward_ticks[i]>0 && g_test_reverse_ticks[i]<0);
++  }
++  all_forced(); pass("full manual A-D forward / pause / reverse diagnostic completes and stops");
++  assert(diagnostic_phases==14U);
++  pass("integrated tuning client rejects manual forward, idle pause and reverse phases");
++  for (unsigned i=0;i<4;++i) assert(Motor_SetOpenLoop((uint8_t)i,200)==MOTOR_OK);
++  hardware_tick(1,1,1,1); hardware_tick(1,1,1,1);
++  s=snapshot();
++  for (unsigned i=0;i<4;++i) assert(s.motor[i].pwm_permille==200 && s.motor[i].delta==1);
++  assert(mock_gpio_c.ODR==(1U|4U) && mock_gpio_d.ODR==(512U|2048U));
++  for (unsigned i=0;i<4;++i) assert(Motor_SetOpenLoop((uint8_t)i,-200)==MOTOR_OK);
++  hardware_tick(-1,-1,-1,-1); all_forced();
++  hardware_tick(-1,-1,-1,-1); s=snapshot();
++  for (unsigned i=0;i<4;++i) assert(s.motor[i].pwm_permille==-200 && s.motor[i].delta==-1);
++  assert(mock_gpio_c.ODR==(2U|8U) && mock_gpio_d.ODR==(256U|1024U));
++  Motor_StopAll(); all_forced();
++  pass("migrated motor pairs: forward/reverse GPIO, feedback and 10 ms reversal blank");
++
++  /* A stop or clear must cancel even a request not yet processed by the
++     tuning client; mode==IDLE alone cannot distinguish that stale request. */
++  g_tuning_channel=0; g_tuning_rpm=30; ++g_tuning_request_seq;
++  Motor_StopAll(); MotorTuningExample_Process();
++  assert(g_tuning_ack_seq==g_tuning_request_seq && g_tuning_state==MOTOR_TUNING_CANCELLED);
++  for (unsigned k=0;k<60;++k) { hardware_tick(0,0,0,0); MotorTuningExample_Process(); }
++  assert(snapshot().mode==MOTOR_IDLE && !snapshot().faults); all_forced();
++  pass("pending tuning request is discarded by explicit stop");
++  ++g_tuning_request_seq; Motor_ClearFaults(); MotorTuningExample_Process();
++  assert(g_tuning_ack_seq==g_tuning_request_seq && g_tuning_state==MOTOR_TUNING_CANCELLED);
++  assert(snapshot().mode==MOTOR_IDLE); all_forced();
++  pass("fault clear discards a pending tuning request, requiring a new sequence");
++
+   g_tuning_channel=MOTOR_TUNING_ALL+1U; ++g_tuning_request_seq; MotorTuningExample_Process();
+-  assert(g_tuning_result==MOTOR_INVALID && g_tuning_state==MOTOR_TUNING_REJECTED);
+-  g_tuning_channel=0;
+-  const float invalid_tuning_rpm[]={0.0f,-0.0f,390.01f,-390.01f,391,-391,NAN,INFINITY,-INFINITY};
+-  for (unsigned i=0;i<sizeof(invalid_tuning_rpm)/sizeof(invalid_tuning_rpm[0]);++i) {
+-    g_tuning_rpm=invalid_tuning_rpm[i]; ++g_tuning_request_seq; MotorTuningExample_Process();
+-    assert(g_tuning_result==MOTOR_INVALID && g_tuning_state==MOTOR_TUNING_REJECTED);
+-    assert(g_tuning_ack_seq==g_tuning_request_seq);
+-    assert(snapshot().mode==MOTOR_IDLE && !snapshot().faults); all_forced();
+-  }
+-  pass("tuning client rejects invalid channel, zero, out-of-range RPM, NaN and infinity without starting");
+-
+-  g_tuning_channel=0; g_tuning_rpm=30; ++g_tuning_request_seq; MotorTuningExample_Process();
+-  assert(g_tuning_state==MOTOR_TUNING_RUNNING && g_tuning_result==MOTOR_OK);
+-  for (unsigned k=1;k<=500;++k) {
+-    hardware_tick(113,0,0,0);
+-    if (k>=100) {
+-      g_tuning_channel=2; g_tuning_rpm=60; ++g_tuning_request_seq;
+-    }
+-    MotorTuningExample_Process();
+-    if (k>=100 && k<500) {
+-      assert(g_tuning_result==MOTOR_BUSY && g_tuning_state==MOTOR_TUNING_RUNNING);
+-      assert(snapshot().motor[0].target_rpm==30 && snapshot().motor[2].target_rpm==0);
+-    }
+-    if (k==499) assert(g_tuning_state==MOTOR_TUNING_RUNNING);
+-  }
+-  assert(g_tuning_state==MOTOR_TUNING_DONE && snapshot().mode==MOTOR_IDLE);
+-  for (unsigned k=0;k<60;++k) { hardware_tick(0,0,0,0); MotorTuningExample_Process(); }
+-  assert(snapshot().mode==MOTOR_IDLE && !snapshot().faults); all_forced();
+-  pass("busy request traffic cannot starve renewal, extend five seconds or restart");
+-
+-  const float test_rpm[]={30,-30,60,-60,70,-70,70.5f,-70.5f,390,-390};
+-  for (unsigned channel=0;channel<4;++channel) {
+-    for (unsigned phase=0;phase<sizeof(test_rpm)/sizeof(test_rpm[0]);++phase) {
+-      g_tuning_channel=channel; g_tuning_rpm=test_rpm[phase]; ++g_tuning_request_seq;
+-      MotorTuningExample_Process(); s=snapshot();
+-      assert(g_tuning_state==MOTOR_TUNING_RUNNING && g_tuning_result==MOTOR_OK);
+-      for (unsigned i=0;i<4;++i) assert(s.motor[i].target_rpm==(i==channel ? test_rpm[phase] : 0));
+-      for (unsigned k=0;k<500;++k) {
+-        int delta[4]={0};
+-        delta[channel]=(int)lroundf(test_rpm[phase]*22569.0f/6000.0f);
+-        hardware_tick(delta[0],delta[1],delta[2],delta[3]); MotorTuningExample_Process();
+-      }
+-      assert(g_tuning_state==MOTOR_TUNING_DONE && g_tuning_result==MOTOR_OK);
+-      assert(snapshot().mode==MOTOR_IDLE && !snapshot().faults); all_forced();
+-    }
+-  }
+-  pass("all four tuning channels: +/-30, +/-60, +/-70, fractional and +/-390 RPM, exclusive axis, renewal and exact five-second stop");
+-  g_tuning_channel=0; g_tuning_rpm=30; ++g_tuning_request_seq;
+-  MotorTuningExample_Process();
+-  assert(g_tuning_state==MOTOR_TUNING_RUNNING);
+-  uint32_t diagnostic_state=g_test_state;
+-  g_test_request=1; Motor_Process(); MotorTuningExample_Process();
+-  assert(g_motor_last_result==MOTOR_BUSY && g_test_request==0);
+-  assert(g_test_state==diagnostic_state && snapshot().motor[0].target_rpm==30);
+-  for (unsigned k=0;k<500;++k) {
+-    hardware_tick(113,0,0,0); Motor_Process(); MotorTuningExample_Process();
+-  }
+-  assert(g_tuning_state==MOTOR_TUNING_DONE && snapshot().mode==MOTOR_IDLE);
+-  assert(g_test_state==diagnostic_state && !snapshot().faults); all_forced();
+-  pass("manual diagnostic cannot interrupt or queue behind the five-second speed test");
+-  g_test_request=1; Motor_Process(); MotorTuningExample_Process();
+-  for(unsigned k=0;k<1150 && g_test_state!=4;++k) {
+-    s=snapshot(); int delta[4];
+-    for(unsigned i=0;i<4;++i)
+-      delta[i]=s.motor[i].pwm_permille>0 ? -1 : (s.motor[i].pwm_permille<0 ? 1 : 0);
+-    hardware_tick(delta[0],delta[1],delta[2],delta[3]); Motor_Process(); MotorTuningExample_Process();
+-  }
+-  assert(g_test_state==4 && g_test_result_mask==15U && !snapshot().faults);
+-  for(unsigned i=0;i<4;++i) assert(g_test_result_flags[i]==4U);
+-  all_forced(); pass("manual diagnostic rejects all four inverted feedback signs even when directions are opposite");
+-}
++  assert(g_tuning_result==MOTOR_INVALID && g_tuning_state==MOTOR_TUNING_REJECTED);
++  g_tuning_channel=0;
++  const float invalid_tuning_rpm[]={0.0f,-0.0f,390.01f,-390.01f,391,-391,NAN,INFINITY,-INFINITY};
++  for (unsigned i=0;i<sizeof(invalid_tuning_rpm)/sizeof(invalid_tuning_rpm[0]);++i) {
++    g_tuning_rpm=invalid_tuning_rpm[i]; ++g_tuning_request_seq; MotorTuningExample_Process();
++    assert(g_tuning_result==MOTOR_INVALID && g_tuning_state==MOTOR_TUNING_REJECTED);
++    assert(g_tuning_ack_seq==g_tuning_request_seq);
++    assert(snapshot().mode==MOTOR_IDLE && !snapshot().faults); all_forced();
++  }
++  pass("tuning client rejects invalid channel, zero, out-of-range RPM, NaN and infinity without starting");
++
++  g_tuning_channel=0; g_tuning_rpm=30; ++g_tuning_request_seq; MotorTuningExample_Process();
++  assert(g_tuning_state==MOTOR_TUNING_RUNNING && g_tuning_result==MOTOR_OK);
++  for (unsigned k=1;k<=500;++k) {
++    hardware_tick(113,0,0,0);
++    if (k>=100) {
++      g_tuning_channel=2; g_tuning_rpm=60; ++g_tuning_request_seq;
++    }
++    MotorTuningExample_Process();
++    if (k>=100 && k<500) {
++      assert(g_tuning_result==MOTOR_BUSY && g_tuning_state==MOTOR_TUNING_RUNNING);
++      assert(snapshot().motor[0].target_rpm==30 && snapshot().motor[2].target_rpm==0);
++    }
++    if (k==499) assert(g_tuning_state==MOTOR_TUNING_RUNNING);
++  }
++  assert(g_tuning_state==MOTOR_TUNING_DONE && snapshot().mode==MOTOR_IDLE);
++  for (unsigned k=0;k<60;++k) { hardware_tick(0,0,0,0); MotorTuningExample_Process(); }
++  assert(snapshot().mode==MOTOR_IDLE && !snapshot().faults); all_forced();
++  pass("busy request traffic cannot starve renewal, extend five seconds or restart");
++
++  const float test_rpm[]={30,-30,60,-60,70,-70,70.5f,-70.5f,390,-390};
++  for (unsigned channel=0;channel<4;++channel) {
++    for (unsigned phase=0;phase<sizeof(test_rpm)/sizeof(test_rpm[0]);++phase) {
++      g_tuning_channel=channel; g_tuning_rpm=test_rpm[phase]; ++g_tuning_request_seq;
++      MotorTuningExample_Process(); s=snapshot();
++      assert(g_tuning_state==MOTOR_TUNING_RUNNING && g_tuning_result==MOTOR_OK);
++      for (unsigned i=0;i<4;++i) assert(s.motor[i].target_rpm==(i==channel ? test_rpm[phase] : 0));
++      for (unsigned k=0;k<500;++k) {
++        int delta[4]={0};
++        delta[channel]=(int)lroundf(test_rpm[phase]*22569.0f/6000.0f);
++        hardware_tick(delta[0],delta[1],delta[2],delta[3]); MotorTuningExample_Process();
++      }
++      assert(g_tuning_state==MOTOR_TUNING_DONE && g_tuning_result==MOTOR_OK);
++      assert(snapshot().mode==MOTOR_IDLE && !snapshot().faults); all_forced();
++    }
++  }
++  pass("all four tuning channels: +/-30, +/-60, +/-70, fractional and +/-390 RPM, exclusive axis, renewal and exact five-second stop");
++  g_tuning_channel=0; g_tuning_rpm=30; ++g_tuning_request_seq;
++  MotorTuningExample_Process();
++  assert(g_tuning_state==MOTOR_TUNING_RUNNING);
++  uint32_t diagnostic_state=g_test_state;
++  g_test_request=1; Motor_Process(); MotorTuningExample_Process();
++  assert(g_motor_last_result==MOTOR_BUSY && g_test_request==0);
++  assert(g_test_state==diagnostic_state && snapshot().motor[0].target_rpm==30);
++  for (unsigned k=0;k<500;++k) {
++    hardware_tick(113,0,0,0); Motor_Process(); MotorTuningExample_Process();
++  }
++  assert(g_tuning_state==MOTOR_TUNING_DONE && snapshot().mode==MOTOR_IDLE);
++  assert(g_test_state==diagnostic_state && !snapshot().faults); all_forced();
++  pass("manual diagnostic cannot interrupt or queue behind the five-second speed test");
++  g_test_request=1; Motor_Process(); MotorTuningExample_Process();
++  for(unsigned k=0;k<1150 && g_test_state!=4;++k) {
++    s=snapshot(); int delta[4];
++    for(unsigned i=0;i<4;++i)
++      delta[i]=s.motor[i].pwm_permille>0 ? -1 : (s.motor[i].pwm_permille<0 ? 1 : 0);
++    hardware_tick(delta[0],delta[1],delta[2],delta[3]); Motor_Process(); MotorTuningExample_Process();
++  }
++  assert(g_test_state==4 && g_test_result_mask==15U && !snapshot().faults);
++  for(unsigned i=0;i<4;++i) assert(g_test_result_flags[i]==4U);
++  all_forced(); pass("manual diagnostic rejects all four inverted feedback signs even when directions are opposite");
++}
+ int main(void)
+ {
+   MotorStatus status={1,2,3,MOTOR_OPEN_LOOP}, untouched=status;
+@@ -621,5 +621,5 @@
+   printf("STATUS SIZE: %u bytes; feedback %u bytes\n",(unsigned)sizeof status,(unsigned)sizeof before);
+   pass("status-only snapshot: null/uninitialized/IRQ mask/coherence; repeated status reads cannot renew watchdog");
+   printf("ALL %u TEST GROUPS PASSED\n",groups);
+-  return 0;
+-}
++  return 0;
++}
+--- before/tests/test_rtos.c
++++ after/tests/test_rtos.c
+@@ -86,7 +86,7 @@
+ }
+ static void tuning_tick(uint16_t counts[4], const int delta[4])
+ {
+-  static const int encoder_sign[4]={1,-1,-1,1};
++  static const int encoder_sign[4]={-1,1,1,-1};
+   for(unsigned i=0;i<4;++i)
+     counts[i]=(uint16_t)(counts[i]+delta[i]*encoder_sign[i]);
+   mock_dwt.CYCCNT+=400000U;
+@@ -582,7 +582,7 @@
+   assert(creations==3 && base_starts==1 && g_rtos_stats.core_clock_hz==400000000);
+   puts("RTOS PASS 01 static task priorities/stacks, no TIM6 before control task starts");
+   assert(Motor_SetOpenLoop(0,250)==MOTOR_OK);
+-  mock_dwt.CYCCNT=400000; counts[0]=1;
++  mock_dwt.CYCCNT=400000; counts[0]=65535; /* Physical-forward A raw delta=-1. */
+   AppRTOS_TimerISR(counts);
+   assert(g_rtos_stats.sample_seq==1 && g_rtos_stats.completed_seq==0);
+   assert(feedback().motor[0].delta==0); /* ISR captured, did not compute PI. */
+--- before/tests/test_ground_test.py
++++ after/tests/test_ground_test.py
+@@ -5,10 +5,28 @@
+ import unittest
+ 
+ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
+-from autodebug_ground_test import body_delta, check_travel, validate_phase, wheel_targets
++from autodebug_ground_test import (body_delta, check_travel, validate_phase, wheel_targets,
++                                   GroundSpeedGuard, PERIMETER_M)
+ 
+ 
+ class GroundChecks(unittest.TestCase):
++    def test_single_raw_spike_does_not_stop_normal_count_speed(self):
++        guard=GroundSpeedGuard()
++        for i in range(30):
++            t=i*.02
++            row={'time_s':t,'phase':'test','raw_rpm':[106 if i==10 else 30]*4,
++                 'filtered_rpm':[30]*4,'distance_m':[30/60*PERIMETER_M*t]*4}
++            guard.observe(row)
++        self.assertEqual(len(guard.raw_peaks),1)
++
++    def test_sustained_fast_encoder_speed_still_stops(self):
++        guard=GroundSpeedGuard()
++        with self.assertRaisesRegex(AssertionError,'sustained'):
++            for i in range(30):
++                t=i*.02
++                guard.observe({'time_s':t,'phase':'test','raw_rpm':[200]*4,
++                    'filtered_rpm':[200]*4,'distance_m':[200/60*PERIMETER_M*t]*4})
++
+     def test_translation_and_rotation_wheel_mapping(self):
+         forward=wheel_targets(100,0,0)
+         self.assertTrue(all(abs(v-forward[0])<1e-8 for v in forward))
+@@ -17,7 +35,8 @@
+         self.assertEqual([1 if v>0 else -1 for v in wheel_targets(0,0,200)],[-1,1,1,-1])
+ 
+     def test_unbounded_requests_rejected_before_motion(self):
+-        for values in ((101,0,0,2),(0,0,201,2),(30,0,0,4),(30,0,100,2),(30.,0,0,2)):
++        for values in ((101,0,0,2),(0,0,201,2),(30,0,0,7),(100,0,0,4),
++                       (0,0,200,4),(30,0,100,2),(30.,0,0,2)):
+             with self.subTest(values=values), self.assertRaises(ValueError):
+                 validate_phase(*values)
+ 

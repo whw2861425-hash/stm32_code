@@ -1,0 +1,330 @@
+{
+  "date": "2026-10-28",
+  "scope": "Attach-only current firmware; no build/flash/reset/halt or firmware/PI/polarity changes",
+  "firmware_sha256": "d182cc33ff8a755e52f03a9d542172c08947ec1fd4b9a4d5da96f9346f52c11e",
+  "trials": [
+    {
+      "file": "board.json",
+      "context": "首次测试；用户随后说明忘记电机供电",
+      "process_exit": 1,
+      "completed": false,
+      "error": "short_forward_50: wheel movement not established; measured tail RPM [0.0409002828739305, 0.5180704909306922, 0.020450114028528987, -0.05453370501688675]",
+      "cleanup_error": null,
+      "original_config_restored": true,
+      "forward_frames": 100,
+      "forward_elapsed_board_s": 1.980010986328125,
+      "target_rpm": [
+        14.6912260055542,
+        14.6912260055542,
+        14.6912260055542,
+        14.6912260055542
+      ],
+      "pwm_peak_permille": [
+        208.0,
+        142.0,
+        208.0,
+        208.0
+      ],
+      "encoder_distance_delta_m": [
+        0.0005428778531495482,
+        0.03042830526828766,
+        0.0006785974837839603,
+        0.00038906247937120497
+      ],
+      "voltage_sample_range_v": [
+        4.289000034332275,
+        4.676000118255615
+      ],
+      "final_parked": {
+        "phase": "final_STOP",
+        "frame_index": 337,
+        "time_s": 281.0589904785156,
+        "target": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ramp": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "raw_rpm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "filtered_rpm": [
+          0.04039354249835014,
+          0.027413398027420044,
+          0.07282408326864243,
+          -0.11494933068752289
+        ],
+        "pwm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "integral": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "faults": 0,
+        "mode": 0,
+        "voltage_v": 4.554999828338623,
+        "voltage_valid": 1,
+        "distance_m": [
+          -0.0010133720934391022,
+          0.02108175866305828,
+          -0.005483066663146019,
+          -0.0008595566614530981
+        ],
+        "pose": {
+          "x_m": 0.0034565827809274197,
+          "y_m": -0.006615777034312487,
+          "yaw_rad": 0.02042308822274208,
+          "time_s": 281.04998779296875,
+          "valid": 1
+        }
+      },
+      "reverse_executed": false
+    },
+    {
+      "file": "board_powered.json",
+      "context": "用户要求按供电可用状态立即复测；用户观察四轮完全未转",
+      "process_exit": 1,
+      "completed": false,
+      "error": "short_forward_50: wheel movement not established; measured tail RPM [0.06314066563339671, 0.03655512038035237, 0.0, 0.00332319282258565]",
+      "cleanup_error": null,
+      "original_config_restored": true,
+      "forward_frames": 100,
+      "forward_elapsed_board_s": 1.980010986328125,
+      "target_rpm": [
+        14.6912260055542,
+        14.6912260055542,
+        14.6912260055542,
+        14.6912260055542
+      ],
+      "pwm_peak_permille": [
+        211.0,
+        211.0,
+        211.0,
+        211.0
+      ],
+      "encoder_distance_delta_m": [
+        0.00021715114962717053,
+        0.00019000725296791643,
+        8.143168088281527e-05,
+        9.047964340425096e-06
+      ],
+      "voltage_sample_range_v": [
+        2.6440000534057617,
+        2.8289999961853027
+      ],
+      "final_parked": {
+        "phase": "final_STOP",
+        "frame_index": 333,
+        "time_s": 351.29901123046875,
+        "target": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ramp": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "raw_rpm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "filtered_rpm": [
+          1.117949693911596e-18,
+          -1.46411745574615e-14,
+          7.227968738596009e-29,
+          6.842061246269627e-18
+        ],
+        "pwm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "integral": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "faults": 0,
+        "mode": 0,
+        "voltage_v": 2.8289999961853027,
+        "voltage_valid": 1,
+        "distance_m": [
+          0.00020810318528674543,
+          0.00015381540288217366,
+          8.143168088281527e-05,
+          -9.047964340425096e-06
+        ],
+        "pose": {
+          "x_m": 0.0001085724143194966,
+          "y_m": 3.620493589551188e-05,
+          "yaw_rad": 4.204444485367276e-05,
+          "time_s": 351.2900085449219,
+          "valid": 1
+        }
+      },
+      "reverse_executed": false
+    }
+  ],
+  "independent_final_read": {
+    "before": {
+      "cpu_halted": false,
+      "tick_ms": 452298,
+      "motor_targets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "motor_pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "motor_faults": 0,
+      "motor_mode": 0,
+      "configs": [
+        {
+          "kp": 700.0,
+          "ki_per_10ms": 370.0,
+          "slew_rpm_s": 780.0,
+          "limit_permille": 1000,
+          "encoder_sign": -1
+        },
+        {
+          "kp": 700.0,
+          "ki_per_10ms": 370.0,
+          "slew_rpm_s": 780.0,
+          "limit_permille": 1000,
+          "encoder_sign": 1
+        },
+        {
+          "kp": 700.0,
+          "ki_per_10ms": 370.0,
+          "slew_rpm_s": 780.0,
+          "limit_permille": 1000,
+          "encoder_sign": 1
+        },
+        {
+          "kp": 700.0,
+          "ki_per_10ms": 370.0,
+          "slew_rpm_s": 780.0,
+          "limit_permille": 1000,
+          "encoder_sign": -1
+        }
+      ],
+      "rtos_overruns": 0,
+      "cfsr": 0,
+      "hfsr": 0,
+      "voltage_mv": 2827,
+      "voltage_valid": 1,
+      "servo_us": [
+        0,
+        0,
+        0
+      ]
+    },
+    "after": {
+      "cpu_halted": false,
+      "tick_ms": 452445,
+      "motor_targets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "motor_pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "motor_faults": 0,
+      "motor_mode": 0,
+      "configs": [
+        {
+          "kp": 700.0,
+          "ki_per_10ms": 370.0,
+          "slew_rpm_s": 780.0,
+          "limit_permille": 1000,
+          "encoder_sign": -1
+        },
+        {
+          "kp": 700.0,
+          "ki_per_10ms": 370.0,
+          "slew_rpm_s": 780.0,
+          "limit_permille": 1000,
+          "encoder_sign": 1
+        },
+        {
+          "kp": 700.0,
+          "ki_per_10ms": 370.0,
+          "slew_rpm_s": 780.0,
+          "limit_permille": 1000,
+          "encoder_sign": 1
+        },
+        {
+          "kp": 700.0,
+          "ki_per_10ms": 370.0,
+          "slew_rpm_s": 780.0,
+          "limit_permille": 1000,
+          "encoder_sign": -1
+        }
+      ],
+      "rtos_overruns": 0,
+      "cfsr": 0,
+      "hfsr": 0,
+      "voltage_mv": 2827,
+      "voltage_valid": 1,
+      "servo_us": [
+        0,
+        0,
+        0
+      ]
+    },
+    "scope": "Passive sequential read while parked; no reset/halt/register writes"
+  },
+  "physical_observation": "用户确认四轮完全没转动",
+  "conclusion": "移动测试未通过；串口命令及固件PWM响应已建立，实际驱动/供电/STBY/PWM物理链路尚待核对；不能根据未校准板载电压直接确定根因",
+  "evidence_sha256": {
+    "board.bin": "4c57ff123e4c8cbc1fd4ea9405cc0d72d657bf9cb9c8aaf018e702bf8c8d2ead",
+    "board.csv": "918aebdda1619aaa06fccd04f69994e838f31068ee8571f025d22fd93dba11fd",
+    "board.json": "a586bf10e452c54081f1de4e62db4430add9e9917666db2becf6303f946bd133",
+    "board.sha256.json": "546f752f72b8c8841a97f7692c3e9b8d9071c56a58f1a842c1182ea080fda21b",
+    "board_powered.bin": "0064ad063c8946f3e6a8bc66e18e3d1cd79250f87672f70c1030a4ce612f6ed9",
+    "board_powered.csv": "cc63ef2bdfc52c7fa612717628fa04d048cfacb364b486aa5aa70fd0f9c72128",
+    "board_powered.json": "d94adc2468573a43538fdd6410e0daecb63e90df6b06a2138ad1bf3121ad74ab",
+    "board_powered.sha256.json": "2d040a41d5660aa0e957a911b01f7e0499f6b4127d6733ce097b99e9edfb0fb3",
+    "final_powered.json": "a29998cc6f97314554ed4c1ae1cde367b12ffe19cf5e35d73b0609b3abce1c55",
+    "final_powered.log": "526c842ba3ee8542adafcfdd2ccb8bd168dcfb1de4aec315387888bfe16eb4db",
+    "power_preflight.json": "e04d333a7ddfd8ac3c5c9e77108283b42cc44aad243cfa021a431a516bf79c53",
+    "power_preflight.log": "526c842ba3ee8542adafcfdd2ccb8bd168dcfb1de4aec315387888bfe16eb4db",
+    "power_track.json": "4ea2807f2a4fb07e4fa372fd76b1fb5efc2931fa96766925f9c9b6a0259e9abd",
+    "power_track.log": "c35b078e3c1213a7575916d846df279ca758fad56cb85afb343c23adb89edda8",
+    "run.log": "a8a707dd64ea7e163ca17050ba62ff4027ecd05aa601c632fb589e4674e64571",
+    "run_powered.log": "e162d9ddd7dcd9a00de82b228c2f068f74d5e13139d7ef8f236a363273deb435"
+  }
+}

@@ -1,0 +1,9 @@
+JY61P PASS 01 exact 90-degree frame, checksum and radian units
+JY61P PASS 02 signed little-endian acceleration/gyro scaling and per-type timestamps
+JY61P PASS 03 every frame split and one-byte reception
+JY61P PASS 04 coalesced acceleration, rate and angle packets
+JY61P PASS 05 corrupt checksum and overlapping headers resynchronize without publishing noise
+JY61P PASS 06 unsupported packet types do not refresh attitude data
+JY61P PASS 07 partial timeout including clock wrap
+JY61P PASS 08 UART discontinuity invalidates samples and preserves epoch/sequence continuity
+JY61P PASS 09 deterministic noisy-stream stress retains bounded storage and recovery

@@ -1,0 +1,55 @@
+{
+  "date": "2026-10-28",
+  "status": "TEST_PASSED",
+  "exit_code": 0,
+  "digital_pin": "PB15/TIM12_CH2",
+  "selected_servo_indices": [
+    1
+  ],
+  "pulse_bounds_us": [
+    1400,
+    1600
+  ],
+  "pulses_us": [
+    1500,
+    1400,
+    1600,
+    1500
+  ],
+  "other_servo_channels_stopped": true,
+  "board_checks": 10,
+  "swd_samples": 423,
+  "uart_frames": 380,
+  "invalid_requests_rejected": 4,
+  "final_state": {
+    "servo_us": [
+      0,
+      0,
+      0
+    ],
+    "ccr_us": [
+      0,
+      0,
+      0
+    ],
+    "gpio_levels": 0,
+    "rtos_overruns": 0,
+    "cfsr": 0,
+    "hfsr": 0,
+    "cpu_halted": false
+  },
+  "keil_errors": 0,
+  "keil_warnings": 0,
+  "firmware_source_unchanged": true,
+  "flashed": true,
+  "firmware_mode": "wheel-only / JY61P_ENABLE=0",
+  "serial_device": "User-approved DAPLink VCP serial 123456, debug USART2 PD5 TX/PD6 RX; COM number auto-detected",
+  "initial_failed_attempt": "ST-Link VCP not connected to application UART; no servo activation; evidence retained as board.json/closed_loop.log",
+  "tool_checks": 10,
+  "limitations": [
+    "Signal/mailbox/register and GPIO phase verification only",
+    "No external frequency/pulse measurement or shaft-angle/load/arrival feedback",
+    "PWM disable does not turn servo power off"
+  ],
+  "firmware_hex_sha256": "d182cc33ff8a755e52f03a9d542172c08947ec1fd4b9a4d5da96f9346f52c11e"
+}

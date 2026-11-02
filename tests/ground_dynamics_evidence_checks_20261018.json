@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "capture": "ground_steady20_20261018",
+      "hashes_verified": 6,
+      "raw_csv_frames_matched": 2385,
+      "json_rows_matched": 2273,
+      "final_parked": true
+    },
+    {
+      "capture": "ground_rapid_pulses_20261018",
+      "hashes_verified": 6,
+      "raw_csv_frames_matched": 3817,
+      "json_rows_matched": 3713,
+      "final_parked": true
+    }
+  ],
+  "scope": "Original SHA256, binary/CSV/JSON distances and timestamps, zero faults, phase-origin deltas and final STOP independently checked"
+}

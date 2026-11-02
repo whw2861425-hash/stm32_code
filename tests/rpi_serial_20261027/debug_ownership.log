@@ -1,0 +1,12 @@
+COMMAND PASS 01 CCITT-FALSE standard vector, STOP vector, signed integers, CRLF/LF and planar/yaw boundary
+COMMAND PASS 02 CRC-valid malformed/overflow/noninteger/unknown/out-of-range frames never submit or mutate output
+COMMAND PASS 03 every possible split, byte-at-a-time and coalesced frames accept once; duplicate frames renew
+COMMAND PASS 04 all single-bit payload/checksum corruptions rejected; hex case accepted; noise/start-marker/overlong recovery
+COMMAND PASS 05 100ms total partial-frame deadline across tick wrap, RX discontinuity and external stop reset
+COMMAND PASS 06 debug/manual/raw-client exclusion, STOP override, latched faults and failed motor submissions
+COMMAND PASS 07 unchanged velocity renews watchdog only; changed targets apply once and renewal errors remain visible
+COMMAND PASS 08 serial RPM selects A-D or all, commits signed updates, renews duplicates and zero stops all
+COMMAND PASS 09 RPM/clear grammar, CRC, limits and every frame split reject malformed commands without side effects
+COMMAND PASS 10 CLEAR only when idle and coasted; explicit fault recovery cannot restart or execute trailing moves
+COMMAND PASS 11 Pi ownership blocks debug motion while STOP/CLEAR remain available; explicit release restores debug control
+ALL 11 COMMAND TEST GROUPS PASSED

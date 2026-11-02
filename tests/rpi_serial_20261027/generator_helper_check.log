@@ -1,0 +1,1 @@
+PASS: project registration recognizes both path separators and does not duplicate the new UART/protocol sources. Four maintenance scripts parsed.

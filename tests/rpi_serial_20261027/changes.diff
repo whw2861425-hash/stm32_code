@@ -1,0 +1,3963 @@
+--- before/Core/Inc/chassis_serial.h
++++ Core/Inc/chassis_serial.h
+@@ -7,6 +7,9 @@
+    Each valid nonzero command renews motor watchdog; no automatic keepalive.
+    Poll before feeding bytes; gap epoch changes reset incomplete frames. */
+ void Chassis_SerialInit(void);
++/* Debug USART3 may stop/clear at all times; movement is blocked while the
++   Raspberry Pi owns a live 200ms command lease. Service task only. */
++void Chassis_SerialSetMotionAllowed(uint8_t allowed);
+ void Chassis_SerialPoll(uint32_t now_ms, uint32_t rx_gap_epoch);
+ void Chassis_ReceiveBytes(const uint8_t *bytes, size_t length);
+ extern volatile uint32_t g_chassis_rx_bytes, g_chassis_accepted, g_chassis_rejected;
+--- before/Core/Inc/control_uart.h
++++ Core/Inc/control_uart.h
+@@ -23,7 +23,8 @@
+ extern volatile uint32_t g_uart1_tx_busy, g_uart1_tx_errors, g_uart1_tx_timeouts;
+ extern volatile uint8_t g_uart1_tx_active;
+ 
+-/* Call once after MX_USART1_UART_Init; one service-task RX consumer. */
++/* Raspberry Pi USART1, PA9/PA10, 921600 binary protocol. Debug/VOFA uses
++   debug_uart.h / USART3 PB10/PB11. One service-task RX consumer per port. */
+ HAL_StatusTypeDef UART1_StartReceive(void);
+ uint16_t UART1_Read(uint8_t *buffer, uint16_t capacity);
+ /* Copies bytes and continuity epoch together under a bounded interrupt mask.
+--- before/Core/Inc/debug_uart.h
++++ Core/Inc/debug_uart.h
+@@ -0,0 +1,51 @@
++#ifndef DEBUG_UART_H
++#define DEBUG_UART_H
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++#ifdef UART_HOST_TEST
++#include "mock_uart_hal.h"
++#else
++#include "main.h"
++#endif
++
++#define UART3_TX_CAPACITY 256U
++
++extern volatile uint32_t g_uart3_rx_bytes;
++extern volatile uint32_t g_uart3_rx_dropped;
++extern volatile uint32_t g_uart3_rx_errors;
++extern volatile uint32_t g_uart3_rx_gap_epoch;
++extern volatile uint32_t g_uart3_last_error;
++extern volatile uint8_t g_uart3_last_rx_byte;
++extern volatile uint32_t g_uart3_tx_frames, g_uart3_tx_bytes;
++extern volatile uint32_t g_uart3_tx_busy, g_uart3_tx_errors, g_uart3_tx_timeouts;
++extern volatile uint8_t g_uart3_tx_active;
++
++/* Call once after MX_USART3_UART_Init; one service-task RX consumer. */
++HAL_StatusTypeDef UART3_StartReceive(void);
++uint16_t UART3_Read(uint8_t *buffer, uint16_t capacity);
++/* Copies bytes and continuity epoch together under a bounded interrupt mask.
++   RX overflow/errors discard buffered bytes; parser must reset on epoch change.
++   Also retries an unarmed receiver after a HAL receive-start failure. */
++uint16_t UART3_ReadStream(uint8_t *buffer, uint16_t capacity, uint32_t *epoch);
++/* Explicit stop/clear discards queued commands; returns the new gap epoch. */
++uint32_t UART3_DiscardReceive(void);
++HAL_StatusTypeDef UART3_Send(const uint8_t *data, uint16_t length,
++                           uint32_t timeout_ms);
++/* Task callers only. DMA TX copies data and cleans cache before returning;
++   HAL_BUSY drops the
++   new packet, never overwrites the in-flight packet or waits for completion. */
++HAL_StatusTypeDef UART3_SendAsync(const uint8_t *data, uint16_t length);
++void UART3_Process(void); /* Communication task: nonblocking stalled DMA abort. */
++
++void UART3_TxCpltCallback(UART_HandleTypeDef *huart);
++void UART3_AbortTransmitCpltCallback(UART_HandleTypeDef *huart);
++void UART3_RxCpltCallback(UART_HandleTypeDef *huart);
++void UART3_ErrorCallback(UART_HandleTypeDef *huart);
++
++#ifdef __cplusplus
++}
++#endif
++#endif
+--- before/Core/Inc/main.h
++++ Core/Inc/main.h
+@@ -1,101 +1,105 @@
+-/* USER CODE BEGIN Header */
+
+-/**
+
+-  ******************************************************************************
+
+-  * @file           : main.h
+
+-  * @brief          : Header for main.c file.
+
+-  *                   This file contains the common defines of the application.
+
+-  ******************************************************************************
+
+-  * @attention
+
+-  *
+
+-  * Copyright (c) 2026 STMicroelectronics.
+
+-  * All rights reserved.
+
+-  *
+
+-  * This software is licensed under terms that can be found in the LICENSE file
+
+-  * in the root directory of this software component.
+
+-  * If no LICENSE file comes with this software, it is provided AS-IS.
+
+-  *
+
+-  ******************************************************************************
+
+-  */
+
+-/* USER CODE END Header */
+
+-
+
+-/* Define to prevent recursive inclusion -------------------------------------*/
+
+-#ifndef __MAIN_H
+
+-#define __MAIN_H
+
+-
+
+-#ifdef __cplusplus
+
+-extern "C" {
+
+-#endif
+
+-
+
+-/* Includes ------------------------------------------------------------------*/
+
+-#include "stm32h7xx_hal.h"
+
+-
+
+-/* Private includes ----------------------------------------------------------*/
+
+-/* USER CODE BEGIN Includes */
+
+-
+
+-/* USER CODE END Includes */
+
+-
+
+-/* Exported types ------------------------------------------------------------*/
+
+-/* USER CODE BEGIN ET */
+
+-
+
+-/* USER CODE END ET */
+
+-
+
+-/* Exported constants --------------------------------------------------------*/
+
+-/* USER CODE BEGIN EC */
+
+-
+
+-/* USER CODE END EC */
+
+-
+
+-/* Exported macro ------------------------------------------------------------*/
+
+-/* USER CODE BEGIN EM */
+
+-
+
+-/* USER CODE END EM */
+
+-
+
+-/* Exported functions prototypes ---------------------------------------------*/
+
+-void Error_Handler(void);
+
+-
+
+-/* USER CODE BEGIN EFP */
+
+-/* Legacy diagnostic API; default output capped at +/-300 permille.
+
+-   See motor_driver.h for closed-loop and result-returning interfaces. */
+
+-void Motor_SetPermille(uint8_t motor, int16_t permille);
+
+-void Motor_StopAll(void);
+
+-
+
+-/* USER CODE END EFP */
+
+-
+
+-/* Private defines -----------------------------------------------------------*/
+
+-#define MOTOR_AIN1_Pin GPIO_PIN_0
+
+-#define MOTOR_AIN1_GPIO_Port GPIOC
+
+-#define MOTOR_AIN2_Pin GPIO_PIN_1
+
+-#define MOTOR_AIN2_GPIO_Port GPIOC
+
+-#define MOTOR_BIN1_Pin GPIO_PIN_2
+
+-#define MOTOR_BIN1_GPIO_Port GPIOC
+
+-#define MOTOR_BIN2_Pin GPIO_PIN_3
+
+-#define MOTOR_BIN2_GPIO_Port GPIOC
+
+-#define D24A_VOLTAGE_ADC_Pin GPIO_PIN_4
+
+-#define D24A_VOLTAGE_ADC_GPIO_Port GPIOA
+
+-#define SERVO1_PWM_Pin GPIO_PIN_14
+
+-#define SERVO1_PWM_GPIO_Port GPIOB
+
+-#define SERVO2_PWM_Pin GPIO_PIN_15
+
+-#define SERVO2_PWM_GPIO_Port GPIOB
+
+-#define MOTOR_CIN1_Pin GPIO_PIN_8
+
+-#define MOTOR_CIN1_GPIO_Port GPIOD
+
+-#define MOTOR_CIN2_Pin GPIO_PIN_9
+
+-#define MOTOR_CIN2_GPIO_Port GPIOD
+
+-#define MOTOR_DIN1_Pin GPIO_PIN_10
+
+-#define MOTOR_DIN1_GPIO_Port GPIOD
+
+-#define MOTOR_DIN2_Pin GPIO_PIN_11
+
+-#define MOTOR_DIN2_GPIO_Port GPIOD
+
+-#define UART1_TX_Pin GPIO_PIN_9
+
+-#define UART1_TX_GPIO_Port GPIOA
+
+-#define UART1_RX_Pin GPIO_PIN_10
+
+-#define UART1_RX_GPIO_Port GPIOA
+
+-#define SERVO3_PWM_Pin GPIO_PIN_8
+
+-#define SERVO3_PWM_GPIO_Port GPIOB
+
+-
+
+-/* USER CODE BEGIN Private defines */
+
+-
+
+-/* USER CODE END Private defines */
+
+-
+
+-#ifdef __cplusplus
+
+-}
+
+-#endif
+
+-
+
+-#endif /* __MAIN_H */
+
++/* USER CODE BEGIN Header */
++/**
++  ******************************************************************************
++  * @file           : main.h
++  * @brief          : Header for main.c file.
++  *                   This file contains the common defines of the application.
++  ******************************************************************************
++  * @attention
++  *
++  * Copyright (c) 2026 STMicroelectronics.
++  * All rights reserved.
++  *
++  * This software is licensed under terms that can be found in the LICENSE file
++  * in the root directory of this software component.
++  * If no LICENSE file comes with this software, it is provided AS-IS.
++  *
++  ******************************************************************************
++  */
++/* USER CODE END Header */
++
++/* Define to prevent recursive inclusion -------------------------------------*/
++#ifndef __MAIN_H
++#define __MAIN_H
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++/* Includes ------------------------------------------------------------------*/
++#include "stm32h7xx_hal.h"
++
++/* Private includes ----------------------------------------------------------*/
++/* USER CODE BEGIN Includes */
++
++/* USER CODE END Includes */
++
++/* Exported types ------------------------------------------------------------*/
++/* USER CODE BEGIN ET */
++
++/* USER CODE END ET */
++
++/* Exported constants --------------------------------------------------------*/
++/* USER CODE BEGIN EC */
++
++/* USER CODE END EC */
++
++/* Exported macro ------------------------------------------------------------*/
++/* USER CODE BEGIN EM */
++
++/* USER CODE END EM */
++
++/* Exported functions prototypes ---------------------------------------------*/
++void Error_Handler(void);
++
++/* USER CODE BEGIN EFP */
++/* Legacy diagnostic API; default output capped at +/-300 permille.
++   See motor_driver.h for closed-loop and result-returning interfaces. */
++void Motor_SetPermille(uint8_t motor, int16_t permille);
++void Motor_StopAll(void);
++
++/* USER CODE END EFP */
++
++/* Private defines -----------------------------------------------------------*/
++#define MOTOR_AIN1_Pin GPIO_PIN_0
++#define MOTOR_AIN1_GPIO_Port GPIOC
++#define MOTOR_AIN2_Pin GPIO_PIN_1
++#define MOTOR_AIN2_GPIO_Port GPIOC
++#define MOTOR_BIN1_Pin GPIO_PIN_2
++#define MOTOR_BIN1_GPIO_Port GPIOC
++#define MOTOR_BIN2_Pin GPIO_PIN_3
++#define MOTOR_BIN2_GPIO_Port GPIOC
++#define D24A_VOLTAGE_ADC_Pin GPIO_PIN_4
++#define D24A_VOLTAGE_ADC_GPIO_Port GPIOA
++#define SERVO1_PWM_Pin GPIO_PIN_14
++#define SERVO1_PWM_GPIO_Port GPIOB
++#define SERVO2_PWM_Pin GPIO_PIN_15
++#define SERVO2_PWM_GPIO_Port GPIOB
++#define MOTOR_CIN1_Pin GPIO_PIN_8
++#define MOTOR_CIN1_GPIO_Port GPIOD
++#define MOTOR_CIN2_Pin GPIO_PIN_9
++#define MOTOR_CIN2_GPIO_Port GPIOD
++#define MOTOR_DIN1_Pin GPIO_PIN_10
++#define MOTOR_DIN1_GPIO_Port GPIOD
++#define MOTOR_DIN2_Pin GPIO_PIN_11
++#define MOTOR_DIN2_GPIO_Port GPIOD
++#define UART1_TX_Pin GPIO_PIN_9
++#define UART1_TX_GPIO_Port GPIOA
++#define UART1_RX_Pin GPIO_PIN_10
++#define UART1_RX_GPIO_Port GPIOA
++#define SERVO3_PWM_Pin GPIO_PIN_8
++#define SERVO3_PWM_GPIO_Port GPIOB
++#define DEBUG_TX_Pin GPIO_PIN_10
++#define DEBUG_TX_GPIO_Port GPIOB
++#define DEBUG_RX_Pin GPIO_PIN_11
++#define DEBUG_RX_GPIO_Port GPIOB
++
++/* USER CODE BEGIN Private defines */
++
++/* USER CODE END Private defines */
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif /* __MAIN_H */
+--- before/Core/Inc/rpi_link.h
++++ Core/Inc/rpi_link.h
+@@ -0,0 +1,25 @@
++#ifndef RPI_LINK_H
++#define RPI_LINK_H
++#include "stm32_protocol.h"
++#define RPI_WATCHDOG_MS 200U
++#define RPI_STATE_PERIOD_MS 20U
++/* Mechanical calibration is explicit: enable only after wiring/travel are known.
++   Action 1 = UP/OPEN; action 2 = DOWN/CLOSE. No guessed boot movement. */
++typedef struct { uint8_t enabled, channel; uint16_t action1_us, action2_us; } RPiActuator;
++extern const RPiActuator g_rpi_servo_action, g_rpi_mech_action;
++/* Live counters/mailboxes are diagnostic; neither flags nor current is inferred
++   from a commanded angle. Physical feedback inputs are not fitted yet. */
++extern volatile uint32_t g_rpi_accepted, g_rpi_rejected, g_rpi_unknown;
++extern volatile uint32_t g_rpi_watchdog_trips, g_rpi_tx_frames, g_rpi_tx_dropped;
++extern volatile uint32_t g_rpi_unmapped_actions;
++extern volatile uint8_t g_rpi_mode, g_rpi_online, g_rpi_last_seq;
++extern ProtoParser g_rpi_parser;
++void RPiLink_Init(void);
++/* Service task is sole command/actuator owner. */
++void RPiLink_Service(void);
++/* Runs from the 1kHz timer ISR; no serial I/O, allocation or RTOS calls. */
++void RPiLink_WatchdogTick(uint32_t now_ms);
++/* Communication task: 50Hz binary state on USART1 only. */
++void RPiLink_Transmit(void);
++int RPiLink_DebugMotionAllowed(void);
++#endif
+--- before/Core/Inc/stm32h7xx_it.h
++++ Core/Inc/stm32h7xx_it.h
+@@ -1,68 +1,70 @@
+-/* USER CODE BEGIN Header */
+
+-/**
+
+-  ******************************************************************************
+
+-  * @file    stm32h7xx_it.h
+
+-  * @brief   This file contains the headers of the interrupt handlers.
+
+-  ******************************************************************************
+
+-  * @attention
+
+-  *
+
+-  * Copyright (c) 2026 STMicroelectronics.
+
+-  * All rights reserved.
+
+-  *
+
+-  * This software is licensed under terms that can be found in the LICENSE file
+
+-  * in the root directory of this software component.
+
+-  * If no LICENSE file comes with this software, it is provided AS-IS.
+
+-  *
+
+-  ******************************************************************************
+
+-  */
+
+-/* USER CODE END Header */
+
+-
+
+-/* Define to prevent recursive inclusion -------------------------------------*/
+
+-#ifndef __STM32H7xx_IT_H
+
+-#define __STM32H7xx_IT_H
+
+-
+
+-#ifdef __cplusplus
+
+-extern "C" {
+
+-#endif
+
+-
+
+-/* Private includes ----------------------------------------------------------*/
+
+-/* USER CODE BEGIN Includes */
+
+-
+
+-/* USER CODE END Includes */
+
+-
+
+-/* Exported types ------------------------------------------------------------*/
+
+-/* USER CODE BEGIN ET */
+
+-
+
+-/* USER CODE END ET */
+
+-
+
+-/* Exported constants --------------------------------------------------------*/
+
+-/* USER CODE BEGIN EC */
+
+-
+
+-/* USER CODE END EC */
+
+-
+
+-/* Exported macro ------------------------------------------------------------*/
+
+-/* USER CODE BEGIN EM */
+
+-
+
+-/* USER CODE END EM */
+
+-
+
+-/* Exported functions prototypes ---------------------------------------------*/
+
+-void NMI_Handler(void);
+
+-void HardFault_Handler(void);
+
+-void MemManage_Handler(void);
+
+-void BusFault_Handler(void);
+
+-void UsageFault_Handler(void);
+
+-void DebugMon_Handler(void);
+
+-void DMA1_Stream0_IRQHandler(void);
+
+-void ADC_IRQHandler(void);
+
+-void USART1_IRQHandler(void);
+
+-void TIM6_DAC_IRQHandler(void);
+
+-void TIM7_IRQHandler(void);
+
+-/* USER CODE BEGIN EFP */
+
+-
+
+-/* USER CODE END EFP */
+
+-
+
+-#ifdef __cplusplus
+
+-}
+
+-#endif
+
+-
+
+-#endif /* __STM32H7xx_IT_H */
+
++/* USER CODE BEGIN Header */
++/**
++  ******************************************************************************
++  * @file    stm32h7xx_it.h
++  * @brief   This file contains the headers of the interrupt handlers.
++  ******************************************************************************
++  * @attention
++  *
++  * Copyright (c) 2026 STMicroelectronics.
++  * All rights reserved.
++  *
++  * This software is licensed under terms that can be found in the LICENSE file
++  * in the root directory of this software component.
++  * If no LICENSE file comes with this software, it is provided AS-IS.
++  *
++  ******************************************************************************
++  */
++/* USER CODE END Header */
++
++/* Define to prevent recursive inclusion -------------------------------------*/
++#ifndef __STM32H7xx_IT_H
++#define __STM32H7xx_IT_H
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++/* Private includes ----------------------------------------------------------*/
++/* USER CODE BEGIN Includes */
++
++/* USER CODE END Includes */
++
++/* Exported types ------------------------------------------------------------*/
++/* USER CODE BEGIN ET */
++
++/* USER CODE END ET */
++
++/* Exported constants --------------------------------------------------------*/
++/* USER CODE BEGIN EC */
++
++/* USER CODE END EC */
++
++/* Exported macro ------------------------------------------------------------*/
++/* USER CODE BEGIN EM */
++
++/* USER CODE END EM */
++
++/* Exported functions prototypes ---------------------------------------------*/
++void NMI_Handler(void);
++void HardFault_Handler(void);
++void MemManage_Handler(void);
++void BusFault_Handler(void);
++void UsageFault_Handler(void);
++void DebugMon_Handler(void);
++void DMA1_Stream0_IRQHandler(void);
++void ADC_IRQHandler(void);
++void USART1_IRQHandler(void);
++void USART3_IRQHandler(void);
++void DMA1_Stream1_IRQHandler(void);
++void TIM6_DAC_IRQHandler(void);
++void TIM7_IRQHandler(void);
++/* USER CODE BEGIN EFP */
++
++/* USER CODE END EFP */
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif /* __STM32H7xx_IT_H */
+--- before/Core/Inc/stm32_protocol.h
++++ Core/Inc/stm32_protocol.h
+@@ -0,0 +1,46 @@
++#ifndef STM32_PROTOCOL_H
++#define STM32_PROTOCOL_H
++#include <stddef.h>
++#include <stdint.h>
++#define PROTO_HEADER0 0xAAU
++#define PROTO_HEADER1 0x55U
++#define PROTO_TYPE_MOTION 0x10U
++#define PROTO_TYPE_STATE 0x11U
++#define PROTO_MAX_PAYLOAD 64U
++#define PROTO_MAX_FRAME (PROTO_MAX_PAYLOAD + 6U)
++#define PROTO_PARTIAL_TIMEOUT_MS 100U
++enum { PROTO_STOP=0, PROTO_NAV=1, PROTO_ALIGN=2, PROTO_PUSH=3 };
++enum { PROTO_HOLD=0, PROTO_UP=1, PROTO_DOWN=2 };
++enum { PROTO_MECH_HOLD=0, PROTO_OPEN=1, PROTO_CLOSE=2 };
++#pragma pack(push, 1)
++typedef struct {
++  uint8_t seq, mode;
++  int16_t v_mm_s, omega_mrad_s;
++  uint8_t servo, mech;
++} proto_motion_t;
++typedef struct {
++  uint8_t seq, mode;
++  int32_t x_mm, y_mm, yaw_cdeg;
++  int16_t v_mm_s, omega_mrad_s;
++  uint8_t flags;
++  uint16_t voltage_mv, current_ma;
++} proto_state_t;
++#pragma pack(pop)
++_Static_assert(sizeof(proto_motion_t)==8, "motion payload must be 8 bytes");
++_Static_assert(sizeof(proto_state_t)==23, "state payload must be 23 bytes");
++typedef struct {
++  uint8_t bytes[PROTO_MAX_FRAME];
++  uint8_t used;
++  uint32_t started_ms, crc_errors, length_errors, partial_timeouts, frames;
++} ProtoParser;
++typedef void (*ProtoFrameHandler)(uint8_t type, const uint8_t *payload,
++                                  uint8_t length, void *context);
++uint16_t proto_crc16(const uint8_t *data, uint16_t length);
++void Proto_Reset(ProtoParser *parser);
++void Proto_Poll(ProtoParser *parser, uint32_t now_ms);
++void Proto_Feed(ProtoParser *parser, const uint8_t *data, size_t length,
++                uint32_t now_ms, ProtoFrameHandler handler, void *context);
++int Proto_DecodeMotion(const uint8_t *payload, uint8_t length, proto_motion_t *out);
++/* Explicit little-endian encoding; independent of host endianness/alignment. */
++size_t Proto_EncodeState(const proto_state_t *state, uint8_t frame[29]);
++#endif
+--- before/Core/Inc/usart.h
++++ Core/Inc/usart.h
+@@ -1,52 +1,55 @@
+-/* USER CODE BEGIN Header */
+
+-/**
+
+-  ******************************************************************************
+
+-  * @file    usart.h
+
+-  * @brief   This file contains all the function prototypes for
+
+-  *          the usart.c file
+
+-  ******************************************************************************
+
+-  * @attention
+
+-  *
+
+-  * Copyright (c) 2026 STMicroelectronics.
+
+-  * All rights reserved.
+
+-  *
+
+-  * This software is licensed under terms that can be found in the LICENSE file
+
+-  * in the root directory of this software component.
+
+-  * If no LICENSE file comes with this software, it is provided AS-IS.
+
+-  *
+
+-  ******************************************************************************
+
+-  */
+
+-/* USER CODE END Header */
+
+-/* Define to prevent recursive inclusion -------------------------------------*/
+
+-#ifndef __USART_H__
+
+-#define __USART_H__
+
+-
+
+-#ifdef __cplusplus
+
+-extern "C" {
+
+-#endif
+
+-
+
+-/* Includes ------------------------------------------------------------------*/
+
+-#include "main.h"
+
+-
+
+-/* USER CODE BEGIN Includes */
+
+-
+
+-/* USER CODE END Includes */
+
+-
+
+-extern UART_HandleTypeDef huart1;
+
+-
+
+-/* USER CODE BEGIN Private defines */
+
+-
+
+-/* USER CODE END Private defines */
+
+-
+
+-void MX_USART1_UART_Init(void);
+
+-
+
+-/* USER CODE BEGIN Prototypes */
+
+-
+
+-/* USER CODE END Prototypes */
+
+-
+
+-#ifdef __cplusplus
+
+-}
+
+-#endif
+
+-
+
+-#endif /* __USART_H__ */
+
+-
+
++/* USER CODE BEGIN Header */
++/**
++  ******************************************************************************
++  * @file    usart.h
++  * @brief   This file contains all the function prototypes for
++  *          the usart.c file
++  ******************************************************************************
++  * @attention
++  *
++  * Copyright (c) 2026 STMicroelectronics.
++  * All rights reserved.
++  *
++  * This software is licensed under terms that can be found in the LICENSE file
++  * in the root directory of this software component.
++  * If no LICENSE file comes with this software, it is provided AS-IS.
++  *
++  ******************************************************************************
++  */
++/* USER CODE END Header */
++/* Define to prevent recursive inclusion -------------------------------------*/
++#ifndef __USART_H__
++#define __USART_H__
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++/* Includes ------------------------------------------------------------------*/
++#include "main.h"
++
++/* USER CODE BEGIN Includes */
++
++/* USER CODE END Includes */
++
++extern UART_HandleTypeDef huart1;
++
++extern UART_HandleTypeDef huart3;
++
++/* USER CODE BEGIN Private defines */
++
++/* USER CODE END Private defines */
++
++void MX_USART1_UART_Init(void);
++void MX_USART3_UART_Init(void);
++
++/* USER CODE BEGIN Prototypes */
++
++/* USER CODE END Prototypes */
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif /* __USART_H__ */
++
+--- before/Core/Inc/vofa.h
++++ Core/Inc/vofa.h
+@@ -1,12 +1,12 @@
+ #ifndef VOFA_H
+ #define VOFA_H
+-#include "control_uart.h"
++#include "debug_uart.h"
+ #ifdef __cplusplus
+ extern "C" {
+ #endif
+ 
+ #define VOFA_MAX_CHANNELS 41U
+-#define VOFA_TEXT_CAPACITY UART1_TX_CAPACITY
++#define VOFA_TEXT_CAPACITY UART3_TX_CAPACITY
+ 
+ /* Main-loop only. HAL_OK means accepted, not yet delivered to the PC.
+    Caller buffers may be changed after return; sending while busy drops the
+--- before/Core/Src/app_rtos.c
++++ Core/Src/app_rtos.c
+@@ -12,11 +12,13 @@
+ #include "motor_telemetry.h"
+ #ifndef RTOS_HOST_TEST
+ #include "control_uart.h"
++#include "debug_uart.h"
+ #include "servo.h"
+ #include "voltage_monitor.h"
+ #endif
+ #include "chassis_command.h"
+ #include "chassis_serial.h"
++#include "rpi_link.h"
+ #include <math.h>
+ 
+ volatile AppRTOSStats g_rtos_stats;
+@@ -63,6 +65,7 @@
+   BaseType_t wake = pdFALSE;
+   uint32_t now = DWT->CYCCNT;
+   if (!control_task) return;
++  RPiLink_WatchdogTick(HAL_GetTick());
+   /* Independent of the task: a missing completion or a delayed timer IRQ
+      immediately forces PWM low and latches a timing fault. Never replay a
+      backlog as if several samples had been taken at the same instant. */
+@@ -112,7 +115,8 @@
+   TickType_t last = xTaskGetTickCount();
+   (void)argument;
+   for (;;) {
+-    MotorTelemetry_Process(); /* Sole TX owner; asynchronous 50 Hz JustFloat. */
++    MotorTelemetry_Process(); /* Debug USART3: asynchronous 50Hz JustFloat. */
++    RPiLink_Transmit();        /* Pi USART1: independent 50Hz binary state. */
+     vTaskDelayUntil(&last, pdMS_TO_TICKS(2));
+   }
+ }
+@@ -121,17 +125,19 @@
+   MotorSnapshot snapshot;
+   uint8_t bytes[128];
+   uint32_t epoch;
++  RPiLink_Service();
++  Chassis_SerialSetMotionAllowed((uint8_t)RPiLink_DebugMotionAllowed());
+   if (service_stop_seen!=g_motor_stop_generation) {
+-    (void)UART1_DiscardReceive(); service_stop_seen=g_motor_stop_generation;
+-  }
+-  uint16_t count=UART1_ReadStream(bytes,sizeof bytes,&epoch);
++    (void)UART3_DiscardReceive(); service_stop_seen=g_motor_stop_generation;
++  }
++  uint16_t count=UART3_ReadStream(bytes,sizeof bytes,&epoch);
+   Chassis_SerialPoll(HAL_GetTick(),epoch);
+   if (count) Chassis_ReceiveBytes(bytes,count);
+   /* RX, debugger mailboxes and bounded test clients have one task owner. */
+   Motor_Process();
+   MotorTuningExample_Process();
+   if (service_stop_seen!=g_motor_stop_generation) {
+-    epoch=UART1_DiscardReceive(); service_stop_seen=g_motor_stop_generation;
++    epoch=UART3_DiscardReceive(); service_stop_seen=g_motor_stop_generation;
+   }
+   Chassis_SerialPoll(HAL_GetTick(),epoch);
+   if (Motor_GetFeedback(&snapshot) == MOTOR_OK) {
+@@ -186,6 +192,7 @@
+ {
+   Chassis_OdometryInit(&odometry);
+   Chassis_SerialInit();
++  RPiLink_Init();
+   stack_sampled = 0;
+   service_stop_seen=g_motor_stop_generation;
+   g_chassis_pose = odometry.pose;
+--- before/Core/Src/chassis_serial.c
++++ Core/Src/chassis_serial.c
+@@ -8,6 +8,7 @@
+ static uint32_t now, started, gap_seen, stop_seen;
+ enum { SERIAL_VELOCITY, SERIAL_RPM, SERIAL_CLEAR };
+ static uint8_t last_kind;
++static uint8_t motion_allowed=1;
+ static ChassisVelocity last_velocity;
+ static float last_rpm[MOTOR_COUNT];
+ volatile uint32_t g_chassis_rx_bytes, g_chassis_accepted, g_chassis_rejected;
+@@ -18,6 +19,7 @@
+ 
+ void Chassis_SerialInit(void)
+ {
++  motion_allowed=1;
+   used=0; now=started=gap_seen=0; stop_seen=g_motor_stop_generation;
+   g_chassis_serial_active=0;
+   g_chassis_rx_bytes=g_chassis_accepted=g_chassis_rejected=0;
+@@ -25,6 +27,7 @@
+   g_chassis_target_updates=g_chassis_renewals=0;
+   g_chassis_last_result=CHASSIS_UNSUPPORTED;
+ }
++void Chassis_SerialSetMotionAllowed(uint8_t allowed) { motion_allowed=allowed; }
+ void Chassis_SerialPoll(uint32_t now_ms, uint32_t rx_gap_epoch)
+ {
+   MotorStatus s;
+@@ -45,6 +48,7 @@
+ }
+ static ChassisResult available(MotorStatus *s)
+ {
++  if (!motion_allowed) return CHASSIS_BUSY;
+   if (Motor_GetStatus(s)!=MOTOR_OK || s->faults) return CHASSIS_MOTOR_REJECTED;
+   if (g_tuning_state==MOTOR_TUNING_RUNNING || (g_test_state>=1 && g_test_state<=3) ||
+       (!g_chassis_serial_active && s->mode!=MOTOR_IDLE)) return CHASSIS_BUSY;
+--- before/Core/Src/control_uart.c
++++ Core/Src/control_uart.c
+@@ -1,4 +1,5 @@
+ #include "control_uart.h"
++#include "debug_uart.h"
+ #ifndef UART_HOST_TEST
+ #include "usart.h"
+ #endif
+@@ -73,7 +74,7 @@
+ HAL_StatusTypeDef UART1_Send(const uint8_t *data, uint16_t length,
+                            uint32_t timeout_ms)
+ {
+-  /* Retained diagnostic API. Telemetry uses UART1_SendAsync instead. */
++  /* Bounded API; the Pi binary state path uses UART1_SendAsync. */
+   if ((data == NULL) || (length == 0U) || (timeout_ms == HAL_MAX_DELAY))
+     return HAL_ERROR;
+   if (__get_IPSR() != 0U) return HAL_ERROR;
+@@ -133,6 +134,7 @@
+ 
+ void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)
+ {
++  if (huart->Instance==USART3) { UART3_TxCpltCallback(huart); return; }
+   if (huart->Instance != USART1 || !g_uart1_tx_active || tx_aborting) return;
+   ++g_uart1_tx_frames;
+   g_uart1_tx_bytes += tx_length;
+@@ -141,6 +143,7 @@
+ }
+ void HAL_UART_AbortTransmitCpltCallback(UART_HandleTypeDef *huart)
+ {
++  if (huart->Instance==USART3) { UART3_AbortTransmitCpltCallback(huart); return; }
+   if (huart->Instance != USART1 || !tx_aborting) return;
+   tx_length = 0;
+   g_uart1_tx_active = tx_aborting = 0;
+@@ -148,6 +151,7 @@
+ 
+ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+ {
++  if (huart->Instance==USART3) { UART3_RxCpltCallback(huart); return; }
+   uint16_t next;
+   if (huart->Instance != USART1)
+     return;
+@@ -175,6 +179,7 @@
+ 
+ void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart)
+ {
++  if (huart->Instance==USART3) { UART3_ErrorCallback(huart); return; }
+   if (huart->Instance != USART1)
+     return;
+   if (huart->ErrorCode & ~HAL_UART_ERROR_DMA) {
+--- before/Core/Src/debug_uart.c
++++ Core/Src/debug_uart.c
+@@ -0,0 +1,194 @@
++#include "debug_uart.h"
++#ifndef UART_HOST_TEST
++#include "usart.h"
++#endif
++#include <string.h>
++
++#define UART3_RX_BUFFER_SIZE 256U /* 255 usable bytes; one slot remains empty. */
++static volatile uint8_t rx_buffer[UART3_RX_BUFFER_SIZE];
++static volatile uint16_t rx_head = 0;
++static volatile uint16_t rx_tail = 0;
++static uint8_t rx_byte;
++/* DMA1 cannot access DTCM. The linker places this dedicated, aligned section
++   in AXI SRAM; no other data shares its cache lines. */
++static uint8_t tx_buffer[UART3_TX_CAPACITY] __attribute__((section(".dma_tx"), aligned(32)));
++static volatile uint8_t tx_aborting;
++static uint16_t tx_length;
++static uint32_t tx_started_ms;
++volatile uint32_t g_uart3_tx_frames, g_uart3_tx_bytes;
++volatile uint32_t g_uart3_tx_busy, g_uart3_tx_errors, g_uart3_tx_timeouts;
++volatile uint8_t g_uart3_tx_active;
++
++volatile uint32_t g_uart3_rx_bytes = 0;
++volatile uint32_t g_uart3_rx_dropped = 0;
++volatile uint32_t g_uart3_rx_errors = 0;
++volatile uint32_t g_uart3_rx_gap_epoch = 0;
++volatile uint32_t g_uart3_last_error = HAL_UART_ERROR_NONE;
++volatile uint8_t g_uart3_last_rx_byte = 0;
++
++HAL_StatusTypeDef UART3_StartReceive(void)
++{
++  return HAL_UART_Receive_IT(&huart3, &rx_byte, 1);
++}
++
++uint16_t UART3_Read(uint8_t *buffer, uint16_t capacity)
++{ return UART3_ReadStream(buffer, capacity, NULL); }
++
++static void rx_gap(void)
++{
++  g_uart3_rx_dropped+=(uint16_t)((rx_head+UART3_RX_BUFFER_SIZE-rx_tail)%UART3_RX_BUFFER_SIZE);
++  rx_tail=rx_head;
++  ++g_uart3_rx_gap_epoch;
++}
++uint32_t UART3_DiscardReceive(void)
++{
++  uint32_t key=__get_PRIMASK(), epoch;
++  __disable_irq(); rx_gap(); epoch=g_uart3_rx_gap_epoch;
++  __set_PRIMASK(key);
++  return epoch;
++}
++uint16_t UART3_ReadStream(uint8_t *buffer, uint16_t capacity, uint32_t *epoch)
++{
++  uint16_t count = 0;
++  uint32_t key;
++  if (buffer == NULL)
++    return 0;
++  key=__get_PRIMASK();
++  __disable_irq();
++  if (huart3.RxState==HAL_UART_STATE_READY && UART3_StartReceive()!=HAL_OK) {
++    ++g_uart3_rx_errors; rx_gap();
++  }
++  /* At most the 255-byte ring is copied. Epoch and bytes form one snapshot;
++     an ISR flush cannot race consumer tail updates or splice two RX epochs. */
++  while ((count < capacity) && (rx_tail != rx_head))
++  {
++    buffer[count++] = rx_buffer[rx_tail];
++    rx_tail = (uint16_t)((rx_tail + 1U) % UART3_RX_BUFFER_SIZE);
++  }
++  if (epoch) *epoch=g_uart3_rx_gap_epoch;
++  __set_PRIMASK(key);
++  return count;
++}
++
++HAL_StatusTypeDef UART3_Send(const uint8_t *data, uint16_t length,
++                           uint32_t timeout_ms)
++{
++  /* Bounded diagnostic API. VOFA and health reports use UART3_SendAsync. */
++  if ((data == NULL) || (length == 0U) || (timeout_ms == HAL_MAX_DELAY))
++    return HAL_ERROR;
++  if (__get_IPSR() != 0U) return HAL_ERROR;
++  if (g_uart3_tx_active) return HAL_BUSY;
++  return HAL_UART_Transmit(&huart3, data, length, timeout_ms);
++}
++
++HAL_StatusTypeDef UART3_SendAsync(const uint8_t *data, uint16_t length)
++{
++  HAL_StatusTypeDef result;
++  uint32_t key;
++  if (!data || length == 0U || length > UART3_TX_CAPACITY || __get_IPSR() != 0U)
++    return HAL_ERROR;
++  key = __get_PRIMASK();
++  __disable_irq();
++  if (g_uart3_tx_active || huart3.gState != HAL_UART_STATE_READY) {
++    __set_PRIMASK(key);
++    ++g_uart3_tx_busy;
++    return HAL_BUSY;
++  }
++  g_uart3_tx_active = 1;
++  tx_length = length;
++  tx_started_ms = HAL_GetTick();
++  __set_PRIMASK(key);
++  /* Reservation prevents concurrent senders replacing an in-flight packet. */
++  memcpy(tx_buffer, data, length);
++  SCB_CleanDCache_by_Addr((uint32_t *)tx_buffer, UART3_TX_CAPACITY);
++  __DSB();
++  result = HAL_UART_Transmit_DMA(&huart3, tx_buffer, length);
++  if (result != HAL_OK) {
++    g_uart3_tx_active = 0;
++    tx_length = 0;
++    if (result == HAL_BUSY) ++g_uart3_tx_busy;
++    else ++g_uart3_tx_errors;
++  }
++  return result;
++}
++
++void UART3_Process(void)
++{
++  uint32_t key;
++  if (!g_uart3_tx_active || tx_aborting || (uint32_t)(HAL_GetTick() - tx_started_ms) < 100U)
++    return;
++  key = __get_PRIMASK();
++  __disable_irq();
++  if (g_uart3_tx_active && (uint32_t)(HAL_GetTick() - tx_started_ms) >= 100U) {
++    /* Nonblocking DMA abort: do not mask the 1kHz control interrupt while
++       polling DMA EN. Buffer remains reserved until abort completion. */
++    tx_aborting = 1;
++    if (HAL_UART_AbortTransmit_IT(&huart3) == HAL_OK) {
++      ++g_uart3_tx_timeouts;
++      ++g_uart3_tx_errors;
++    } else tx_aborting = 0;
++  }
++  __set_PRIMASK(key);
++}
++
++void UART3_TxCpltCallback(UART_HandleTypeDef *huart)
++{
++  if (huart->Instance != USART3 || !g_uart3_tx_active || tx_aborting) return;
++  ++g_uart3_tx_frames;
++  g_uart3_tx_bytes += tx_length;
++  tx_length = 0;
++  g_uart3_tx_active = 0;
++}
++void UART3_AbortTransmitCpltCallback(UART_HandleTypeDef *huart)
++{
++  if (huart->Instance != USART3 || !tx_aborting) return;
++  tx_length = 0;
++  g_uart3_tx_active = tx_aborting = 0;
++}
++
++void UART3_RxCpltCallback(UART_HandleTypeDef *huart)
++{
++  uint16_t next;
++  if (huart->Instance != USART3)
++    return;
++  /* Let ErrorCallback recover first: rearming here clears HAL's ErrorCode. */
++  if (huart->ErrorCode != HAL_UART_ERROR_NONE)
++    return;
++
++  ++g_uart3_rx_bytes;
++  g_uart3_last_rx_byte = rx_byte;
++  next = (uint16_t)((rx_head + 1U) % UART3_RX_BUFFER_SIZE);
++  if (next != rx_tail)
++  {
++    rx_buffer[rx_head] = rx_byte;
++    rx_head = next;
++  }
++  else {
++    rx_gap();
++    ++g_uart3_rx_dropped; /* Entire discontinuous stream, including this byte. */
++  }
++
++  if (UART3_StartReceive() != HAL_OK) {
++    ++g_uart3_rx_errors; rx_gap();
++  }
++}
++
++void UART3_ErrorCallback(UART_HandleTypeDef *huart)
++{
++  if (huart->Instance != USART3)
++    return;
++  if (huart->ErrorCode & ~HAL_UART_ERROR_DMA) {
++    ++g_uart3_rx_errors; rx_gap();
++  }
++  g_uart3_last_error = huart->ErrorCode;
++  if ((huart->ErrorCode & HAL_UART_ERROR_DMA) && g_uart3_tx_active && !tx_aborting) {
++    /* HAL already terminated the failed DMA TX; release the copied packet. */
++    tx_length = 0;
++    g_uart3_tx_active = 0;
++    ++g_uart3_tx_errors;
++  }
++  /* ORE aborts reception in HAL; FE/NE may leave the current receive active. */
++  if ((huart->RxState == HAL_UART_STATE_READY) &&
++      (UART3_StartReceive() != HAL_OK))
++  { ++g_uart3_rx_errors; rx_gap(); }
++}
+--- before/Core/Src/dma.c
++++ Core/Src/dma.c
+@@ -1,55 +1,58 @@
+-/* USER CODE BEGIN Header */
+
+-/**
+
+-  ******************************************************************************
+
+-  * @file    dma.c
+
+-  * @brief   This file provides code for the configuration
+
+-  *          of all the requested memory to memory DMA transfers.
+
+-  ******************************************************************************
+
+-  * @attention
+
+-  *
+
+-  * Copyright (c) 2026 STMicroelectronics.
+
+-  * All rights reserved.
+
+-  *
+
+-  * This software is licensed under terms that can be found in the LICENSE file
+
+-  * in the root directory of this software component.
+
+-  * If no LICENSE file comes with this software, it is provided AS-IS.
+
+-  *
+
+-  ******************************************************************************
+
+-  */
+
+-/* USER CODE END Header */
+
+-
+
+-/* Includes ------------------------------------------------------------------*/
+
+-#include "dma.h"
+
+-
+
+-/* USER CODE BEGIN 0 */
+
+-
+
+-/* USER CODE END 0 */
+
+-
+
+-/*----------------------------------------------------------------------------*/
+
+-/* Configure DMA                                                              */
+
+-/*----------------------------------------------------------------------------*/
+
+-
+
+-/* USER CODE BEGIN 1 */
+
+-
+
+-/* USER CODE END 1 */
+
+-
+
+-/**
+
+-  * Enable DMA controller clock
+
+-  */
+
+-void MX_DMA_Init(void)
+
+-{
+
+-
+
+-  /* DMA controller clock enable */
+
+-  __HAL_RCC_DMA1_CLK_ENABLE();
+
+-
+
+-  /* DMA interrupt init */
+
+-  /* DMA1_Stream0_IRQn interrupt configuration */
+
+-  HAL_NVIC_SetPriority(DMA1_Stream0_IRQn, 5, 0);
+
+-  HAL_NVIC_EnableIRQ(DMA1_Stream0_IRQn);
+
+-
+
+-}
+
+-
+
+-/* USER CODE BEGIN 2 */
+
+-
+
+-/* USER CODE END 2 */
+
+-
+
++/* USER CODE BEGIN Header */
++/**
++  ******************************************************************************
++  * @file    dma.c
++  * @brief   This file provides code for the configuration
++  *          of all the requested memory to memory DMA transfers.
++  ******************************************************************************
++  * @attention
++  *
++  * Copyright (c) 2026 STMicroelectronics.
++  * All rights reserved.
++  *
++  * This software is licensed under terms that can be found in the LICENSE file
++  * in the root directory of this software component.
++  * If no LICENSE file comes with this software, it is provided AS-IS.
++  *
++  ******************************************************************************
++  */
++/* USER CODE END Header */
++
++/* Includes ------------------------------------------------------------------*/
++#include "dma.h"
++
++/* USER CODE BEGIN 0 */
++
++/* USER CODE END 0 */
++
++/*----------------------------------------------------------------------------*/
++/* Configure DMA                                                              */
++/*----------------------------------------------------------------------------*/
++
++/* USER CODE BEGIN 1 */
++
++/* USER CODE END 1 */
++
++/**
++  * Enable DMA controller clock
++  */
++void MX_DMA_Init(void)
++{
++
++  /* DMA controller clock enable */
++  __HAL_RCC_DMA1_CLK_ENABLE();
++
++  /* DMA interrupt init */
++  /* DMA1_Stream0_IRQn interrupt configuration */
++  HAL_NVIC_SetPriority(DMA1_Stream0_IRQn, 5, 0);
++  HAL_NVIC_EnableIRQ(DMA1_Stream0_IRQn);
++  /* DMA1_Stream1_IRQn interrupt configuration */
++  HAL_NVIC_SetPriority(DMA1_Stream1_IRQn, 5, 0);
++  HAL_NVIC_EnableIRQ(DMA1_Stream1_IRQn);
++
++}
++
++/* USER CODE BEGIN 2 */
++
++/* USER CODE END 2 */
++
+--- before/Core/Src/main.c
++++ Core/Src/main.c
+@@ -30,6 +30,7 @@
+ /* USER CODE BEGIN Includes */
+ #include "servo.h"
+ #include "control_uart.h"
++#include "debug_uart.h"
+ #include "voltage_monitor.h"
+ #include "motor_driver.h"
+ #include "motor_tuning_example.h"
+@@ -124,6 +125,7 @@
+   MX_TIM8_Init();
+   MX_TIM12_Init();
+   MX_USART1_UART_Init();
++  MX_USART3_UART_Init();
+   MX_ADC1_Init();
+   MX_TIM6_Init();
+   MX_TIM16_Init();
+@@ -132,6 +134,7 @@
+   VoltageMonitor_Init();
+   VoltageMonitor_RequestSample();
+   if (UART1_StartReceive() != HAL_OK) Error_Handler();
++  if (UART3_StartReceive() != HAL_OK) Error_Handler();
+   Motor_Init();
+   MotorTelemetry_Init();
+ 
+--- before/Core/Src/motor_telemetry.c
++++ Core/Src/motor_telemetry.c
+@@ -3,6 +3,7 @@
+ #include "motor_tuning_example.h"
+ #include "chassis_command.h"
+ #include "vofa.h"
++#include "debug_uart.h"
+ #include <math.h>
+ #include <string.h>
+ #ifdef UART_HOST_TEST
+@@ -35,7 +36,7 @@
+   MotorSnapshot s;
+   ChassisPose pose;
+   HAL_StatusTypeDef result;
+-  UART1_Process();
++  UART3_Process();
+   if ((uint32_t)(now - last_ms) < MOTOR_TELEMETRY_PERIOD_MS) return;
+   last_ms = now; /* Skip old periods, never burst a backlog of stale samples. */
+   if (!g_telemetry_enabled && g_autodebug_report_request_seq == g_autodebug_report_ack_seq) return;
+@@ -53,7 +54,7 @@
+     const char *line = healthy ?
+         "\r\n[ALL TESTS PASSED] host control suite; firmware idle checks OK\r\n" :
+         "\r\n[TEST FAILED] firmware idle/fault/output checks\r\n";
+-    if (UART1_SendAsync((const uint8_t *)line, (uint16_t)strlen(line)) == HAL_OK) {
++    if (UART3_SendAsync((const uint8_t *)line, (uint16_t)strlen(line)) == HAL_OK) {
+       g_autodebug_report_result = healthy ? 0U : 1U;
+       g_autodebug_report_ack_seq = seq;
+     }
+--- before/Core/Src/rpi_link.c
++++ Core/Src/rpi_link.c
+@@ -0,0 +1,174 @@
++#include "rpi_link.h"
++#include "control_uart.h"
++#include "motor_driver.h"
++#include "motor_tuning_example.h"
++#include "chassis_command.h"
++#include "chassis_serial.h"
++#include <limits.h>
++#include <math.h>
++#include <string.h>
++#ifdef UART_HOST_TEST
++#include "mock_rpi_platform.h"
++#else
++#include "servo.h"
++#include "voltage_monitor.h"
++#endif
++
++const RPiActuator g_rpi_servo_action={0U,1U,0U,0U};
++const RPiActuator g_rpi_mech_action={0U,0U,0U,0U};
++ProtoParser g_rpi_parser;
++volatile uint32_t g_rpi_accepted, g_rpi_rejected, g_rpi_unknown;
++volatile uint32_t g_rpi_watchdog_trips, g_rpi_tx_frames, g_rpi_tx_dropped;
++volatile uint32_t g_rpi_unmapped_actions;
++volatile uint8_t g_rpi_mode, g_rpi_online, g_rpi_last_seq;
++static volatile uint32_t heartbeat_ms;
++static volatile uint8_t need_stop;
++static uint32_t rx_epoch, stop_seen, tx_last_ms;
++static uint8_t tx_seq, batch_stopped, last_servo, last_mech;
++static uint8_t have_target;
++static int16_t last_v, last_omega;
++
++void RPiLink_Init(void)
++{
++  memset(&g_rpi_parser,0,sizeof g_rpi_parser);
++  g_rpi_accepted=g_rpi_rejected=g_rpi_unknown=0;
++  g_rpi_watchdog_trips=g_rpi_tx_frames=g_rpi_tx_dropped=0;
++  g_rpi_unmapped_actions=0;
++  g_rpi_mode=PROTO_STOP; g_rpi_online=g_rpi_last_seq=0;
++  heartbeat_ms=0; need_stop=1; have_target=0;
++  rx_epoch=0; stop_seen=g_motor_stop_generation;
++  tx_last_ms=HAL_GetTick()-RPI_STATE_PERIOD_MS; tx_seq=0;
++  batch_stopped=last_servo=last_mech=0;
++}
++void RPiLink_WatchdogTick(uint32_t now)
++{
++  if (g_rpi_online && (uint32_t)(now-heartbeat_ms)>=RPI_WATCHDOG_MS) {
++    g_rpi_online=0; g_rpi_mode=PROTO_STOP; need_stop=1;
++    ++g_rpi_watchdog_trips;
++    Motor_StopAll(); g_chassis_serial_active=0;
++  }
++}
++int RPiLink_DebugMotionAllowed(void) { return !g_rpi_online; }
++static void actuator(const RPiActuator *a, uint8_t action, uint8_t *previous)
++{
++  if (action==*previous) return;
++  *previous=action;
++  if (!action) return;
++  if (!a->enabled || a->channel>=3U || a->action1_us<500U || a->action1_us>2500U ||
++      a->action2_us<500U || a->action2_us>2500U) {
++    ++g_rpi_unmapped_actions; return;
++  }
++  if (Servo_SetPulseUs(a->channel,action==1U?a->action1_us:a->action2_us)!=HAL_OK)
++    ++g_rpi_unmapped_actions;
++}
++static void motion(uint8_t type, const uint8_t *p, uint8_t n, void *context)
++{
++  (void)context;
++  if (type!=PROTO_TYPE_MOTION) { ++g_rpi_unknown; return; }
++  proto_motion_t m;
++  if (!Proto_DecodeMotion(p,n,&m) || batch_stopped) { ++g_rpi_rejected; return; }
++  /* STOP ignores its speed fields. Keep existing validated physical limits;
++     16-bit wire representation does not authorize 30m/s operation. */
++  if (m.mode!=PROTO_STOP &&
++      (m.v_mm_s>CHASSIS_SERIAL_MAX_MM_S || m.v_mm_s< -CHASSIS_SERIAL_MAX_MM_S ||
++       m.omega_mrad_s>CHASSIS_SERIAL_MAX_MRAD_S || m.omega_mrad_s< -CHASSIS_SERIAL_MAX_MRAD_S)) {
++    ++g_rpi_rejected; return;
++  }
++  uint32_t key=__get_PRIMASK();
++  __disable_irq();
++  MotorStatus s;
++  if (Motor_GetStatus(&s)!=MOTOR_OK) { __set_PRIMASK(key); ++g_rpi_rejected; return; }
++  if (m.mode==PROTO_STOP) {
++    Motor_StopAll(); stop_seen=g_motor_stop_generation;
++    need_stop=0; have_target=0; g_rpi_mode=PROTO_STOP; batch_stopped=1;
++    g_chassis_serial_active=0;
++  } else {
++    if (need_stop || s.faults || g_tuning_state==MOTOR_TUNING_RUNNING ||
++        (g_test_state>=1U && g_test_state<=3U) ||
++        (!g_rpi_online && s.mode!=MOTOR_IDLE)) {
++      __set_PRIMASK(key); ++g_rpi_rejected; return;
++    }
++    ChassisVelocity v={m.v_mm_s/1000.0f,0.0f,m.omega_mrad_s/1000.0f};
++    MotorResult keep=MOTOR_INVALID;
++    if (have_target && m.v_mm_s==last_v && m.omega_mrad_s==last_omega &&
++        s.mode==MOTOR_SPEED) keep=Motor_KeepAlive();
++    if (keep!=MOTOR_OK) {
++      if (Chassis_SetVelocity(&v)!=CHASSIS_OK) {
++        __set_PRIMASK(key); ++g_rpi_rejected; return;
++      }
++    }
++    have_target=1; last_v=m.v_mm_s; last_omega=m.omega_mrad_s;
++    g_rpi_mode=m.mode;
++    g_chassis_serial_active=1; /* Also excludes existing manual motor clients. */
++  }
++  heartbeat_ms=HAL_GetTick(); g_rpi_last_seq=m.seq; g_rpi_online=1;
++  __set_PRIMASK(key);
++  ++g_rpi_accepted;
++  actuator(&g_rpi_servo_action,m.servo,&last_servo);
++  actuator(&g_rpi_mech_action,m.mech,&last_mech);
++}
++void RPiLink_Service(void)
++{
++  uint8_t bytes[256]; uint32_t epoch;
++  uint32_t now=HAL_GetTick();
++  if (stop_seen!=g_motor_stop_generation) {
++    stop_seen=g_motor_stop_generation; need_stop=1; have_target=0; g_rpi_mode=PROTO_STOP;
++    (void)UART1_DiscardReceive(); Proto_Reset(&g_rpi_parser);
++  }
++  uint16_t n=UART1_ReadStream(bytes,sizeof bytes,&epoch);
++  if (epoch!=rx_epoch) { Proto_Reset(&g_rpi_parser); rx_epoch=epoch; }
++  Proto_Poll(&g_rpi_parser,now);
++  batch_stopped=0;
++  if (n) Proto_Feed(&g_rpi_parser,bytes,n,now,motion,NULL);
++  if (batch_stopped) {
++    rx_epoch=UART1_DiscardReceive(); Proto_Reset(&g_rpi_parser);
++  }
++}
++static int32_t rounded(double v, double scale, int32_t low, int32_t high)
++{
++  double n=v*scale;
++  if (!isfinite(n)) return 0;
++  if (n>=high) return high;
++  if (n<=low) return low;
++  return (int32_t)llround(n);
++}
++void RPiLink_Transmit(void)
++{
++  UART1_Process();
++  uint32_t now=HAL_GetTick();
++  if ((uint32_t)(now-tx_last_ms)<RPI_STATE_PERIOD_MS) return;
++  tx_last_ms=now;
++  MotorSnapshot snapshot; ChassisPose pose;
++  if (Motor_GetFeedback(&snapshot)!=MOTOR_OK) return;
++  uint32_t key=__get_PRIMASK(), voltage, sampled;
++  uint8_t valid, mode;
++  __disable_irq();
++  pose=g_chassis_pose; mode=g_rpi_mode;
++  voltage=g_d24a_voltage_filtered_mv; sampled=g_d24a_voltage_last_sample_ms;
++  valid=g_d24a_voltage_valid;
++  __set_PRIMASK(key);
++  double v=0, w=0;
++  for (unsigned i=0;i<4;++i) v+=snapshot.motor[i].control_rpm*MOTOR_MPS_PER_RPM*0.25;
++  w=(-snapshot.motor[0].control_rpm+snapshot.motor[1].control_rpm+
++      snapshot.motor[2].control_rpm-snapshot.motor[3].control_rpm)*MOTOR_MPS_PER_RPM/
++       (4.0*CHASSIS_YAW_LEVER_M);
++  proto_state_t s={0};
++  s.seq=tx_seq; s.mode=(uint8_t)((snapshot.faults || snapshot.mode==MOTOR_IDLE)?PROTO_STOP:mode);
++  if (pose.valid && (uint32_t)(snapshot.time_ms-pose.time_ms)<=100U) {
++    /* User convention: right/forward position axes, original forward-zero
++       CCW heading. Pi must use this heading-zero convention explicitly. */
++    s.x_mm=rounded(-pose.y_m,1000.0,INT32_MIN,INT32_MAX);
++    s.y_mm=rounded(pose.x_m,1000.0,INT32_MIN,INT32_MAX);
++    s.yaw_cdeg=rounded(pose.yaw_rad,18000.0/3.14159265358979323846,INT32_MIN,INT32_MAX);
++  }
++  s.v_mm_s=(int16_t)rounded(v,1000.0,INT16_MIN,INT16_MAX);
++  s.omega_mrad_s=(int16_t)rounded(w,1000.0,INT16_MIN,INT16_MAX);
++  if (valid && (uint32_t)(HAL_GetTick()-sampled)<=100U)
++    s.voltage_mv=(uint16_t)(voltage>UINT16_MAX?UINT16_MAX:voltage);
++  /* No current sensor or claw limit inputs: do not invent physical feedback. */
++  s.flags=0; s.current_ma=0;
++  uint8_t frame[29];
++  (void)Proto_EncodeState(&s,frame);
++  if (UART1_SendAsync(frame,sizeof frame)==HAL_OK) { ++g_rpi_tx_frames; ++tx_seq; }
++  else ++g_rpi_tx_dropped;
++}
+--- before/Core/Src/stm32h7xx_it.c
++++ Core/Src/stm32h7xx_it.c
+@@ -65,6 +65,7 @@
+ extern ADC_HandleTypeDef hadc1;
+ extern TIM_HandleTypeDef htim6;
+ extern DMA_HandleTypeDef hdma_usart1_tx;
++extern DMA_HandleTypeDef hdma_usart3_tx;
+ extern UART_HandleTypeDef huart1;
+ extern TIM_HandleTypeDef htim7;
+ 
+@@ -250,5 +251,27 @@
+   /* USER CODE END TIM7_IRQn 1 */
+ }
+ 
++void DMA1_Stream1_IRQHandler(void)
++{
++  /* USER CODE BEGIN DMA1_Stream1_IRQn 0 */
++
++  /* USER CODE END DMA1_Stream1_IRQn 0 */
++  HAL_DMA_IRQHandler(&hdma_usart3_tx);
++  /* USER CODE BEGIN DMA1_Stream1_IRQn 1 */
++
++  /* USER CODE END DMA1_Stream1_IRQn 1 */
++}
++
++void USART3_IRQHandler(void)
++{
++  /* USER CODE BEGIN USART3_IRQn 0 */
++
++  /* USER CODE END USART3_IRQn 0 */
++  HAL_UART_IRQHandler(&huart3);
++  /* USER CODE BEGIN USART3_IRQn 1 */
++
++  /* USER CODE END USART3_IRQn 1 */
++}
++
+ /* USER CODE BEGIN 1 */
+ /* USER CODE END 1 */
+--- before/Core/Src/stm32_protocol.c
++++ Core/Src/stm32_protocol.c
+@@ -0,0 +1,80 @@
++#include "stm32_protocol.h"
++#include <string.h>
++uint16_t proto_crc16(const uint8_t *p, uint16_t n)
++{
++  uint16_t crc=0xFFFFU;
++  for (uint16_t i=0;i<n;++i) {
++    crc^=p[i];
++    for (uint8_t b=0;b<8;++b)
++      crc=(uint16_t)((crc&1U) ? (crc>>1)^0xA001U : crc>>1);
++  }
++  return crc;
++}
++void Proto_Reset(ProtoParser *p) { p->used=0; }
++void Proto_Poll(ProtoParser *p, uint32_t now)
++{
++  if (p->used && (uint32_t)(now-p->started_ms)>=PROTO_PARTIAL_TIMEOUT_MS) {
++    p->used=0; ++p->partial_timeouts;
++  }
++}
++static void discard(ProtoParser *p, uint8_t n)
++{
++  p->used=(uint8_t)(p->used-n);
++  memmove(p->bytes,p->bytes+n,p->used);
++}
++void Proto_Feed(ProtoParser *p, const uint8_t *data, size_t n, uint32_t now,
++                ProtoFrameHandler handler, void *context)
++{
++  if (!p || !data) return;
++  Proto_Poll(p,now);
++  for (size_t i=0;i<n;++i) {
++    if (!p->used) p->started_ms=now;
++    if (p->used==PROTO_MAX_FRAME) discard(p,1);
++    p->bytes[p->used++]=data[i];
++    for (;;) {
++      if (p->used && p->bytes[0]!=PROTO_HEADER0) { discard(p,1); continue; }
++      if (p->used<2) break;
++      if (p->bytes[1]!=PROTO_HEADER1) { discard(p,1); continue; }
++      if (p->used<4) break;
++      uint8_t len=p->bytes[3];
++      if (len>PROTO_MAX_PAYLOAD) { ++p->length_errors; discard(p,1); continue; }
++      uint8_t total=(uint8_t)(len+6U);
++      if (p->used<total) break;
++      uint16_t expected=(uint16_t)(p->bytes[total-2U]|((uint16_t)p->bytes[total-1U]<<8));
++      if (proto_crc16(p->bytes+2,(uint16_t)(len+2U))!=expected) {
++        ++p->crc_errors; discard(p,1); continue;
++      }
++      ++p->frames;
++      if (handler) handler(p->bytes[2],p->bytes+4,len,context);
++      discard(p,total);
++      if (p->used) p->started_ms=now;
++    }
++  }
++}
++static int16_t read16(const uint8_t *p)
++{
++  uint16_t u=(uint16_t)(p[0]|((uint16_t)p[1]<<8));
++  return (int16_t)(u<=INT16_MAX ? (int32_t)u : (int32_t)u-65536);
++}
++int Proto_DecodeMotion(const uint8_t *p, uint8_t n, proto_motion_t *m)
++{
++  if (!p || !m || n!=8U) return 0;
++  m->seq=p[0]; m->mode=p[1]; m->v_mm_s=read16(p+2);
++  m->omega_mrad_s=read16(p+4); m->servo=p[6]; m->mech=p[7];
++  return m->mode<=PROTO_PUSH && m->servo<=PROTO_DOWN && m->mech<=PROTO_CLOSE;
++}
++static void write16(uint8_t *p, uint16_t u) { p[0]=(uint8_t)u; p[1]=(uint8_t)(u>>8); }
++static void write32(uint8_t *p, uint32_t u)
++{ for (unsigned i=0;i<4;++i) p[i]=(uint8_t)(u>>(8U*i)); }
++size_t Proto_EncodeState(const proto_state_t *s, uint8_t p[29])
++{
++  if (!s || !p) return 0;
++  p[0]=PROTO_HEADER0; p[1]=PROTO_HEADER1; p[2]=PROTO_TYPE_STATE; p[3]=23U;
++  p[4]=s->seq; p[5]=s->mode;
++  write32(p+6,(uint32_t)s->x_mm); write32(p+10,(uint32_t)s->y_mm);
++  write32(p+14,(uint32_t)s->yaw_cdeg); write16(p+18,(uint16_t)s->v_mm_s);
++  write16(p+20,(uint16_t)s->omega_mrad_s); p[22]=(uint8_t)(s->flags&3U);
++  write16(p+23,s->voltage_mv); write16(p+25,s->current_ma);
++  write16(p+27,proto_crc16(p+2,25U));
++  return 29U;
++}
+--- before/Core/Src/usart.c
++++ Core/Src/usart.c
+@@ -1,169 +1,294 @@
+-/* USER CODE BEGIN Header */
+
+-/**
+
+-  ******************************************************************************
+
+-  * @file    usart.c
+
+-  * @brief   This file provides code for the configuration
+
+-  *          of the USART instances.
+
+-  ******************************************************************************
+
+-  * @attention
+
+-  *
+
+-  * Copyright (c) 2026 STMicroelectronics.
+
+-  * All rights reserved.
+
+-  *
+
+-  * This software is licensed under terms that can be found in the LICENSE file
+
+-  * in the root directory of this software component.
+
+-  * If no LICENSE file comes with this software, it is provided AS-IS.
+
+-  *
+
+-  ******************************************************************************
+
+-  */
+
+-/* USER CODE END Header */
+
+-/* Includes ------------------------------------------------------------------*/
+
+-#include "usart.h"
+
+-
+
+-/* USER CODE BEGIN 0 */
+
+-
+
+-/* USER CODE END 0 */
+
+-
+
+-UART_HandleTypeDef huart1;
+
+-DMA_HandleTypeDef hdma_usart1_tx;
+
+-
+
+-/* USART1 init function */
+
+-
+
+-void MX_USART1_UART_Init(void)
+
+-{
+
+-
+
+-  /* USER CODE BEGIN USART1_Init 0 */
+
+-
+
+-  /* USER CODE END USART1_Init 0 */
+
+-
+
+-  /* USER CODE BEGIN USART1_Init 1 */
+
+-
+
+-  /* USER CODE END USART1_Init 1 */
+
+-  huart1.Instance = USART1;
+
+-  huart1.Init.BaudRate = 115200;
+
+-  huart1.Init.WordLength = UART_WORDLENGTH_8B;
+
+-  huart1.Init.StopBits = UART_STOPBITS_1;
+
+-  huart1.Init.Parity = UART_PARITY_NONE;
+
+-  huart1.Init.Mode = UART_MODE_TX_RX;
+
+-  huart1.Init.HwFlowCtl = UART_HWCONTROL_NONE;
+
+-  huart1.Init.OverSampling = UART_OVERSAMPLING_16;
+
+-  huart1.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
+
+-  huart1.Init.ClockPrescaler = UART_PRESCALER_DIV1;
+
+-  huart1.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_NO_INIT;
+
+-  if (HAL_UART_Init(&huart1) != HAL_OK)
+
+-  {
+
+-    Error_Handler();
+
+-  }
+
+-  if (HAL_UARTEx_SetTxFifoThreshold(&huart1, UART_TXFIFO_THRESHOLD_1_8) != HAL_OK)
+
+-  {
+
+-    Error_Handler();
+
+-  }
+
+-  if (HAL_UARTEx_SetRxFifoThreshold(&huart1, UART_RXFIFO_THRESHOLD_1_8) != HAL_OK)
+
+-  {
+
+-    Error_Handler();
+
+-  }
+
+-  if (HAL_UARTEx_DisableFifoMode(&huart1) != HAL_OK)
+
+-  {
+
+-    Error_Handler();
+
+-  }
+
+-  /* USER CODE BEGIN USART1_Init 2 */
+
+-
+
+-  /* USER CODE END USART1_Init 2 */
+
+-
+
+-}
+
+-
+
+-void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle)
+
+-{
+
+-
+
+-  GPIO_InitTypeDef GPIO_InitStruct = {0};
+
+-  RCC_PeriphCLKInitTypeDef PeriphClkInitStruct = {0};
+
+-  if(uartHandle->Instance==USART1)
+
+-  {
+
+-  /* USER CODE BEGIN USART1_MspInit 0 */
+
+-
+
+-  /* USER CODE END USART1_MspInit 0 */
+
+-
+
+-  /** Initializes the peripherals clock
+
+-  */
+
+-    PeriphClkInitStruct.PeriphClockSelection = RCC_PERIPHCLK_USART1;
+
+-    PeriphClkInitStruct.Usart16ClockSelection = RCC_USART16CLKSOURCE_D2PCLK2;
+
+-    if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
+
+-    {
+
+-      Error_Handler();
+
+-    }
+
+-
+
+-    /* USART1 clock enable */
+
+-    __HAL_RCC_USART1_CLK_ENABLE();
+
+-
+
+-    __HAL_RCC_GPIOA_CLK_ENABLE();
+
+-    /**USART1 GPIO Configuration
+
+-    PA9     ------> USART1_TX
+
+-    PA10     ------> USART1_RX
+
+-    */
+
+-    GPIO_InitStruct.Pin = UART1_TX_Pin|UART1_RX_Pin;
+
+-    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+
+-    GPIO_InitStruct.Pull = GPIO_PULLUP;
+
+-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+
+-    GPIO_InitStruct.Alternate = GPIO_AF7_USART1;
+
+-    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+-
+
+-    /* USART1 DMA Init */
+
+-    /* USART1_TX Init */
+
+-    hdma_usart1_tx.Instance = DMA1_Stream0;
+
+-    hdma_usart1_tx.Init.Request = DMA_REQUEST_USART1_TX;
+
+-    hdma_usart1_tx.Init.Direction = DMA_MEMORY_TO_PERIPH;
+
+-    hdma_usart1_tx.Init.PeriphInc = DMA_PINC_DISABLE;
+
+-    hdma_usart1_tx.Init.MemInc = DMA_MINC_ENABLE;
+
+-    hdma_usart1_tx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+
+-    hdma_usart1_tx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+
+-    hdma_usart1_tx.Init.Mode = DMA_NORMAL;
+
+-    hdma_usart1_tx.Init.Priority = DMA_PRIORITY_MEDIUM;
+
+-    hdma_usart1_tx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+
+-    if (HAL_DMA_Init(&hdma_usart1_tx) != HAL_OK)
+
+-    {
+
+-      Error_Handler();
+
+-    }
+
+-
+
+-    __HAL_LINKDMA(uartHandle,hdmatx,hdma_usart1_tx);
+
+-
+
+-    /* USART1 interrupt Init */
+
+-    HAL_NVIC_SetPriority(USART1_IRQn, 5, 0);
+
+-    HAL_NVIC_EnableIRQ(USART1_IRQn);
+
+-  /* USER CODE BEGIN USART1_MspInit 1 */
+
+-
+
+-  /* USER CODE END USART1_MspInit 1 */
+
+-  }
+
+-}
+
+-
+
+-void HAL_UART_MspDeInit(UART_HandleTypeDef* uartHandle)
+
+-{
+
+-
+
+-  if(uartHandle->Instance==USART1)
+
+-  {
+
+-  /* USER CODE BEGIN USART1_MspDeInit 0 */
+
+-
+
+-  /* USER CODE END USART1_MspDeInit 0 */
+
+-    /* Peripheral clock disable */
+
+-    __HAL_RCC_USART1_CLK_DISABLE();
+
+-
+
+-    /**USART1 GPIO Configuration
+
+-    PA9     ------> USART1_TX
+
+-    PA10     ------> USART1_RX
+
+-    */
+
+-    HAL_GPIO_DeInit(GPIOA, UART1_TX_Pin|UART1_RX_Pin);
+
+-
+
+-    /* USART1 DMA DeInit */
+
+-    HAL_DMA_DeInit(uartHandle->hdmatx);
+
+-
+
+-    /* USART1 interrupt Deinit */
+
+-    HAL_NVIC_DisableIRQ(USART1_IRQn);
+
+-  /* USER CODE BEGIN USART1_MspDeInit 1 */
+
+-
+
+-  /* USER CODE END USART1_MspDeInit 1 */
+
+-  }
+
+-}
+
+-
+
+-/* USER CODE BEGIN 1 */
+
+-
+
+-/* USER CODE END 1 */
+
+-
+
++/* USER CODE BEGIN Header */
++/**
++  ******************************************************************************
++  * @file    usart.c
++  * @brief   This file provides code for the configuration
++  *          of the USART instances.
++  ******************************************************************************
++  * @attention
++  *
++  * Copyright (c) 2026 STMicroelectronics.
++  * All rights reserved.
++  *
++  * This software is licensed under terms that can be found in the LICENSE file
++  * in the root directory of this software component.
++  * If no LICENSE file comes with this software, it is provided AS-IS.
++  *
++  ******************************************************************************
++  */
++/* USER CODE END Header */
++/* Includes ------------------------------------------------------------------*/
++#include "usart.h"
++
++/* USER CODE BEGIN 0 */
++
++/* USER CODE END 0 */
++
++UART_HandleTypeDef huart1;
++UART_HandleTypeDef huart3;
++DMA_HandleTypeDef hdma_usart1_tx;
++DMA_HandleTypeDef hdma_usart3_tx;
++
++/* USART1 init function */
++
++void MX_USART1_UART_Init(void)
++{
++
++  /* USER CODE BEGIN USART1_Init 0 */
++
++  /* USER CODE END USART1_Init 0 */
++
++  /* USER CODE BEGIN USART1_Init 1 */
++
++  /* USER CODE END USART1_Init 1 */
++  huart1.Instance = USART1;
++  huart1.Init.BaudRate = 921600;
++  huart1.Init.WordLength = UART_WORDLENGTH_8B;
++  huart1.Init.StopBits = UART_STOPBITS_1;
++  huart1.Init.Parity = UART_PARITY_NONE;
++  huart1.Init.Mode = UART_MODE_TX_RX;
++  huart1.Init.HwFlowCtl = UART_HWCONTROL_NONE;
++  huart1.Init.OverSampling = UART_OVERSAMPLING_16;
++  huart1.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
++  huart1.Init.ClockPrescaler = UART_PRESCALER_DIV1;
++  huart1.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_NO_INIT;
++  if (HAL_UART_Init(&huart1) != HAL_OK)
++  {
++    Error_Handler();
++  }
++  if (HAL_UARTEx_SetTxFifoThreshold(&huart1, UART_TXFIFO_THRESHOLD_1_8) != HAL_OK)
++  {
++    Error_Handler();
++  }
++  if (HAL_UARTEx_SetRxFifoThreshold(&huart1, UART_RXFIFO_THRESHOLD_1_8) != HAL_OK)
++  {
++    Error_Handler();
++  }
++  if (HAL_UARTEx_DisableFifoMode(&huart1) != HAL_OK)
++  {
++    Error_Handler();
++  }
++  /* USER CODE BEGIN USART1_Init 2 */
++
++  /* USER CODE END USART1_Init 2 */
++
++}
++/* USART3 init function */
++
++void MX_USART3_UART_Init(void)
++{
++
++  /* USER CODE BEGIN USART3_Init 0 */
++
++  /* USER CODE END USART3_Init 0 */
++
++  /* USER CODE BEGIN USART3_Init 1 */
++
++  /* USER CODE END USART3_Init 1 */
++  huart3.Instance = USART3;
++  huart3.Init.BaudRate = 115200;
++  huart3.Init.WordLength = UART_WORDLENGTH_8B;
++  huart3.Init.StopBits = UART_STOPBITS_1;
++  huart3.Init.Parity = UART_PARITY_NONE;
++  huart3.Init.Mode = UART_MODE_TX_RX;
++  huart3.Init.HwFlowCtl = UART_HWCONTROL_NONE;
++  huart3.Init.OverSampling = UART_OVERSAMPLING_16;
++  huart3.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
++  huart3.Init.ClockPrescaler = UART_PRESCALER_DIV1;
++  huart3.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_NO_INIT;
++  if (HAL_UART_Init(&huart3) != HAL_OK)
++  {
++    Error_Handler();
++  }
++  if (HAL_UARTEx_SetTxFifoThreshold(&huart3, UART_TXFIFO_THRESHOLD_1_8) != HAL_OK)
++  {
++    Error_Handler();
++  }
++  if (HAL_UARTEx_SetRxFifoThreshold(&huart3, UART_RXFIFO_THRESHOLD_1_8) != HAL_OK)
++  {
++    Error_Handler();
++  }
++  if (HAL_UARTEx_DisableFifoMode(&huart3) != HAL_OK)
++  {
++    Error_Handler();
++  }
++  /* USER CODE BEGIN USART3_Init 2 */
++
++  /* USER CODE END USART3_Init 2 */
++
++}
++
++void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle)
++{
++
++  GPIO_InitTypeDef GPIO_InitStruct = {0};
++  RCC_PeriphCLKInitTypeDef PeriphClkInitStruct = {0};
++  if(uartHandle->Instance==USART1)
++  {
++  /* USER CODE BEGIN USART1_MspInit 0 */
++
++  /* USER CODE END USART1_MspInit 0 */
++
++  /** Initializes the peripherals clock
++  */
++    PeriphClkInitStruct.PeriphClockSelection = RCC_PERIPHCLK_USART1;
++    PeriphClkInitStruct.Usart16ClockSelection = RCC_USART16CLKSOURCE_D2PCLK2;
++    if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
++    {
++      Error_Handler();
++    }
++
++    /* USART1 clock enable */
++    __HAL_RCC_USART1_CLK_ENABLE();
++
++    __HAL_RCC_GPIOA_CLK_ENABLE();
++    /**USART1 GPIO Configuration
++    PA9     ------> USART1_TX
++    PA10     ------> USART1_RX
++    */
++    GPIO_InitStruct.Pin = UART1_TX_Pin|UART1_RX_Pin;
++    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
++    GPIO_InitStruct.Pull = GPIO_PULLUP;
++    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
++    GPIO_InitStruct.Alternate = GPIO_AF7_USART1;
++    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
++
++    /* USART1 DMA Init */
++    /* USART1_TX Init */
++    hdma_usart1_tx.Instance = DMA1_Stream0;
++    hdma_usart1_tx.Init.Request = DMA_REQUEST_USART1_TX;
++    hdma_usart1_tx.Init.Direction = DMA_MEMORY_TO_PERIPH;
++    hdma_usart1_tx.Init.PeriphInc = DMA_PINC_DISABLE;
++    hdma_usart1_tx.Init.MemInc = DMA_MINC_ENABLE;
++    hdma_usart1_tx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
++    hdma_usart1_tx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
++    hdma_usart1_tx.Init.Mode = DMA_NORMAL;
++    hdma_usart1_tx.Init.Priority = DMA_PRIORITY_MEDIUM;
++    hdma_usart1_tx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
++    if (HAL_DMA_Init(&hdma_usart1_tx) != HAL_OK)
++    {
++      Error_Handler();
++    }
++
++    __HAL_LINKDMA(uartHandle,hdmatx,hdma_usart1_tx);
++
++    /* USART1 interrupt Init */
++    HAL_NVIC_SetPriority(USART1_IRQn, 5, 0);
++    HAL_NVIC_EnableIRQ(USART1_IRQn);
++  /* USER CODE BEGIN USART1_MspInit 1 */
++
++  /* USER CODE END USART1_MspInit 1 */
++  }
++  else if(uartHandle->Instance==USART3)
++  {
++  /* USER CODE BEGIN USART3_MspInit 0 */
++
++  /* USER CODE END USART3_MspInit 0 */
++
++  /** Initializes the peripherals clock
++  */
++    PeriphClkInitStruct.PeriphClockSelection = RCC_PERIPHCLK_USART3;
++    PeriphClkInitStruct.Usart234578ClockSelection = RCC_USART234578CLKSOURCE_D2PCLK1;
++    if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
++    {
++      Error_Handler();
++    }
++
++    /* USART3 clock enable */
++    __HAL_RCC_USART3_CLK_ENABLE();
++
++    __HAL_RCC_GPIOB_CLK_ENABLE();
++    /**USART3 GPIO Configuration
++    PB10     ------> USART3_TX
++    PB11     ------> USART3_RX
++    */
++    GPIO_InitStruct.Pin = DEBUG_TX_Pin|DEBUG_RX_Pin;
++    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
++    GPIO_InitStruct.Pull = GPIO_PULLUP;
++    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
++    GPIO_InitStruct.Alternate = GPIO_AF7_USART3;
++    HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
++
++    /* USART3 DMA Init */
++    /* USART3_TX Init */
++    hdma_usart3_tx.Instance = DMA1_Stream1;
++    hdma_usart3_tx.Init.Request = DMA_REQUEST_USART3_TX;
++    hdma_usart3_tx.Init.Direction = DMA_MEMORY_TO_PERIPH;
++    hdma_usart3_tx.Init.PeriphInc = DMA_PINC_DISABLE;
++    hdma_usart3_tx.Init.MemInc = DMA_MINC_ENABLE;
++    hdma_usart3_tx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
++    hdma_usart3_tx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
++    hdma_usart3_tx.Init.Mode = DMA_NORMAL;
++    hdma_usart3_tx.Init.Priority = DMA_PRIORITY_MEDIUM;
++    hdma_usart3_tx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
++    if (HAL_DMA_Init(&hdma_usart3_tx) != HAL_OK)
++    {
++      Error_Handler();
++    }
++
++    __HAL_LINKDMA(uartHandle,hdmatx,hdma_usart3_tx);
++
++    /* USART3 interrupt Init */
++    HAL_NVIC_SetPriority(USART3_IRQn, 5, 0);
++    HAL_NVIC_EnableIRQ(USART3_IRQn);
++  /* USER CODE BEGIN USART3_MspInit 1 */
++
++  /* USER CODE END USART3_MspInit 1 */
++  }
++}
++
++void HAL_UART_MspDeInit(UART_HandleTypeDef* uartHandle)
++{
++
++  if(uartHandle->Instance==USART1)
++  {
++  /* USER CODE BEGIN USART1_MspDeInit 0 */
++
++  /* USER CODE END USART1_MspDeInit 0 */
++    /* Peripheral clock disable */
++    __HAL_RCC_USART1_CLK_DISABLE();
++
++    /**USART1 GPIO Configuration
++    PA9     ------> USART1_TX
++    PA10     ------> USART1_RX
++    */
++    HAL_GPIO_DeInit(GPIOA, UART1_TX_Pin|UART1_RX_Pin);
++
++    /* USART1 DMA DeInit */
++    HAL_DMA_DeInit(uartHandle->hdmatx);
++
++    /* USART1 interrupt Deinit */
++    HAL_NVIC_DisableIRQ(USART1_IRQn);
++  /* USER CODE BEGIN USART1_MspDeInit 1 */
++
++  /* USER CODE END USART1_MspDeInit 1 */
++  }
++  else if(uartHandle->Instance==USART3)
++  {
++  /* USER CODE BEGIN USART3_MspDeInit 0 */
++
++  /* USER CODE END USART3_MspDeInit 0 */
++    /* Peripheral clock disable */
++    __HAL_RCC_USART3_CLK_DISABLE();
++
++    /**USART3 GPIO Configuration
++    PB10     ------> USART3_TX
++    PB11     ------> USART3_RX
++    */
++    HAL_GPIO_DeInit(GPIOB, DEBUG_TX_Pin|DEBUG_RX_Pin);
++
++    /* USART3 DMA DeInit */
++    HAL_DMA_DeInit(uartHandle->hdmatx);
++
++    /* USART3 interrupt Deinit */
++    HAL_NVIC_DisableIRQ(USART3_IRQn);
++  /* USER CODE BEGIN USART3_MspDeInit 1 */
++
++  /* USER CODE END USART3_MspDeInit 1 */
++  }
++}
++
++/* USER CODE BEGIN 1 */
++
++/* USER CODE END 1 */
++
+--- before/Core/Src/vofa.c
++++ Core/Src/vofa.c
+@@ -5,7 +5,7 @@
+ #include <math.h>
+ 
+ _Static_assert(sizeof(float) == 4, "JustFloat requires 32-bit float");
+-_Static_assert(VOFA_MAX_CHANNELS * 4U + 4U <= UART1_TX_CAPACITY,
++_Static_assert(VOFA_MAX_CHANNELS * 4U + 4U <= UART3_TX_CAPACITY,
+                "JustFloat packet exceeds UART TX capacity");
+ volatile uint32_t g_vofa_invalid;
+ volatile HAL_StatusTypeDef g_vofa_last_status;
+@@ -34,7 +34,7 @@
+     packet[4U*i+3U] = (uint8_t)(bits >> 24);
+   }
+   memcpy(&packet[4U*count], tail, sizeof(tail));
+-  g_vofa_last_status = UART1_SendAsync(packet, (uint16_t)(4U*count+4U));
++  g_vofa_last_status = UART3_SendAsync(packet, (uint16_t)(4U*count+4U));
+   return g_vofa_last_status;
+ }
+ 
+@@ -50,6 +50,6 @@
+   /* Reject formatting errors and truncated strings; never treat -1 as a
+      large unsigned length, and never read past the fixed buffer. */
+   if (length <= 0 || (size_t)length >= sizeof(text)) return invalid();
+-  g_vofa_last_status = UART1_SendAsync((const uint8_t *)text, (uint16_t)length);
++  g_vofa_last_status = UART3_SendAsync((const uint8_t *)text, (uint16_t)length);
+   return g_vofa_last_status;
+ }
+--- before/tools/autodebug_motor_test.py
++++ tools/autodebug_motor_test.py
+@@ -250,7 +250,7 @@
+             self.monitor._ser.write(frame)
+             self.monitor._ser.flush()
+             self.wait(lambda: self.u32('g_chassis_accepted') > before)
+-            self.record('COM5_STOP_RX_CRC')
++            self.record('DEBUG_UART_STOP_RX_CRC')
+             assert self.t.read32(self.s['g_rtos_stats']+8) == 0, 'RTOS control overrun'
+             passed = True
+         except Exception as exc:
+--- before/tools/autodebug_pid_test.py
++++ tools/autodebug_pid_test.py
+@@ -177,7 +177,7 @@
+             payload = {'completed': passed and cleanup_error is None,
+                 'error': error, 'cleanup_error': cleanup_error,
+                 'conditions': 'Four wheels lifted and fixed; user confirmed this session',
+-                'transport': 'COM5 UART 115200 8N1; command period 50ms',
++                'transport': 'USART3 PB10/PB11 115200 8N1; command period 50ms',
+                 'controller': 'Incremental PI; no derivative term; no firmware/gain changes',
+                 'configurations': self.configurations,
+                 'quality_criteria': 'Tail 2s count mean error <=max(1RPM,2%); '
+--- before/tools/autodebug_serial_test.py
++++ tools/autodebug_serial_test.py
+@@ -1,4 +1,4 @@
+-"""Build/flash with AutoDebug, then exercise COM5 control using actual UART TX.
++"""Build/flash with AutoDebug, then exercise USART3 debug control using actual UART TX.
+ 
+ SWD is used only for a temporary 200-permille output cap, telemetry setup,
+ parked diagnostics and the final idle-report request. Every motion, STOP and
+@@ -208,7 +208,7 @@
+                 cleanup_error = str(exc)
+             self.output.parent.mkdir(exist_ok=True)
+             self.output.write_text(json.dumps({'passed':passed and not cleanup_error,
+-                'error':error,'cleanup_error':cleanup_error,'transport':'UART COM5 115200 8N1',
++                'error':error,'cleanup_error':cleanup_error,'transport':'USART3 PB10/PB11 115200 8N1',
+                 'temporary_output_limit_permille':200,'checks':self.checks,
+                 'transmissions':self.transmissions,'samples':self.rows},
+                 ensure_ascii=False,indent=2),encoding='utf-8')
+--- before/tools/configure_rpi_uart.py
++++ tools/configure_rpi_uart.py
+@@ -0,0 +1,39 @@
++"""Update IOC only; regenerate in an isolated directory before copying outputs."""
++from pathlib import Path
++import re
++import sys
++
++p=Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parents[1]/'TB6612.ioc'
++d=dict(line.split('=',1) for line in p.read_text(encoding='utf-8-sig').splitlines() if '=' in line)
++ips=[v for k,v in d.items() if re.fullmatch(r'Mcu.IP\d+',k)]
++pins=[v for k,v in d.items() if re.fullmatch(r'Mcu.Pin\d+',k)]
++for item in ['USART3']:
++    if item not in ips: ips.append(item)
++for item in ['PB10','PB11']:
++    if item not in pins: pins.append(item)
++for k in list(d):
++    if re.fullmatch(r'Mcu.IP\d+|Mcu.Pin\d+',k): del d[k]
++for i,v in enumerate(sorted(ips)): d[f'Mcu.IP{i}']=v
++for i,v in enumerate(pins): d[f'Mcu.Pin{i}']=v
++d['Mcu.IPNb']=str(len(ips)); d['Mcu.PinsNb']=str(len(pins))
++for index,baud in [(1,921600),(3,115200)]:
++    d[f'USART{index}.BaudRate']=str(baud)
++    d[f'USART{index}.VirtualMode-Asynchronous']='VM_ASYNC'
++    d[f'USART{index}.IPParameters']='VirtualMode-Asynchronous,BaudRate'
++for pin,role in [('PB10','TX'),('PB11','RX')]:
++    d[pin+'.Mode']='Asynchronous'
++    d[pin+'.Signal']='USART3_'+role
++    d[pin+'.GPIOParameters']='GPIO_PuPd,GPIO_Label'
++    d[pin+'.GPIO_Label']='DEBUG_'+role
++    d[pin+'.GPIO_PuPd']='GPIO_PULLUP'
++    d[pin+'.Locked']='true'
++d['NVIC.USART3_IRQn']=d['NVIC.USART1_IRQn']
++d['NVIC.DMA1_Stream1_IRQn']=d['NVIC.DMA1_Stream0_IRQn']
++d['Dma.Request1']='USART3_TX'; d['Dma.RequestsNb']='2'
++for k,v in list(d.items()):
++    if k.startswith('Dma.USART1_TX.'):
++        d[k.replace('USART1_TX.0','USART3_TX.1')]=v.replace('DMA1_Stream0','DMA1_Stream1')
++sort=d['ProjectManager.functionlistsort']
++if 'MX_USART3_UART_Init' not in sort:
++    d['ProjectManager.functionlistsort']=sort.replace(',0-MX_CORTEX',',14-MX_USART3_UART_Init-USART3-false-HAL-true,0-MX_CORTEX')
++p.write_text('#MicroXplorer Configuration settings - do not modify\n'+'\n'.join(f'{k}={v}' for k,v in sorted(d.items()))+'\n',encoding='utf-8')
+--- before/tools/configure_rtos_dma.py
++++ tools/configure_rtos_dma.py
+@@ -1,5 +1,7 @@
+ from pathlib import Path
+ import re
++import subprocess
++import sys
+ p = Path(__file__).resolve().parents[1] / 'TB6612.ioc'
+ text = p.read_text(encoding='utf-8-sig')
+ lines = dict(line.split('=', 1) for line in text.splitlines() if '=' in line and not line.startswith('#'))
+@@ -48,3 +50,5 @@
+ lines['ProjectManager.UAScriptAfterPath']=(p.parent / 'tools' / 'post_generate_rtos_dma.cmd').as_posix()
+ p.write_text('#MicroXplorer Configuration settings - do not modify\n'+
+              '\n'.join(f'{k}={v}' for k,v in sorted(lines.items()))+'\n',encoding='utf-8')
++if 'USART3' in ips:
++    subprocess.run([sys.executable, str(p.parent/'tools/configure_rpi_uart.py'), str(p)], check=True)
+--- before/tools/integrate_freertos.py
++++ tools/integrate_freertos.py
+@@ -27,7 +27,7 @@
+     # select a shorter latency for its default silicon revision.
+     text = re.sub(r'(HAL_RCC_ClockConfig\(&RCC_ClkInitStruct, )FLASH_LATENCY_\d+',
+                   r'\g<1>FLASH_LATENCY_4', text)
+-    includes = ['servo', 'control_uart', 'voltage_monitor', 'motor_driver',
++    includes = ['servo', 'control_uart', 'debug_uart', 'voltage_monitor', 'motor_driver',
+                 'motor_tuning_example', 'motor_telemetry', 'app_rtos']
+     if (root / 'mcu_support/cm_backtrace_lite.h').exists():
+         includes.append('cm_backtrace_lite')
+@@ -41,6 +41,7 @@
+   VoltageMonitor_Init();
+   VoltageMonitor_RequestSample();
+   if (UART1_StartReceive() != HAL_OK) Error_Handler();
++  if (UART3_StartReceive() != HAL_OK) Error_Handler();
+   Motor_Init();
+   MotorTelemetry_Init();
+ ''')
+@@ -105,7 +106,7 @@
+         groups.remove(g)
+ app = next(g for g in groups if g.findtext('GroupName') == 'Application/User/Core')
+ def add(group, path):
+-    if path in existing: return
++    if any(item.replace('\\','/') == path.replace('\\','/') for item in existing): return
+     files = group.find('Files')
+     if files is None: files = ET.SubElement(group, 'Files')
+     f = ET.SubElement(files, 'File')
+@@ -116,7 +117,7 @@
+ for n in ('motor_pi', 'motor_control', 'motor_encoder', 'motor_output', 'motor_driver',
+           'motor_tuning_example', 'servo', 'control_uart', 'voltage_monitor',
+           'vofa', 'motor_telemetry', 'app_rtos', 'chassis_command', 'chassis_serial', 'dma',
+-          'freertos', 'stm32h7xx_hal_timebase_tim'):
++          'freertos', 'stm32h7xx_hal_timebase_tim', 'debug_uart', 'stm32_protocol', 'rpi_link'):
+     add(app, '../Core/Src/'+n+'.c')
+ group = next((g for g in groups if g.findtext('GroupName') == 'FreeRTOS/Kernel'), None)
+ if group is None:
+@@ -179,7 +180,7 @@
+     skill = Path.home() / '.codex/skills/stm32-autodebug'
+     subprocess.run([str(skill / '.venv/Scripts/python.exe'), '-B',
+                     str(skill / 'kit/run_autodebug.py'), '--project', str(project),
+-                    '--install-tracer', '--uart', 'USART1', '--family', 'h7'], check=True)
++                    '--install-tracer', '--uart', 'USART3', '--family', 'h7'], check=True)
+     # The kit preserves disabled HAL handlers in one outer comment. Escape
+     # their inner comment openers as well as closers to avoid -Wcomment.
+     it_path = root / 'Core/Src/stm32h7xx_it.c'
+--- before/tools/serial_control.py
++++ tools/serial_control.py
+@@ -3,6 +3,27 @@
+ import math
+ import time
+ from motion_command import encode, encode_clear, encode_rpm
++
++def choose_port(ports, requested=None, allow_vcp=False):
++    """Select a single USB UART; never silently guess between two adapters."""
++    normal, virtual = [], []
++    for port in ports:
++        text=((port.description or '')+' '+(port.hwid or '')).lower()
++        if 'bluetooth' in text:
++            continue
++        vcp=any(s in text for s in ('stlink','st-link','st link','jlink','j-link','daplink','dap-link','cmsis-dap','virtual com','vcp'))
++        usb=vcp or any(s in text for s in ('usb','ch340','ch341','cp210','ftdi'))
++        if not usb or (requested and port.device.casefold()!=requested.casefold()):
++            continue
++        (virtual if vcp else normal).append(port)
++    candidates=normal or (virtual if allow_vcp else [])
++    if not candidates:
++        if virtual:
++            raise ValueError('Debugger VCP requires approval and TX/RX wiring to PB11/PB10; then use --allow-vcp')
++        raise ValueError('No matching USB debug UART is connected')
++    if len(candidates)!=1:
++        raise ValueError('Multiple USB UARTs found; select the adapter wired to USART3 with --port')
++    return candidates[0].device
+ 
+ 
+ def stream(port, wire, duration=3.0, period=.05, *, clock=time.monotonic, sleep=time.sleep):
+@@ -30,7 +51,8 @@
+ 
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument('--port', default='COM5')
++    parser.add_argument('--port', help='Optional current device; default is automatic USB UART detection')
++    parser.add_argument('--allow-vcp', action='store_true', help='Only after approving debugger VCP and confirming PB10/PB11 wiring')
+     parser.add_argument('--seconds', type=float, default=3)
+     parser.add_argument('--period', type=float, default=.05)
+     action = parser.add_mutually_exclusive_group()
+@@ -55,6 +77,12 @@
+     except ValueError as error:
+         parser.error(str(error))
+     import serial
++    from serial.tools import list_ports
++    try:
++        args.port=choose_port(list_ports.comports(),args.port,args.allow_vcp)
++    except ValueError as error:
++        parser.error(str(error))
++    print('Debug USART3: PB10 TX / PB11 RX; Pi USART1 must not own motion during a debug move.', flush=True)
+     print(f'{args.port} 115200/8N1: {wire.decode().strip()}', flush=True)
+     with serial.Serial(args.port, 115200, timeout=.01, write_timeout=.2) as port:
+         if args.clear or args.stop or (args.rpm is not None and args.rpm == 0) or \
+--- before/TB6612.ioc
++++ TB6612.ioc
+@@ -1,443 +1,482 @@
+-#MicroXplorer Configuration settings - do not modify
+
+-ADC1.Channel-18\#ChannelRegularConversion=ADC_CHANNEL_18
+
+-ADC1.ClockPrescaler=ADC_CLOCK_ASYNC_DIV2
+
+-ADC1.ConversionDataManagement=ADC_CONVERSIONDATA_DR
+
+-ADC1.ExternalTrigConv=ADC_SOFTWARE_START
+
+-ADC1.ExternalTrigConvEdge=ADC_EXTERNALTRIGCONVEDGE_NONE
+
+-ADC1.IPParameters=Rank-18\#ChannelRegularConversion,master,Channel-18\#ChannelRegularConversion,SamplingTime-18\#ChannelRegularConversion,OffsetNumber-18\#ChannelRegularConversion,OffsetSignedSaturation-18\#ChannelRegularConversion,NbrOfConversionFlag,ConversionDataManagement,ExternalTrigConv,ExternalTrigConvEdge,Resolution,ClockPrescaler
+
+-ADC1.NbrOfConversionFlag=1
+
+-ADC1.OffsetNumber-18\#ChannelRegularConversion=ADC_OFFSET_NONE
+
+-ADC1.OffsetSignedSaturation-18\#ChannelRegularConversion=DISABLE
+
+-ADC1.Rank-18\#ChannelRegularConversion=1
+
+-ADC1.Resolution=ADC_RESOLUTION_16B
+
+-ADC1.SamplingTime-18\#ChannelRegularConversion=ADC_SAMPLETIME_64CYCLES_5
+
+-ADC1.master=1
+
+-CAD.formats=
+
+-CAD.pinconfig=
+
+-CAD.provider=
+
+-CORTEX_M7.CPU_DCache=Enabled
+
+-CORTEX_M7.CPU_ICache=Enabled
+
+-CORTEX_M7.IPParameters=default_mode_Activation,CPU_ICache,CPU_DCache
+
+-CORTEX_M7.default_mode_Activation=1
+
+-Dma.Request0=USART1_TX
+
+-Dma.RequestsNb=1
+
+-Dma.USART1_TX.0.Direction=DMA_MEMORY_TO_PERIPH
+
+-Dma.USART1_TX.0.EventEnable=DISABLE
+
+-Dma.USART1_TX.0.FIFOMode=DMA_FIFOMODE_DISABLE
+
+-Dma.USART1_TX.0.Instance=DMA1_Stream0
+
+-Dma.USART1_TX.0.MemDataAlignment=DMA_MDATAALIGN_BYTE
+
+-Dma.USART1_TX.0.MemInc=DMA_MINC_ENABLE
+
+-Dma.USART1_TX.0.Mode=DMA_NORMAL
+
+-Dma.USART1_TX.0.PeriphDataAlignment=DMA_PDATAALIGN_BYTE
+
+-Dma.USART1_TX.0.PeriphInc=DMA_PINC_DISABLE
+
+-Dma.USART1_TX.0.Polarity=HAL_DMAMUX_REQ_GEN_RISING
+
+-Dma.USART1_TX.0.Priority=DMA_PRIORITY_MEDIUM
+
+-Dma.USART1_TX.0.RequestNumber=1
+
+-Dma.USART1_TX.0.RequestParameters=Instance,Direction,PeriphInc,MemInc,PeriphDataAlignment,MemDataAlignment,Mode,Priority,FIFOMode,SignalID,Polarity,RequestNumber,SyncSignalID,SyncPolarity,SyncEnable,EventEnable,SyncRequestNumber
+
+-Dma.USART1_TX.0.SignalID=NONE
+
+-Dma.USART1_TX.0.SyncEnable=DISABLE
+
+-Dma.USART1_TX.0.SyncPolarity=HAL_DMAMUX_SYNC_NO_EVENT
+
+-Dma.USART1_TX.0.SyncRequestNumber=1
+
+-Dma.USART1_TX.0.SyncSignalID=NONE
+
+-FREERTOS.IPParameters=MEMORY_ALLOCATION,Tasks01,configCHECK_FOR_STACK_OVERFLOW,configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY,configMAX_PRIORITIES,configMINIMAL_STACK_SIZE,configTICK_RATE_HZ,configTOTAL_HEAP_SIZE,configUSE_PORT_OPTIMISED_TASK_SELECTION,configUSE_PREEMPTION,configUSE_TIMERS
+
+-FREERTOS.MEMORY_ALLOCATION=2
+
+-FREERTOS.Tasks01=defaultTask,24,256,StartDefaultTask,Default,NULL,Static,defaultTaskStack,defaultTaskTCB
+
+-FREERTOS.configCHECK_FOR_STACK_OVERFLOW=2
+
+-FREERTOS.configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY=5
+
+-FREERTOS.configMAX_PRIORITIES=56
+
+-FREERTOS.configMINIMAL_STACK_SIZE=256
+
+-FREERTOS.configTICK_RATE_HZ=1000
+
+-FREERTOS.configTOTAL_HEAP_SIZE=4096
+
+-FREERTOS.configUSE_PORT_OPTIMISED_TASK_SELECTION=0
+
+-FREERTOS.configUSE_PREEMPTION=1
+
+-FREERTOS.configUSE_TIMERS=1
+
+-File.Version=6
+
+-GPIO.groupedBy=Group By Peripherals
+
+-KeepUserPlacement=false
+
+-MMTAppRegionsCount=0
+
+-MMTConfigApplied=false
+
+-MMTSectionSuffix=
+
+-Mcu.CPN=STM32H743VIT6
+
+-Mcu.Family=STM32H7
+
+-Mcu.IP0=ADC1
+
+-Mcu.IP1=CORTEX_M7
+
+-Mcu.IP10=TIM3
+
+-Mcu.IP11=TIM4
+
+-Mcu.IP12=TIM5
+
+-Mcu.IP13=TIM6
+
+-Mcu.IP14=TIM8
+
+-Mcu.IP15=TIM12
+
+-Mcu.IP16=TIM16
+
+-Mcu.IP17=USART1
+
+-Mcu.IP2=DEBUG
+
+-Mcu.IP3=DMA
+
+-Mcu.IP4=FREERTOS
+
+-Mcu.IP5=MEMORYMAP
+
+-Mcu.IP6=NVIC
+
+-Mcu.IP7=RCC
+
+-Mcu.IP8=SYS
+
+-Mcu.IP9=TIM1
+
+-Mcu.IPNb=18
+
+-Mcu.Name=STM32H743VITx
+
+-Mcu.Package=LQFP100
+
+-Mcu.Pin0=PH0-OSC_IN (PH0)
+
+-Mcu.Pin1=PH1-OSC_OUT (PH1)
+
+-Mcu.Pin10=PA4
+
+-Mcu.Pin11=PA6
+
+-Mcu.Pin12=PA7
+
+-Mcu.Pin13=PB0
+
+-Mcu.Pin14=PE9
+
+-Mcu.Pin15=PE11
+
+-Mcu.Pin16=PB14
+
+-Mcu.Pin17=PB15
+
+-Mcu.Pin18=PD8
+
+-Mcu.Pin19=PD9
+
+-Mcu.Pin2=PC0
+
+-Mcu.Pin20=PD10
+
+-Mcu.Pin21=PD11
+
+-Mcu.Pin22=PC6
+
+-Mcu.Pin23=PC7
+
+-Mcu.Pin24=PA9
+
+-Mcu.Pin25=PA10
+
+-Mcu.Pin26=PA13 (JTMS/SWDIO)
+
+-Mcu.Pin27=PA14 (JTCK/SWCLK)
+
+-Mcu.Pin28=PB6
+
+-Mcu.Pin29=PB7
+
+-Mcu.Pin3=PC1
+
+-Mcu.Pin30=PB8
+
+-Mcu.Pin31=VP_FREERTOS_VS_CMSIS_V2
+
+-Mcu.Pin32=VP_SYS_VS_tim7
+
+-Mcu.Pin33=VP_TIM6_VS_ClockSourceINT
+
+-Mcu.Pin34=VP_TIM16_VS_ClockSourceINT
+
+-Mcu.Pin35=VP_MEMORYMAP_VS_MEMORYMAP
+
+-Mcu.Pin4=PC2_C
+
+-Mcu.Pin5=PC3_C
+
+-Mcu.Pin6=PA0
+
+-Mcu.Pin7=PA1
+
+-Mcu.Pin8=PA2
+
+-Mcu.Pin9=PA3
+
+-Mcu.PinsNb=36
+
+-Mcu.ThirdPartyNb=0
+
+-Mcu.UserConstants=
+
+-Mcu.UserName=STM32H743VITx
+
+-MxCube.Version=6.17.0
+
+-MxDb.Version=DB.6.0.170
+
+-NVIC.ADC_IRQn=true\:5\:0\:false\:false\:true\:true\:true\:true\:true
+
+-NVIC.BusFault_IRQn=true\:0\:0\:false\:false\:true\:false\:false\:false\:false
+
+-NVIC.DMA1_Stream0_IRQn=true\:5\:0\:false\:false\:true\:true\:true\:true\:true
+
+-NVIC.DebugMonitor_IRQn=true\:0\:0\:false\:false\:true\:false\:false\:false\:false
+
+-NVIC.ForceEnableDMAVector=true
+
+-NVIC.HardFault_IRQn=true\:0\:0\:false\:false\:true\:false\:false\:false\:false
+
+-NVIC.MemoryManagement_IRQn=true\:0\:0\:false\:false\:true\:false\:false\:false\:false
+
+-NVIC.NonMaskableInt_IRQn=true\:0\:0\:false\:false\:true\:false\:false\:false\:false
+
+-NVIC.PendSV_IRQn=true\:15\:0\:false\:false\:false\:true\:false\:false\:false
+
+-NVIC.PriorityGroup=NVIC_PRIORITYGROUP_4
+
+-NVIC.SVCall_IRQn=true\:0\:0\:false\:false\:false\:false\:false\:false\:false
+
+-NVIC.SavedPendsvIrqHandlerGenerated=true
+
+-NVIC.SavedSvcallIrqHandlerGenerated=true
+
+-NVIC.SavedSystickIrqHandlerGenerated=true
+
+-NVIC.SysTick_IRQn=true\:15\:0\:false\:false\:false\:true\:false\:true\:false
+
+-NVIC.TIM6_DAC_IRQn=true\:5\:0\:false\:false\:true\:true\:true\:true\:true
+
+-NVIC.TIM7_IRQn=true\:15\:0\:false\:false\:true\:false\:true\:true\:true
+
+-NVIC.TimeBase=TIM7_IRQn
+
+-NVIC.TimeBaseIP=TIM7
+
+-NVIC.USART1_IRQn=true\:5\:0\:false\:false\:true\:true\:true\:true\:true
+
+-NVIC.UsageFault_IRQn=true\:0\:0\:false\:false\:true\:false\:false\:false\:false
+
+-PA0.GPIOParameters=GPIO_PuPd
+
+-PA0.GPIO_PuPd=GPIO_PULLDOWN
+
+-PA0.Signal=S_TIM5_CH1
+
+-PA1.GPIOParameters=GPIO_PuPd
+
+-PA1.GPIO_PuPd=GPIO_PULLDOWN
+
+-PA1.Signal=S_TIM5_CH2
+
+-PA10.GPIOParameters=GPIO_PuPd,GPIO_Label
+
+-PA10.GPIO_Label=UART1_RX
+
+-PA10.GPIO_PuPd=GPIO_PULLUP
+
+-PA10.Mode=Asynchronous
+
+-PA10.Signal=USART1_RX
+
+-PA13\ (JTMS/SWDIO).Mode=Serial_Wire
+
+-PA13\ (JTMS/SWDIO).Signal=DEBUG_JTMS-SWDIO
+
+-PA14\ (JTCK/SWCLK).Mode=Serial_Wire
+
+-PA14\ (JTCK/SWCLK).Signal=DEBUG_JTCK-SWCLK
+
+-PA2.GPIOParameters=GPIO_PuPd
+
+-PA2.GPIO_PuPd=GPIO_PULLDOWN
+
+-PA2.Signal=S_TIM5_CH3
+
+-PA3.GPIOParameters=GPIO_PuPd
+
+-PA3.GPIO_PuPd=GPIO_PULLDOWN
+
+-PA3.Signal=S_TIM5_CH4
+
+-PA4.GPIOParameters=GPIO_Label
+
+-PA4.GPIO_Label=D24A_VOLTAGE_ADC
+
+-PA4.Signal=ADCx_INP18
+
+-PA6.Signal=S_TIM3_CH1
+
+-PA7.Signal=S_TIM3_CH2
+
+-PA9.GPIOParameters=GPIO_PuPd,GPIO_Label
+
+-PA9.GPIO_Label=UART1_TX
+
+-PA9.GPIO_PuPd=GPIO_PULLUP
+
+-PA9.Mode=Asynchronous
+
+-PA9.Signal=USART1_TX
+
+-PB0.Locked=true
+
+-PB0.Signal=GPIO_Analog
+
+-PB14.GPIOParameters=GPIO_PuPd,GPIO_Label
+
+-PB14.GPIO_Label=SERVO1_PWM
+
+-PB14.GPIO_PuPd=GPIO_PULLDOWN
+
+-PB14.Signal=S_TIM12_CH1
+
+-PB15.GPIOParameters=GPIO_PuPd,GPIO_Label
+
+-PB15.GPIO_Label=SERVO2_PWM
+
+-PB15.GPIO_PuPd=GPIO_PULLDOWN
+
+-PB15.Signal=S_TIM12_CH2
+
+-PB6.Signal=S_TIM4_CH1
+
+-PB7.Signal=S_TIM4_CH2
+
+-PB8.GPIOParameters=GPIO_PuPd,GPIO_Label
+
+-PB8.GPIO_Label=SERVO3_PWM
+
+-PB8.GPIO_PuPd=GPIO_PULLDOWN
+
+-PB8.Locked=true
+
+-PB8.Signal=S_TIM16_CH1
+
+-PC0.GPIOParameters=GPIO_PuPd,GPIO_Label
+
+-PC0.GPIO_Label=MOTOR_AIN1
+
+-PC0.GPIO_PuPd=GPIO_PULLDOWN
+
+-PC0.Locked=true
+
+-PC0.Signal=GPIO_Output
+
+-PC1.GPIOParameters=GPIO_PuPd,GPIO_Label
+
+-PC1.GPIO_Label=MOTOR_AIN2
+
+-PC1.GPIO_PuPd=GPIO_PULLDOWN
+
+-PC1.Locked=true
+
+-PC1.Signal=GPIO_Output
+
+-PC2_C.GPIOParameters=GPIO_PuPd,GPIO_Label
+
+-PC2_C.GPIO_Label=MOTOR_BIN1
+
+-PC2_C.GPIO_PuPd=GPIO_PULLDOWN
+
+-PC2_C.Locked=true
+
+-PC2_C.Signal=GPIO_Output
+
+-PC3_C.GPIOParameters=GPIO_PuPd,GPIO_Label
+
+-PC3_C.GPIO_Label=MOTOR_BIN2
+
+-PC3_C.GPIO_PuPd=GPIO_PULLDOWN
+
+-PC3_C.Locked=true
+
+-PC3_C.Signal=GPIO_Output
+
+-PC6.Signal=S_TIM8_CH1
+
+-PC7.Signal=S_TIM8_CH2
+
+-PD10.GPIOParameters=GPIO_PuPd,GPIO_Label
+
+-PD10.GPIO_Label=MOTOR_DIN1
+
+-PD10.GPIO_PuPd=GPIO_PULLDOWN
+
+-PD10.Locked=true
+
+-PD10.Signal=GPIO_Output
+
+-PD11.GPIOParameters=GPIO_PuPd,GPIO_Label
+
+-PD11.GPIO_Label=MOTOR_DIN2
+
+-PD11.GPIO_PuPd=GPIO_PULLDOWN
+
+-PD11.Locked=true
+
+-PD11.Signal=GPIO_Output
+
+-PD8.GPIOParameters=GPIO_PuPd,GPIO_Label
+
+-PD8.GPIO_Label=MOTOR_CIN1
+
+-PD8.GPIO_PuPd=GPIO_PULLDOWN
+
+-PD8.Locked=true
+
+-PD8.Signal=GPIO_Output
+
+-PD9.GPIOParameters=GPIO_PuPd,GPIO_Label
+
+-PD9.GPIO_Label=MOTOR_CIN2
+
+-PD9.GPIO_PuPd=GPIO_PULLDOWN
+
+-PD9.Locked=true
+
+-PD9.Signal=GPIO_Output
+
+-PE11.Signal=S_TIM1_CH2
+
+-PE9.Signal=S_TIM1_CH1
+
+-PH0-OSC_IN\ (PH0).Mode=HSE-External-Oscillator
+
+-PH0-OSC_IN\ (PH0).Signal=RCC_OSC_IN
+
+-PH1-OSC_OUT\ (PH1).Mode=HSE-External-Oscillator
+
+-PH1-OSC_OUT\ (PH1).Signal=RCC_OSC_OUT
+
+-PinOutPanel.RotationAngle=0
+
+-ProjectManager.AskForMigrate=true
+
+-ProjectManager.BackupPrevious=false
+
+-ProjectManager.CompilerLinker=GCC
+
+-ProjectManager.CompilerOptimize=6
+
+-ProjectManager.ComputerToolchain=false
+
+-ProjectManager.CoupleFile=true
+
+-ProjectManager.CustomerFirmwarePackage=
+
+-ProjectManager.DefaultFWLocation=true
+
+-ProjectManager.DeletePrevious=true
+
+-ProjectManager.DeviceId=STM32H743VITx
+
+-ProjectManager.FirmwarePackage=STM32Cube FW_H7 V1.13.0
+
+-ProjectManager.FreePins=false
+
+-ProjectManager.FreePinsContext=
+
+-ProjectManager.HalAssertFull=false
+
+-ProjectManager.HeapSize=0x200
+
+-ProjectManager.KeepUserCode=true
+
+-ProjectManager.LastFirmware=true
+
+-ProjectManager.LibraryCopy=1
+
+-ProjectManager.MainLocation=Core/Src
+
+-ProjectManager.NoMain=false
+
+-ProjectManager.PreviousToolchain=
+
+-ProjectManager.ProjectBuild=false
+
+-ProjectManager.ProjectFileName=TB6612.ioc
+
+-ProjectManager.ProjectName=TB6612
+
+-ProjectManager.ProjectStructure=
+
+-ProjectManager.RegisterCallBack=
+
+-ProjectManager.StackSize=0x1000
+
+-ProjectManager.TargetToolchain=MDK-ARM V5.32
+
+-ProjectManager.ToolChainLocation=
+
+-ProjectManager.UAScriptAfterPath=C\:/Users/whw/Desktop/32/TB6612/tools/post_generate_rtos_dma.cmd
+
+-ProjectManager.UAScriptBeforePath=
+
+-ProjectManager.UnderRoot=false
+
+-ProjectManager.functionlistsort=1-SystemClock_Config-RCC-false-HAL-false,2-MX_GPIO_Init-GPIO-false-HAL-true,3-MX_DMA_Init-DMA-false-HAL-true,4-MX_TIM1_Init-TIM1-false-HAL-true,5-MX_TIM3_Init-TIM3-false-HAL-true,6-MX_TIM4_Init-TIM4-false-HAL-true,7-MX_TIM5_Init-TIM5-false-HAL-true,8-MX_TIM8_Init-TIM8-false-HAL-true,9-MX_TIM12_Init-TIM12-false-HAL-true,10-MX_USART1_UART_Init-USART1-false-HAL-true,11-MX_ADC1_Init-ADC1-false-HAL-true,12-MX_TIM6_Init-TIM6-false-HAL-true,13-MX_TIM16_Init-TIM16-false-HAL-true,0-MX_CORTEX_M7_Init-CORTEX_M7-false-HAL-true
+
+-RCC.ADCCLockSelection=RCC_ADCCLKSOURCE_CLKP
+
+-RCC.ADCFreq_Value=64000000
+
+-RCC.AHB12Freq_Value=200000000
+
+-RCC.AHB4Freq_Value=200000000
+
+-RCC.APB1Freq_Value=100000000
+
+-RCC.APB2Freq_Value=100000000
+
+-RCC.APB3Freq_Value=100000000
+
+-RCC.APB4Freq_Value=100000000
+
+-RCC.AXIClockFreq_Value=200000000
+
+-RCC.CECFreq_Value=32000
+
+-RCC.CKPERFreq_Value=64000000
+
+-RCC.CKPERSourceSelection=RCC_CLKPSOURCE_HSI
+
+-RCC.CortexFreq_Value=400000000
+
+-RCC.CpuClockFreq_Value=400000000
+
+-RCC.D1CPREFreq_Value=400000000
+
+-RCC.D1PPRE=RCC_APB3_DIV2
+
+-RCC.D2PPRE1=RCC_APB1_DIV2
+
+-RCC.D2PPRE2=RCC_APB2_DIV2
+
+-RCC.D3PPRE=RCC_APB4_DIV2
+
+-RCC.DFSDMACLkFreq_Value=400000000
+
+-RCC.DFSDMFreq_Value=100000000
+
+-RCC.DIVM1=4
+
+-RCC.DIVN1=50
+
+-RCC.DIVP1Freq_Value=400000000
+
+-RCC.DIVP2Freq_Value=129000000
+
+-RCC.DIVP3Freq_Value=129000000
+
+-RCC.DIVQ1Freq_Value=400000000
+
+-RCC.DIVQ2Freq_Value=129000000
+
+-RCC.DIVQ3Freq_Value=129000000
+
+-RCC.DIVR1Freq_Value=400000000
+
+-RCC.DIVR2Freq_Value=129000000
+
+-RCC.DIVR3Freq_Value=129000000
+
+-RCC.FDCANFreq_Value=400000000
+
+-RCC.FMCFreq_Value=200000000
+
+-RCC.FamilyName=M
+
+-RCC.HCLK3ClockFreq_Value=200000000
+
+-RCC.HCLKFreq_Value=200000000
+
+-RCC.HPRE=RCC_HCLK_DIV2
+
+-RCC.HRTIMFreq_Value=200000000
+
+-RCC.I2C123Freq_Value=100000000
+
+-RCC.I2C4Freq_Value=100000000
+
+-RCC.IPParameters=ADCCLockSelection,ADCFreq_Value,AHB12Freq_Value,AHB4Freq_Value,APB1Freq_Value,APB2Freq_Value,APB3Freq_Value,APB4Freq_Value,AXIClockFreq_Value,CECFreq_Value,CKPERFreq_Value,CKPERSourceSelection,CortexFreq_Value,CpuClockFreq_Value,D1CPREFreq_Value,D1PPRE,D2PPRE1,D2PPRE2,D3PPRE,DFSDMACLkFreq_Value,DFSDMFreq_Value,DIVM1,DIVN1,DIVP1Freq_Value,DIVP2Freq_Value,DIVP3Freq_Value,DIVQ1Freq_Value,DIVQ2Freq_Value,DIVQ3Freq_Value,DIVR1Freq_Value,DIVR2Freq_Value,DIVR3Freq_Value,FDCANFreq_Value,FMCFreq_Value,FamilyName,HCLK3ClockFreq_Value,HCLKFreq_Value,HPRE,HRTIMFreq_Value,I2C123Freq_Value,I2C4Freq_Value,LPTIM1Freq_Value,LPTIM2Freq_Value,LPTIM345Freq_Value,LPUART1Freq_Value,LTDCFreq_Value,MCO1PinFreq_Value,MCO2PinFreq_Value,PLLFRACN,QSPIFreq_Value,RNGFreq_Value,RTCFreq_Value,SAI1Freq_Value,SAI23Freq_Value,SAI4AFreq_Value,SAI4BFreq_Value,SDMMCFreq_Value,SPDIFRXFreq_Value,SPI123Freq_Value,SPI45Freq_Value,SPI6Freq_Value,SWPMI1Freq_Value,SYSCLKFreq_VALUE,SYSCLKSource,Tim1OutputFreq_Value,Tim2OutputFreq_Value,TraceFreq_Value,USART16Freq_Value,USART234578Freq_Value,USBFreq_Value,VCO1OutputFreq_Value,VCO2OutputFreq_Value,VCO3OutputFreq_Value,VCOInput1Freq_Value,VCOInput2Freq_Value,VCOInput3Freq_Value
+
+-RCC.LPTIM1Freq_Value=100000000
+
+-RCC.LPTIM2Freq_Value=100000000
+
+-RCC.LPTIM345Freq_Value=100000000
+
+-RCC.LPUART1Freq_Value=100000000
+
+-RCC.LTDCFreq_Value=129000000
+
+-RCC.MCO1PinFreq_Value=64000000
+
+-RCC.MCO2PinFreq_Value=400000000
+
+-RCC.PLLFRACN=0
+
+-RCC.QSPIFreq_Value=200000000
+
+-RCC.RNGFreq_Value=48000000
+
+-RCC.RTCFreq_Value=32000
+
+-RCC.SAI1Freq_Value=400000000
+
+-RCC.SAI23Freq_Value=400000000
+
+-RCC.SAI4AFreq_Value=400000000
+
+-RCC.SAI4BFreq_Value=400000000
+
+-RCC.SDMMCFreq_Value=400000000
+
+-RCC.SPDIFRXFreq_Value=400000000
+
+-RCC.SPI123Freq_Value=400000000
+
+-RCC.SPI45Freq_Value=100000000
+
+-RCC.SPI6Freq_Value=100000000
+
+-RCC.SWPMI1Freq_Value=100000000
+
+-RCC.SYSCLKFreq_VALUE=400000000
+
+-RCC.SYSCLKSource=RCC_SYSCLKSOURCE_PLLCLK
+
+-RCC.Tim1OutputFreq_Value=200000000
+
+-RCC.Tim2OutputFreq_Value=200000000
+
+-RCC.TraceFreq_Value=400000000
+
+-RCC.USART16Freq_Value=100000000
+
+-RCC.USART234578Freq_Value=100000000
+
+-RCC.USBFreq_Value=400000000
+
+-RCC.VCO1OutputFreq_Value=800000000
+
+-RCC.VCO2OutputFreq_Value=258000000
+
+-RCC.VCO3OutputFreq_Value=258000000
+
+-RCC.VCOInput1Freq_Value=16000000
+
+-RCC.VCOInput2Freq_Value=2000000
+
+-RCC.VCOInput3Freq_Value=2000000
+
+-SH.ADCx_INP18.0=ADC1_INP18,IN18-Single-Ended
+
+-SH.ADCx_INP18.ConfNb=1
+
+-SH.S_TIM12_CH1.0=TIM12_CH1,PWM Generation1 CH1
+
+-SH.S_TIM12_CH1.ConfNb=1
+
+-SH.S_TIM12_CH2.0=TIM12_CH2,PWM Generation2 CH2
+
+-SH.S_TIM12_CH2.ConfNb=1
+
+-SH.S_TIM16_CH1.0=TIM16_CH1,PWM Generation1 CH1
+
+-SH.S_TIM16_CH1.ConfNb=1
+
+-SH.S_TIM1_CH1.0=TIM1_CH1,Encoder_Interface
+
+-SH.S_TIM1_CH1.ConfNb=1
+
+-SH.S_TIM1_CH2.0=TIM1_CH2,Encoder_Interface
+
+-SH.S_TIM1_CH2.ConfNb=1
+
+-SH.S_TIM3_CH1.0=TIM3_CH1,Encoder_Interface
+
+-SH.S_TIM3_CH1.ConfNb=1
+
+-SH.S_TIM3_CH2.0=TIM3_CH2,Encoder_Interface
+
+-SH.S_TIM3_CH2.ConfNb=1
+
+-SH.S_TIM4_CH1.0=TIM4_CH1,Encoder_Interface
+
+-SH.S_TIM4_CH1.ConfNb=1
+
+-SH.S_TIM4_CH2.0=TIM4_CH2,Encoder_Interface
+
+-SH.S_TIM4_CH2.ConfNb=1
+
+-SH.S_TIM5_CH1.0=TIM5_CH1,PWM Generation1 CH1
+
+-SH.S_TIM5_CH1.ConfNb=1
+
+-SH.S_TIM5_CH2.0=TIM5_CH2,PWM Generation2 CH2
+
+-SH.S_TIM5_CH2.ConfNb=1
+
+-SH.S_TIM5_CH3.0=TIM5_CH3,PWM Generation3 CH3
+
+-SH.S_TIM5_CH3.ConfNb=1
+
+-SH.S_TIM5_CH4.0=TIM5_CH4,PWM Generation4 CH4
+
+-SH.S_TIM5_CH4.ConfNb=1
+
+-SH.S_TIM8_CH1.0=TIM8_CH1,Encoder_Interface
+
+-SH.S_TIM8_CH1.ConfNb=1
+
+-SH.S_TIM8_CH2.0=TIM8_CH2,Encoder_Interface
+
+-SH.S_TIM8_CH2.ConfNb=1
+
+-TIM1.EncoderMode=TIM_ENCODERMODE_TI1
+
+-TIM1.IC1Filter=0
+
+-TIM1.IC2Filter=0
+
+-TIM1.IPParameters=EncoderMode,Period,IC1Filter,IC2Filter
+
+-TIM1.Period=65535
+
+-TIM12.AutoReloadPreload=TIM_AUTORELOAD_PRELOAD_ENABLE
+
+-TIM12.Channel-PWM\ Generation1\ CH1=TIM_CHANNEL_1
+
+-TIM12.Channel-PWM\ Generation2\ CH2=TIM_CHANNEL_2
+
+-TIM12.IPParameters=Channel-PWM Generation1 CH1,Channel-PWM Generation2 CH2,Prescaler,Period,AutoReloadPreload,Pulse-PWM Generation1 CH1,Pulse-PWM Generation2 CH2
+
+-TIM12.Period=19999
+
+-TIM12.Prescaler=199
+
+-TIM12.Pulse-PWM\ Generation1\ CH1=0
+
+-TIM12.Pulse-PWM\ Generation2\ CH2=0
+
+-TIM16.AutoReloadPreload=TIM_AUTORELOAD_PRELOAD_ENABLE
+
+-TIM16.Channel=TIM_CHANNEL_1
+
+-TIM16.Channel-PWM\ Generation1\ CH1=TIM_CHANNEL_1
+
+-TIM16.IPParameters=Channel-PWM Generation1 CH1,Prescaler,Period,AutoReloadPreload,Pulse-PWM Generation1 CH1,Channel
+
+-TIM16.Period=19999
+
+-TIM16.Prescaler=199
+
+-TIM16.Pulse-PWM\ Generation1\ CH1=0
+
+-TIM3.EncoderMode=TIM_ENCODERMODE_TI1
+
+-TIM3.IC1Filter=0
+
+-TIM3.IC2Filter=0
+
+-TIM3.IPParameters=EncoderMode,Period,IC1Filter,IC2Filter
+
+-TIM3.Period=65535
+
+-TIM4.EncoderMode=TIM_ENCODERMODE_TI1
+
+-TIM4.IC1Filter=0
+
+-TIM4.IC2Filter=0
+
+-TIM4.IPParameters=EncoderMode,Period,IC1Filter,IC2Filter
+
+-TIM4.Period=65535
+
+-TIM5.Channel-PWM\ Generation1\ CH1=TIM_CHANNEL_1
+
+-TIM5.Channel-PWM\ Generation2\ CH2=TIM_CHANNEL_2
+
+-TIM5.Channel-PWM\ Generation3\ CH3=TIM_CHANNEL_3
+
+-TIM5.Channel-PWM\ Generation4\ CH4=TIM_CHANNEL_4
+
+-TIM5.IPParameters=Channel-PWM Generation1 CH1,Channel-PWM Generation2 CH2,Channel-PWM Generation3 CH3,Channel-PWM Generation4 CH4,Period
+
+-TIM5.Period=9999
+
+-TIM6.IPParameters=Prescaler,Period
+
+-TIM6.Period=999
+
+-TIM6.Prescaler=199
+
+-TIM8.EncoderMode=TIM_ENCODERMODE_TI1
+
+-TIM8.IC1Filter=0
+
+-TIM8.IC2Filter=0
+
+-TIM8.IPParameters=EncoderMode,Period,IC1Filter,IC2Filter
+
+-TIM8.Period=65535
+
+-USART1.BaudRate=115200
+
+-USART1.IPParameters=VirtualMode-Asynchronous,BaudRate
+
+-USART1.VirtualMode-Asynchronous=VM_ASYNC
+
+-VP_FREERTOS_VS_CMSIS_V2.Mode=CMSIS_V2
+
+-VP_FREERTOS_VS_CMSIS_V2.Signal=FREERTOS_VS_CMSIS_V2
+
+-VP_MEMORYMAP_VS_MEMORYMAP.Mode=CurAppReg
+
+-VP_MEMORYMAP_VS_MEMORYMAP.Signal=MEMORYMAP_VS_MEMORYMAP
+
+-VP_SYS_VS_tim7.Mode=TIM7
+
+-VP_SYS_VS_tim7.Signal=SYS_VS_tim7
+
+-VP_TIM16_VS_ClockSourceINT.Mode=Enable_Timer
+
+-VP_TIM16_VS_ClockSourceINT.Signal=TIM16_VS_ClockSourceINT
+
+-VP_TIM6_VS_ClockSourceINT.Mode=Enable_Timer
+
+-VP_TIM6_VS_ClockSourceINT.Signal=TIM6_VS_ClockSourceINT
+
+-board=custom
+
+-rtos.0.ip=FREERTOS
+
++#MicroXplorer Configuration settings - do not modify
++ADC1.Channel-18\#ChannelRegularConversion=ADC_CHANNEL_18
++ADC1.ClockPrescaler=ADC_CLOCK_ASYNC_DIV2
++ADC1.ConversionDataManagement=ADC_CONVERSIONDATA_DR
++ADC1.ExternalTrigConv=ADC_SOFTWARE_START
++ADC1.ExternalTrigConvEdge=ADC_EXTERNALTRIGCONVEDGE_NONE
++ADC1.IPParameters=Rank-18\#ChannelRegularConversion,master,Channel-18\#ChannelRegularConversion,SamplingTime-18\#ChannelRegularConversion,OffsetNumber-18\#ChannelRegularConversion,OffsetSignedSaturation-18\#ChannelRegularConversion,NbrOfConversionFlag,ConversionDataManagement,ExternalTrigConv,ExternalTrigConvEdge,Resolution,ClockPrescaler
++ADC1.NbrOfConversionFlag=1
++ADC1.OffsetNumber-18\#ChannelRegularConversion=ADC_OFFSET_NONE
++ADC1.OffsetSignedSaturation-18\#ChannelRegularConversion=DISABLE
++ADC1.Rank-18\#ChannelRegularConversion=1
++ADC1.Resolution=ADC_RESOLUTION_16B
++ADC1.SamplingTime-18\#ChannelRegularConversion=ADC_SAMPLETIME_64CYCLES_5
++ADC1.master=1
++CAD.formats=
++CAD.pinconfig=
++CAD.provider=
++CORTEX_M7.CPU_DCache=Enabled
++CORTEX_M7.CPU_ICache=Enabled
++CORTEX_M7.IPParameters=default_mode_Activation,CPU_ICache,CPU_DCache
++CORTEX_M7.default_mode_Activation=1
++Dma.Request0=USART1_TX
++Dma.Request1=USART3_TX
++Dma.RequestsNb=2
++Dma.USART1_TX.0.Direction=DMA_MEMORY_TO_PERIPH
++Dma.USART1_TX.0.EventEnable=DISABLE
++Dma.USART1_TX.0.FIFOMode=DMA_FIFOMODE_DISABLE
++Dma.USART1_TX.0.Instance=DMA1_Stream0
++Dma.USART1_TX.0.MemDataAlignment=DMA_MDATAALIGN_BYTE
++Dma.USART1_TX.0.MemInc=DMA_MINC_ENABLE
++Dma.USART1_TX.0.Mode=DMA_NORMAL
++Dma.USART1_TX.0.PeriphDataAlignment=DMA_PDATAALIGN_BYTE
++Dma.USART1_TX.0.PeriphInc=DMA_PINC_DISABLE
++Dma.USART1_TX.0.Polarity=HAL_DMAMUX_REQ_GEN_RISING
++Dma.USART1_TX.0.Priority=DMA_PRIORITY_MEDIUM
++Dma.USART1_TX.0.RequestNumber=1
++Dma.USART1_TX.0.RequestParameters=Instance,Direction,PeriphInc,MemInc,PeriphDataAlignment,MemDataAlignment,Mode,Priority,FIFOMode,SignalID,Polarity,RequestNumber,SyncSignalID,SyncPolarity,SyncEnable,EventEnable,SyncRequestNumber
++Dma.USART1_TX.0.SignalID=NONE
++Dma.USART1_TX.0.SyncEnable=DISABLE
++Dma.USART1_TX.0.SyncPolarity=HAL_DMAMUX_SYNC_NO_EVENT
++Dma.USART1_TX.0.SyncRequestNumber=1
++Dma.USART1_TX.0.SyncSignalID=NONE
++Dma.USART3_TX.1.Direction=DMA_MEMORY_TO_PERIPH
++Dma.USART3_TX.1.EventEnable=DISABLE
++Dma.USART3_TX.1.FIFOMode=DMA_FIFOMODE_DISABLE
++Dma.USART3_TX.1.Instance=DMA1_Stream1
++Dma.USART3_TX.1.MemDataAlignment=DMA_MDATAALIGN_BYTE
++Dma.USART3_TX.1.MemInc=DMA_MINC_ENABLE
++Dma.USART3_TX.1.Mode=DMA_NORMAL
++Dma.USART3_TX.1.PeriphDataAlignment=DMA_PDATAALIGN_BYTE
++Dma.USART3_TX.1.PeriphInc=DMA_PINC_DISABLE
++Dma.USART3_TX.1.Polarity=HAL_DMAMUX_REQ_GEN_RISING
++Dma.USART3_TX.1.Priority=DMA_PRIORITY_MEDIUM
++Dma.USART3_TX.1.RequestNumber=1
++Dma.USART3_TX.1.RequestParameters=Instance,Direction,PeriphInc,MemInc,PeriphDataAlignment,MemDataAlignment,Mode,Priority,FIFOMode,SignalID,Polarity,RequestNumber,SyncSignalID,SyncPolarity,SyncEnable,EventEnable,SyncRequestNumber
++Dma.USART3_TX.1.SignalID=NONE
++Dma.USART3_TX.1.SyncEnable=DISABLE
++Dma.USART3_TX.1.SyncPolarity=HAL_DMAMUX_SYNC_NO_EVENT
++Dma.USART3_TX.1.SyncRequestNumber=1
++Dma.USART3_TX.1.SyncSignalID=NONE
++FREERTOS.IPParameters=MEMORY_ALLOCATION,Tasks01,configCHECK_FOR_STACK_OVERFLOW,configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY,configMAX_PRIORITIES,configMINIMAL_STACK_SIZE,configTICK_RATE_HZ,configTOTAL_HEAP_SIZE,configUSE_PORT_OPTIMISED_TASK_SELECTION,configUSE_PREEMPTION,configUSE_TIMERS
++FREERTOS.MEMORY_ALLOCATION=2
++FREERTOS.Tasks01=defaultTask,24,256,StartDefaultTask,Default,NULL,Static,defaultTaskStack,defaultTaskTCB
++FREERTOS.configCHECK_FOR_STACK_OVERFLOW=2
++FREERTOS.configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY=5
++FREERTOS.configMAX_PRIORITIES=56
++FREERTOS.configMINIMAL_STACK_SIZE=256
++FREERTOS.configTICK_RATE_HZ=1000
++FREERTOS.configTOTAL_HEAP_SIZE=4096
++FREERTOS.configUSE_PORT_OPTIMISED_TASK_SELECTION=0
++FREERTOS.configUSE_PREEMPTION=1
++FREERTOS.configUSE_TIMERS=1
++File.Version=6
++GPIO.groupedBy=Group By Peripherals
++KeepUserPlacement=false
++MMTAppRegionsCount=0
++MMTConfigApplied=false
++MMTSectionSuffix=
++Mcu.CPN=STM32H743VIT6
++Mcu.Family=STM32H7
++Mcu.IP0=ADC1
++Mcu.IP1=CORTEX_M7
++Mcu.IP10=TIM3
++Mcu.IP11=TIM4
++Mcu.IP12=TIM5
++Mcu.IP13=TIM6
++Mcu.IP14=TIM8
++Mcu.IP15=TIM12
++Mcu.IP16=TIM16
++Mcu.IP17=USART1
++Mcu.IP18=USART3
++Mcu.IP2=DEBUG
++Mcu.IP3=DMA
++Mcu.IP4=FREERTOS
++Mcu.IP5=MEMORYMAP
++Mcu.IP6=NVIC
++Mcu.IP7=RCC
++Mcu.IP8=SYS
++Mcu.IP9=TIM1
++Mcu.IPNb=19
++Mcu.Name=STM32H743VITx
++Mcu.Package=LQFP100
++Mcu.Pin0=PH0-OSC_IN (PH0)
++Mcu.Pin1=PH1-OSC_OUT (PH1)
++Mcu.Pin10=PA4
++Mcu.Pin11=PA6
++Mcu.Pin12=PA7
++Mcu.Pin13=PB0
++Mcu.Pin14=PE9
++Mcu.Pin15=PE11
++Mcu.Pin16=PB10
++Mcu.Pin17=PB11
++Mcu.Pin18=PB14
++Mcu.Pin19=PB15
++Mcu.Pin2=PC0
++Mcu.Pin20=PD8
++Mcu.Pin21=PD9
++Mcu.Pin22=PD10
++Mcu.Pin23=PD11
++Mcu.Pin24=PC6
++Mcu.Pin25=PC7
++Mcu.Pin26=PA9
++Mcu.Pin27=PA10
++Mcu.Pin28=PA13 (JTMS/SWDIO)
++Mcu.Pin29=PA14 (JTCK/SWCLK)
++Mcu.Pin3=PC1
++Mcu.Pin30=PB6
++Mcu.Pin31=PB7
++Mcu.Pin32=PB8
++Mcu.Pin33=VP_FREERTOS_VS_CMSIS_V2
++Mcu.Pin34=VP_SYS_VS_tim7
++Mcu.Pin35=VP_TIM6_VS_ClockSourceINT
++Mcu.Pin36=VP_TIM16_VS_ClockSourceINT
++Mcu.Pin37=VP_MEMORYMAP_VS_MEMORYMAP
++Mcu.Pin4=PC2_C
++Mcu.Pin5=PC3_C
++Mcu.Pin6=PA0
++Mcu.Pin7=PA1
++Mcu.Pin8=PA2
++Mcu.Pin9=PA3
++Mcu.PinsNb=38
++Mcu.ThirdPartyNb=0
++Mcu.UserConstants=
++Mcu.UserName=STM32H743VITx
++MxCube.Version=6.17.0
++MxDb.Version=DB.6.0.170
++NVIC.ADC_IRQn=true\:5\:0\:false\:false\:true\:true\:true\:true\:true
++NVIC.BusFault_IRQn=true\:0\:0\:false\:false\:true\:false\:false\:false\:false
++NVIC.DMA1_Stream0_IRQn=true\:5\:0\:false\:false\:true\:true\:true\:true\:true
++NVIC.DMA1_Stream1_IRQn=true\:5\:0\:false\:false\:true\:true\:true\:true\:true
++NVIC.DebugMonitor_IRQn=true\:0\:0\:false\:false\:true\:false\:false\:false\:false
++NVIC.ForceEnableDMAVector=true
++NVIC.HardFault_IRQn=true\:0\:0\:false\:false\:true\:false\:false\:false\:false
++NVIC.MemoryManagement_IRQn=true\:0\:0\:false\:false\:true\:false\:false\:false\:false
++NVIC.NonMaskableInt_IRQn=true\:0\:0\:false\:false\:true\:false\:false\:false\:false
++NVIC.PendSV_IRQn=true\:15\:0\:false\:false\:false\:true\:false\:false\:false
++NVIC.PriorityGroup=NVIC_PRIORITYGROUP_4
++NVIC.SVCall_IRQn=true\:0\:0\:false\:false\:false\:false\:false\:false\:false
++NVIC.SavedPendsvIrqHandlerGenerated=true
++NVIC.SavedSvcallIrqHandlerGenerated=true
++NVIC.SavedSystickIrqHandlerGenerated=true
++NVIC.SysTick_IRQn=true\:15\:0\:false\:false\:false\:true\:false\:true\:false
++NVIC.TIM6_DAC_IRQn=true\:5\:0\:false\:false\:true\:true\:true\:true\:true
++NVIC.TIM7_IRQn=true\:15\:0\:false\:false\:true\:false\:true\:true\:true
++NVIC.TimeBase=TIM7_IRQn
++NVIC.TimeBaseIP=TIM7
++NVIC.USART1_IRQn=true\:5\:0\:false\:false\:true\:true\:true\:true\:true
++NVIC.USART3_IRQn=true\:5\:0\:false\:false\:true\:true\:true\:true\:true
++NVIC.UsageFault_IRQn=true\:0\:0\:false\:false\:true\:false\:false\:false\:false
++PA0.GPIOParameters=GPIO_PuPd
++PA0.GPIO_PuPd=GPIO_PULLDOWN
++PA0.Signal=S_TIM5_CH1
++PA1.GPIOParameters=GPIO_PuPd
++PA1.GPIO_PuPd=GPIO_PULLDOWN
++PA1.Signal=S_TIM5_CH2
++PA10.GPIOParameters=GPIO_PuPd,GPIO_Label
++PA10.GPIO_Label=UART1_RX
++PA10.GPIO_PuPd=GPIO_PULLUP
++PA10.Mode=Asynchronous
++PA10.Signal=USART1_RX
++PA13\ (JTMS/SWDIO).Mode=Serial_Wire
++PA13\ (JTMS/SWDIO).Signal=DEBUG_JTMS-SWDIO
++PA14\ (JTCK/SWCLK).Mode=Serial_Wire
++PA14\ (JTCK/SWCLK).Signal=DEBUG_JTCK-SWCLK
++PA2.GPIOParameters=GPIO_PuPd
++PA2.GPIO_PuPd=GPIO_PULLDOWN
++PA2.Signal=S_TIM5_CH3
++PA3.GPIOParameters=GPIO_PuPd
++PA3.GPIO_PuPd=GPIO_PULLDOWN
++PA3.Signal=S_TIM5_CH4
++PA4.GPIOParameters=GPIO_Label
++PA4.GPIO_Label=D24A_VOLTAGE_ADC
++PA4.Signal=ADCx_INP18
++PA6.Signal=S_TIM3_CH1
++PA7.Signal=S_TIM3_CH2
++PA9.GPIOParameters=GPIO_PuPd,GPIO_Label
++PA9.GPIO_Label=UART1_TX
++PA9.GPIO_PuPd=GPIO_PULLUP
++PA9.Mode=Asynchronous
++PA9.Signal=USART1_TX
++PB0.Locked=true
++PB0.Signal=GPIO_Analog
++PB10.GPIOParameters=GPIO_PuPd,GPIO_Label
++PB10.GPIO_Label=DEBUG_TX
++PB10.GPIO_PuPd=GPIO_PULLUP
++PB10.Locked=true
++PB10.Mode=Asynchronous
++PB10.Signal=USART3_TX
++PB11.GPIOParameters=GPIO_PuPd,GPIO_Label
++PB11.GPIO_Label=DEBUG_RX
++PB11.GPIO_PuPd=GPIO_PULLUP
++PB11.Locked=true
++PB11.Mode=Asynchronous
++PB11.Signal=USART3_RX
++PB14.GPIOParameters=GPIO_PuPd,GPIO_Label
++PB14.GPIO_Label=SERVO1_PWM
++PB14.GPIO_PuPd=GPIO_PULLDOWN
++PB14.Signal=S_TIM12_CH1
++PB15.GPIOParameters=GPIO_PuPd,GPIO_Label
++PB15.GPIO_Label=SERVO2_PWM
++PB15.GPIO_PuPd=GPIO_PULLDOWN
++PB15.Signal=S_TIM12_CH2
++PB6.Signal=S_TIM4_CH1
++PB7.Signal=S_TIM4_CH2
++PB8.GPIOParameters=GPIO_PuPd,GPIO_Label
++PB8.GPIO_Label=SERVO3_PWM
++PB8.GPIO_PuPd=GPIO_PULLDOWN
++PB8.Locked=true
++PB8.Signal=S_TIM16_CH1
++PC0.GPIOParameters=GPIO_PuPd,GPIO_Label
++PC0.GPIO_Label=MOTOR_AIN1
++PC0.GPIO_PuPd=GPIO_PULLDOWN
++PC0.Locked=true
++PC0.Signal=GPIO_Output
++PC1.GPIOParameters=GPIO_PuPd,GPIO_Label
++PC1.GPIO_Label=MOTOR_AIN2
++PC1.GPIO_PuPd=GPIO_PULLDOWN
++PC1.Locked=true
++PC1.Signal=GPIO_Output
++PC2_C.GPIOParameters=GPIO_PuPd,GPIO_Label
++PC2_C.GPIO_Label=MOTOR_BIN1
++PC2_C.GPIO_PuPd=GPIO_PULLDOWN
++PC2_C.Locked=true
++PC2_C.Signal=GPIO_Output
++PC3_C.GPIOParameters=GPIO_PuPd,GPIO_Label
++PC3_C.GPIO_Label=MOTOR_BIN2
++PC3_C.GPIO_PuPd=GPIO_PULLDOWN
++PC3_C.Locked=true
++PC3_C.Signal=GPIO_Output
++PC6.Signal=S_TIM8_CH1
++PC7.Signal=S_TIM8_CH2
++PD10.GPIOParameters=GPIO_PuPd,GPIO_Label
++PD10.GPIO_Label=MOTOR_DIN1
++PD10.GPIO_PuPd=GPIO_PULLDOWN
++PD10.Locked=true
++PD10.Signal=GPIO_Output
++PD11.GPIOParameters=GPIO_PuPd,GPIO_Label
++PD11.GPIO_Label=MOTOR_DIN2
++PD11.GPIO_PuPd=GPIO_PULLDOWN
++PD11.Locked=true
++PD11.Signal=GPIO_Output
++PD8.GPIOParameters=GPIO_PuPd,GPIO_Label
++PD8.GPIO_Label=MOTOR_CIN1
++PD8.GPIO_PuPd=GPIO_PULLDOWN
++PD8.Locked=true
++PD8.Signal=GPIO_Output
++PD9.GPIOParameters=GPIO_PuPd,GPIO_Label
++PD9.GPIO_Label=MOTOR_CIN2
++PD9.GPIO_PuPd=GPIO_PULLDOWN
++PD9.Locked=true
++PD9.Signal=GPIO_Output
++PE11.Signal=S_TIM1_CH2
++PE9.Signal=S_TIM1_CH1
++PH0-OSC_IN\ (PH0).Mode=HSE-External-Oscillator
++PH0-OSC_IN\ (PH0).Signal=RCC_OSC_IN
++PH1-OSC_OUT\ (PH1).Mode=HSE-External-Oscillator
++PH1-OSC_OUT\ (PH1).Signal=RCC_OSC_OUT
++PinOutPanel.RotationAngle=0
++ProjectManager.AskForMigrate=true
++ProjectManager.BackupPrevious=false
++ProjectManager.CompilerLinker=GCC
++ProjectManager.CompilerOptimize=6
++ProjectManager.ComputerToolchain=false
++ProjectManager.CoupleFile=true
++ProjectManager.CustomerFirmwarePackage=
++ProjectManager.DefaultFWLocation=true
++ProjectManager.DeletePrevious=true
++ProjectManager.DeviceId=STM32H743VITx
++ProjectManager.FirmwarePackage=STM32Cube FW_H7 V1.13.0
++ProjectManager.FreePins=false
++ProjectManager.FreePinsContext=
++ProjectManager.HalAssertFull=false
++ProjectManager.HeapSize=0x200
++ProjectManager.KeepUserCode=true
++ProjectManager.LastFirmware=true
++ProjectManager.LibraryCopy=1
++ProjectManager.MainLocation=Core/Src
++ProjectManager.NoMain=false
++ProjectManager.PreviousToolchain=
++ProjectManager.ProjectBuild=false
++ProjectManager.ProjectFileName=TB6612.ioc
++ProjectManager.ProjectName=TB6612
++ProjectManager.ProjectStructure=
++ProjectManager.RegisterCallBack=
++ProjectManager.StackSize=0x1000
++ProjectManager.TargetToolchain=MDK-ARM V5.32
++ProjectManager.ToolChainLocation=
++ProjectManager.UAScriptAfterPath=C\:/Users/whw/Desktop/32/TB6612/tools/post_generate_rtos_dma.cmd
++ProjectManager.UAScriptBeforePath=
++ProjectManager.UnderRoot=false
++ProjectManager.functionlistsort=1-SystemClock_Config-RCC-false-HAL-false,2-MX_GPIO_Init-GPIO-false-HAL-true,3-MX_DMA_Init-DMA-false-HAL-true,4-MX_TIM1_Init-TIM1-false-HAL-true,5-MX_TIM3_Init-TIM3-false-HAL-true,6-MX_TIM4_Init-TIM4-false-HAL-true,7-MX_TIM5_Init-TIM5-false-HAL-true,8-MX_TIM8_Init-TIM8-false-HAL-true,9-MX_TIM12_Init-TIM12-false-HAL-true,10-MX_USART1_UART_Init-USART1-false-HAL-true,11-MX_ADC1_Init-ADC1-false-HAL-true,12-MX_TIM6_Init-TIM6-false-HAL-true,13-MX_TIM16_Init-TIM16-false-HAL-true,14-MX_USART3_UART_Init-USART3-false-HAL-true,0-MX_CORTEX_M7_Init-CORTEX_M7-false-HAL-true
++RCC.ADCCLockSelection=RCC_ADCCLKSOURCE_CLKP
++RCC.ADCFreq_Value=64000000
++RCC.AHB12Freq_Value=200000000
++RCC.AHB4Freq_Value=200000000
++RCC.APB1Freq_Value=100000000
++RCC.APB2Freq_Value=100000000
++RCC.APB3Freq_Value=100000000
++RCC.APB4Freq_Value=100000000
++RCC.AXIClockFreq_Value=200000000
++RCC.CECFreq_Value=32000
++RCC.CKPERFreq_Value=64000000
++RCC.CKPERSourceSelection=RCC_CLKPSOURCE_HSI
++RCC.CortexFreq_Value=400000000
++RCC.CpuClockFreq_Value=400000000
++RCC.D1CPREFreq_Value=400000000
++RCC.D1PPRE=RCC_APB3_DIV2
++RCC.D2PPRE1=RCC_APB1_DIV2
++RCC.D2PPRE2=RCC_APB2_DIV2
++RCC.D3PPRE=RCC_APB4_DIV2
++RCC.DFSDMACLkFreq_Value=400000000
++RCC.DFSDMFreq_Value=100000000
++RCC.DIVM1=4
++RCC.DIVN1=50
++RCC.DIVP1Freq_Value=400000000
++RCC.DIVP2Freq_Value=129000000
++RCC.DIVP3Freq_Value=129000000
++RCC.DIVQ1Freq_Value=400000000
++RCC.DIVQ2Freq_Value=129000000
++RCC.DIVQ3Freq_Value=129000000
++RCC.DIVR1Freq_Value=400000000
++RCC.DIVR2Freq_Value=129000000
++RCC.DIVR3Freq_Value=129000000
++RCC.FDCANFreq_Value=400000000
++RCC.FMCFreq_Value=200000000
++RCC.FamilyName=M
++RCC.HCLK3ClockFreq_Value=200000000
++RCC.HCLKFreq_Value=200000000
++RCC.HPRE=RCC_HCLK_DIV2
++RCC.HRTIMFreq_Value=200000000
++RCC.I2C123Freq_Value=100000000
++RCC.I2C4Freq_Value=100000000
++RCC.IPParameters=ADCCLockSelection,ADCFreq_Value,AHB12Freq_Value,AHB4Freq_Value,APB1Freq_Value,APB2Freq_Value,APB3Freq_Value,APB4Freq_Value,AXIClockFreq_Value,CECFreq_Value,CKPERFreq_Value,CKPERSourceSelection,CortexFreq_Value,CpuClockFreq_Value,D1CPREFreq_Value,D1PPRE,D2PPRE1,D2PPRE2,D3PPRE,DFSDMACLkFreq_Value,DFSDMFreq_Value,DIVM1,DIVN1,DIVP1Freq_Value,DIVP2Freq_Value,DIVP3Freq_Value,DIVQ1Freq_Value,DIVQ2Freq_Value,DIVQ3Freq_Value,DIVR1Freq_Value,DIVR2Freq_Value,DIVR3Freq_Value,FDCANFreq_Value,FMCFreq_Value,FamilyName,HCLK3ClockFreq_Value,HCLKFreq_Value,HPRE,HRTIMFreq_Value,I2C123Freq_Value,I2C4Freq_Value,LPTIM1Freq_Value,LPTIM2Freq_Value,LPTIM345Freq_Value,LPUART1Freq_Value,LTDCFreq_Value,MCO1PinFreq_Value,MCO2PinFreq_Value,PLLFRACN,QSPIFreq_Value,RNGFreq_Value,RTCFreq_Value,SAI1Freq_Value,SAI23Freq_Value,SAI4AFreq_Value,SAI4BFreq_Value,SDMMCFreq_Value,SPDIFRXFreq_Value,SPI123Freq_Value,SPI45Freq_Value,SPI6Freq_Value,SWPMI1Freq_Value,SYSCLKFreq_VALUE,SYSCLKSource,Tim1OutputFreq_Value,Tim2OutputFreq_Value,TraceFreq_Value,USART16Freq_Value,USART234578Freq_Value,USBFreq_Value,VCO1OutputFreq_Value,VCO2OutputFreq_Value,VCO3OutputFreq_Value,VCOInput1Freq_Value,VCOInput2Freq_Value,VCOInput3Freq_Value
++RCC.LPTIM1Freq_Value=100000000
++RCC.LPTIM2Freq_Value=100000000
++RCC.LPTIM345Freq_Value=100000000
++RCC.LPUART1Freq_Value=100000000
++RCC.LTDCFreq_Value=129000000
++RCC.MCO1PinFreq_Value=64000000
++RCC.MCO2PinFreq_Value=400000000
++RCC.PLLFRACN=0
++RCC.QSPIFreq_Value=200000000
++RCC.RNGFreq_Value=48000000
++RCC.RTCFreq_Value=32000
++RCC.SAI1Freq_Value=400000000
++RCC.SAI23Freq_Value=400000000
++RCC.SAI4AFreq_Value=400000000
++RCC.SAI4BFreq_Value=400000000
++RCC.SDMMCFreq_Value=400000000
++RCC.SPDIFRXFreq_Value=400000000
++RCC.SPI123Freq_Value=400000000
++RCC.SPI45Freq_Value=100000000
++RCC.SPI6Freq_Value=100000000
++RCC.SWPMI1Freq_Value=100000000
++RCC.SYSCLKFreq_VALUE=400000000
++RCC.SYSCLKSource=RCC_SYSCLKSOURCE_PLLCLK
++RCC.Tim1OutputFreq_Value=200000000
++RCC.Tim2OutputFreq_Value=200000000
++RCC.TraceFreq_Value=400000000
++RCC.USART16Freq_Value=100000000
++RCC.USART234578Freq_Value=100000000
++RCC.USBFreq_Value=400000000
++RCC.VCO1OutputFreq_Value=800000000
++RCC.VCO2OutputFreq_Value=258000000
++RCC.VCO3OutputFreq_Value=258000000
++RCC.VCOInput1Freq_Value=16000000
++RCC.VCOInput2Freq_Value=2000000
++RCC.VCOInput3Freq_Value=2000000
++SH.ADCx_INP18.0=ADC1_INP18,IN18-Single-Ended
++SH.ADCx_INP18.ConfNb=1
++SH.S_TIM12_CH1.0=TIM12_CH1,PWM Generation1 CH1
++SH.S_TIM12_CH1.ConfNb=1
++SH.S_TIM12_CH2.0=TIM12_CH2,PWM Generation2 CH2
++SH.S_TIM12_CH2.ConfNb=1
++SH.S_TIM16_CH1.0=TIM16_CH1,PWM Generation1 CH1
++SH.S_TIM16_CH1.ConfNb=1
++SH.S_TIM1_CH1.0=TIM1_CH1,Encoder_Interface
++SH.S_TIM1_CH1.ConfNb=1
++SH.S_TIM1_CH2.0=TIM1_CH2,Encoder_Interface
++SH.S_TIM1_CH2.ConfNb=1
++SH.S_TIM3_CH1.0=TIM3_CH1,Encoder_Interface
++SH.S_TIM3_CH1.ConfNb=1
++SH.S_TIM3_CH2.0=TIM3_CH2,Encoder_Interface
++SH.S_TIM3_CH2.ConfNb=1
++SH.S_TIM4_CH1.0=TIM4_CH1,Encoder_Interface
++SH.S_TIM4_CH1.ConfNb=1
++SH.S_TIM4_CH2.0=TIM4_CH2,Encoder_Interface
++SH.S_TIM4_CH2.ConfNb=1
++SH.S_TIM5_CH1.0=TIM5_CH1,PWM Generation1 CH1
++SH.S_TIM5_CH1.ConfNb=1
++SH.S_TIM5_CH2.0=TIM5_CH2,PWM Generation2 CH2
++SH.S_TIM5_CH2.ConfNb=1
++SH.S_TIM5_CH3.0=TIM5_CH3,PWM Generation3 CH3
++SH.S_TIM5_CH3.ConfNb=1
++SH.S_TIM5_CH4.0=TIM5_CH4,PWM Generation4 CH4
++SH.S_TIM5_CH4.ConfNb=1
++SH.S_TIM8_CH1.0=TIM8_CH1,Encoder_Interface
++SH.S_TIM8_CH1.ConfNb=1
++SH.S_TIM8_CH2.0=TIM8_CH2,Encoder_Interface
++SH.S_TIM8_CH2.ConfNb=1
++TIM1.EncoderMode=TIM_ENCODERMODE_TI1
++TIM1.IC1Filter=0
++TIM1.IC2Filter=0
++TIM1.IPParameters=EncoderMode,Period,IC1Filter,IC2Filter
++TIM1.Period=65535
++TIM12.AutoReloadPreload=TIM_AUTORELOAD_PRELOAD_ENABLE
++TIM12.Channel-PWM\ Generation1\ CH1=TIM_CHANNEL_1
++TIM12.Channel-PWM\ Generation2\ CH2=TIM_CHANNEL_2
++TIM12.IPParameters=Channel-PWM Generation1 CH1,Channel-PWM Generation2 CH2,Prescaler,Period,AutoReloadPreload,Pulse-PWM Generation1 CH1,Pulse-PWM Generation2 CH2
++TIM12.Period=19999
++TIM12.Prescaler=199
++TIM12.Pulse-PWM\ Generation1\ CH1=0
++TIM12.Pulse-PWM\ Generation2\ CH2=0
++TIM16.AutoReloadPreload=TIM_AUTORELOAD_PRELOAD_ENABLE
++TIM16.Channel=TIM_CHANNEL_1
++TIM16.Channel-PWM\ Generation1\ CH1=TIM_CHANNEL_1
++TIM16.IPParameters=Channel-PWM Generation1 CH1,Prescaler,Period,AutoReloadPreload,Pulse-PWM Generation1 CH1,Channel
++TIM16.Period=19999
++TIM16.Prescaler=199
++TIM16.Pulse-PWM\ Generation1\ CH1=0
++TIM3.EncoderMode=TIM_ENCODERMODE_TI1
++TIM3.IC1Filter=0
++TIM3.IC2Filter=0
++TIM3.IPParameters=EncoderMode,Period,IC1Filter,IC2Filter
++TIM3.Period=65535
++TIM4.EncoderMode=TIM_ENCODERMODE_TI1
++TIM4.IC1Filter=0
++TIM4.IC2Filter=0
++TIM4.IPParameters=EncoderMode,Period,IC1Filter,IC2Filter
++TIM4.Period=65535
++TIM5.Channel-PWM\ Generation1\ CH1=TIM_CHANNEL_1
++TIM5.Channel-PWM\ Generation2\ CH2=TIM_CHANNEL_2
++TIM5.Channel-PWM\ Generation3\ CH3=TIM_CHANNEL_3
++TIM5.Channel-PWM\ Generation4\ CH4=TIM_CHANNEL_4
++TIM5.IPParameters=Channel-PWM Generation1 CH1,Channel-PWM Generation2 CH2,Channel-PWM Generation3 CH3,Channel-PWM Generation4 CH4,Period
++TIM5.Period=9999
++TIM6.IPParameters=Prescaler,Period
++TIM6.Period=999
++TIM6.Prescaler=199
++TIM8.EncoderMode=TIM_ENCODERMODE_TI1
++TIM8.IC1Filter=0
++TIM8.IC2Filter=0
++TIM8.IPParameters=EncoderMode,Period,IC1Filter,IC2Filter
++TIM8.Period=65535
++USART1.BaudRate=921600
++USART1.IPParameters=VirtualMode-Asynchronous,BaudRate
++USART1.VirtualMode-Asynchronous=VM_ASYNC
++USART3.BaudRate=115200
++USART3.IPParameters=VirtualMode-Asynchronous,BaudRate
++USART3.VirtualMode-Asynchronous=VM_ASYNC
++VP_FREERTOS_VS_CMSIS_V2.Mode=CMSIS_V2
++VP_FREERTOS_VS_CMSIS_V2.Signal=FREERTOS_VS_CMSIS_V2
++VP_MEMORYMAP_VS_MEMORYMAP.Mode=CurAppReg
++VP_MEMORYMAP_VS_MEMORYMAP.Signal=MEMORYMAP_VS_MEMORYMAP
++VP_SYS_VS_tim7.Mode=TIM7
++VP_SYS_VS_tim7.Signal=SYS_VS_tim7
++VP_TIM16_VS_ClockSourceINT.Mode=Enable_Timer
++VP_TIM16_VS_ClockSourceINT.Signal=TIM16_VS_ClockSourceINT
++VP_TIM6_VS_ClockSourceINT.Mode=Enable_Timer
++VP_TIM6_VS_ClockSourceINT.Signal=TIM6_VS_ClockSourceINT
++board=custom
++rtos.0.ip=FREERTOS
+--- before/mcu_support/cm_backtrace_port.c
++++ mcu_support/cm_backtrace_port.c
+@@ -13,7 +13,7 @@
+ #include "stm32h7xx.h"
+ #include "motor_driver.h"
+ 
+-#define CM_BT_UART   USART1
++#define CM_BT_UART   USART3
+ #define CM_BT_TXE    (1U << 7)      /* TXE is bit 7 of ISR on every STM32 USART */
+ 
+ void cm_backtrace_putchar(char c)

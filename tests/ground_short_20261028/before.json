@@ -1,0 +1,22 @@
+[
+  {
+    "path": "tools/autodebug_ground_test.py",
+    "sha256": "27e39512382107ab8f7858c4a56d814aa6cbf375125bd0255f4946b078319490"
+  },
+  {
+    "path": "tests/test_ground_test.py",
+    "sha256": "b63a866efe75dd3ed3a8d80c0fdeb26160f293c8b32163b450e2d9345357b760"
+  },
+  {
+    "path": "MDK-ARM/diagnostic_report.json",
+    "sha256": "418132c8d5f2924b0c72d731d323b5c391846c6281021ef40e8cb1e2ef8a0498"
+  },
+  {
+    "path": "MDK-ARM/TB6612/TB6612.hex",
+    "sha256": "d182cc33ff8a755e52f03a9d542172c08947ec1fd4b9a4d5da96f9346f52c11e"
+  },
+  {
+    "path": "Core/Inc/imu_uart_config.h",
+    "sha256": "f16c348d0f5b106e149985cc50146322eeb0ac74556326dd65d21da9745002a5"
+  }
+]

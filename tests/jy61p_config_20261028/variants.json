@@ -1,0 +1,16 @@
+{
+  "pc": {
+    "exit_code": 0,
+    "errors": 0,
+    "warnings": 0,
+    "hex_sha256": "ceb5068212d7beccbfbb10c8acb0d53229708c172af6e8fc23bdab7e94fa8e4c"
+  },
+  "pb": {
+    "exit_code": 0,
+    "errors": 0,
+    "warnings": 0,
+    "hex_sha256": "1859c81efa48f64ddc6e5937be4f7060bd030b4bbbcb0b23fc4bf13761a6f5e5"
+  },
+  "unsupported_macro_rejected": true,
+  "final_default": "PB10/PB11"
+}

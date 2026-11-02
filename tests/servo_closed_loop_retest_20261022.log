@@ -1,0 +1,49 @@
+{"selected_serial_device": "STMicroelectronics STLink Virtual COM Port (COM3)", "runtime_port": "COM3", "hwid": "USB VID:PID=0483:374B SER=005300515000000556305941 LOCATION=1-3:x.2"}
+
+===============================================================
+STM32 全自动开发闭环
+  工程：C:\Users\whw\Desktop\32\TB6612\MDK-ARM\TB6612.uvprojx
+  芯片：stm32h743xx
+  模式：单轮（由 AI 编辑器驱动）
+  预算：最多自动修复 5 轮
+===============================================================
+
+>>> [第 1 轮] 步骤 1/4  正在用 Keil 编译 ...
+[+] 编译通过  0 Error，0 Warning，耗时 5.1s
+    固件文件：C:\Users\whw\Desktop\32\TB6612\MDK-ARM\TB6612\TB6612.axf
+
+>>> [第 1 轮] 步骤 2/4  正在烧录到板子（烧完先让 CPU 停住不跑）...
+[---|---|---|---|---|---|---|---|---|----]
+[========================================]
+[---|---|---|---|---|---|---|---|---|----]
+[========================================]
+[+] 烧录成功（下载器 005300515000000556305941，芯片 stm32h743xx），CPU 已停在复位入口等待放行。
+
+>>> [第 1 轮] 步骤 3/4  先打开串口监听，再放 CPU 运行 ...
+[+] 已监听串口 COM3 @ 115200
+{"name": "timer_and_pin_configuration", "registers": {"cr1": 129, "ccmr1": 26728, "ccer": 17, "psc": 199, "arr": 19999}, "gpiob_moder": 2952769215, "gpiob_afrh": 570425344}
+{"name": "boot_no_pulses", "commanded_us": [0, 0], "gpio_observations": [{"high": 0, "low": 34, "stable_matches": 34, "ambiguous": 0}, {"high": 0, "low": 34, "stable_matches": 34, "ambiguous": 0}]}
+{"name": "channel_0_1500", "commanded_us": [1500, 0], "gpio_observations": [{"high": 5, "low": 83, "stable_matches": 66, "ambiguous": 22}, {"high": 0, "low": 88, "stable_matches": 88, "ambiguous": 0}]}
+{"name": "channel_0_1400", "commanded_us": [1400, 0], "gpio_observations": [{"high": 8, "low": 79, "stable_matches": 63, "ambiguous": 24}, {"high": 0, "low": 87, "stable_matches": 87, "ambiguous": 0}]}
+{"name": "channel_0_1600", "commanded_us": [1600, 0], "gpio_observations": [{"high": 7, "low": 79, "stable_matches": 63, "ambiguous": 23}, {"high": 0, "low": 86, "stable_matches": 86, "ambiguous": 0}]}
+{"name": "channel_0_1500", "commanded_us": [1500, 0], "gpio_observations": [{"high": 6, "low": 81, "stable_matches": 61, "ambiguous": 26}, {"high": 0, "low": 87, "stable_matches": 87, "ambiguous": 0}]}
+{"name": "channel_0_disabled", "commanded_us": [0, 0], "gpio_observations": [{"high": 0, "low": 33, "stable_matches": 33, "ambiguous": 0}, {"high": 0, "low": 33, "stable_matches": 33, "ambiguous": 0}]}
+{"name": "channel_1_1500", "commanded_us": [0, 1500], "gpio_observations": [{"high": 0, "low": 87, "stable_matches": 87, "ambiguous": 0}, {"high": 5, "low": 82, "stable_matches": 64, "ambiguous": 23}]}
+{"name": "channel_1_1400", "commanded_us": [0, 1400], "gpio_observations": [{"high": 0, "low": 87, "stable_matches": 87, "ambiguous": 0}, {"high": 6, "low": 81, "stable_matches": 60, "ambiguous": 27}]}
+{"name": "channel_1_1600", "commanded_us": [0, 1600], "gpio_observations": [{"high": 0, "low": 87, "stable_matches": 87, "ambiguous": 0}, {"high": 5, "low": 82, "stable_matches": 66, "ambiguous": 21}]}
+{"name": "channel_1_1500", "commanded_us": [0, 1500], "gpio_observations": [{"high": 0, "low": 86, "stable_matches": 86, "ambiguous": 0}, {"high": 9, "low": 77, "stable_matches": 62, "ambiguous": 24}]}
+{"name": "channel_1_disabled", "commanded_us": [0, 0], "gpio_observations": [{"high": 0, "low": 33, "stable_matches": 33, "ambiguous": 0}, {"high": 0, "low": 33, "stable_matches": 33, "ambiguous": 0}]}
+{"name": "both_independent", "commanded_us": [1400, 1600], "gpio_observations": [{"high": 2, "low": 85, "stable_matches": 67, "ambiguous": 20}, {"high": 5, "low": 82, "stable_matches": 67, "ambiguous": 20}]}
+{"name": "analog_stop_preserves_digital", "commanded_us": [0, 1600], "gpio_observations": [{"high": 0, "low": 87, "stable_matches": 87, "ambiguous": 0}, {"high": 6, "low": 81, "stable_matches": 62, "ambiguous": 25}]}
+{"name": "digital_stop_preserves_analog", "commanded_us": [1500, 0], "gpio_observations": [{"high": 8, "low": 77, "stable_matches": 62, "ambiguous": 23}, {"high": 0, "low": 85, "stable_matches": 85, "ambiguous": 0}]}
+{"name": "invalid_mailboxes_rejected", "cases": 8, "invalid_requests": 8}
+  [MCU] [ALL TESTS PASSED] host control suite; firmware idle checks OK
+
+>>> [第 1 轮] 步骤 4/4  判定结果并分析根本原因 ...
+    时基自检：uwTick 实测 1000.8 Hz（应为 1000 Hz）
+    时基自检：xTickCount 实测 1002.7 Hz（应为 1000 Hz）
+
+===============================================================
+[+] 实机测试通过！（收到通过信号：[ALL TESTS PASSED]）
+===============================================================
+{"status": "TEST_PASSED", "exit_code": 0, "report_path": "C:\\Users\\whw\\Desktop\\32\\TB6612\\MDK-ARM\\diagnostic_report.json"}

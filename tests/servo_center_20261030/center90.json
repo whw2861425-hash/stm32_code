@@ -1,0 +1,334 @@
+{
+  "started_at": "2026-10-30T14:22:09.252596+08:00",
+  "passed": true,
+  "channels": [
+    0,
+    1
+  ],
+  "pins": [
+    "PB14",
+    "PB15"
+  ],
+  "logical_angle_degrees": 90,
+  "requested_us": [
+    1500,
+    1500
+  ],
+  "hold_after_disconnect": true,
+  "elf_sha256": "c05cb8cca14ac84f4640f2a09c6bdc9f370f3c2e3ea75d69d9aea90e86ba79ef",
+  "execution": "SWD mailbox only; no flash, reset, UART, or motor writes",
+  "samples": [
+    {
+      "applied_us": [
+        1500,
+        1500,
+        0
+      ],
+      "request_us": [
+        1500,
+        1500,
+        0
+      ],
+      "ccr_us": [
+        1500,
+        1500,
+        0
+      ],
+      "wheel_duty": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cpu_halted": false,
+      "board_ms": 1849400
+    },
+    {
+      "applied_us": [
+        1500,
+        1500,
+        0
+      ],
+      "request_us": [
+        1500,
+        1500,
+        0
+      ],
+      "ccr_us": [
+        1500,
+        1500,
+        0
+      ],
+      "wheel_duty": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cpu_halted": false,
+      "board_ms": 1849638
+    },
+    {
+      "applied_us": [
+        1500,
+        1500,
+        0
+      ],
+      "request_us": [
+        1500,
+        1500,
+        0
+      ],
+      "ccr_us": [
+        1500,
+        1500,
+        0
+      ],
+      "wheel_duty": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cpu_halted": false,
+      "board_ms": 1849876
+    },
+    {
+      "applied_us": [
+        1500,
+        1500,
+        0
+      ],
+      "request_us": [
+        1500,
+        1500,
+        0
+      ],
+      "ccr_us": [
+        1500,
+        1500,
+        0
+      ],
+      "wheel_duty": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cpu_halted": false,
+      "board_ms": 1850115
+    },
+    {
+      "applied_us": [
+        1500,
+        1500,
+        0
+      ],
+      "request_us": [
+        1500,
+        1500,
+        0
+      ],
+      "ccr_us": [
+        1500,
+        1500,
+        0
+      ],
+      "wheel_duty": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cpu_halted": false,
+      "board_ms": 1850353
+    },
+    {
+      "applied_us": [
+        1500,
+        1500,
+        0
+      ],
+      "request_us": [
+        1500,
+        1500,
+        0
+      ],
+      "ccr_us": [
+        1500,
+        1500,
+        0
+      ],
+      "wheel_duty": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cpu_halted": false,
+      "board_ms": 1850591
+    },
+    {
+      "applied_us": [
+        1500,
+        1500,
+        0
+      ],
+      "request_us": [
+        1500,
+        1500,
+        0
+      ],
+      "ccr_us": [
+        1500,
+        1500,
+        0
+      ],
+      "wheel_duty": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cpu_halted": false,
+      "board_ms": 1850830
+    },
+    {
+      "applied_us": [
+        1500,
+        1500,
+        0
+      ],
+      "request_us": [
+        1500,
+        1500,
+        0
+      ],
+      "ccr_us": [
+        1500,
+        1500,
+        0
+      ],
+      "wheel_duty": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cpu_halted": false,
+      "board_ms": 1851069
+    },
+    {
+      "applied_us": [
+        1500,
+        1500,
+        0
+      ],
+      "request_us": [
+        1500,
+        1500,
+        0
+      ],
+      "ccr_us": [
+        1500,
+        1500,
+        0
+      ],
+      "wheel_duty": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cpu_halted": false,
+      "board_ms": 1851308
+    },
+    {
+      "applied_us": [
+        1500,
+        1500,
+        0
+      ],
+      "request_us": [
+        1500,
+        1500,
+        0
+      ],
+      "ccr_us": [
+        1500,
+        1500,
+        0
+      ],
+      "wheel_duty": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cpu_halted": false,
+      "board_ms": 1851546
+    }
+  ],
+  "limitations": [
+    "Logical 90 degrees; no measured shaft angle"
+  ],
+  "flash_verified_bytes": 97936,
+  "before": {
+    "applied_us": [
+      0,
+      0,
+      0
+    ],
+    "request_us": [
+      0,
+      0,
+      0
+    ],
+    "ccr_us": [
+      0,
+      0,
+      0
+    ],
+    "wheel_duty": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cpu_halted": false,
+    "board_ms": 1849136
+  },
+  "timer": {
+    "cr1": 129,
+    "ccer": 17,
+    "psc": 199,
+    "arr": 19999
+  },
+  "final_state": {
+    "applied_us": [
+      1500,
+      1500,
+      0
+    ],
+    "request_us": [
+      1500,
+      1500,
+      0
+    ],
+    "ccr_us": [
+      1500,
+      1500,
+      0
+    ],
+    "wheel_duty": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cpu_halted": false,
+    "board_ms": 1851546
+  },
+  "swd_write_retries": 0,
+  "ended_at": "2026-10-30T14:22:21.063135+08:00"
+}

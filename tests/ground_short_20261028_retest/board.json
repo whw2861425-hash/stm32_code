@@ -1,0 +1,205 @@
+{
+  "completed": false,
+  "stage": "short",
+  "error": "Firmware fault 4 at initial_STOP",
+  "cleanup_error": "Firmware fault 4 at final_STOP",
+  "conditions": "User confirmed grounded, >=0.5m free space in front and behind, cable slack and attended stop access",
+  "execution": "Attach to current firmware; no build/flash/reset/halt; UART motion and STOP",
+  "firmware_health_scope": "Ground script exit status only; not a new AutoDebug full-build result",
+  "temporary_output_limit_permille": 300,
+  "start_boost": null,
+  "vm_preflight_v": null,
+  "original_config_restored": false,
+  "speed_guard": "Raw >90RPM recorded; stop if >=100ms count/display speed >120RPM for >=150ms; inherited raw emergency 520RPM retained",
+  "direction_guard": "After startup: >=100ms count speed and filtered speed opposite >3RPM for >=150ms",
+  "raw_peak_observations": [],
+  "configurations": [],
+  "checks": [],
+  "phases": [],
+  "transmissions": [
+    {
+      "host_monotonic": 20089.531,
+      "wire": "$STOP*AF2E\r\n"
+    },
+    {
+      "host_monotonic": 20089.593,
+      "wire": "$STOP*AF2E\r\n"
+    },
+    {
+      "host_monotonic": 20089.89,
+      "wire": "$STOP*AF2E\r\n"
+    },
+    {
+      "host_monotonic": 20089.953,
+      "wire": "$STOP*AF2E\r\n"
+    },
+    {
+      "host_monotonic": 20089.953,
+      "wire": "$STOP*AF2E\r\n"
+    },
+    {
+      "host_monotonic": 20089.953,
+      "wire": "$STOP*AF2E\r\n"
+    },
+    {
+      "host_monotonic": 20090.015,
+      "wire": "$STOP*AF2E\r\n"
+    }
+  ],
+  "samples": [
+    {
+      "phase": "initial_STOP",
+      "frame_index": 91,
+      "time_s": 345.06201171875,
+      "target": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "raw_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "filtered_rpm": [
+        2.382207389352189e-44,
+        0.0,
+        0.0,
+        2.382207389352189e-44
+      ],
+      "pwm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "integral": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "faults": 4,
+      "mode": 0,
+      "voltage_v": 7.982999801635742,
+      "voltage_valid": 1,
+      "distance_m": [
+        9.047964340425096e-06,
+        0.0,
+        0.0,
+        0.0007419331232085824
+      ]
+    },
+    {
+      "phase": "final_STOP",
+      "frame_index": 94,
+      "time_s": 345.12200927734375,
+      "target": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "raw_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "filtered_rpm": [
+        2.382207389352189e-44,
+        0.0,
+        0.0,
+        2.382207389352189e-44
+      ],
+      "pwm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "integral": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "faults": 4,
+      "mode": 0,
+      "voltage_v": 7.98199987411499,
+      "voltage_valid": 1,
+      "distance_m": [
+        9.047964340425096e-06,
+        0.0,
+        0.0,
+        0.0007419331232085824
+      ]
+    }
+  ],
+  "final_parked": {
+    "phase": "final_STOP",
+    "frame_index": 94,
+    "time_s": 345.12200927734375,
+    "target": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ramp": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "raw_rpm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "filtered_rpm": [
+      2.382207389352189e-44,
+      0.0,
+      0.0,
+      2.382207389352189e-44
+    ],
+    "pwm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "integral": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "faults": 4,
+    "mode": 0,
+    "voltage_v": 7.98199987411499,
+    "voltage_valid": 1,
+    "distance_m": [
+      9.047964340425096e-06,
+      0.0,
+      0.0,
+      0.0007419331232085824
+    ]
+  },
+  "limitations": "Encoder-only estimates; physical direction/displacement/slip require external observation or measurement. Short segments do not establish steady PI accuracy."
+}

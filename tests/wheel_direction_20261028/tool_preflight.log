@@ -1,0 +1,1 @@
+PASS: failed probe sends only STOP, records evidence, never resumes or drives hardware

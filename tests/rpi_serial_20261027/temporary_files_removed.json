@@ -1,0 +1,642 @@
+[
+  {
+    "path": "MDK-ARM/TB6612/adc.d",
+    "bytes": 1972
+  },
+  {
+    "path": "MDK-ARM/TB6612/adc.o",
+    "bytes": 19176
+  },
+  {
+    "path": "MDK-ARM/TB6612/app_rtos.d",
+    "bytes": 2777
+  },
+  {
+    "path": "MDK-ARM/TB6612/app_rtos.o",
+    "bytes": 22528
+  },
+  {
+    "path": "MDK-ARM/TB6612/chassis_command.d",
+    "bytes": 175
+  },
+  {
+    "path": "MDK-ARM/TB6612/chassis_command.o",
+    "bytes": 23988
+  },
+  {
+    "path": "MDK-ARM/TB6612/chassis_serial.d",
+    "bytes": 242
+  },
+  {
+    "path": "MDK-ARM/TB6612/chassis_serial.o",
+    "bytes": 20756
+  },
+  {
+    "path": "MDK-ARM/TB6612/cm_backtrace_lite.d",
+    "bytes": 104
+  },
+  {
+    "path": "MDK-ARM/TB6612/cm_backtrace_lite.o",
+    "bytes": 32920
+  },
+  {
+    "path": "MDK-ARM/TB6612/cm_backtrace_port.d",
+    "bytes": 2094
+  },
+  {
+    "path": "MDK-ARM/TB6612/cm_backtrace_port.o",
+    "bytes": 3552
+  },
+  {
+    "path": "MDK-ARM/TB6612/cmsis_os2.d",
+    "bytes": 2702
+  },
+  {
+    "path": "MDK-ARM/TB6612/cmsis_os2.o",
+    "bytes": 118148
+  },
+  {
+    "path": "MDK-ARM/TB6612/control_uart.d",
+    "bytes": 2054
+  },
+  {
+    "path": "MDK-ARM/TB6612/control_uart.o",
+    "bytes": 23752
+  },
+  {
+    "path": "MDK-ARM/TB6612/debug_uart.d",
+    "bytes": 2018
+  },
+  {
+    "path": "MDK-ARM/TB6612/debug_uart.o",
+    "bytes": 23116
+  },
+  {
+    "path": "MDK-ARM/TB6612/dma.d",
+    "bytes": 1972
+  },
+  {
+    "path": "MDK-ARM/TB6612/dma.o",
+    "bytes": 8908
+  },
+  {
+    "path": "MDK-ARM/TB6612/event_groups.d",
+    "bytes": 521
+  },
+  {
+    "path": "MDK-ARM/TB6612/event_groups.o",
+    "bytes": 20256
+  },
+  {
+    "path": "MDK-ARM/TB6612/freertos.d",
+    "bytes": 2416
+  },
+  {
+    "path": "MDK-ARM/TB6612/freertos.o",
+    "bytes": 7620
+  },
+  {
+    "path": "MDK-ARM/TB6612/gpio.d",
+    "bytes": 1975
+  },
+  {
+    "path": "MDK-ARM/TB6612/gpio.o",
+    "bytes": 5784
+  },
+  {
+    "path": "MDK-ARM/TB6612/heap_4.d",
+    "bytes": 442
+  },
+  {
+    "path": "MDK-ARM/TB6612/heap_4.o",
+    "bytes": 12376
+  },
+  {
+    "path": "MDK-ARM/TB6612/list.d",
+    "bytes": 389
+  },
+  {
+    "path": "MDK-ARM/TB6612/list.o",
+    "bytes": 5528
+  },
+  {
+    "path": "MDK-ARM/TB6612/main.d",
+    "bytes": 2747
+  },
+  {
+    "path": "MDK-ARM/TB6612/main.o",
+    "bytes": 20416
+  },
+  {
+    "path": "MDK-ARM/TB6612/motor_control.d",
+    "bytes": 109
+  },
+  {
+    "path": "MDK-ARM/TB6612/motor_control.o",
+    "bytes": 30652
+  },
+  {
+    "path": "MDK-ARM/TB6612/motor_driver.d",
+    "bytes": 2230
+  },
+  {
+    "path": "MDK-ARM/TB6612/motor_driver.o",
+    "bytes": 39936
+  },
+  {
+    "path": "MDK-ARM/TB6612/motor_encoder.d",
+    "bytes": 2081
+  },
+  {
+    "path": "MDK-ARM/TB6612/motor_encoder.o",
+    "bytes": 8532
+  },
+  {
+    "path": "MDK-ARM/TB6612/motor_output.d",
+    "bytes": 2027
+  },
+  {
+    "path": "MDK-ARM/TB6612/motor_output.o",
+    "bytes": 12904
+  },
+  {
+    "path": "MDK-ARM/TB6612/motor_pi.d",
+    "bytes": 66
+  },
+  {
+    "path": "MDK-ARM/TB6612/motor_pi.o",
+    "bytes": 6080
+  },
+  {
+    "path": "MDK-ARM/TB6612/motor_telemetry.d",
+    "bytes": 2250
+  },
+  {
+    "path": "MDK-ARM/TB6612/motor_telemetry.o",
+    "bytes": 14028
+  },
+  {
+    "path": "MDK-ARM/TB6612/motor_tuning_example.d",
+    "bytes": 254
+  },
+  {
+    "path": "MDK-ARM/TB6612/motor_tuning_example.o",
+    "bytes": 10148
+  },
+  {
+    "path": "MDK-ARM/TB6612/port.d",
+    "bytes": 447
+  },
+  {
+    "path": "MDK-ARM/TB6612/port.o",
+    "bytes": 12064
+  },
+  {
+    "path": "MDK-ARM/TB6612/queue.d",
+    "bytes": 461
+  },
+  {
+    "path": "MDK-ARM/TB6612/queue.o",
+    "bytes": 56388
+  },
+  {
+    "path": "MDK-ARM/TB6612/rpi_link.d",
+    "bytes": 2290
+  },
+  {
+    "path": "MDK-ARM/TB6612/rpi_link.o",
+    "bytes": 20760
+  },
+  {
+    "path": "MDK-ARM/TB6612/servo.d",
+    "bytes": 2001
+  },
+  {
+    "path": "MDK-ARM/TB6612/servo.o",
+    "bytes": 22900
+  },
+  {
+    "path": "MDK-ARM/TB6612/startup_stm32h743xx.o",
+    "bytes": 10708
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32_protocol.d",
+    "bytes": 89
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32_protocol.o",
+    "bytes": 13432
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_adc_ex.d",
+    "bytes": 1998
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_adc_ex.o",
+    "bytes": 54848
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_adc.d",
+    "bytes": 1992
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_adc.o",
+    "bytes": 54260
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_cortex.d",
+    "bytes": 1998
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_cortex.o",
+    "bytes": 24620
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_dma_ex.d",
+    "bytes": 1998
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_dma_ex.o",
+    "bytes": 17412
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_dma.d",
+    "bytes": 1992
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_dma.o",
+    "bytes": 38116
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_exti.d",
+    "bytes": 1994
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_exti.o",
+    "bytes": 13692
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_flash_ex.d",
+    "bytes": 2002
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_flash_ex.o",
+    "bytes": 21476
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_flash.d",
+    "bytes": 1996
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_flash.o",
+    "bytes": 21816
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_gpio.d",
+    "bytes": 1994
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_gpio.o",
+    "bytes": 13664
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_hsem.d",
+    "bytes": 1994
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_hsem.o",
+    "bytes": 8396
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_i2c_ex.d",
+    "bytes": 1998
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_i2c_ex.o",
+    "bytes": 13016
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_i2c.d",
+    "bytes": 1992
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_i2c.o",
+    "bytes": 126144
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_mdma.d",
+    "bytes": 1994
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_mdma.o",
+    "bytes": 29712
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_msp.d",
+    "bytes": 1982
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_msp.o",
+    "bytes": 8880
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_pwr_ex.d",
+    "bytes": 1998
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_pwr_ex.o",
+    "bytes": 28048
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_pwr.d",
+    "bytes": 1992
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_pwr.o",
+    "bytes": 13136
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_rcc_ex.d",
+    "bytes": 1998
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_rcc_ex.o",
+    "bytes": 43160
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_rcc.d",
+    "bytes": 1992
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_rcc.o",
+    "bytes": 25064
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_tim_ex.d",
+    "bytes": 1998
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_tim_ex.o",
+    "bytes": 54928
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_tim.d",
+    "bytes": 1992
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_tim.o",
+    "bytes": 141604
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_timebase_tim.d",
+    "bytes": 1986
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_timebase_tim.o",
+    "bytes": 15776
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_uart_ex.d",
+    "bytes": 2000
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_uart_ex.o",
+    "bytes": 23320
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_uart.d",
+    "bytes": 1994
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal_uart.o",
+    "bytes": 96692
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal.d",
+    "bytes": 1984
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_hal.o",
+    "bytes": 36420
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_it.d",
+    "bytes": 2529
+  },
+  {
+    "path": "MDK-ARM/TB6612/stm32h7xx_it.o",
+    "bytes": 15460
+  },
+  {
+    "path": "MDK-ARM/TB6612/system_stm32h7xx.d",
+    "bytes": 1961
+  },
+  {
+    "path": "MDK-ARM/TB6612/system_stm32h7xx.o",
+    "bytes": 11468
+  },
+  {
+    "path": "MDK-ARM/TB6612/tasks.d",
+    "bytes": 507
+  },
+  {
+    "path": "MDK-ARM/TB6612/tasks.o",
+    "bytes": 91180
+  },
+  {
+    "path": "MDK-ARM/TB6612/TB6612_TB6612.dep",
+    "bytes": 191824
+  },
+  {
+    "path": "MDK-ARM/TB6612/TB6612.htm",
+    "bytes": 255000
+  },
+  {
+    "path": "MDK-ARM/TB6612/TB6612.lnp",
+    "bytes": 1857
+  },
+  {
+    "path": "MDK-ARM/TB6612/tim.d",
+    "bytes": 1972
+  },
+  {
+    "path": "MDK-ARM/TB6612/tim.o",
+    "bytes": 33376
+  },
+  {
+    "path": "MDK-ARM/TB6612/timers.d",
+    "bytes": 497
+  },
+  {
+    "path": "MDK-ARM/TB6612/timers.o",
+    "bytes": 33744
+  },
+  {
+    "path": "MDK-ARM/TB6612/usart.d",
+    "bytes": 1978
+  },
+  {
+    "path": "MDK-ARM/TB6612/usart.o",
+    "bytes": 20416
+  },
+  {
+    "path": "MDK-ARM/TB6612/vofa.d",
+    "bytes": 2005
+  },
+  {
+    "path": "MDK-ARM/TB6612/vofa.o",
+    "bytes": 5744
+  },
+  {
+    "path": "MDK-ARM/TB6612/voltage_monitor.d",
+    "bytes": 2036
+  },
+  {
+    "path": "MDK-ARM/TB6612/voltage_monitor.o",
+    "bytes": 10888
+  },
+  {
+    "path": "tests/1khz_results.txt",
+    "bytes": 790
+  },
+  {
+    "path": "tests/chassis_hook_results.txt",
+    "bytes": 91
+  },
+  {
+    "path": "tests/chassis_results.txt",
+    "bytes": 682
+  },
+  {
+    "path": "tests/command_hook_results.txt",
+    "bytes": 134
+  },
+  {
+    "path": "tests/command_results.txt",
+    "bytes": 1304
+  },
+  {
+    "path": "tests/equivalence_10ms_results.txt",
+    "bytes": 127
+  },
+  {
+    "path": "tests/equivalence_1ms_results.txt",
+    "bytes": 126
+  },
+  {
+    "path": "tests/equivalence_2ms_results.txt",
+    "bytes": 126
+  },
+  {
+    "path": "tests/response_results.txt",
+    "bytes": 397
+  },
+  {
+    "path": "tests/results.txt",
+    "bytes": 4298
+  },
+  {
+    "path": "tests/rtos_results.txt",
+    "bytes": 3267
+  },
+  {
+    "path": "tests/serial_results.txt",
+    "bytes": 1887
+  },
+  {
+    "path": "tests/servo_results.txt",
+    "bytes": 970
+  },
+  {
+    "path": "tests/test_chassis_hooks.exe",
+    "bytes": 63983
+  },
+  {
+    "path": "tests/test_chassis_serial_hooks.exe",
+    "bytes": 68898
+  },
+  {
+    "path": "tests/test_chassis_serial.exe",
+    "bytes": 81148
+  },
+  {
+    "path": "tests/test_chassis.exe",
+    "bytes": 70657
+  },
+  {
+    "path": "tests/test_dual_uart.exe",
+    "bytes": 71752
+  },
+  {
+    "path": "tests/test_motor_1khz.exe",
+    "bytes": 72333
+  },
+  {
+    "path": "tests/test_motor_equivalence_10ms.exe",
+    "bytes": 76667
+  },
+  {
+    "path": "tests/test_motor_equivalence_1ms.exe",
+    "bytes": 76667
+  },
+  {
+    "path": "tests/test_motor_equivalence_2ms.exe",
+    "bytes": 76667
+  },
+  {
+    "path": "tests/test_motor_response.exe",
+    "bytes": 96855
+  },
+  {
+    "path": "tests/test_motor.exe",
+    "bytes": 132578
+  },
+  {
+    "path": "tests/test_rpi_link.exe",
+    "bytes": 75444
+  },
+  {
+    "path": "tests/test_rtos.exe",
+    "bytes": 140945
+  },
+  {
+    "path": "tests/test_serial.exe",
+    "bytes": 92503
+  },
+  {
+    "path": "tests/test_servo.exe",
+    "bytes": 69806
+  },
+  {
+    "path": "tests/test_stm32_protocol.exe",
+    "bytes": 65483
+  },
+  {
+    "path": "tests/__pycache__/test_motion_command.cpython-312.pyc",
+    "bytes": 6078
+  },
+  {
+    "path": "tests/__pycache__/test_serial_control.cpython-312.pyc",
+    "bytes": 6036
+  },
+  {
+    "path": "tests/__pycache__/test_servo_bench.cpython-312.pyc",
+    "bytes": 11403
+  },
+  {
+    "path": "tools/__pycache__/autodebug_motor_test.cpython-312.pyc",
+    "bytes": 29698
+  },
+  {
+    "path": "tools/__pycache__/autodebug_servo_test.cpython-312.pyc",
+    "bytes": 28377
+  },
+  {
+    "path": "tools/__pycache__/motion_command.cpython-312.pyc",
+    "bytes": 4774
+  },
+  {
+    "path": "tools/__pycache__/serial_control.cpython-312.pyc",
+    "bytes": 8271
+  }
+]

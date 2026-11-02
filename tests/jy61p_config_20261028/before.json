@@ -1,0 +1,566 @@
+[
+  {
+    "path": "TB6612.ioc",
+    "sha256": "e9535f067f65016697bcb9416a92994f65d9a726783f12b9cdabc71824a73e80"
+  },
+  {
+    "path": "Core/Inc/adc.h",
+    "sha256": "0ac97025a4065f07b7b65a906bd0c45ea800215434ed43c287c1685507f3f612"
+  },
+  {
+    "path": "Core/Inc/app_rtos.h",
+    "sha256": "6ead950b5698c87855a9c58225acf9195814c62aa7a6d08dcdaae71cab5584a2"
+  },
+  {
+    "path": "Core/Inc/chassis_command.h",
+    "sha256": "5d08a2a896528ebf85c96cbd0f7382d0d863efc63517342dbada2aadeabd5980"
+  },
+  {
+    "path": "Core/Inc/chassis_serial.h",
+    "sha256": "b6bb7cecd4a81598037448baf8e92a007c1196504918fe810d13537a711e630a"
+  },
+  {
+    "path": "Core/Inc/control_uart.h",
+    "sha256": "3824325e68b49806d940cba7825e812cdd99703c28420831488a7fa4acfb194d"
+  },
+  {
+    "path": "Core/Inc/debug_uart.h",
+    "sha256": "360c34a462b6d31899099364ea49f4847a1cb032ee9de590b26b4c95558bc48a"
+  },
+  {
+    "path": "Core/Inc/dma.h",
+    "sha256": "7cf6f7450a29d26303cbba5a3ca8c6cb24a02635d6a5ba4d05141fdfc75c4c49"
+  },
+  {
+    "path": "Core/Inc/FreeRTOSConfig.h",
+    "sha256": "4e00a68e263901b9b6375994eec774cd5e0b74b6499ea5f09729fadbbc216b33"
+  },
+  {
+    "path": "Core/Inc/fused_odometry.h",
+    "sha256": "c39da483ba7108e81fdf8a6f7719e59442bc79b4dc5948fc2e00b3d5ddc3e60a"
+  },
+  {
+    "path": "Core/Inc/gpio.h",
+    "sha256": "e2d62f964a0b7f238384ed6a20a181d09df9647240a268dc547acf5b35099f74"
+  },
+  {
+    "path": "Core/Inc/imu_uart.h",
+    "sha256": "b00ddac8686a040edeb2350f6c9368e174b69b82e7ceb3058418879eaccaef69"
+  },
+  {
+    "path": "Core/Inc/jy61p.h",
+    "sha256": "45dd4be88b11d1c52c968db9d8a064c96309179a4f5b486ae80e7d12038b71f2"
+  },
+  {
+    "path": "Core/Inc/main.h",
+    "sha256": "f2dc44136e38a7f3935e24cf34ae46e3d93229c0e94ebf19b471f357032f8e3c"
+  },
+  {
+    "path": "Core/Inc/mileage_log.h",
+    "sha256": "d518cd0ed6f60204c152d8985f952a9201aba99b3ffb8924979152a165d197f4"
+  },
+  {
+    "path": "Core/Inc/motor_control.h",
+    "sha256": "e3ddce967fa8bade940a92c5a30e36c61c6eb5d8b8874d7d0a71d2f3986db276"
+  },
+  {
+    "path": "Core/Inc/motor_driver.h",
+    "sha256": "d01127766eb8eb5e9fc7615e6957af323367ed556f724cd3501632c94e8fdd15"
+  },
+  {
+    "path": "Core/Inc/motor_encoder.h",
+    "sha256": "c2a5c4dcfcf7080a6e2a757ffc2a54d956c58944b3535925b05223e0648c0dfb"
+  },
+  {
+    "path": "Core/Inc/motor_output.h",
+    "sha256": "5c527acc5fe44c310db7a8ad553690b17ca9e44739d205d37565562f1aeeb100"
+  },
+  {
+    "path": "Core/Inc/motor_pi.h",
+    "sha256": "f0902f9aa6ec0a041761510414eeb2fcedd0637914d69c2843213cc79ea1d417"
+  },
+  {
+    "path": "Core/Inc/motor_telemetry.h",
+    "sha256": "fe77634057028f4f829955c5545dacb03d88add310ec11e09d4ef59aa03af66b"
+  },
+  {
+    "path": "Core/Inc/motor_tuning_example.h",
+    "sha256": "9e0d258d6a0948942d9a80997755acedbb4c34def78b41a2e03485d42ca2676c"
+  },
+  {
+    "path": "Core/Inc/rpi_link.h",
+    "sha256": "cf36e9a49a1211ebad01d0edba3297d7019bf7452e4d653d1cddc62bfa380b3d"
+  },
+  {
+    "path": "Core/Inc/servo.h",
+    "sha256": "b796878b23d11a27d3ae9661090375c5a54a36938071eaceb668506568969431"
+  },
+  {
+    "path": "Core/Inc/stm32h7xx_hal_conf.h",
+    "sha256": "5b3afbc034ac9658c163558b266f3de736f250a5a9893853f7d042d28ab4fda4"
+  },
+  {
+    "path": "Core/Inc/stm32h7xx_it.h",
+    "sha256": "7d1d1dc0823d3f5a87f4af26bff9488fe4dfb3a1ab71100d88730a2bb142c106"
+  },
+  {
+    "path": "Core/Inc/stm32_protocol.h",
+    "sha256": "b8fa3364a40b2302c4c2e8c00ee1ab76557e058fa1e82fc4858c8dbd713252b5"
+  },
+  {
+    "path": "Core/Inc/tim.h",
+    "sha256": "29cab6f0dd5024d8b46f311c8acb0ae2fe4fc5a5695a7fb11a1d9ec731164a6d"
+  },
+  {
+    "path": "Core/Inc/usart.h",
+    "sha256": "6295c53f36a77d18300beef8324e37fd3cd769d7f0b37488e6f7bcde75a0cec8"
+  },
+  {
+    "path": "Core/Inc/vofa.h",
+    "sha256": "7e899e0799cb1efe925400bd3920e21b91fb0ff7807ae47ef306935448e3d5d1"
+  },
+  {
+    "path": "Core/Inc/voltage_monitor.h",
+    "sha256": "3f177221581cc5b5411e3c0a631adb127264b46170dea46cd0bb837519e6c2e0"
+  },
+  {
+    "path": "Core/Src/adc.c",
+    "sha256": "3ce9f8eb5711f044cb001b780a109a8ccf1e70fb7598042e6ab1acc2ef6352dd"
+  },
+  {
+    "path": "Core/Src/app_rtos.c",
+    "sha256": "590d98b5c59054cd9a085a303addf073b216b517a06f4a0e7a2744bff804b916"
+  },
+  {
+    "path": "Core/Src/chassis_command.c",
+    "sha256": "ba72f3ab8962e2233e598b11c74ca67db14dfbff3bb622575395042f78e83346"
+  },
+  {
+    "path": "Core/Src/chassis_serial.c",
+    "sha256": "b07017af7ee1d7db071edf5b296811a683d3ed062e22acbd358d753c50895595"
+  },
+  {
+    "path": "Core/Src/control_uart.c",
+    "sha256": "9a06c9bd78d0a23a68312f8b2eafab3e9e3d9020cb33a845ba216dc21ffdba32"
+  },
+  {
+    "path": "Core/Src/debug_uart.c",
+    "sha256": "c49308cc8b49bf3f5a6cae318b4369e567a5a486b9dc0b80581dedbcd9c422b8"
+  },
+  {
+    "path": "Core/Src/dma.c",
+    "sha256": "695b8c37b70f5fa4f7c02d7c4cd4a470d57d416389607456e3d44249340a88e0"
+  },
+  {
+    "path": "Core/Src/freertos.c",
+    "sha256": "5ec60af234a034d6284448720c298d93b59dfdf66d7db38584c57231cb5b89c2"
+  },
+  {
+    "path": "Core/Src/fused_odometry.c",
+    "sha256": "394e396fc7c12be3a8e6e0f9840afe0d75a49a699b7f0d6466d630842980888d"
+  },
+  {
+    "path": "Core/Src/gpio.c",
+    "sha256": "a8c94eac578d0d53fd94e461eb2fbc2385bce8688a8bfaf1ec21fbd45bf10158"
+  },
+  {
+    "path": "Core/Src/imu_uart.c",
+    "sha256": "8aba045c14d53fb9f723526e4d507a3dcd47781e57452af295cd932c8895ff45"
+  },
+  {
+    "path": "Core/Src/jy61p.c",
+    "sha256": "48f2dbe300efac120aca2e75f6f5dfc7c9ab87ccdf0da139c22dbd9ce5bacd04"
+  },
+  {
+    "path": "Core/Src/main.c",
+    "sha256": "bbacfe7bfaf128b61c354d0e0fdde797768ca33543884ef79920805fc4853e27"
+  },
+  {
+    "path": "Core/Src/mileage_log.c",
+    "sha256": "7e157d2ddc1e28d27ad3204e767b5e5e16abb2e7deef6c89ecf7bf98fcf3c12d"
+  },
+  {
+    "path": "Core/Src/motor_control.c",
+    "sha256": "039b44f77f438a38051f8b2496deeb3c09ca86e5295ac04b5cc0591a85fdaff7"
+  },
+  {
+    "path": "Core/Src/motor_driver.c",
+    "sha256": "466ce69a0f7f0e2ddf605a2e0d5db2e9fda98a2457f13338a249ed9baccc5cf3"
+  },
+  {
+    "path": "Core/Src/motor_encoder.c",
+    "sha256": "ba7084a317abdb3a2b0160902092ec37760c883a2d0c139c4454c5daf07a8407"
+  },
+  {
+    "path": "Core/Src/motor_output.c",
+    "sha256": "3ceac6bbfb17957b251ec3d5f248ccd14fc6f1272c60069f8757b3df2a9beabc"
+  },
+  {
+    "path": "Core/Src/motor_pi.c",
+    "sha256": "44faff7295b8dad18402077fdc15713aa2ecde4f9dbcbe058341c49f941663ac"
+  },
+  {
+    "path": "Core/Src/motor_telemetry.c",
+    "sha256": "d05841092ccd48ff4b8e0a3886a0f32f99877d4e23f8841389ce370fd1e2cd3b"
+  },
+  {
+    "path": "Core/Src/motor_tuning_example.c",
+    "sha256": "4482e42a984b198c025b94d54d66c9eb174069d03ddb91d8ebc63deae7fc3bf7"
+  },
+  {
+    "path": "Core/Src/rpi_link.c",
+    "sha256": "9bea506d077f9925b332747cc8d3de34070c2e43b4672349a4fc7e06de51e54a"
+  },
+  {
+    "path": "Core/Src/servo.c",
+    "sha256": "f583a07fa92ca79ba9f179d2b3c9e399041c5630daafcbb2707b01e03868e40a"
+  },
+  {
+    "path": "Core/Src/stm32h7xx_hal_msp.c",
+    "sha256": "5e1fa352b3bba02fde852e226c4d409bc4a5ba6979a5a17ada0cc3bf48dcad39"
+  },
+  {
+    "path": "Core/Src/stm32h7xx_hal_timebase_tim.c",
+    "sha256": "4ef5ab3f40a5313d212a4b1253d868e794f50531e75be87335ff3128504b02f3"
+  },
+  {
+    "path": "Core/Src/stm32h7xx_it.c",
+    "sha256": "baba45d99ab8dd67cd56fc14dee85553a662afce010bbe7b7111be1fd3a95a13"
+  },
+  {
+    "path": "Core/Src/stm32h7xx_it.c.autodebug.bak",
+    "sha256": "70d1f9c937543d83de48489779b727dc2b098e79a566422c443f38e24c0e8ce2"
+  },
+  {
+    "path": "Core/Src/stm32_protocol.c",
+    "sha256": "587b961a797f7c477a81766c2406129373357f397a7547b3cc1fa1a2ce177729"
+  },
+  {
+    "path": "Core/Src/system_stm32h7xx.c",
+    "sha256": "95a8fc5a6d765a78a8b6f0dd1fedc48994096df544e611e951c6c2e4426570e6"
+  },
+  {
+    "path": "Core/Src/tim.c",
+    "sha256": "890ae6ac77c169aa2ffac8464c0b1ed909146a90eb5770494741b2883e17f5d6"
+  },
+  {
+    "path": "Core/Src/usart.c",
+    "sha256": "9eddeef55b2c46d0ec744e188745281f41ce1fda6c19d18231ee06309b37caf5"
+  },
+  {
+    "path": "Core/Src/vofa.c",
+    "sha256": "9b578828f6fba310e088bd47caa80e19034bd71c27dcf07eb7e13bb592304489"
+  },
+  {
+    "path": "Core/Src/voltage_monitor.c",
+    "sha256": "ef2a5a984e0928248938bd807732578e05edb718b53f7cf94dc4c77266b8d9ec"
+  },
+  {
+    "path": "tools/analyze_ground_dynamics.py",
+    "sha256": "dcbcfd34100c01572a87ff1bd7e5684276d2a32a3375d07d53fbac79f5fae102"
+  },
+  {
+    "path": "tools/analyze_pid_bench.py",
+    "sha256": "11fff837ce58f2c5d6fad99ec2fc9f77f8988ef44973154643209213229b8194"
+  },
+  {
+    "path": "tools/autodebug_direction_retest.py",
+    "sha256": "832f67a34befcbb86e1ffa59432ddc013275d69546364942be71443cd2f4a11f"
+  },
+  {
+    "path": "tools/autodebug_ground_dynamics_test.py",
+    "sha256": "4e9e5572d3c15415cd81e389d9fcd9d18a5aaa8430e8f29e1b6cb472907961d6"
+  },
+  {
+    "path": "tools/autodebug_ground_test.py",
+    "sha256": "27e39512382107ab8f7858c4a56d814aa6cbf375125bd0255f4946b078319490"
+  },
+  {
+    "path": "tools/autodebug_motor_test.py",
+    "sha256": "038f5d00a4378306e47de642a78300b8d7349c7ff51c2cc642dc57d7155d615d"
+  },
+  {
+    "path": "tools/autodebug_pid_test.py",
+    "sha256": "e81425f1fe22eec6486fe618b70078e1a6aa5a80c977058409b85269bf9e0327"
+  },
+  {
+    "path": "tools/autodebug_serial_test.py",
+    "sha256": "3032b7d1a43703df668cf10b6135f0c50457c5bc84f01258cc652d5e75a670ca"
+  },
+  {
+    "path": "tools/autodebug_servo_test.py",
+    "sha256": "428b7ab6532754d22322fd0c60b16332be329b76a599a7c01c65ee8a5b0f5f1f"
+  },
+  {
+    "path": "tools/configure_rpi_uart.py",
+    "sha256": "04c02555b7268ebf9b5fe3914c6fd49fa4d83ba97d5fe7e463f476ab30891128"
+  },
+  {
+    "path": "tools/configure_rtos_dma.py",
+    "sha256": "8d4eeb3831f79c761e83ea2fc0f28abbd949a34382c36fcae9b37c9dac517730"
+  },
+  {
+    "path": "tools/eda_bridge_call.ps1",
+    "sha256": "0b14cd5a80b4ab9432a8bf53b588e924219c782f687656fa88d1503f1e11b7fc"
+  },
+  {
+    "path": "tools/eda_upgrade_apply_route.js",
+    "sha256": "6937a4ddded1de0c450c9cdf6d5367b891862774ba3ac817cb4d70557896d075"
+  },
+  {
+    "path": "tools/eda_upgrade_apply_route_template.js",
+    "sha256": "74b672bef941b1e10e41c80e00d7e25f9385600d33a04b3a1e9cad8ab2a76606"
+  },
+  {
+    "path": "tools/eda_upgrade_backup.js",
+    "sha256": "e4a57982d8096f9ea63a55a37bab9acfbdcbca17a4be562e96f844f74eb2b342"
+  },
+  {
+    "path": "tools/eda_upgrade_boardinfo.js",
+    "sha256": "a780d93c80b2e33966c40ccef991af16e38e103db3a7f47e6efc1be2c5c6dde1"
+  },
+  {
+    "path": "tools/eda_upgrade_copper_audit.py",
+    "sha256": "11443931c832dc9cf07aebb3478702833b95557c5159e56dfeee9c54f8113368"
+  },
+  {
+    "path": "tools/eda_upgrade_default_label_size.js",
+    "sha256": "624bc8d8073fe5cc24b3000030faf730b8bad47ff302b157f428c5e67e285f11"
+  },
+  {
+    "path": "tools/eda_upgrade_drc.js",
+    "sha256": "fe320ed99e54fc6c387f14c22b891a254ca41bd09f6b86e416fc9f69588736f5"
+  },
+  {
+    "path": "tools/eda_upgrade_final_pcb.js",
+    "sha256": "51e83df47425d96599d5f1416df4fe31dd4314c12883c3de944fb8938db2501d"
+  },
+  {
+    "path": "tools/eda_upgrade_finish_sch.js",
+    "sha256": "5ebb75a66519faf89962613d87284e436cf992f7ad7d3c9563a6c14304f83104"
+  },
+  {
+    "path": "tools/eda_upgrade_finish_schematic_only.js",
+    "sha256": "ff73b26717a26c4b71243a7d5154ea1c6688d0c0737026e3027d0a4e87f7005f"
+  },
+  {
+    "path": "tools/eda_upgrade_fix_label_coordinates.js",
+    "sha256": "961878f235869ab192bf4f91be3b60de27826efbeed9c62909325e2a66823e84"
+  },
+  {
+    "path": "tools/eda_upgrade_open_sch.js",
+    "sha256": "547c8cf4d17c3aa6d371f91d47781fa35142bea7a77146f7ac8768c6c1ae5813"
+  },
+  {
+    "path": "tools/eda_upgrade_parts.js",
+    "sha256": "d55f66bbfa03695192030a4aad32b8d8e5114b28e13934a877201af82571c2ab"
+  },
+  {
+    "path": "tools/eda_upgrade_place_pcb.js",
+    "sha256": "f94b1a715e3a457de0e660ba587ca061d2a300be64463f0c2413dac5ab033966"
+  },
+  {
+    "path": "tools/eda_upgrade_repair_layout.js",
+    "sha256": "c89f60d2ee67ce54f828471272453db3476d6f84816f776efe64221fb516eb76"
+  },
+  {
+    "path": "tools/eda_upgrade_repair_layout_template.js",
+    "sha256": "c3b53e45940497824fcf4d1f3bb9f29f91f847a244040411e7cb7d8e429ed199"
+  },
+  {
+    "path": "tools/eda_upgrade_restore_copper.js",
+    "sha256": "d17a5fd137ea620eee6659db238eb630704998d0584117c86e74192427a3b209"
+  },
+  {
+    "path": "tools/eda_upgrade_restore_properties.js",
+    "sha256": "bebcb0266fd9daf87aa68f3b16ce2bf00757fb6d13b30c1edc241c415a85c059"
+  },
+  {
+    "path": "tools/eda_upgrade_restore_properties_template.js",
+    "sha256": "1dad7e47e2aabc2fcf617672f937cb416d045fb0610f5d79cd2cee90954e8657"
+  },
+  {
+    "path": "tools/eda_upgrade_router.py",
+    "sha256": "78065e0d2fecb1d409d5d8de18e4498fac5650d3cc8fe6b02ca793326dd0fbfc"
+  },
+  {
+    "path": "tools/eda_upgrade_route_pcb.js",
+    "sha256": "5836aa513054fa54fe670e7777409413b18a2aff3ac71baab8596c8269f56c6e"
+  },
+  {
+    "path": "tools/eda_upgrade_schematic.js",
+    "sha256": "77175eebe657b83c7e9df25d70deef4840a05d4566fc552ac4acffb2c6d4612f"
+  },
+  {
+    "path": "tools/eda_upgrade_sch_layout.js",
+    "sha256": "bec086d51686c7b9ce605c91b83265e46bcd04012ec73566b013658e00e21687"
+  },
+  {
+    "path": "tools/eda_upgrade_snapshot_pcb.js",
+    "sha256": "aec584930251961854adcfbe924511439df026a1397cdc3e99218786d6d0c4df"
+  },
+  {
+    "path": "tools/eda_upgrade_snapshot_sch.js",
+    "sha256": "846569b4b46fe095baff35a27a0a2fc5cb822f19ef86429cf339b3e0d24fdfe4"
+  },
+  {
+    "path": "tools/eda_upgrade_verify_schematic.py",
+    "sha256": "728474d5330f322273775ea970fd3f0e18bb988f0d6b98380a26e573c4cf4739"
+  },
+  {
+    "path": "tools/extract_factory_pi.py",
+    "sha256": "d59011b8e397dd9e30c27c45a07272de1a82ced52e11d3650ba660c7491307cf"
+  },
+  {
+    "path": "tools/ground_dynamics_metrics.py",
+    "sha256": "429b49ffb92683d38e51a8ac9f3e7427b7c5356c8bda98bb785380c80777b00d"
+  },
+  {
+    "path": "tools/integrate_freertos.py",
+    "sha256": "c6380e6e8bf387a2023b6ea8aa09b7c4dc8f8da55359685aa432d1da88d655c3"
+  },
+  {
+    "path": "tools/motion_command.py",
+    "sha256": "4db816f91bd5bd0290cfb8501d5345f183fb28c4417e10b34b4f264bd581e102"
+  },
+  {
+    "path": "tools/pid_bench_metrics.py",
+    "sha256": "90880cc80410ecb02b6e0d0b3c5141e00d383272a37cf088a9c34c9a7549dfe0"
+  },
+  {
+    "path": "tools/post_generate_rtos_dma.cmd",
+    "sha256": "5ce778421990a8b1e3be8eabc827c09f16e1f5de4bfae9759992f7b8bcf705ed"
+  },
+  {
+    "path": "tools/record_mileage.py",
+    "sha256": "705f19ef213a8dec6a8f507b83b03af801fae75aaf5afe52df582bb15bb7b450"
+  },
+  {
+    "path": "tools/serial_control.py",
+    "sha256": "852d3ce49cc8169688b7c3ce60a0fdf409b7b76bca3174358227be600f7c10a8"
+  },
+  {
+    "path": "AGENTS.md",
+    "sha256": "7ba66f986c63369bd29469836418ec48d76cc5089fa605f75c73bd904261498e"
+  },
+  {
+    "path": "FreeRTOS四路控制与测试说明.md",
+    "sha256": "7c604a61db3423b727d02256d6ec0eeea81440f5df09afa87bebebc84b19a281"
+  },
+  {
+    "path": "JY61P融合与里程记录说明_20261027.md",
+    "sha256": "9015f30688912fbee1fef9e70ab596e752beb9de5a6e52cefeb4c85987568ec7"
+  },
+  {
+    "path": "README.md",
+    "sha256": "f08bf36eee95bafb313f778ddfcce84bd0e9cbb298c3e5278bf7070ace1dd529"
+  },
+  {
+    "path": "VOFA串口波形使用说明.md",
+    "sha256": "ec8e7ab8903781a1c5f86a3f2d0493fd86fca8de123a11c24d90fc10375aa1ae"
+  },
+  {
+    "path": "三路舵机控制说明_20261026.md",
+    "sha256": "30949e220e9b02e8ebad49fe6d68c6008c16727f66b0c73dc3430f829180e4c7"
+  },
+  {
+    "path": "串口控制优化与验收_20261018.md",
+    "sha256": "d85777efd4c2cb10b7ea4ae8d0cf2904470370ceec05c88c08b634b0d00b903d"
+  },
+  {
+    "path": "串口移动指令说明_20261008.md",
+    "sha256": "f7de3919d6144ca466285a2114976e6ee5eff0a5118b0ece1c4c51ca7c803d87"
+  },
+  {
+    "path": "串口通信协议与数据结构说明_20261026.md",
+    "sha256": "d314b3907a06ef789e1fee2562ee74069dacc244a42df7a5b7d10768cf0763bb"
+  },
+  {
+    "path": "原理图检查_20261025.md",
+    "sha256": "1c2dcd8ee99fe2e2701555694d0eaf6675f69bf281bfb89631532eb36fc67115"
+  },
+  {
+    "path": "双舵机实机测试_20261022.md",
+    "sha256": "db4ce3f294619657c5057fe96a8863f6b9d71d26903547a543af5ad75f3c7bc1"
+  },
+  {
+    "path": "双舵机控制说明_20261022.md",
+    "sha256": "74e466cacfddc702c2623cbbfa35567954023c087052eb07c45da83b5de4c08f"
+  },
+  {
+    "path": "四路驱动接线.md",
+    "sha256": "fee5e7a3288b424651d13281f1cba31c90820c27e28cc4903c58e48e1c8851c2"
+  },
+  {
+    "path": "四轮PI低中高速实测_20261018.md",
+    "sha256": "7b2f71a21a220930863d3ca88d4bd666fc574f8d098d220af4c0ff95a05e5739"
+  },
+  {
+    "path": "四轮PI分档测试准备_20261018.md",
+    "sha256": "180f342cf8b1172ebb382a358064bb91a2952eb2b1b049d2c4bb5ae1ff11403e"
+  },
+  {
+    "path": "地面提速测试_20261018.md",
+    "sha256": "d8dcafa67c21c6c672b070d2d41a7a52514b2be806f69bce8200456ff15df7ff"
+  },
+  {
+    "path": "地面方向修正与复测_20261018.md",
+    "sha256": "70c8a7427ed9b5990bfaad6bacf1eb897b49f7f51c517ab56956efab0242e256"
+  },
+  {
+    "path": "地面测试与横移异常_20261018.md",
+    "sha256": "5a95f6bf95b5a2d7b86daa8f157e7435ddb4015cc4733cc31191e9d6f250083b"
+  },
+  {
+    "path": "当前状态与下一步.md",
+    "sha256": "f36fd49444b2718bb8f705e307f44e08744cb89787c8c52fd3563868a4ab48b7"
+  },
+  {
+    "path": "树莓派与调试双串口说明_20261027.md",
+    "sha256": "706c00b92b1ddde31bbb057e63318118190325f35d70f89b0ad449e8c32c0871"
+  },
+  {
+    "path": "舵机电路检查与精简_20261025.md",
+    "sha256": "27e0a51243d3f4418e8e84cf0fb3ef19cde67480a9549218d8285b81737582d3"
+  },
+  {
+    "path": "连接板供电与下拉修改_20261025.md",
+    "sha256": "2eb4ac2e841cda06bd10a247f24471a8c0372c717ab3f620a06494a60639c668"
+  },
+  {
+    "path": "长时稳态与短脉冲测试_20261018.md",
+    "sha256": "0c39ec61663bce1abea5308f783d1c423533ce10e9440d8c6600822345aee4c6"
+  },
+  {
+    "path": "tests/check_project.ps1",
+    "sha256": "b0758e1f736934a504f0ee629eb378d67e6dff3430f3c69504d5a86a3eb99881"
+  },
+  {
+    "path": "tests/run_tests.ps1",
+    "sha256": "166388c39094e8fa5c9d1f3523f6d05ad3eb00b56caa0696f5de59158d79d2f1"
+  },
+  {
+    "path": "tests/test_imu_uart.c",
+    "sha256": "c930756b0c96196abe39d7059cd7ef6a1096f3cb3c95a86209cef80bab60cc69"
+  },
+  {
+    "path": "tests/test_record_mileage.py",
+    "sha256": "0b27404af9be2a0faa820fe46b4bcc5653f4f103894dbc2e123ac7eab0a585e4"
+  },
+  {
+    "path": "MDK-ARM/TB6612.uvprojx",
+    "sha256": "79a6edcde28649481474a844ea333832d7eacafe67db9f66a37a7e38e03ed666"
+  },
+  {
+    "path": "MDK-ARM/TB6612/TB6612.axf",
+    "sha256": "3d5e37d1ca0e7394a30d4a32ea6ffd0ee445e741308909a3761341a4c9580563"
+  },
+  {
+    "path": "MDK-ARM/TB6612/TB6612.hex",
+    "sha256": "c17df7f560ee322fab8de4504eea94f5ded735a348dff974bbe8d00fa400350e"
+  },
+  {
+    "path": "MDK-ARM/TB6612/TB6612.map",
+    "sha256": "60a891a3c76b512354109fc793f92849345f3f8b4288a6393291d4798405652d"
+  }
+]

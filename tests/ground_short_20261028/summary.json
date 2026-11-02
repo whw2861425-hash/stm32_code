@@ -1,0 +1,136 @@
+{
+  "date": "2026-10-28",
+  "result": "NOT_PASSED / protection aborted",
+  "planned_motion": {
+    "speed_mm_s": 50,
+    "forward_seconds": 2,
+    "reverse_seconds": 2,
+    "nominal_leg_m": 0.1
+  },
+  "user_conditions": "Grounded; >=0.5m clearance front/back, cable slack, attended stop access",
+  "firmware_changed": false,
+  "flashed": false,
+  "previous_flashed_hex_sha256": "d182cc33ff8a755e52f03a9d542172c08947ec1fd4b9a4d5da96f9346f52c11e",
+  "attempts": [
+    {
+      "file": "board.json",
+      "completed": false,
+      "error": "short_forward_50: opposite encoder direction, wheel 2",
+      "forward_telemetry_duration_s": 0.780029296875,
+      "target_rpm": [
+        14.6912260055542,
+        14.6912260055542,
+        14.6912260055542,
+        14.6912260055542
+      ],
+      "tail_count_rpm": [
+        0.034082233859710175,
+        0.7259516020414255,
+        -0.37831279090945685,
+        0.3646799253210871
+      ],
+      "peak_pwm_permille": [
+        77.0,
+        73.0,
+        79.0,
+        74.0
+      ],
+      "reverse_executed": false,
+      "original_config_restored": true,
+      "cleanup_error": null,
+      "motherboard_voltage_v": 7.309999942779541
+    },
+    {
+      "file": "board_retest.json",
+      "completed": false,
+      "error": "Sustained opposite encoder direction, wheel 2",
+      "forward_telemetry_duration_s": 1.1199951171875,
+      "target_rpm": [
+        14.6912260055542,
+        14.6912260055542,
+        14.6912260055542,
+        14.6912260055542
+      ],
+      "tail_count_rpm": [
+        3.542524121973982,
+        -0.8872924256586427,
+        -6.656356419507354,
+        0.7111633303086371
+      ],
+      "peak_pwm_permille": [
+        98.0,
+        119.0,
+        159.0,
+        115.0
+      ],
+      "reverse_executed": false,
+      "original_config_restored": true,
+      "cleanup_error": null,
+      "motherboard_voltage_v": 7.255000114440918
+    }
+  ],
+  "physical_observation": "User reported no wheel/chassis movement for the first attempt; no independent observation of second attempt",
+  "final_state": {
+    "cpu_halted": false,
+    "tick_ms": 1047824,
+    "motor_targets": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "motor_pwm": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "motor_faults": 0,
+    "motor_mode": 0,
+    "configs": [
+      {
+        "kp": 700.0,
+        "ki_per_10ms": 370.0,
+        "slew_rpm_s": 780.0,
+        "limit_permille": 1000,
+        "encoder_sign": -1
+      },
+      {
+        "kp": 700.0,
+        "ki_per_10ms": 370.0,
+        "slew_rpm_s": 780.0,
+        "limit_permille": 1000,
+        "encoder_sign": 1
+      },
+      {
+        "kp": 700.0,
+        "ki_per_10ms": 370.0,
+        "slew_rpm_s": 780.0,
+        "limit_permille": 1000,
+        "encoder_sign": 1
+      },
+      {
+        "kp": 700.0,
+        "ki_per_10ms": 370.0,
+        "slew_rpm_s": 780.0,
+        "limit_permille": 1000,
+        "encoder_sign": -1
+      }
+    ],
+    "rtos_overruns": 0,
+    "cfsr": 0,
+    "hfsr": 0,
+    "servo_us": [
+      0,
+      0,
+      0
+    ]
+  },
+  "tool_checks": 10,
+  "limitations": [
+    "Encoder movement is not ground-truth vehicle displacement",
+    "C reverse feedback does not alone identify a physically reversed wheel; mapping/wiring/power need inspection",
+    "No physical direction, achieved travel or position accuracy acceptance",
+    "ROM-table component warnings appeared during attach; target memory and UART remained accessible"
+  ]
+}

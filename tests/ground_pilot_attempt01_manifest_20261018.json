@@ -1,0 +1,34 @@
+{
+  "attempt": "Stopped before motion: no UART bytes",
+  "scope": "No motor configuration writes; only UART STOP transmitted",
+  "files": [
+    {
+      "path": "tools\\autodebug_ground_test.py",
+      "sha256": "cedb3c5d459b8e0b821d9326d1efbaec8cf6409e61550695d233ece78865f01e"
+    },
+    {
+      "path": "tests\\test_ground_test.py",
+      "sha256": "8c817c21213bb427a929bfb9f24b97534dae6c1bba40fca854c00b1d206e695d"
+    },
+    {
+      "path": "tests\\ground_tool_checks_20261018.log",
+      "sha256": "22eb380011b5278ae72c668ccdf56823b3a5992035d326bf206cf19a40b63655"
+    },
+    {
+      "path": "tests\\ground_link_diag_20261018.json",
+      "sha256": "045239e597c6c6e5e354dd91679527940dca50046a0c1208d9d1efc3b0f8fd3f"
+    },
+    {
+      "path": "tests\\ground_pilot_20261018.json",
+      "sha256": "811ac4b9856462a9a9718d5fc38a3ae02e21856dae56df4e5b6ba2a3cd1454c0"
+    },
+    {
+      "path": "tests\\ground_pilot_20261018.csv",
+      "sha256": "e64a28a7b9ac751dbbdcad88a24f909da257c5a1e5c104f32361170f7325d0da"
+    },
+    {
+      "path": "tests\\ground_pilot_20261018.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

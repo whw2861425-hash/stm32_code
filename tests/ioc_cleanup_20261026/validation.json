@@ -1,0 +1,165 @@
+{
+  "date": "2026-10-26",
+  "scope": "IOC PWM synchronization, duplicate timer initialization removal and project-wide artifact cleanup",
+  "configuration": {
+    "servo_count": 3,
+    "third_pin": "PB8",
+    "third_timer": "TIM16_CH1 / AF1",
+    "nominal_frequency_hz": 50,
+    "prescaler": 199,
+    "period": 19999,
+    "initial_ccr": 0,
+    "cubemx_roundtrip_and_generated_source_match": true
+  },
+  "c_regression": {
+    "exit_code": 0,
+    "groups": 156,
+    "servo_groups": 12,
+    "existing_groups": 144
+  },
+  "python_tool_tests": {
+    "exit_code": 0,
+    "count": 7
+  },
+  "keil_compile": {
+    "exit_code": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "post_cleanup_integration_check": "passed",
+  "registered_source_paths_verified": 58,
+  "unrelated_files_byte_identical_to_pre_third_backup": [
+    "Core/Src/motor_control.c",
+    "Core/Src/motor_driver.c",
+    "Core/Src/motor_output.c",
+    "Core/Src/motor_encoder.c",
+    "Core/Src/motor_pi.c",
+    "Core/Src/motor_tuning_example.c",
+    "Core/Src/chassis_serial.c",
+    "Core/Src/chassis_command.c",
+    "Core/Src/control_uart.c",
+    "Core/Src/app_rtos.c",
+    "Core/Src/freertos.c",
+    "Core/Src/dma.c",
+    "Core/Src/usart.c",
+    "Core/Src/voltage_monitor.c",
+    "Core/Inc/stm32h7xx_hal_conf.h",
+    "MDK-ARM/TB6612.uvprojx",
+    "MDK-ARM/TB6612.uvoptx"
+  ],
+  "cleanup": {
+    "removed_files": 315,
+    "archived_files": 157,
+    "reproducible_files": 158,
+    "net_reclaimed_bytes": 18915903.0,
+    "protected_files_verified": 240,
+    "independent_archive_verification": [
+      {
+        "path": "archive/EDA调试资料_20261026.zip",
+        "entries": 86,
+        "crc_and_sha256": "passed"
+      },
+      {
+        "path": "archive/CubeMX过程资料_20261026.zip",
+        "entries": 71,
+        "crc_and_sha256": "passed"
+      }
+    ]
+  },
+  "flashed": false,
+  "hardware_tested": false,
+  "limitations": [
+    "Third servo physical pulse, angle, power and load untested",
+    "MDK-ARM/diagnostic_report.json is historical two-servo hardware evidence from 2026-10-22"
+  ],
+  "files": [
+    {
+      "path": "TB6612.ioc",
+      "sha256": "05f4a4dda8196ba71e50fbaf7d5ef9c2f8c0455317708aed6d5d47ff489ab4b4"
+    },
+    {
+      "path": "Core/Inc/tim.h",
+      "sha256": "29cab6f0dd5024d8b46f311c8acb0ae2fe4fc5a5695a7fb11a1d9ec731164a6d"
+    },
+    {
+      "path": "Core/Src/tim.c",
+      "sha256": "890ae6ac77c169aa2ffac8464c0b1ed909146a90eb5770494741b2883e17f5d6"
+    },
+    {
+      "path": "Core/Src/gpio.c",
+      "sha256": "a8c94eac578d0d53fd94e461eb2fbc2385bce8688a8bfaf1ec21fbd45bf10158"
+    },
+    {
+      "path": "Core/Src/main.c",
+      "sha256": "fe1d2bb03a91ccb5dc9c9f0d587abc06d66fde2d1aa04f641a858709d14b9c95"
+    },
+    {
+      "path": "Core/Src/servo.c",
+      "sha256": "f583a07fa92ca79ba9f179d2b3c9e399041c5630daafcbb2707b01e03868e40a"
+    },
+    {
+      "path": "Core/Inc/servo.h",
+      "sha256": "b796878b23d11a27d3ae9661090375c5a54a36938071eaceb668506568969431"
+    },
+    {
+      "path": "Core/Inc/main.h",
+      "sha256": "78c7c6fda4d1e8521aa4e257cb29d58301849f00e43b63e34cdc6447e1f66517"
+    },
+    {
+      "path": "tests/check_project.ps1",
+      "sha256": "9adcd965a455671a42ed5cc4b3377376f9d8c99931736cbb2a55e41817ecb7ed"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.hex",
+      "sha256": "3fa528f65f6410507c3a4aa806e2ddbe93af03126379651097fdcc30572744d5"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.axf",
+      "sha256": "b804863af62f777f7031c127308d91a486596309b8d35e6a316a0459858b8058"
+    },
+    {
+      "path": "MDK-ARM/TB6612/TB6612.map",
+      "sha256": "04dcd6d0227a1c14e63a4768f624d9d9ebe514fcc91d26899e4096baf6ef8b71"
+    },
+    {
+      "path": "README.md",
+      "sha256": "2cfba377f78d0baa5e555346357c1ee580b8ca629fd0d51cf6c274fb12e0282e"
+    },
+    {
+      "path": "当前状态与下一步.md",
+      "sha256": "e131a3a5b6f2d124cf2e10add0053be0dcc415af72a94f0a0235b44c0dae6ea0"
+    },
+    {
+      "path": "三路舵机控制说明_20261026.md",
+      "sha256": "4940b02ecf1b66c4f38a4d022ba6626a6b0a3df670e2ca730790f2e45dafbc86"
+    },
+    {
+      "path": "archive/README.md",
+      "sha256": "e12b4ff6a38d9d572b856d0a9251093706544089532450eb3d8c999cdbf07c1c"
+    },
+    {
+      "path": "archive/cleanup_manifest_20261026.json",
+      "sha256": "b52801918d379c94470dbe8b83cb6f6e333ab47f6b8e03f792396b896f011e8c"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/regression.log",
+      "sha256": "57064a3808eb5c3e04322c0ddd85ec6121c4ddf9bc8cc2b9f458ca0741197b05"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/tools.log",
+      "sha256": "980d70e0b97b819ff7c7e2171d8605a09245f287cda76fab272f8c1e5dbeb0a6"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/compile.log",
+      "sha256": "2fdce8f9b738bf40b779ccac204d74c1d66a468520ae1564a1a5eeeac1113d7a"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/keil_build.htm",
+      "sha256": "4ece1f92c12dfd4ce1dcf68edd5cf7e7398e2d0b6dbc2bb7b45d3270a32255fc"
+    },
+    {
+      "path": "tests/ioc_cleanup_20261026/post_cleanup_check.log",
+      "sha256": "0a07880159e308d53f8ea1b2156e0a0e02a2220c8531e70262f39c9749164aed"
+    }
+  ]
+}

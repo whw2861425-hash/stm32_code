@@ -1,0 +1,91 @@
+{
+  "host_regression_exit_code": 0,
+  "pass_lines": 262,
+  "keil_status": {
+    "status": "BUILD_OK",
+    "errors": [],
+    "warnings": 0,
+    "axf": "C:\\Users\\whw\\Desktop\\32\\TB6612\\MDK-ARM\\TB6612\\TB6612.axf",
+    "seconds": 6.42,
+    "failure_reason": ""
+  },
+  "baseline_elf_segments": [
+    {
+      "address": "0x8000000",
+      "file_bytes": 98064,
+      "memory_bytes": 126560
+    }
+  ],
+  "current_elf_segments": [
+    {
+      "address": "0x8000000",
+      "file_bytes": 101304,
+      "memory_bytes": 130720
+    }
+  ],
+  "flashed": false,
+  "hardware_performance_measured": false,
+  "uart_rx_dma_buffer": {
+    "address": "0x24000040",
+    "bytes": 1024,
+    "alignment": 32
+  },
+  "changed_files": [
+    "当前状态与下一步.md",
+    "夹爪与云台调试说明.md",
+    "Core/Inc/app_rtos.h",
+    "Core/Inc/control_uart.h",
+    "Core/Inc/debug_uart.h",
+    "Core/Inc/imu_uart.h",
+    "Core/Inc/servo_config.h",
+    "Core/Inc/servo.h",
+    "Core/Inc/stm32h7xx_hal_conf.h",
+    "Core/Src/app_rtos.c",
+    "Core/Src/control_uart.c",
+    "Core/Src/debug_uart.c",
+    "Core/Src/stm32h7xx_it.c",
+    "Core/Src/system_stm32h7xx.c",
+    "Core/Src/usart.c",
+    "MDK-ARM/rtos_memory.sct",
+    "MDK-ARM/TB6612.uvprojx",
+    "MDK-ARM/TB6612/TB6612.axf",
+    "MDK-ARM/TB6612/TB6612.hex",
+    "MDK-ARM/TB6612/TB6612.map",
+    "TB6612.ioc",
+    "tests/1khz_results.txt",
+    "tests/chassis_hook_results.txt",
+    "tests/chassis_results.txt",
+    "tests/check_project.ps1",
+    "tests/command_hook_results.txt",
+    "tests/command_results.txt",
+    "tests/equivalence_10ms_results.txt",
+    "tests/equivalence_1ms_results.txt",
+    "tests/equivalence_2ms_results.txt",
+    "tests/mock_uart_hal.h",
+    "tests/response_results.txt",
+    "tests/results.txt",
+    "tests/rtos_results.txt",
+    "tests/run_tests.ps1",
+    "tests/serial_results.txt",
+    "tests/servo_results.txt",
+    "tests/test_dual_uart.c",
+    "tests/test_imu_uart.c",
+    "tests/test_rtos.c",
+    "tests/test_serial.c",
+    "tools/integrate_freertos.py"
+  ],
+  "new_files": [
+    "Core/Inc/uart_config.h",
+    "Core/Src/control_uart_rx.c",
+    "tests/test_uart_rx_dma.c",
+    "代码结构与响应优化_20261031.md"
+  ],
+  "post_validation_changes": "Documentation and comments in servo.h, servo_config.h and run_tests.ps1 only; no executable code or macro values changed after successful build and regression.",
+  "preserved_servo_pulses_us": {
+    "GRIPPER_OPEN_US": 1000,
+    "GRIPPER_CLOSE_US": 1450,
+    "GIMBAL_UP_US": 1500,
+    "GIMBAL_DOWN_US": 1000
+  },
+  "servo_config_before_comment_edit_matched_pre_optimization_backup": true
+}

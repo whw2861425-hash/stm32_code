@@ -1,0 +1,6 @@
+下载器（调试探针）：
+  - STM32 STLink  [005300515000000556305941]
+
+串口：
+  - COM3 - STMicroelectronics STLink Virtual COM Port (COM3)
+  - COM5 - USB 串行设备 (COM5)

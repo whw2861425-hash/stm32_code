@@ -1,0 +1,21 @@
+{
+  "sources": [
+    {
+      "title": "WITMOTION standard protocol SDK",
+      "url": "https://wit-motion.gitbook.io/witmotion-sdk/wit-standard-protocol/sdk/python_sdk-quick-start",
+      "used_for": "11-byte sensor packets and standard protocol framing"
+    },
+    {
+      "title": "WITMOTION standard protocol examples",
+      "url": "https://github.com/WITMOTION/WitStandardProtocol_JY901",
+      "used_for": "Manufacturer protocol reference"
+    },
+    {
+      "title": "Manufacturer six-axis module parameters",
+      "url": "https://wit-motion.cn/proztmz/37.html",
+      "used_for": "gyro/angle ranges and accumulated yaw-error limitation"
+    }
+  ],
+  "date": "2026-10-27",
+  "sensor_evidence": "No hardware data acquired; wire examples and tests are synthetic"
+}

@@ -1,0 +1,8 @@
+test_editing_config_reaches_control_and_odometry (__main__.AppConfigTests.test_editing_config_reaches_control_and_odometry) ... ok
+test_parameter_definitions_have_one_owner (__main__.AppConfigTests.test_parameter_definitions_have_one_owner) ... ok
+test_regeneration_restores_parameters_and_is_idempotent (__main__.AppConfigTests.test_regeneration_restores_parameters_and_is_idempotent) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.382s
+
+OK

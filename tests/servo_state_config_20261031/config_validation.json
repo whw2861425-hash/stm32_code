@@ -1,0 +1,26 @@
+[
+  {
+    "macro": "GRIPPER_OPEN_US",
+    "value": "0U",
+    "exit_code": 1,
+    "expected_error_found": true
+  },
+  {
+    "macro": "GRIPPER_CLOSE_US",
+    "value": "499U",
+    "exit_code": 1,
+    "expected_error_found": true
+  },
+  {
+    "macro": "GIMBAL_UP_US",
+    "value": "2501U",
+    "exit_code": 1,
+    "expected_error_found": true
+  },
+  {
+    "macro": "GIMBAL_DOWN_US",
+    "value": "65536U",
+    "exit_code": 1,
+    "expected_error_found": true
+  }
+]

@@ -1,0 +1,66 @@
+Invalid coresight component, cidr=0x0
+Invalid coresight component, cidr=0x0
+Error attempting to probe CoreSight component referenced by ROM table entry #5: Memory transfer fault (read) @ 0xe00f0fd0-0xe00f0fff
+{
+  "before": {
+    "uwTick": 2515246,
+    "g_uart2_rx_bytes": 3233,
+    "g_uart2_rx_errors": 4611,
+    "g_uart2_rx_gap_epoch": 4724,
+    "g_uart2_rx_dropped": 1437,
+    "g_uart2_last_error": 2,
+    "g_chassis_accepted": 135,
+    "g_chassis_rejected": 0,
+    "g_chassis_partial_timeouts": 0,
+    "cpu_halted": false,
+    "mode": 0,
+    "faults": 0,
+    "pwm": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "limits": [
+      1000,
+      1000,
+      1000,
+      1000
+    ]
+  },
+  "after": {
+    "uwTick": 2516497,
+    "g_uart2_rx_bytes": 3233,
+    "g_uart2_rx_errors": 4611,
+    "g_uart2_rx_gap_epoch": 4724,
+    "g_uart2_rx_dropped": 1437,
+    "g_uart2_last_error": 2,
+    "g_chassis_accepted": 135,
+    "g_chassis_rejected": 0,
+    "g_chassis_partial_timeouts": 0,
+    "cpu_halted": false,
+    "mode": 0,
+    "faults": 0,
+    "pwm": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "limits": [
+      1000,
+      1000,
+      1000,
+      1000
+    ]
+  },
+  "sent_stop_frames": 10,
+  "sent_bytes": 120,
+  "received_telemetry_bytes": 4096,
+  "runtime_serial": {
+    "device": "COM5",
+    "description": "USB 串行设备 (COM5)",
+    "serial_number": "123456"
+  },
+  "scope": "Only STOP transmitted; no movement, reset, halt or firmware changes"
+}

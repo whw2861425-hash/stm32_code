@@ -1,0 +1,5 @@
+{
+  "tests\\uart_live_receive_20261028\\retest.json": "30242e26cdf2cf69fddba1239bbaab4edfb7cc1a9376d73db96ebda5fe5cdc68",
+  "tools\\watch_uart_receive.py": "3b8a79a7c63fa27a45b12736c8cfc6f10848a8a21b6e98cd662c773c49e79fd0",
+  "MDK-ARM\\TB6612\\TB6612.hex": "d182cc33ff8a755e52f03a9d542172c08947ec1fd4b9a4d5da96f9346f52c11e"
+}

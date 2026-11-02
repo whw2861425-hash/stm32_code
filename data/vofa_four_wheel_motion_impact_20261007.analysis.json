@@ -1,0 +1,794 @@
+{
+  "source": "C:\\Users\\whw\\Documents\\vofa+（四轮新）.csv",
+  "source_sha256": "6b7d3783b087b82c796f34ed3152ccaae47b4e3e581c30ebf544887a35d43095",
+  "source_units": "rpm",
+  "source_channels": 32,
+  "encoder_distance_units": null,
+  "source_rows": 4100,
+  "valid_rows": 4100,
+  "excluded_rows": [],
+  "breaks": [
+    {
+      "csv_line": 3364,
+      "from_s": 67.259003,
+      "to_s": 69.859001,
+      "dt_s": 2.5999979999999994
+    }
+  ],
+  "response_analysis": "C:\\Users\\whw\\Desktop\\32\\TB6612\\data\\vofa_four_wheel_new_20261007.analysis.json",
+  "baseline_analysis": "C:\\Users\\whw\\Desktop\\32\\TB6612\\data\\vofa_four_wheel_20261007.analysis.json",
+  "baseline_source_sha256": "606006f3b0d53c4372fdec794fd51bf726a1fae64cc3e1574b3c1ae9959e63a2",
+  "confirmed_conditions": {
+    "kp": 700,
+    "ki_per_10ms": 370,
+    "slew_rpm_s": 780,
+    "four_wheels_raised": true,
+    "supply_unchanged": true,
+    "mechanics_unchanged": true,
+    "wheel_type": "mecanum",
+    "nominal_diameter_m": 0.065,
+    "position_goal": "centimetre level",
+    "sensors": "encoders only",
+    "geometry_and_roller_orientation": "awaiting measurement/confirmation",
+    "basis": "User replies in this chat, not fields in the CSV"
+  },
+  "model": {
+    "fit_window": "last ~3s of each complete active segment",
+    "frequency": "fixed at abs(target_RPM)/60",
+    "signal": "50Hz snapshots of 1ms raw encoder speed, not filtered speed",
+    "fit": "offset + sin(2*pi*f*t) + cos(2*pi*f*t)",
+    "position_amplitude_m": "raw_speed_amplitude_RPM * diameter_m / (120*f)",
+    "scope": "Fitted periodic term only; not measured ground motion or a total error bound",
+    "excluded_effects": [
+      "unfitted residual/harmonics",
+      "DC bias",
+      "startup/stop",
+      "1ms speed sampling aliasing",
+      "wheel slip",
+      "effective radius errors",
+      "unknown geometry and roller arrangement",
+      "encoder measurement artefacts"
+    ]
+  },
+  "groups": [
+    {
+      "target_rpm": 90.0,
+      "csv_first_line": 240,
+      "start_s": 4.799,
+      "stop_s": 9.799,
+      "nominal_frequency_hz": 1.5,
+      "fit_samples": 151,
+      "fit_duration_s": 3.0,
+      "raw_fit_coefficients_RPM": [
+        [
+          90.01147748985629,
+          90.10046829674408,
+          89.98006420655585,
+          89.917508553449
+        ],
+        [
+          -0.6359724690048547,
+          0.3555148429005684,
+          2.3254579826533925,
+          0.20269559633036086
+        ],
+        [
+          2.389806270323856,
+          0.2586052833324916,
+          -4.403025566934366,
+          -0.03408763982556604
+        ]
+      ],
+      "wheels": {
+        "A": {
+          "raw_fitted_amplitude_rpm": 2.472980992852826,
+          "raw_fit_variance_explained_fraction": 0.5750538996811139,
+          "fitted_position_amplitude_mm": 0.8930209140857427,
+          "fitted_position_peak_to_peak_mm": 1.7860418281714854,
+          "filtered_last_2s": {
+            "mean": 90.04855251,
+            "min": 86.873306,
+            "max": 92.177383,
+            "std": 1.6646250473685629,
+            "peak_to_peak": 5.304077000000007,
+            "samples": 100
+          },
+          "filtered_last_1s_peak_to_peak_rpm": 5.304077000000007,
+          "filtered_best_single_frequency_fit": {
+            "window_s": 3.0,
+            "samples": 151,
+            "method": "offset plus single sinusoid, 0.3..15Hz grid; frequency is descriptive, not root-cause proof",
+            "frequency_hz": 1.500000000000001,
+            "amplitude_rpm": 2.284013523787153,
+            "variance_explained_fraction": 0.944599540149382
+          },
+          "filtered_2pct_settle_s": null
+        },
+        "B": {
+          "raw_fitted_amplitude_rpm": 0.43962199227301413,
+          "raw_fit_variance_explained_fraction": 0.06496690789546333,
+          "fitted_position_amplitude_mm": 0.15875238609858844,
+          "fitted_position_peak_to_peak_mm": 0.3175047721971769,
+          "filtered_last_2s": {
+            "mean": 90.04034577,
+            "min": 89.758263,
+            "max": 90.333931,
+            "std": 0.11072494386251579,
+            "peak_to_peak": 0.5756680000000074,
+            "samples": 100
+          },
+          "filtered_last_1s_peak_to_peak_rpm": 0.5756680000000074,
+          "filtered_best_single_frequency_fit": {
+            "window_s": 3.0,
+            "samples": 151,
+            "method": "offset plus single sinusoid, 0.3..15Hz grid; frequency is descriptive, not root-cause proof",
+            "frequency_hz": 1.500000000000001,
+            "amplitude_rpm": 0.03460855430897782,
+            "variance_explained_fraction": 0.053320807938989745
+          },
+          "filtered_2pct_settle_s": 1.1599999999999993
+        },
+        "C": {
+          "raw_fitted_amplitude_rpm": 4.979396446575034,
+          "raw_fit_variance_explained_fraction": 0.7878944380539821,
+          "fitted_position_amplitude_mm": 1.798115383485429,
+          "fitted_position_peak_to_peak_mm": 3.596230766970858,
+          "filtered_last_2s": {
+            "mean": 90.08597234000001,
+            "min": 84.883125,
+            "max": 94.294487,
+            "std": 3.328533113024853,
+            "peak_to_peak": 9.411361999999997,
+            "samples": 100
+          },
+          "filtered_last_1s_peak_to_peak_rpm": 9.246308000000013,
+          "filtered_best_single_frequency_fit": {
+            "window_s": 3.0,
+            "samples": 151,
+            "method": "offset plus single sinusoid, 0.3..15Hz grid; frequency is descriptive, not root-cause proof",
+            "frequency_hz": 1.500000000000001,
+            "amplitude_rpm": 4.704486733846411,
+            "variance_explained_fraction": 0.966133338684718
+          },
+          "filtered_2pct_settle_s": null
+        },
+        "D": {
+          "raw_fitted_amplitude_rpm": 0.20554189830931824,
+          "raw_fit_variance_explained_fraction": 0.010696992072252276,
+          "fitted_position_amplitude_mm": 0.07422346327836493,
+          "fitted_position_peak_to_peak_mm": 0.14844692655672986,
+          "filtered_last_2s": {
+            "mean": 90.02398549000002,
+            "min": 89.657509,
+            "max": 90.239372,
+            "std": 0.12410386363538363,
+            "peak_to_peak": 0.5818629999999985,
+            "samples": 100
+          },
+          "filtered_last_1s_peak_to_peak_rpm": 0.5818629999999985,
+          "filtered_best_single_frequency_fit": {
+            "window_s": 3.0,
+            "samples": 151,
+            "method": "offset plus single sinusoid, 0.3..15Hz grid; frequency is descriptive, not root-cause proof",
+            "frequency_hz": 1.450000000000001,
+            "amplitude_rpm": 0.0965558604075691,
+            "variance_explained_fraction": 0.32176620489254415
+          },
+          "filtered_2pct_settle_s": 1.1999999999999993
+        }
+      },
+      "historical_comparisons": [
+        {
+          "channel": "A",
+          "old_csv_first_line": 1546,
+          "old_filtered_amplitude_rpm": 2.513673973680973,
+          "new_filtered_amplitude_rpm": 2.284013523787153,
+          "amplitude_change_pct": -9.13644539023133
+        },
+        {
+          "channel": "B",
+          "old_csv_first_line": 1546,
+          "old_filtered_amplitude_rpm": 0.034703256897118236,
+          "new_filtered_amplitude_rpm": 0.03460855430897782,
+          "amplitude_change_pct": -0.2728925081042721
+        },
+        {
+          "channel": "C",
+          "old_csv_first_line": 1546,
+          "old_filtered_amplitude_rpm": 4.748250374827256,
+          "new_filtered_amplitude_rpm": 4.704486733846411,
+          "amplitude_change_pct": -0.9216793034515725
+        },
+        {
+          "channel": "D",
+          "old_csv_first_line": 1546,
+          "old_filtered_amplitude_rpm": 0.06639303680214635,
+          "new_filtered_amplitude_rpm": 0.0965558604075691,
+          "amplitude_change_pct": 45.43070336624162
+        }
+      ]
+    },
+    {
+      "target_rpm": 90.0,
+      "csv_first_line": 732,
+      "start_s": 14.639,
+      "stop_s": 19.639,
+      "nominal_frequency_hz": 1.5,
+      "fit_samples": 151,
+      "fit_duration_s": 3.0,
+      "raw_fit_coefficients_RPM": [
+        [
+          90.10532639432218,
+          89.74324945095793,
+          90.01264487331709,
+          89.96249221754861
+        ],
+        [
+          -0.9703140379123545,
+          -0.07431750417574544,
+          4.122120885601058,
+          -0.1880794122779117
+        ],
+        [
+          1.9990084371033092,
+          -0.1257889945783963,
+          -2.4131293274260366,
+          0.023630670388183648
+        ]
+      ],
+      "wheels": {
+        "A": {
+          "raw_fitted_amplitude_rpm": 2.222058519431924,
+          "raw_fit_variance_explained_fraction": 0.5114829317234078,
+          "fitted_position_amplitude_mm": 0.8024100209059725,
+          "fitted_position_peak_to_peak_mm": 1.604820041811945,
+          "filtered_last_2s": {
+            "mean": 90.04150723000001,
+            "min": 87.049965,
+            "max": 92.087692,
+            "std": 1.5902598696570627,
+            "peak_to_peak": 5.037727000000004,
+            "samples": 100
+          },
+          "filtered_last_1s_peak_to_peak_rpm": 4.892600999999999,
+          "filtered_best_single_frequency_fit": {
+            "window_s": 3.0,
+            "samples": 151,
+            "method": "offset plus single sinusoid, 0.3..15Hz grid; frequency is descriptive, not root-cause proof",
+            "frequency_hz": 1.500000000000001,
+            "amplitude_rpm": 2.213347831079245,
+            "variance_explained_fraction": 0.9463097650881803
+          },
+          "filtered_2pct_settle_s": null
+        },
+        "B": {
+          "raw_fitted_amplitude_rpm": 0.14610257555551767,
+          "raw_fit_variance_explained_fraction": 0.0051936452068697125,
+          "fitted_position_amplitude_mm": 0.05275926339504805,
+          "fitted_position_peak_to_peak_mm": 0.1055185267900961,
+          "filtered_last_2s": {
+            "mean": 89.99928406,
+            "min": 89.730988,
+            "max": 90.167725,
+            "std": 0.09689417321210053,
+            "peak_to_peak": 0.4367370000000079,
+            "samples": 100
+          },
+          "filtered_last_1s_peak_to_peak_rpm": 0.3843390000000113,
+          "filtered_best_single_frequency_fit": {
+            "window_s": 3.0,
+            "samples": 151,
+            "method": "offset plus single sinusoid, 0.3..15Hz grid; frequency is descriptive, not root-cause proof",
+            "frequency_hz": 13.575000000000012,
+            "amplitude_rpm": 0.029060949336246485,
+            "variance_explained_fraction": 0.047058053878914374
+          },
+          "filtered_2pct_settle_s": 1.1800000000000015
+        },
+        "C": {
+          "raw_fitted_amplitude_rpm": 4.776512718123138,
+          "raw_fit_variance_explained_fraction": 0.7423718636706459,
+          "fitted_position_amplitude_mm": 1.7248518148777998,
+          "fitted_position_peak_to_peak_mm": 3.4497036297555996,
+          "filtered_last_2s": {
+            "mean": 90.04890192000002,
+            "min": 84.820023,
+            "max": 94.341812,
+            "std": 3.3819814532831014,
+            "peak_to_peak": 9.521788999999998,
+            "samples": 100
+          },
+          "filtered_last_1s_peak_to_peak_rpm": 9.275985000000006,
+          "filtered_best_single_frequency_fit": {
+            "window_s": 3.0,
+            "samples": 151,
+            "method": "offset plus single sinusoid, 0.3..15Hz grid; frequency is descriptive, not root-cause proof",
+            "frequency_hz": 1.500000000000001,
+            "amplitude_rpm": 4.701309620903907,
+            "variance_explained_fraction": 0.9661500609664223
+          },
+          "filtered_2pct_settle_s": null
+        },
+        "D": {
+          "raw_fitted_amplitude_rpm": 0.18955810166225992,
+          "raw_fit_variance_explained_fraction": 0.006884162736285004,
+          "fitted_position_amplitude_mm": 0.06845153671137164,
+          "fitted_position_peak_to_peak_mm": 0.13690307342274327,
+          "filtered_last_2s": {
+            "mean": 90.00607617000001,
+            "min": 89.723488,
+            "max": 90.234253,
+            "std": 0.11036463526230245,
+            "peak_to_peak": 0.5107649999999921,
+            "samples": 100
+          },
+          "filtered_last_1s_peak_to_peak_rpm": 0.5107649999999921,
+          "filtered_best_single_frequency_fit": {
+            "window_s": 3.0,
+            "samples": 151,
+            "method": "offset plus single sinusoid, 0.3..15Hz grid; frequency is descriptive, not root-cause proof",
+            "frequency_hz": 1.450000000000001,
+            "amplitude_rpm": 0.06984155366204184,
+            "variance_explained_fraction": 0.2101277366767209
+          },
+          "filtered_2pct_settle_s": 1.2200000000000006
+        }
+      },
+      "historical_comparisons": [
+        {
+          "channel": "A",
+          "old_csv_first_line": 1546,
+          "old_filtered_amplitude_rpm": 2.513673973680973,
+          "new_filtered_amplitude_rpm": 2.213347831079245,
+          "amplitude_change_pct": -11.947696707936084
+        },
+        {
+          "channel": "B",
+          "old_csv_first_line": 1546,
+          "old_filtered_amplitude_rpm": 0.034703256897118236,
+          "new_filtered_amplitude_rpm": 0.029060949336246485,
+          "amplitude_change_pct": -16.25872631378379
+        },
+        {
+          "channel": "C",
+          "old_csv_first_line": 1546,
+          "old_filtered_amplitude_rpm": 4.748250374827256,
+          "new_filtered_amplitude_rpm": 4.701309620903907,
+          "amplitude_change_pct": -0.9885905379422355
+        },
+        {
+          "channel": "D",
+          "old_csv_first_line": 1546,
+          "old_filtered_amplitude_rpm": 0.06639303680214635,
+          "new_filtered_amplitude_rpm": 0.06984155366204184,
+          "amplitude_change_pct": 5.194094179141384
+        }
+      ]
+    },
+    {
+      "target_rpm": -90.0,
+      "csv_first_line": 1378,
+      "start_s": 27.559,
+      "stop_s": 32.558998,
+      "nominal_frequency_hz": 1.5,
+      "fit_samples": 150,
+      "fit_duration_s": 2.980000999999998,
+      "raw_fit_coefficients_RPM": [
+        [
+          -90.01155975015887,
+          -89.8792777607232,
+          -90.07300354692792,
+          -90.04439219177631
+        ],
+        [
+          -0.9703266220510687,
+          0.06907430060317293,
+          5.5662319481697295,
+          -0.11850831065813601
+        ],
+        [
+          -1.2264157600140613,
+          -0.16211609232807597,
+          -0.01355337167793036,
+          0.004270899806374722
+        ]
+      ],
+      "wheels": {
+        "A": {
+          "raw_fitted_amplitude_rpm": 1.5638508144551082,
+          "raw_fit_variance_explained_fraction": 0.3534488949244574,
+          "fitted_position_amplitude_mm": 0.5647239052199001,
+          "fitted_position_peak_to_peak_mm": 1.1294478104398002,
+          "filtered_last_2s": {
+            "mean": -90.04245040999999,
+            "min": -91.278687,
+            "max": -88.200996,
+            "std": 0.9356857593545825,
+            "peak_to_peak": 3.0776910000000015,
+            "samples": 100
+          },
+          "filtered_last_1s_peak_to_peak_rpm": 2.8416519999999963,
+          "filtered_best_single_frequency_fit": {
+            "window_s": 2.980000999999998,
+            "samples": 150,
+            "method": "offset plus single sinusoid, 0.3..15Hz grid; frequency is descriptive, not root-cause proof",
+            "frequency_hz": 1.500000000000001,
+            "amplitude_rpm": 1.281354749388547,
+            "variance_explained_fraction": 0.9451908659772804
+          },
+          "filtered_2pct_settle_s": 2.4400009999999988
+        },
+        "B": {
+          "raw_fitted_amplitude_rpm": 0.1762182918869172,
+          "raw_fit_variance_explained_fraction": 0.010486898954078727,
+          "fitted_position_amplitude_mm": 0.06363438318138677,
+          "fitted_position_peak_to_peak_mm": 0.12726876636277354,
+          "filtered_last_2s": {
+            "mean": -90.05094261999999,
+            "min": -90.344658,
+            "max": -89.894066,
+            "std": 0.09835039226579441,
+            "peak_to_peak": 0.4505920000000003,
+            "samples": 100
+          },
+          "filtered_last_1s_peak_to_peak_rpm": 0.3900909999999982,
+          "filtered_best_single_frequency_fit": {
+            "window_s": 2.980000999999998,
+            "samples": 150,
+            "method": "offset plus single sinusoid, 0.3..15Hz grid; frequency is descriptive, not root-cause proof",
+            "frequency_hz": 1.4750000000000012,
+            "amplitude_rpm": 0.07386353245574898,
+            "variance_explained_fraction": 0.224148092745729
+          },
+          "filtered_2pct_settle_s": 1.1799999999999997
+        },
+        "C": {
+          "raw_fitted_amplitude_rpm": 5.566248448884511,
+          "raw_fit_variance_explained_fraction": 0.7991326167734278,
+          "fitted_position_amplitude_mm": 2.0100341620971847,
+          "fitted_position_peak_to_peak_mm": 4.020068324194369,
+          "filtered_last_2s": {
+            "mean": -90.03146568000003,
+            "min": -94.659538,
+            "max": -83.862663,
+            "std": 3.8408592422312147,
+            "peak_to_peak": 10.796875,
+            "samples": 100
+          },
+          "filtered_last_1s_peak_to_peak_rpm": 10.679869999999994,
+          "filtered_best_single_frequency_fit": {
+            "window_s": 2.980000999999998,
+            "samples": 150,
+            "method": "offset plus single sinusoid, 0.3..15Hz grid; frequency is descriptive, not root-cause proof",
+            "frequency_hz": 1.500000000000001,
+            "amplitude_rpm": 5.370907822013798,
+            "variance_explained_fraction": 0.971822042009548
+          },
+          "filtered_2pct_settle_s": null
+        },
+        "D": {
+          "raw_fitted_amplitude_rpm": 0.1185852447828201,
+          "raw_fit_variance_explained_fraction": 0.0028093665309036897,
+          "fitted_position_amplitude_mm": 0.04282244950490727,
+          "fitted_position_peak_to_peak_mm": 0.08564489900981453,
+          "filtered_last_2s": {
+            "mean": -90.01203216,
+            "min": -90.215416,
+            "max": -89.769989,
+            "std": 0.10953674427494423,
+            "peak_to_peak": 0.44542700000000934,
+            "samples": 100
+          },
+          "filtered_last_1s_peak_to_peak_rpm": 0.36895800000000634,
+          "filtered_best_single_frequency_fit": {
+            "window_s": 2.980000999999998,
+            "samples": 150,
+            "method": "offset plus single sinusoid, 0.3..15Hz grid; frequency is descriptive, not root-cause proof",
+            "frequency_hz": 3.025000000000002,
+            "amplitude_rpm": 0.049270554597416916,
+            "variance_explained_fraction": 0.11074571117201826
+          },
+          "filtered_2pct_settle_s": 1.2199989999999978
+        }
+      },
+      "historical_comparisons": [
+        {
+          "channel": "A",
+          "old_csv_first_line": 2325,
+          "old_filtered_amplitude_rpm": 1.7014614835931925,
+          "new_filtered_amplitude_rpm": 1.281354749388547,
+          "amplitude_change_pct": -24.690934132546605
+        },
+        {
+          "channel": "B",
+          "old_csv_first_line": 2325,
+          "old_filtered_amplitude_rpm": 0.02216027092709054,
+          "new_filtered_amplitude_rpm": 0.07386353245574898,
+          "amplitude_change_pct": 233.3151146877546
+        },
+        {
+          "channel": "C",
+          "old_csv_first_line": 2325,
+          "old_filtered_amplitude_rpm": 5.274803883514707,
+          "new_filtered_amplitude_rpm": 5.370907822013798,
+          "amplitude_change_pct": 1.8219433484426562
+        },
+        {
+          "channel": "D",
+          "old_csv_first_line": 2325,
+          "old_filtered_amplitude_rpm": 0.08744205500974184,
+          "new_filtered_amplitude_rpm": 0.049270554597416916,
+          "amplitude_change_pct": -43.653480476953874
+        }
+      ]
+    },
+    {
+      "target_rpm": -180.0,
+      "csv_first_line": 2158,
+      "start_s": 43.159,
+      "stop_s": 48.159,
+      "nominal_frequency_hz": 3.0,
+      "fit_samples": 151,
+      "fit_duration_s": 3.0,
+      "raw_fit_coefficients_RPM": [
+        [
+          -179.9851769837842,
+          -180.07531882560588,
+          -180.26297695122437,
+          -180.03921319359614
+        ],
+        [
+          1.5895460246680673,
+          0.25731595257547635,
+          1.3215949139412158,
+          0.11967935836948809
+        ],
+        [
+          -0.22425244859497973,
+          0.09472166648142585,
+          4.503934634884123,
+          -0.04044176698734718
+        ]
+      ],
+      "wheels": {
+        "A": {
+          "raw_fitted_amplitude_rpm": 1.6052868046672844,
+          "raw_fit_variance_explained_fraction": 0.3122907943872364,
+          "fitted_position_amplitude_mm": 0.28984345084270413,
+          "fitted_position_peak_to_peak_mm": 0.5796869016854083,
+          "filtered_last_2s": {
+            "mean": -180.04973874999996,
+            "min": -181.325836,
+            "max": -178.421295,
+            "std": 0.9732906228622409,
+            "peak_to_peak": 2.904541000000023,
+            "samples": 100
+          },
+          "filtered_last_1s_peak_to_peak_rpm": 2.7262119999999754,
+          "filtered_best_single_frequency_fit": {
+            "window_s": 3.0,
+            "samples": 151,
+            "method": "offset plus single sinusoid, 0.3..15Hz grid; frequency is descriptive, not root-cause proof",
+            "frequency_hz": 3.000000000000002,
+            "amplitude_rpm": 1.3314769792524348,
+            "variance_explained_fraction": 0.9642009406063256
+          },
+          "filtered_2pct_settle_s": 1.220002000000001
+        },
+        "B": {
+          "raw_fitted_amplitude_rpm": 0.27419645065325565,
+          "raw_fit_variance_explained_fraction": 0.012217909075867728,
+          "fitted_position_amplitude_mm": 0.049507692479060054,
+          "fitted_position_peak_to_peak_mm": 0.09901538495812011,
+          "filtered_last_2s": {
+            "mean": -180.00361066000002,
+            "min": -180.385727,
+            "max": -179.68895,
+            "std": 0.13840888872202017,
+            "peak_to_peak": 0.6967769999999973,
+            "samples": 100
+          },
+          "filtered_last_1s_peak_to_peak_rpm": 0.5654749999999922,
+          "filtered_best_single_frequency_fit": {
+            "window_s": 3.0,
+            "samples": 151,
+            "method": "offset plus single sinusoid, 0.3..15Hz grid; frequency is descriptive, not root-cause proof",
+            "frequency_hz": 3.000000000000002,
+            "amplitude_rpm": 0.12847700192234424,
+            "variance_explained_fraction": 0.40408360410385535
+          },
+          "filtered_2pct_settle_s": 1.239998
+        },
+        "C": {
+          "raw_fitted_amplitude_rpm": 4.693830025881217,
+          "raw_fit_variance_explained_fraction": 0.36709591078369663,
+          "fitted_position_amplitude_mm": 0.847497088006331,
+          "fitted_position_peak_to_peak_mm": 1.694994176012662,
+          "filtered_last_2s": {
+            "mean": -180.05771959999998,
+            "min": -184.399338,
+            "max": -175.683472,
+            "std": 2.960554942105078,
+            "peak_to_peak": 8.715866000000005,
+            "samples": 100
+          },
+          "filtered_last_1s_peak_to_peak_rpm": 8.394195999999994,
+          "filtered_best_single_frequency_fit": {
+            "window_s": 3.0,
+            "samples": 151,
+            "method": "offset plus single sinusoid, 0.3..15Hz grid; frequency is descriptive, not root-cause proof",
+            "frequency_hz": 2.9750000000000023,
+            "amplitude_rpm": 4.148277002491054,
+            "variance_explained_fraction": 0.9852554805995938
+          },
+          "filtered_2pct_settle_s": null
+        },
+        "D": {
+          "raw_fitted_amplitude_rpm": 0.12632769030102325,
+          "raw_fit_variance_explained_fraction": 0.001509832455590776,
+          "fitted_position_amplitude_mm": 0.022809166304351425,
+          "fitted_position_peak_to_peak_mm": 0.04561833260870285,
+          "filtered_last_2s": {
+            "mean": -180.01665952,
+            "min": -180.314941,
+            "max": -179.569107,
+            "std": 0.1497873715097822,
+            "peak_to_peak": 0.7458340000000021,
+            "samples": 100
+          },
+          "filtered_last_1s_peak_to_peak_rpm": 0.5336149999999975,
+          "filtered_best_single_frequency_fit": {
+            "window_s": 3.0,
+            "samples": 151,
+            "method": "offset plus single sinusoid, 0.3..15Hz grid; frequency is descriptive, not root-cause proof",
+            "frequency_hz": 3.000000000000002,
+            "amplitude_rpm": 0.12013813687999798,
+            "variance_explained_fraction": 0.3001776422417419
+          },
+          "filtered_2pct_settle_s": 1.239998
+        }
+      },
+      "historical_comparisons": []
+    },
+    {
+      "target_rpm": 300.0,
+      "csv_first_line": 2963,
+      "start_s": 59.258999,
+      "stop_s": 64.259003,
+      "nominal_frequency_hz": 5.0,
+      "fit_samples": 151,
+      "fit_duration_s": 2.999999999999993,
+      "raw_fit_coefficients_RPM": [
+        [
+          300.11199276595306,
+          300.13110593247586,
+          300.05029322339675,
+          299.92171167086286
+        ],
+        [
+          2.671653571599543,
+          -0.19925582731279368,
+          5.994892133323151,
+          0.12687254451283358
+        ],
+        [
+          0.11446103555646525,
+          -0.1136089004129941,
+          1.457303213251116,
+          -0.397384769461573
+        ]
+      ],
+      "wheels": {
+        "A": {
+          "raw_fitted_amplitude_rpm": 2.6741043613332023,
+          "raw_fit_variance_explained_fraction": 0.3495568069973737,
+          "fitted_position_amplitude_mm": 0.2896946391444303,
+          "fitted_position_peak_to_peak_mm": 0.5793892782888606,
+          "filtered_last_2s": {
+            "mean": 300.05192503000006,
+            "min": 297.978394,
+            "max": 302.118774,
+            "std": 1.3561635791837612,
+            "peak_to_peak": 4.140379999999993,
+            "samples": 100
+          },
+          "filtered_last_1s_peak_to_peak_rpm": 4.107146999999998,
+          "filtered_best_single_frequency_fit": {
+            "window_s": 2.999999999999993,
+            "samples": 151,
+            "method": "offset plus single sinusoid, 0.3..15Hz grid; frequency is descriptive, not root-cause proof",
+            "frequency_hz": 5.000000000000004,
+            "amplitude_rpm": 1.8913679768108453,
+            "variance_explained_fraction": 0.9744241649162995
+          },
+          "filtered_2pct_settle_s": 1.400000999999996
+        },
+        "B": {
+          "raw_fitted_amplitude_rpm": 0.22936840883424958,
+          "raw_fit_variance_explained_fraction": 0.002824392762501571,
+          "fitted_position_amplitude_mm": 0.024848244290377037,
+          "fitted_position_peak_to_peak_mm": 0.049696488580754074,
+          "filtered_last_2s": {
+            "mean": 300.06231571,
+            "min": 299.538361,
+            "max": 300.554504,
+            "std": 0.19884010332653101,
+            "peak_to_peak": 1.0161429999999996,
+            "samples": 100
+          },
+          "filtered_last_1s_peak_to_peak_rpm": 0.9644470000000069,
+          "filtered_best_single_frequency_fit": {
+            "window_s": 2.999999999999993,
+            "samples": 151,
+            "method": "offset plus single sinusoid, 0.3..15Hz grid; frequency is descriptive, not root-cause proof",
+            "frequency_hz": 0.9000000000000006,
+            "amplitude_rpm": 0.17057471709359903,
+            "variance_explained_fraction": 0.24921617695575649
+          },
+          "filtered_2pct_settle_s": 1.380001
+        },
+        "C": {
+          "raw_fitted_amplitude_rpm": 6.169478450041934,
+          "raw_fit_variance_explained_fraction": 0.5186399950192897,
+          "fitted_position_amplitude_mm": 0.6683601654212096,
+          "fitted_position_peak_to_peak_mm": 1.3367203308424191,
+          "filtered_last_2s": {
+            "mean": 300.05040194000003,
+            "min": 295.25769,
+            "max": 304.310425,
+            "std": 2.9835360060908522,
+            "peak_to_peak": 9.052734999999984,
+            "samples": 100
+          },
+          "filtered_last_1s_peak_to_peak_rpm": 8.814849999999979,
+          "filtered_best_single_frequency_fit": {
+            "window_s": 2.999999999999993,
+            "samples": 151,
+            "method": "offset plus single sinusoid, 0.3..15Hz grid; frequency is descriptive, not root-cause proof",
+            "frequency_hz": 5.000000000000004,
+            "amplitude_rpm": 4.186711766350355,
+            "variance_explained_fraction": 0.9881379247366949
+          },
+          "filtered_2pct_settle_s": 1.5800020000000004
+        },
+        "D": {
+          "raw_fitted_amplitude_rpm": 0.4171466139754564,
+          "raw_fit_variance_explained_fraction": 0.009306200031580003,
+          "fitted_position_amplitude_mm": 0.04519088318067444,
+          "fitted_position_peak_to_peak_mm": 0.09038176636134888,
+          "filtered_last_2s": {
+            "mean": 300.0564862500001,
+            "min": 299.298553,
+            "max": 300.571808,
+            "std": 0.2603367581658172,
+            "peak_to_peak": 1.2732549999999492,
+            "samples": 100
+          },
+          "filtered_last_1s_peak_to_peak_rpm": 1.1274719999999547,
+          "filtered_best_single_frequency_fit": {
+            "window_s": 2.999999999999993,
+            "samples": 151,
+            "method": "offset plus single sinusoid, 0.3..15Hz grid; frequency is descriptive, not root-cause proof",
+            "frequency_hz": 5.025000000000004,
+            "amplitude_rpm": 0.2548503547146217,
+            "variance_explained_fraction": 0.4177719644797845
+          },
+          "filtered_2pct_settle_s": 1.3399999999999963
+        }
+      },
+      "historical_comparisons": []
+    }
+  ],
+  "maximum_recorded_pwm_permille": 679.0,
+  "faults": [
+    0
+  ],
+  "fault_channels": [
+    0
+  ],
+  "decision": {
+    "advance_to": "low-speed floor distance calibration with cumulative encoder travel",
+    "basis": "No recorded fault/saturation/runaway, repeatable per-revolution ripple, small fitted periodic displacement",
+    "not_established": "centimetre absolute positioning, mechanical root cause, floor load/slip behaviour"
+  }
+}

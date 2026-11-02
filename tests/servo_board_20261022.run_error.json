@@ -1,0 +1,10 @@
+{
+  "date": "2026-10-22",
+  "engine_status": "TEST_PASSED",
+  "engine_exit_code": 0,
+  "wrapper_exit_code": 1,
+  "reason": "NameError: Path not imported during final SHA256 evidence export",
+  "firmware_changed_for_fix": false,
+  "board_cleanup": "Both servo CCRs 0, wheels idle, CFSR/HFSR/overruns 0; see servo_board_20261022.json",
+  "retest_output": "tests/servo_board_retest_20261022.json"
+}

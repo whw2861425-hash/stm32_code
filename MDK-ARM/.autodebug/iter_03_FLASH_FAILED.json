@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-10-18 17:16:31",
+  "iteration": 3,
+  "project_path": "C:\\Users\\whw\\Desktop\\32\\TB6612\\MDK-ARM\\TB6612.uvprojx",
+  "status": "FLASH_FAILED",
+  "summary": "烧录失败：Waiting for a debug probe matching unique ID '005300515000000556305941' to be connected...",
+  "signature": "FLASH|Waiting for a debug probe matching unique ID '005300515000000556305941' to be co",
+  "compiler_errors": [],
+  "fault_diagnostics": null,
+  "source_context": null,
+  "serial_log_tail": "",
+  "next_actions": [
+    "确认调试探针（CMSIS-DAP / ST-Link / DAPLink）已插好，且未被 Keil IDE、STM32CubeProgrammer 等占用。",
+    "确认 SWDIO / SWCLK / GND / 3V3 四线接线正确，目标板已独立供电。",
+    "若固件把 SWD 引脚复用成了普通 IO，请保持 connect_mode: under-reset，或按住复位再烧录。",
+    "芯片被读保护（RDP Level 1）时需先整片擦除解锁。"
+  ],
+  "repeated_failure": false,
+  "source_unchanged": false,
+  "ai_repair_prompt": "# STM32 烧录失败报告（迭代 3）\n**项目**: `C:\\Users\\whw\\Desktop\\32\\TB6612\\MDK-ARM\\TB6612.uvprojx`\n**失败信息**: `Waiting for a debug probe matching unique ID '005300515000000556305941' to be connected...`\n**当前可见探针**: 无\n\n## 处理建议\n1. 确认调试探针（CMSIS-DAP / ST-Link / DAPLink）已插好，且未被 Keil IDE、STM32CubeProgrammer 等占用。\n2. 确认 SWDIO / SWCLK / GND / 3V3 四线接线正确，目标板已独立供电。\n3. 若固件把 SWD 引脚复用成了普通 IO，请保持 connect_mode: under-reset，或按住复位再烧录。\n4. 芯片被读保护（RDP Level 1）时需先整片擦除解锁。\n\n> 注意：烧录未成功时本轮不产生任何运行时结论，**严禁**把上一版固件的行为当作本次修改的验证结果。"
+}

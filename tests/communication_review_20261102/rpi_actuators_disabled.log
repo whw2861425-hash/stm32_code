@@ -1,0 +1,23 @@
+RPI PASS 01 direct NAV after boot, forced-zero STOP speeds and body-forward command conversion
+RPI PASS 02 duplicate target renewals, mode changes and sequence wrap
+RPI PASS 03 CRC/enum rejection never refreshes the independent 200ms deadline
+RPI PASS 04 timeout/debug stop cancels queued commands; subsequent fresh NAV needs no private handshake
+RPI PASS 05 coalesced STOP then NAV processed in wire order
+RPI PASS 06 motor faults and an active manual client prevent motion
+RPI PASS 07 compile-time actuator disable prevents all output requests
+RPI PASS 08 UART continuity gaps cannot splice a valid command
+RPI PASS 09 watchdog uint32 wrap boundary
+RPI PASS 10 active boot telemetry, forward/left position, retained heading zero and 50Hz pacing
+RPI PASS 11 busy TX does not consume sequence, stale ADC and nonfinite pose are bounded
+RPI PASS 12 measured wheel inverse kinematics for current forward speed and yaw rate at v2 offsets
+RPI PASS 13 idle STOP heartbeat does not repeatedly flush debug recording commands
+RPI PASS 14 fresh fused angular rate uses the v2 23-byte state format
+RPI PASS 15 combined and int16-extreme commands pass unchanged through real wheel mapping
+RPI PASS 16 state rounding keeps ties away from zero and saturates signed 32-bit boundaries
+RPI PASS 17 v2 standard command axes, lateral-only changes bypass keepalive, STOP ignores all axes
+RPI PASS 18 actual left/right and combined feedback; position axes remain forward/left
+RPI PASS 19 combined and lateral speeds above the old wheel limit remain unscaled
+RPI PASS 20 legacy and unknown frames cannot move or renew heartbeat
+RPI PASS 21 coalesced NAV then STOP ends stopped
+RPI PASS 22 flags reflect applied code state, HOLD/timeout retain it, failed actions cannot report success
+RPI PASS 23 all signed int16 three-axis extremes accepted without scaling

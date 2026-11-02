@@ -1,0 +1,57 @@
+{"selected_serial_device": "STMicroelectronics STLink Virtual COM Port (COM3)", "runtime_port": "COM3", "hwid": "USB VID:PID=0483:374B SER=005300515000000556305941 LOCATION=1-3:x.2"}
+
+===============================================================
+STM32 ȫ�Զ������ջ�
+  ���̣�C:\Users\whw\Desktop\32\TB6612\MDK-ARM\TB6612.uvprojx
+  оƬ��stm32h743xx
+  ģʽ�����֣��� AI �༭��������
+  Ԥ�㣺����Զ��޸� 5 ��
+===============================================================
+
+>>> [�� 1 ��] ���� 1/4  ������ Keil ���� ...
+[+] ����ͨ��  0 Error��0 Warning����ʱ 5.2s
+    �̼��ļ���C:\Users\whw\Desktop\32\TB6612\MDK-ARM\TB6612\TB6612.axf
+
+>>> [�� 1 ��] ���� 2/4  ������¼�����ӣ��������� CPU ͣס���ܣ�...
+[---|---|---|---|---|---|---|---|---|----]
+[========================================]
+[---|---|---|---|---|---|---|---|---|----]
+[========================================]
+[+] ��¼�ɹ��������� 005300515000000556305941��оƬ stm32h743xx����CPU ��ͣ�ڸ�λ��ڵȴ����С�
+
+>>> [�� 1 ��] ���� 3/4  �ȴ򿪴��ڼ������ٷ� CPU ���� ...
+[+] �Ѽ������� COM3 @ 115200
+{"name": "timer_and_pin_configuration", "registers": {"cr1": 129, "ccmr1": 26728, "ccer": 17, "psc": 199, "arr": 19999}, "gpiob_moder": 2952769215, "gpiob_afrh": 570425344}
+{"name": "boot_no_pulses", "commanded_us": [0, 0], "gpio_observations": [{"high": 0, "low": 33, "stable_matches": 33, "ambiguous": 0}, {"high": 0, "low": 33, "stable_matches": 33, "ambiguous": 0}]}
+{"name": "channel_0_1500", "commanded_us": [1500, 0], "gpio_observations": [{"high": 7, "low": 80, "stable_matches": 63, "ambiguous": 24}, {"high": 0, "low": 87, "stable_matches": 87, "ambiguous": 0}]}
+{"name": "channel_0_1400", "commanded_us": [1400, 0], "gpio_observations": [{"high": 3, "low": 82, "stable_matches": 69, "ambiguous": 16}, {"high": 0, "low": 85, "stable_matches": 85, "ambiguous": 0}]}
+{"name": "channel_0_1600", "commanded_us": [1600, 0], "gpio_observations": [{"high": 6, "low": 80, "stable_matches": 65, "ambiguous": 21}, {"high": 0, "low": 86, "stable_matches": 86, "ambiguous": 0}]}
+{"name": "channel_0_1500", "commanded_us": [1500, 0], "gpio_observations": [{"high": 7, "low": 79, "stable_matches": 65, "ambiguous": 21}, {"high": 0, "low": 86, "stable_matches": 86, "ambiguous": 0}]}
+{"name": "channel_0_disabled", "commanded_us": [0, 0], "gpio_observations": [{"high": 0, "low": 32, "stable_matches": 32, "ambiguous": 0}, {"high": 0, "low": 32, "stable_matches": 32, "ambiguous": 0}]}
+{"name": "channel_1_1500", "commanded_us": [0, 1500], "gpio_observations": [{"high": 0, "low": 86, "stable_matches": 86, "ambiguous": 0}, {"high": 6, "low": 80, "stable_matches": 61, "ambiguous": 25}]}
+{"name": "channel_1_1400", "commanded_us": [0, 1400], "gpio_observations": [{"high": 0, "low": 87, "stable_matches": 87, "ambiguous": 0}, {"high": 4, "low": 83, "stable_matches": 65, "ambiguous": 22}]}
+{"name": "channel_1_1600", "commanded_us": [0, 1600], "gpio_observations": [{"high": 0, "low": 86, "stable_matches": 86, "ambiguous": 0}, {"high": 10, "low": 76, "stable_matches": 59, "ambiguous": 27}]}
+{"name": "channel_1_1500", "commanded_us": [0, 1500], "gpio_observations": [{"high": 0, "low": 87, "stable_matches": 87, "ambiguous": 0}, {"high": 3, "low": 84, "stable_matches": 63, "ambiguous": 24}]}
+{"name": "channel_1_disabled", "commanded_us": [0, 0], "gpio_observations": [{"high": 0, "low": 34, "stable_matches": 34, "ambiguous": 0}, {"high": 0, "low": 34, "stable_matches": 34, "ambiguous": 0}]}
+{"name": "both_independent", "commanded_us": [1400, 1600], "gpio_observations": [{"high": 6, "low": 81, "stable_matches": 65, "ambiguous": 22}, {"high": 5, "low": 82, "stable_matches": 65, "ambiguous": 22}]}
+{"name": "analog_stop_preserves_digital", "commanded_us": [0, 1600], "gpio_observations": [{"high": 0, "low": 87, "stable_matches": 87, "ambiguous": 0}, {"high": 6, "low": 81, "stable_matches": 62, "ambiguous": 25}]}
+{"name": "digital_stop_preserves_analog", "commanded_us": [1500, 0], "gpio_observations": [{"high": 7, "low": 80, "stable_matches": 63, "ambiguous": 24}, {"high": 0, "low": 87, "stable_matches": 87, "ambiguous": 0}]}
+{"name": "invalid_mailboxes_rejected", "cases": 8, "invalid_requests": 8}
+  [MCU] [ALL TESTS PASSED] host control suite; firmware idle checks OK
+
+>>> [�� 1 ��] ���� 4/4  �ж��������������ԭ�� ...
+    ʱ���Լ죺uwTick ʵ�� 1001.3 Hz��ӦΪ 1000 Hz��
+    ʱ���Լ죺xTickCount ʵ�� 1003.3 Hz��ӦΪ 1000 Hz��
+
+===============================================================
+[+] ʵ������ͨ�������յ�ͨ���źţ�[ALL TESTS PASSED]��
+===============================================================
+{"status": "TEST_PASSED", "exit_code": 0, "report_path": "C:\\Users\\whw\\Desktop\\32\\TB6612\\MDK-ARM\\diagnostic_report.json"}
+Traceback (most recent call last):
+  File "C:\Users\whw\Desktop\32\TB6612\tools\autodebug_servo_test.py", line 316, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\whw\Desktop\32\TB6612\tools\autodebug_servo_test.py", line 308, in main
+    output.with_suffix('.diagnostic.json'), Path(__file__),
+                                            ^^^^
+NameError: name 'Path' is not defined. Did you mean: 'paths'?

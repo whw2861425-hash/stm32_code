@@ -1,0 +1,8 @@
+{
+  "status": "BUILD_FAILED",
+  "errors": [],
+  "warnings": 0,
+  "axf": null,
+  "seconds": 4.9,
+  "failure_reason": "Build produced no image at C:\\Users\\whw\\Desktop\\32\\TB6612\\MDK-ARM\\TB6612\\TB6612.axf"
+}

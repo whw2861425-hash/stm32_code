@@ -1,0 +1,36 @@
+{
+  "changed_core": [
+    "Core/Inc/fused_odometry.h",
+    "Core/Inc/imu_uart.h",
+    "Core/Inc/imu_uart_config.h",
+    "Core/Src/app_rtos.c",
+    "Core/Src/fused_odometry.c",
+    "Core/Src/imu_uart.c",
+    "Core/Src/main.c"
+  ],
+  "gpio_ioc_and_keil_registration_unchanged": true,
+  "motor_servo_control_polarities_and_pi_unchanged": true,
+  "pi_and_csv_wire_format_unchanged": true,
+  "python_decoder_accepts_disabled_quality_bit": true,
+  "new_record_is_synthetic_not_hardware": true,
+  "changed_backed_up_files": [
+    "Core/Inc/fused_odometry.h",
+    "Core/Inc/imu_uart.h",
+    "Core/Inc/imu_uart_config.h",
+    "Core/Src/app_rtos.c",
+    "Core/Src/fused_odometry.c",
+    "Core/Src/imu_uart.c",
+    "Core/Src/main.c",
+    "tools/integrate_freertos.py",
+    "JY61P融合与里程记录说明_20261027.md",
+    "README.md",
+    "VOFA串口波形使用说明.md",
+    "串口通信协议与数据结构说明_20261026.md",
+    "当前状态与下一步.md",
+    "tests/run_tests.ps1",
+    "tests/check_project.ps1",
+    "MDK-ARM/TB6612/TB6612.axf",
+    "MDK-ARM/TB6612/TB6612.hex",
+    "MDK-ARM/TB6612/TB6612.map"
+  ]
+}

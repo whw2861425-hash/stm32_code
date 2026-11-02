@@ -1,0 +1,6 @@
+{
+  "tests/uart_live_receive_20261028/retest.json": "30242e26cdf2cf69fddba1239bbaab4edfb7cc1a9376d73db96ebda5fe5cdc68",
+  "tests/uart_live_receive_20261028/retest.log": "267e96848e3c1a78ccac3479bb672f85f0426d354ab078c37289bb48994622a3",
+  "tests/uart_live_receive_20261028/retest_summary.json": "b4c98a851aa6de313fc63306540fbb8281bff8e1bfece6d91890578d4d81fa42",
+  "串口实时收发检查_20261028.md": "81d74d7a430d2322ab8f4954278261fff45d8b7d771b1a94f7bbb5b970a84a31"
+}

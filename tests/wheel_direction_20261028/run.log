@@ -1,0 +1,6 @@
+Invalid coresight component, cidr=0x0
+Invalid coresight component, cidr=0x0
+Error attempting to probe CoreSight component referenced by ROM table entry #5: Memory transfer fault (read) @ 0xe00f0fd0-0xe00f0fff
+{"name": "idle_zero_outputs"}
+{"name": "open_loop_directions", "forward": [12934, 18872, 18315, 19257], "reverse": [-6332, -21586, -18061, -20154], "result_mask": 0}
+{"passed": true, "exit_code": 0, "error": null, "final_state": {"cpu_halted": false, "rtos_overruns": 0, "cfsr": 0, "hfsr": 0, "motor_mode": 0, "motor_faults": 0, "motor_pwm": [0, 0, 0, 0], "output_limits": [1000, 1000, 1000, 1000], "encoder_signs": [-1, 1, 1, -1], "servo_us": [0, 0, 0]}, "execution": "Attach without reset/halt/flash; existing firmware open-loop diagnostic", "conditions": "User confirmed all four wheels lifted and fixed", "device": {"description": "USB 串行设备 (COM5)", "serial_number": "123456", "runtime_port": "COM5"}, "max_output_permille": 200, "wheel_order": ["A rear-left", "B rear-right", "C front-right", "D front-left"]}

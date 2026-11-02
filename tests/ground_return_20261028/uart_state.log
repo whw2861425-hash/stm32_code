@@ -1,0 +1,53 @@
+Invalid coresight component, cidr=0x0
+Invalid coresight component, cidr=0x0
+Error attempting to probe CoreSight component referenced by ROM table entry #5: Memory transfer fault (read) @ 0xe00f0fd0-0xe00f0fff
+{
+  "handle": {
+    "RxXferSize": 1,
+    "RxXferCount": 1,
+    "RxISR": 134287249,
+    "gState": 33,
+    "RxState": 34,
+    "ErrorCode": 0
+  },
+  "elf_member_layout": {
+    "RxXferSize": {
+      "offset": 92,
+      "size": 2
+    },
+    "RxXferCount": {
+      "offset": 94,
+      "size": 2
+    },
+    "RxISR": {
+      "offset": 116,
+      "size": 4
+    },
+    "gState": {
+      "offset": 136,
+      "size": 4
+    },
+    "RxState": {
+      "offset": 140,
+      "size": 4
+    },
+    "ErrorCode": {
+      "offset": 144,
+      "size": 4
+    }
+  },
+  "usart2": {
+    "cr1": 45,
+    "cr3": 1,
+    "brr": 868,
+    "isr": 6426832
+  },
+  "pd6_mode": 2,
+  "pd6_af": 7,
+  "pd6_input": 1,
+  "usart2_nvic_enabled": true,
+  "cpu_halted": false,
+  "rtos_overruns": 0,
+  "cfsr": 0,
+  "hfsr": 0
+}
