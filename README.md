@@ -18,7 +18,7 @@
 | 电机接线与轮位 | [四路驱动接线](四路驱动接线.md)；最新极性以当前状态及源码为准 |
 | 拨码输入与主控供电滤波 | [原理图检查及引脚配置](引脚配置与供电滤波检查_20261101.md)；原始读取GPIO_ReadDipSwitches，供电电容为设计建议 |
 | 主机回归 | [tests/run_tests.ps1](tests/run_tests.ps1)；运行方式见测试索引 |
-| 最新固件与符号 | [HEX](MDK-ARM/TB6612/TB6612.hex)、[AXF](MDK-ARM/TB6612/TB6612.axf)、[MAP](MDK-ARM/TB6612/TB6612.map) |
+| 最新固件与符号 | [HEX](MDK-ARM/TB6612/TB6612.hex)；匹配HEX/AXF/MAP在[固件包](tests/communication_review_20261102/firmware_3c6d6419.zip)，解压后使用 |
 | 历史追溯与清理 | [archive/README.md](archive/README.md) |
 
 ## 目录
@@ -31,4 +31,4 @@
 
 2026-11-01较早的资料整理仅更新说明、归档零散记录并删除可重建文件；随后按用户要求完成了上文的应用重构。本轮没有操作硬件。完整历史数据、失败记录、源码及当前固件保留。
 
-Git版本与离线恢复方式见[备份说明](GitHub备份说明.md)。GitHub上传以Private可见性核验及远端提交哈希为准。
+用户已授权公开协作：[GitHub仓库](https://github.com/whw2861425-hash/-)。克隆、分支调试及离线恢复方式见[协作与备份说明](GitHub备份说明.md)；上传以远端提交哈希核对结果为准。
