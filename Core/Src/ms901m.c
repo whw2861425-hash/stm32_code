@@ -56,7 +56,6 @@ static void decode(MS901MParser *p, uint32_t now)
   if (id == 1 && n == 6) {
     for (unsigned i = 0; i < 3; ++i)
       p->sample.angle_rad[i] = i16(d + 2 * i) * pi / 32768.0;
-    p->sample.angle_rad[2] *= IMU_YAW_SIGN;
     p->sample.angle_ms = now;
     ++p->sample.angle_seq;
     p->sample.valid_mask |= MS901M_ANGLE;
@@ -69,7 +68,6 @@ static void decode(MS901MParser *p, uint32_t now)
       p->sample.gyro_rad_s[i] =
           i16(d + 6 + 2 * i) * (double)(250U << p->gyro_range) / 32768.0 * pi / 180.0;
     }
-    p->sample.gyro_rad_s[2] *= IMU_YAW_SIGN;
     p->sample.acceleration_ms = p->sample.gyro_ms = now;
     ++p->sample.gyro_seq;
     p->sample.valid_mask |= MS901M_ACCEL | MS901M_GYRO;

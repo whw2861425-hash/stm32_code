@@ -1,0 +1,3621 @@
+{
+  "plan": [
+    [
+      "right",
+      60,
+      0,
+      0,
+      1.15,
+      [
+        -1,
+        1,
+        -1,
+        1
+      ]
+    ],
+    [
+      "left",
+      -60,
+      0,
+      0,
+      1.15,
+      [
+        1,
+        -1,
+        1,
+        -1
+      ]
+    ],
+    [
+      "right_100",
+      100,
+      0,
+      0,
+      1.35,
+      [
+        -1,
+        1,
+        -1,
+        1
+      ]
+    ],
+    [
+      "left_100",
+      -100,
+      0,
+      0,
+      1.35,
+      [
+        1,
+        -1,
+        1,
+        -1
+      ]
+    ]
+  ],
+  "states": [
+    {
+      "phase": "preflight_stop",
+      "t": 1.0619999999998981,
+      "seq": 35,
+      "mode": 0,
+      "x_mm": 42,
+      "y_mm": -38,
+      "yaw_cdeg": -1247,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12551
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.0619999999998981,
+      "seq": 74,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12552
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.0619999999998981,
+      "seq": 75,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12551
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.0619999999998981,
+      "seq": 76,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12554
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.0779999999999745,
+      "seq": 77,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12552
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.0929999999998472,
+      "seq": 78,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12551
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.125,
+      "seq": 79,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12550
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.1399999999998727,
+      "seq": 80,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12552
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.155999999999949,
+      "seq": 81,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12549
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.1869999999998981,
+      "seq": 82,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12548
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.2029999999999745,
+      "seq": 83,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12550
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.2179999999998472,
+      "seq": 84,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12549
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.2339999999999236,
+      "seq": 85,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12549
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.2649999999998727,
+      "seq": 86,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12549
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.280999999999949,
+      "seq": 87,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12548
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.2970000000000255,
+      "seq": 88,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12546
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.3119999999998981,
+      "seq": 89,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12544
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.3429999999998472,
+      "seq": 90,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12543
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.3589999999999236,
+      "seq": 91,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12545
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.375,
+      "seq": 92,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12547
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.405999999999949,
+      "seq": 93,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12549
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.4220000000000255,
+      "seq": 94,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12549
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.4369999999998981,
+      "seq": 95,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12549
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.4529999999999745,
+      "seq": 96,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12551
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.4839999999999236,
+      "seq": 97,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12550
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.5,
+      "seq": 98,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12549
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.5149999999998727,
+      "seq": 99,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12549
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.5470000000000255,
+      "seq": 100,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12550
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.5619999999998981,
+      "seq": 101,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12549
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.5779999999999745,
+      "seq": 102,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12550
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.5929999999998472,
+      "seq": 103,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12549
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.625,
+      "seq": 104,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12549
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.6399999999998727,
+      "seq": 105,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12549
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.655999999999949,
+      "seq": 106,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12550
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.6720000000000255,
+      "seq": 107,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12548
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.7029999999999745,
+      "seq": 108,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12549
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.7179999999998472,
+      "seq": 109,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12546
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.7339999999999236,
+      "seq": 110,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12547
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.7649999999998727,
+      "seq": 111,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12548
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.780999999999949,
+      "seq": 112,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12549
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.7970000000000255,
+      "seq": 113,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12550
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 1.8429999999998472,
+      "seq": 114,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12548
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 1.8429999999998472,
+      "seq": 115,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12549
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 1.8589999999999236,
+      "seq": 116,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12550
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 1.875,
+      "seq": 117,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12548
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 1.8899999999998727,
+      "seq": 118,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12546
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 1.9220000000000255,
+      "seq": 119,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12546
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 1.9369999999998981,
+      "seq": 120,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12545
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 1.9529999999999745,
+      "seq": 121,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12547
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 1.9839999999999236,
+      "seq": 122,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12549
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.0,
+      "seq": 123,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12548
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.0149999999998727,
+      "seq": 124,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12550
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.030999999999949,
+      "seq": 125,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12550
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.061999999999898,
+      "seq": 126,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12551
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.0779999999999745,
+      "seq": 127,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12550
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.092999999999847,
+      "seq": 128,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12547
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.125,
+      "seq": 129,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12548
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.1399999999998727,
+      "seq": 130,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12548
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.155999999999949,
+      "seq": 131,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12547
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.1720000000000255,
+      "seq": 132,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12547
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.2029999999999745,
+      "seq": 133,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12548
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.217999999999847,
+      "seq": 134,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12546
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.2339999999999236,
+      "seq": 135,
+      "mode": 0,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12547
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.2649999999998727,
+      "seq": 136,
+      "mode": 1,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12548
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.280999999999949,
+      "seq": 137,
+      "mode": 1,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12550
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.2970000000000255,
+      "seq": 138,
+      "mode": 1,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12499
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.311999999999898,
+      "seq": 139,
+      "mode": 1,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12511
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.342999999999847,
+      "seq": 140,
+      "mode": 1,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12517
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.3589999999999236,
+      "seq": 141,
+      "mode": 1,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12504
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.3899999999998727,
+      "seq": 142,
+      "mode": 1,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 528,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 2,
+      "flags": 1,
+      "voltage_mv": 12506
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.3899999999998727,
+      "seq": 143,
+      "mode": 1,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 528,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12538
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.4220000000000255,
+      "seq": 144,
+      "mode": 1,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 3,
+      "omega_mrad_s": -4,
+      "flags": 1,
+      "voltage_mv": 12552
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.436999999999898,
+      "seq": 145,
+      "mode": 1,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 1,
+      "omega_mrad_s": -2,
+      "flags": 1,
+      "voltage_mv": 12538
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.4529999999999745,
+      "seq": 146,
+      "mode": 1,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 1,
+      "v_x_mm_s": 2,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12544
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.4839999999999236,
+      "seq": 147,
+      "mode": 1,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 2,
+      "omega_mrad_s": 2,
+      "flags": 1,
+      "voltage_mv": 12524
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.5,
+      "seq": 148,
+      "mode": 1,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 1,
+      "omega_mrad_s": 2,
+      "flags": 1,
+      "voltage_mv": 12513
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.5149999999998727,
+      "seq": 149,
+      "mode": 1,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 528,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 1,
+      "omega_mrad_s": 2,
+      "flags": 1,
+      "voltage_mv": 12532
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.530999999999949,
+      "seq": 150,
+      "mode": 1,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 528,
+      "v_y_mm_s": -2,
+      "v_x_mm_s": 3,
+      "omega_mrad_s": 8,
+      "flags": 1,
+      "voltage_mv": 12483
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.561999999999898,
+      "seq": 151,
+      "mode": 1,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 528,
+      "v_y_mm_s": 1,
+      "v_x_mm_s": 1,
+      "omega_mrad_s": -2,
+      "flags": 1,
+      "voltage_mv": 12500
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.5779999999999745,
+      "seq": 152,
+      "mode": 1,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 527,
+      "v_y_mm_s": 2,
+      "v_x_mm_s": 2,
+      "omega_mrad_s": -11,
+      "flags": 1,
+      "voltage_mv": 12501
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.592999999999847,
+      "seq": 153,
+      "mode": 1,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 525,
+      "v_y_mm_s": 5,
+      "v_x_mm_s": 5,
+      "omega_mrad_s": -17,
+      "flags": 1,
+      "voltage_mv": 12500
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.6089999999999236,
+      "seq": 154,
+      "mode": 1,
+      "x_mm": 213,
+      "y_mm": -80,
+      "yaw_cdeg": 523,
+      "v_y_mm_s": 4,
+      "v_x_mm_s": 4,
+      "omega_mrad_s": -6,
+      "flags": 1,
+      "voltage_mv": 12496
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.6399999999998727,
+      "seq": 155,
+      "mode": 1,
+      "x_mm": 214,
+      "y_mm": -80,
+      "yaw_cdeg": 522,
+      "v_y_mm_s": 1,
+      "v_x_mm_s": 6,
+      "omega_mrad_s": -6,
+      "flags": 1,
+      "voltage_mv": 12492
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.655999999999949,
+      "seq": 156,
+      "mode": 1,
+      "x_mm": 214,
+      "y_mm": -80,
+      "yaw_cdeg": 521,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 4,
+      "omega_mrad_s": -8,
+      "flags": 1,
+      "voltage_mv": 12528
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.6720000000000255,
+      "seq": 157,
+      "mode": 1,
+      "x_mm": 214,
+      "y_mm": -80,
+      "yaw_cdeg": 521,
+      "v_y_mm_s": 1,
+      "v_x_mm_s": 2,
+      "omega_mrad_s": -4,
+      "flags": 1,
+      "voltage_mv": 12509
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.7029999999999745,
+      "seq": 158,
+      "mode": 1,
+      "x_mm": 214,
+      "y_mm": -80,
+      "yaw_cdeg": 520,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 2,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12501
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.717999999999847,
+      "seq": 159,
+      "mode": 1,
+      "x_mm": 214,
+      "y_mm": -81,
+      "yaw_cdeg": 519,
+      "v_y_mm_s": -3,
+      "v_x_mm_s": 8,
+      "omega_mrad_s": -25,
+      "flags": 1,
+      "voltage_mv": 12488
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.7339999999999236,
+      "seq": 160,
+      "mode": 1,
+      "x_mm": 214,
+      "y_mm": -81,
+      "yaw_cdeg": 510,
+      "v_y_mm_s": -8,
+      "v_x_mm_s": 16,
+      "omega_mrad_s": -40,
+      "flags": 1,
+      "voltage_mv": 12484
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.75,
+      "seq": 161,
+      "mode": 1,
+      "x_mm": 214,
+      "y_mm": -81,
+      "yaw_cdeg": 509,
+      "v_y_mm_s": 7,
+      "v_x_mm_s": 20,
+      "omega_mrad_s": -15,
+      "flags": 1,
+      "voltage_mv": 12487
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.780999999999949,
+      "seq": 162,
+      "mode": 1,
+      "x_mm": 214,
+      "y_mm": -82,
+      "yaw_cdeg": 507,
+      "v_y_mm_s": -6,
+      "v_x_mm_s": 21,
+      "omega_mrad_s": -25,
+      "flags": 1,
+      "voltage_mv": 12497
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.7970000000000255,
+      "seq": 163,
+      "mode": 1,
+      "x_mm": 214,
+      "y_mm": -82,
+      "yaw_cdeg": 504,
+      "v_y_mm_s": 2,
+      "v_x_mm_s": 25,
+      "omega_mrad_s": -13,
+      "flags": 1,
+      "voltage_mv": 12495
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.811999999999898,
+      "seq": 164,
+      "mode": 1,
+      "x_mm": 214,
+      "y_mm": -83,
+      "yaw_cdeg": 501,
+      "v_y_mm_s": 4,
+      "v_x_mm_s": 41,
+      "omega_mrad_s": -27,
+      "flags": 1,
+      "voltage_mv": 12497
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.842999999999847,
+      "seq": 165,
+      "mode": 1,
+      "x_mm": 214,
+      "y_mm": -84,
+      "yaw_cdeg": 501,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 32,
+      "omega_mrad_s": 2,
+      "flags": 1,
+      "voltage_mv": 12493
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.8589999999999236,
+      "seq": 166,
+      "mode": 1,
+      "x_mm": 214,
+      "y_mm": -84,
+      "yaw_cdeg": 498,
+      "v_y_mm_s": 1,
+      "v_x_mm_s": 41,
+      "omega_mrad_s": -15,
+      "flags": 1,
+      "voltage_mv": 12497
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.875,
+      "seq": 167,
+      "mode": 1,
+      "x_mm": 214,
+      "y_mm": -85,
+      "yaw_cdeg": 498,
+      "v_y_mm_s": -1,
+      "v_x_mm_s": 42,
+      "omega_mrad_s": 6,
+      "flags": 1,
+      "voltage_mv": 12498
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.8899999999998727,
+      "seq": 168,
+      "mode": 1,
+      "x_mm": 214,
+      "y_mm": -86,
+      "yaw_cdeg": 497,
+      "v_y_mm_s": -2,
+      "v_x_mm_s": 44,
+      "omega_mrad_s": -2,
+      "flags": 1,
+      "voltage_mv": 12497
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.9220000000000255,
+      "seq": 169,
+      "mode": 1,
+      "x_mm": 214,
+      "y_mm": -87,
+      "yaw_cdeg": 497,
+      "v_y_mm_s": -4,
+      "v_x_mm_s": 48,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12505
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.936999999999898,
+      "seq": 170,
+      "mode": 1,
+      "x_mm": 214,
+      "y_mm": -88,
+      "yaw_cdeg": 497,
+      "v_y_mm_s": -11,
+      "v_x_mm_s": 51,
+      "omega_mrad_s": -19,
+      "flags": 1,
+      "voltage_mv": 12502
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.9529999999999745,
+      "seq": 171,
+      "mode": 1,
+      "x_mm": 214,
+      "y_mm": -89,
+      "yaw_cdeg": 498,
+      "v_y_mm_s": -13,
+      "v_x_mm_s": 41,
+      "omega_mrad_s": 17,
+      "flags": 1,
+      "voltage_mv": 12474
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.967999999999847,
+      "seq": 172,
+      "mode": 1,
+      "x_mm": 214,
+      "y_mm": -90,
+      "yaw_cdeg": 499,
+      "v_y_mm_s": -14,
+      "v_x_mm_s": 32,
+      "omega_mrad_s": 29,
+      "flags": 1,
+      "voltage_mv": 12485
+    },
+    {
+      "phase": "ki370_right",
+      "t": 3.0,
+      "seq": 173,
+      "mode": 1,
+      "x_mm": 214,
+      "y_mm": -90,
+      "yaw_cdeg": 502,
+      "v_y_mm_s": -13,
+      "v_x_mm_s": 31,
+      "omega_mrad_s": 13,
+      "flags": 1,
+      "voltage_mv": 12497
+    },
+    {
+      "phase": "ki370_right",
+      "t": 3.0149999999998727,
+      "seq": 174,
+      "mode": 1,
+      "x_mm": 213,
+      "y_mm": -91,
+      "yaw_cdeg": 501,
+      "v_y_mm_s": -17,
+      "v_x_mm_s": 29,
+      "omega_mrad_s": -6,
+      "flags": 1,
+      "voltage_mv": 12493
+    },
+    {
+      "phase": "ki370_right",
+      "t": 3.030999999999949,
+      "seq": 175,
+      "mode": 1,
+      "x_mm": 213,
+      "y_mm": -92,
+      "yaw_cdeg": 502,
+      "v_y_mm_s": -14,
+      "v_x_mm_s": 30,
+      "omega_mrad_s": -6,
+      "flags": 1,
+      "voltage_mv": 12493
+    },
+    {
+      "phase": "finally_stop",
+      "t": 3.061999999999898,
+      "seq": 176,
+      "mode": 1,
+      "x_mm": 214,
+      "y_mm": -93,
+      "yaw_cdeg": 476,
+      "v_y_mm_s": 71,
+      "v_x_mm_s": 119,
+      "omega_mrad_s": -395,
+      "flags": 1,
+      "voltage_mv": 12510
+    },
+    {
+      "phase": "finally_stop",
+      "t": 3.0779999999999745,
+      "seq": 177,
+      "mode": 0,
+      "x_mm": 215,
+      "y_mm": -95,
+      "yaw_cdeg": 452,
+      "v_y_mm_s": -6,
+      "v_x_mm_s": 11,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12519
+    },
+    {
+      "phase": "finally_stop",
+      "t": 3.1089999999999236,
+      "seq": 178,
+      "mode": 0,
+      "x_mm": 215,
+      "y_mm": -95,
+      "yaw_cdeg": 448,
+      "v_y_mm_s": -10,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": -40,
+      "flags": 1,
+      "voltage_mv": 12526
+    },
+    {
+      "phase": "finally_stop",
+      "t": 3.125,
+      "seq": 179,
+      "mode": 0,
+      "x_mm": 214,
+      "y_mm": -95,
+      "yaw_cdeg": 446,
+      "v_y_mm_s": -1,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": -8,
+      "flags": 1,
+      "voltage_mv": 12531
+    },
+    {
+      "phase": "finally_stop",
+      "t": 3.1399999999998727,
+      "seq": 180,
+      "mode": 0,
+      "x_mm": 215,
+      "y_mm": -95,
+      "yaw_cdeg": 447,
+      "v_y_mm_s": 4,
+      "v_x_mm_s": -3,
+      "omega_mrad_s": 13,
+      "flags": 1,
+      "voltage_mv": 12536
+    },
+    {
+      "phase": "finally_stop",
+      "t": 3.1720000000000255,
+      "seq": 181,
+      "mode": 0,
+      "x_mm": 215,
+      "y_mm": -95,
+      "yaw_cdeg": 447,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12539
+    },
+    {
+      "phase": "finally_stop",
+      "t": 3.186999999999898,
+      "seq": 182,
+      "mode": 0,
+      "x_mm": 215,
+      "y_mm": -95,
+      "yaw_cdeg": 447,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12541
+    },
+    {
+      "phase": "finally_stop",
+      "t": 3.2029999999999745,
+      "seq": 183,
+      "mode": 0,
+      "x_mm": 215,
+      "y_mm": -95,
+      "yaw_cdeg": 447,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12541
+    },
+    {
+      "phase": "finally_stop",
+      "t": 3.2339999999999236,
+      "seq": 184,
+      "mode": 0,
+      "x_mm": 215,
+      "y_mm": -95,
+      "yaw_cdeg": 447,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12541
+    },
+    {
+      "phase": "finally_stop",
+      "t": 3.25,
+      "seq": 185,
+      "mode": 0,
+      "x_mm": 215,
+      "y_mm": -95,
+      "yaw_cdeg": 447,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12544
+    },
+    {
+      "phase": "finally_stop",
+      "t": 3.2649999999998727,
+      "seq": 186,
+      "mode": 0,
+      "x_mm": 215,
+      "y_mm": -95,
+      "yaw_cdeg": 447,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12548
+    },
+    {
+      "phase": "finally_stop",
+      "t": 3.2970000000000255,
+      "seq": 187,
+      "mode": 0,
+      "x_mm": 215,
+      "y_mm": -95,
+      "yaw_cdeg": 447,
+      "v_y_mm_s": 0,
+      "v_x_mm_s": 0,
+      "omega_mrad_s": 0,
+      "flags": 1,
+      "voltage_mv": 12550
+    }
+  ],
+  "samples": [
+    {
+      "phase": "attached",
+      "t": 1.0470000000000255,
+      "motor_read_s": 0.01499999999987267,
+      "motor_ms": 713205,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 0,
+      "counts": [
+        26859,
+        39325,
+        7359,
+        11070
+      ],
+      "target_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.0619999999998981,
+      "motor_read_s": 0.0,
+      "motor_ms": 713210,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 0,
+      "counts": [
+        26859,
+        39325,
+        7359,
+        11070
+      ],
+      "target_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.125,
+      "motor_read_s": 0.0,
+      "motor_ms": 713264,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 0,
+      "counts": [
+        26859,
+        39325,
+        7359,
+        11070
+      ],
+      "target_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.1869999999998981,
+      "motor_read_s": 0.0,
+      "motor_ms": 713326,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 0,
+      "counts": [
+        26859,
+        39325,
+        7359,
+        11070
+      ],
+      "target_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.25,
+      "motor_read_s": 0.0,
+      "motor_ms": 713389,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 0,
+      "counts": [
+        26859,
+        39325,
+        7359,
+        11070
+      ],
+      "target_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.3119999999998981,
+      "motor_read_s": 0.0,
+      "motor_ms": 713452,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 0,
+      "counts": [
+        26859,
+        39325,
+        7359,
+        11070
+      ],
+      "target_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.375,
+      "motor_read_s": 0.0,
+      "motor_ms": 713514,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 0,
+      "counts": [
+        26859,
+        39325,
+        7359,
+        11070
+      ],
+      "target_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.4369999999998981,
+      "motor_read_s": 0.0,
+      "motor_ms": 713577,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 0,
+      "counts": [
+        26859,
+        39325,
+        7359,
+        11070
+      ],
+      "target_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.5,
+      "motor_read_s": 0.0,
+      "motor_ms": 713640,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 0,
+      "counts": [
+        26859,
+        39325,
+        7359,
+        11070
+      ],
+      "target_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.5619999999998981,
+      "motor_read_s": 0.0,
+      "motor_ms": 713703,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 0,
+      "counts": [
+        26859,
+        39325,
+        7359,
+        11070
+      ],
+      "target_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.625,
+      "motor_read_s": 0.0,
+      "motor_ms": 713766,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 0,
+      "counts": [
+        26859,
+        39325,
+        7359,
+        11070
+      ],
+      "target_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.6869999999998981,
+      "motor_read_s": 0.0,
+      "motor_ms": 713828,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 0,
+      "counts": [
+        26859,
+        39325,
+        7359,
+        11070
+      ],
+      "target_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.75,
+      "motor_read_s": 0.0,
+      "motor_ms": 713890,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 0,
+      "counts": [
+        26859,
+        39325,
+        7359,
+        11070
+      ],
+      "target_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "before_config",
+      "t": 1.8119999999998981,
+      "motor_read_s": 0.0,
+      "motor_ms": 713955,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 0,
+      "counts": [
+        26859,
+        39325,
+        7359,
+        11070
+      ],
+      "target_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 1.8429999999998472,
+      "motor_read_s": 0.016000000000076398,
+      "motor_ms": 713996,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 0,
+      "counts": [
+        26859,
+        39325,
+        7359,
+        11070
+      ],
+      "target_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 1.905999999999949,
+      "motor_read_s": 0.0,
+      "motor_ms": 714048,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 0,
+      "counts": [
+        26859,
+        39325,
+        7359,
+        11070
+      ],
+      "target_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 1.9679999999998472,
+      "motor_read_s": 0.0,
+      "motor_ms": 714110,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 0,
+      "counts": [
+        26859,
+        39325,
+        7359,
+        11070
+      ],
+      "target_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.030999999999949,
+      "motor_read_s": 0.0,
+      "motor_ms": 714172,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 0,
+      "counts": [
+        26859,
+        39325,
+        7359,
+        11070
+      ],
+      "target_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.092999999999847,
+      "motor_read_s": 0.0,
+      "motor_ms": 714235,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 0,
+      "counts": [
+        26859,
+        39325,
+        7359,
+        11070
+      ],
+      "target_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.155999999999949,
+      "motor_read_s": 0.0,
+      "motor_ms": 714297,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 0,
+      "counts": [
+        26859,
+        39325,
+        7359,
+        11070
+      ],
+      "target_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.217999999999847,
+      "motor_read_s": 0.0,
+      "motor_ms": 714360,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 0,
+      "counts": [
+        26859,
+        39325,
+        7359,
+        11070
+      ],
+      "target_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.25,
+      "motor_read_s": 0.0,
+      "motor_ms": 714392,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 1,
+      "counts": [
+        26859,
+        39325,
+        7359,
+        11070
+      ],
+      "target_rpm": [
+        0.0,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "ramp_rpm": [
+        0.0,
+        0.0,
+        -0.7800000309944153,
+        0.7800000309944153
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.311999999999898,
+      "motor_read_s": 0.0,
+      "motor_ms": 714455,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 1,
+      "counts": [
+        26859,
+        39325,
+        7359,
+        11070
+      ],
+      "target_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "ramp_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        -9,
+        9,
+        -9,
+        10
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.375,
+      "motor_read_s": 0.01499999999987267,
+      "motor_ms": 714517,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 1,
+      "counts": [
+        26858,
+        39328,
+        7359,
+        11070
+      ],
+      "target_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "ramp_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        -18,
+        18,
+        -18,
+        18
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.436999999999898,
+      "motor_read_s": 0.0,
+      "motor_ms": 714579,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 1,
+      "counts": [
+        26857,
+        39334,
+        7349,
+        11078
+      ],
+      "target_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "ramp_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "control_rpm": [
+        0.0,
+        0.5317027568817139,
+        -1.0634055137634277,
+        1.0634055137634277
+      ],
+      "pwm": [
+        -26,
+        25,
+        -26,
+        26
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.5,
+      "motor_read_s": 0.0,
+      "motor_ms": 714642,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 1,
+      "counts": [
+        26836,
+        39343,
+        7345,
+        11097
+      ],
+      "target_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "ramp_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "control_rpm": [
+        -1.5951082706451416,
+        0.5317027568817139,
+        0.0,
+        0.5317027568817139
+      ],
+      "pwm": [
+        -33,
+        34,
+        -34,
+        34
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.561999999999898,
+      "motor_read_s": 0.0,
+      "motor_ms": 714705,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 1,
+      "counts": [
+        26811,
+        39348,
+        7345,
+        11117
+      ],
+      "target_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "ramp_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "control_rpm": [
+        0.0,
+        0.5317027568817139,
+        0.0,
+        1.0634055137634277
+      ],
+      "pwm": [
+        -41,
+        42,
+        -42,
+        42
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.625,
+      "motor_read_s": 0.0,
+      "motor_ms": 714768,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 1,
+      "counts": [
+        26811,
+        39366,
+        7343,
+        11211
+      ],
+      "target_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "ramp_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "control_rpm": [
+        0.0,
+        2.1268110275268555,
+        -0.5317027568817139,
+        3.190216541290283
+      ],
+      "pwm": [
+        -50,
+        50,
+        -50,
+        48
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.686999999999898,
+      "motor_read_s": 0.0,
+      "motor_ms": 714829,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 1,
+      "counts": [
+        26811,
+        39397,
+        7301,
+        11246
+      ],
+      "target_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "ramp_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        1.0634055137634277
+      ],
+      "pwm": [
+        -58,
+        57,
+        -58,
+        55
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.75,
+      "motor_read_s": 0.0,
+      "motor_ms": 714892,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 1,
+      "counts": [
+        26800,
+        39440,
+        7146,
+        11330
+      ],
+      "target_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "ramp_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "control_rpm": [
+        -0.5317027568817139,
+        6.912136077880859,
+        -10.634055137634277,
+        0.5317027568817139
+      ],
+      "pwm": [
+        -66,
+        64,
+        -62,
+        62
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.811999999999898,
+      "motor_read_s": 0.0,
+      "motor_ms": 714955,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 1,
+      "counts": [
+        26725,
+        39639,
+        6886,
+        11470
+      ],
+      "target_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "ramp_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "control_rpm": [
+        -5.848730087280273,
+        13.292569160461426,
+        -14.355974197387695,
+        11.697460174560547
+      ],
+      "pwm": [
+        -72,
+        67,
+        -64,
+        66
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.875,
+      "motor_read_s": 0.0,
+      "motor_ms": 715019,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 1,
+      "counts": [
+        26522,
+        39929,
+        6586,
+        11746
+      ],
+      "target_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "ramp_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "control_rpm": [
+        -10.634055137634277,
+        12.22916316986084,
+        -13.292569160461426,
+        9.570650100708008
+      ],
+      "pwm": [
+        -76,
+        70,
+        -67,
+        69
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.936999999999898,
+      "motor_read_s": 0.0,
+      "motor_ms": 715080,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 1,
+      "counts": [
+        26214,
+        40242,
+        6214,
+        12008
+      ],
+      "target_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "ramp_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "control_rpm": [
+        -18.609596252441406,
+        10.102352142333984,
+        -18.07789421081543,
+        13.292569160461426
+      ],
+      "pwm": [
+        -77,
+        72,
+        -67,
+        72
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "ki370_right",
+      "t": 3.0,
+      "motor_read_s": 0.0,
+      "motor_ms": 715143,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 1,
+      "counts": [
+        25913,
+        40532,
+        5803,
+        12104
+      ],
+      "target_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "ramp_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "control_rpm": [
+        -8.507244110107422,
+        11.697460174560547,
+        -16.482786178588867,
+        0.0
+      ],
+      "pwm": [
+        -80,
+        75,
+        -67,
+        80
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "ki370_right",
+      "t": 3.061999999999898,
+      "motor_read_s": 0.0,
+      "motor_ms": 715206,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 1,
+      "counts": [
+        25700,
+        40744,
+        5399,
+        12669
+      ],
+      "target_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "ramp_rpm": [
+        -17.629470825195312,
+        17.629470825195312,
+        -17.629470825195312,
+        17.629470825195312
+      ],
+      "control_rpm": [
+        -9.570650100708008,
+        9.570650100708008,
+        -18.609596252441406,
+        103.15033721923828
+      ],
+      "pwm": [
+        -84,
+        79,
+        -67,
+        63
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    },
+    {
+      "phase": "before_config",
+      "t": 3.311999999999898,
+      "motor_read_s": 0.0,
+      "motor_ms": 715464,
+      "faults": 0,
+      "fault_channels": 0,
+      "motor_mode": 0,
+      "counts": [
+        25722,
+        40826,
+        5209,
+        12884
+      ],
+      "target_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "control_rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "odom_flags": 2,
+      "imu_age_ms": 4294967295,
+      "imu_mask": 0,
+      "imu_yaw_deg": 0.0,
+      "imu_gyro_z_deg_s": 0.0
+    }
+  ],
+  "commands": [
+    {
+      "phase": "preflight_stop",
+      "t": 1.0619999999998981,
+      "hex": "aa55100a000000000000000000008425"
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.0929999999998472,
+      "hex": "aa55100a01000000000000000000d5e0"
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.125,
+      "hex": "aa55100a0200000000000000000025ef"
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.155999999999949,
+      "hex": "aa55100a03000000000000000000742a"
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.1869999999998981,
+      "hex": "aa55100a04000000000000000000c5f0"
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.2179999999998472,
+      "hex": "aa55100a050000000000000000009435"
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.25,
+      "hex": "aa55100a06000000000000000000643a"
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.280999999999949,
+      "hex": "aa55100a0700000000000000000035ff"
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.3119999999998981,
+      "hex": "aa55100a0800000000000000000005cf"
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.3429999999998472,
+      "hex": "aa55100a09000000000000000000540a"
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.375,
+      "hex": "aa55100a0a000000000000000000a405"
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.405999999999949,
+      "hex": "aa55100a0b000000000000000000f5c0"
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.4369999999998981,
+      "hex": "aa55100a0c000000000000000000441a"
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.4679999999998472,
+      "hex": "aa55100a0d00000000000000000015df"
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.5,
+      "hex": "aa55100a0e000000000000000000e5d0"
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.530999999999949,
+      "hex": "aa55100a0f000000000000000000b415"
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.5619999999998981,
+      "hex": "aa55100a1000000000000000000085b0"
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.5929999999998472,
+      "hex": "aa55100a11000000000000000000d475"
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.625,
+      "hex": "aa55100a12000000000000000000247a"
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.655999999999949,
+      "hex": "aa55100a1300000000000000000075bf"
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.6869999999998981,
+      "hex": "aa55100a14000000000000000000c465"
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.7179999999998472,
+      "hex": "aa55100a1500000000000000000095a0"
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.75,
+      "hex": "aa55100a1600000000000000000065af"
+    },
+    {
+      "phase": "preflight_stop",
+      "t": 1.780999999999949,
+      "hex": "aa55100a17000000000000000000346a"
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 1.8429999999998472,
+      "hex": "aa55100a18000000000000000000045a"
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 1.875,
+      "hex": "aa55100a19000000000000000000559f"
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 1.905999999999949,
+      "hex": "aa55100a1a000000000000000000a590"
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 1.9369999999998981,
+      "hex": "aa55100a1b000000000000000000f455"
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 1.9679999999998472,
+      "hex": "aa55100a1c000000000000000000458f"
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.0,
+      "hex": "aa55100a1d000000000000000000144a"
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.030999999999949,
+      "hex": "aa55100a1e000000000000000000e445"
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.061999999999898,
+      "hex": "aa55100a1f000000000000000000b580"
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.092999999999847,
+      "hex": "aa55100a20000000000000000000854f"
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.125,
+      "hex": "aa55100a21000000000000000000d48a"
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.155999999999949,
+      "hex": "aa55100a220000000000000000002485"
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.186999999999898,
+      "hex": "aa55100a230000000000000000007540"
+    },
+    {
+      "phase": "ki370_stop",
+      "t": 2.217999999999847,
+      "hex": "aa55100a24000000000000000000c49a"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.25,
+      "hex": "aa55100a250100003c00000000009df3"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.280999999999949,
+      "hex": "aa55100a260100003c00000000006dfc"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.311999999999898,
+      "hex": "aa55100a270100003c00000000003c39"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.342999999999847,
+      "hex": "aa55100a280100003c00000000000c09"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.375,
+      "hex": "aa55100a290100003c00000000005dcc"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.405999999999949,
+      "hex": "aa55100a2a0100003c0000000000adc3"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.436999999999898,
+      "hex": "aa55100a2b0100003c0000000000fc06"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.467999999999847,
+      "hex": "aa55100a2c0100003c00000000004ddc"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.5,
+      "hex": "aa55100a2d0100003c00000000001c19"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.530999999999949,
+      "hex": "aa55100a2e0100003c0000000000ec16"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.561999999999898,
+      "hex": "aa55100a2f0100003c0000000000bdd3"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.592999999999847,
+      "hex": "aa55100a300100003c00000000008c76"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.625,
+      "hex": "aa55100a310100003c0000000000ddb3"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.655999999999949,
+      "hex": "aa55100a320100003c00000000002dbc"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.686999999999898,
+      "hex": "aa55100a330100003c00000000007c79"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.717999999999847,
+      "hex": "aa55100a340100003c0000000000cda3"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.75,
+      "hex": "aa55100a350100003c00000000009c66"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.780999999999949,
+      "hex": "aa55100a360100003c00000000006c69"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.811999999999898,
+      "hex": "aa55100a370100003c00000000003dac"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.842999999999847,
+      "hex": "aa55100a380100003c00000000000d9c"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.875,
+      "hex": "aa55100a390100003c00000000005c59"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.905999999999949,
+      "hex": "aa55100a3a0100003c0000000000ac56"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.936999999999898,
+      "hex": "aa55100a3b0100003c0000000000fd93"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 2.967999999999847,
+      "hex": "aa55100a3c0100003c00000000004c49"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 3.0,
+      "hex": "aa55100a3d0100003c00000000001d8c"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 3.030999999999949,
+      "hex": "aa55100a3e0100003c0000000000ed83"
+    },
+    {
+      "phase": "ki370_right",
+      "t": 3.061999999999898,
+      "hex": "aa55100a3f0100003c0000000000bc46"
+    }
+  ],
+  "port": "COM3",
+  "baud": 921600,
+  "axf_sha256": "b3b43f10173b95e29394b1fd854e8c92a5a1af1ecc04b5a02be8edbd37f53811",
+  "verified_flash_bytes": 107936,
+  "dhcsr_on_attach": "01030003",
+  "accepted_stop_frames": 24,
+  "preflight_faults": 0,
+  "original_configs": [
+    [
+      700.0,
+      370.0,
+      780.0,
+      1000,
+      -1,
+      0
+    ],
+    [
+      700.0,
+      370.0,
+      780.0,
+      1000,
+      1,
+      0
+    ],
+    [
+      700.0,
+      370.0,
+      780.0,
+      1000,
+      1,
+      0
+    ],
+    [
+      700.0,
+      370.0,
+      780.0,
+      1000,
+      -1,
+      0
+    ]
+  ],
+  "restored_configs": true,
+  "error": "RuntimeError: ki370_right: encoder speed exceeded 100 RPM",
+  "crc_errors": 0,
+  "length_errors": 1
+}

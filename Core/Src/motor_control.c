@@ -10,6 +10,19 @@ static int8_t sign(float x)
 {
   return x > 0.0f ? 1 : (x < 0.0f ? -1 : 0);
 }
+static float speed_loop_ki(float base_ki, float target_rpm)
+{
+  float speed = fabsf(target_rpm);
+  if (speed >= MOTOR_LOW_SPEED_KI_END_RPM || MOTOR_LOW_SPEED_KI_MULTIPLIER == 1.0f)
+    return base_ki;
+  /* 按命令调度，避免编码器瞬时波动切换增益，也避免高速指令起步时误用低速增益。 */
+  float weight = (MOTOR_LOW_SPEED_KI_END_RPM - speed) /
+                 (MOTOR_LOW_SPEED_KI_END_RPM - MOTOR_LOW_SPEED_KI_FULL_RPM);
+  if (weight > 1.0f)
+    weight = 1.0f;
+  float ki = base_ki * (1.0f + weight * (MOTOR_LOW_SPEED_KI_MULTIPLIER - 1.0f));
+  return ki > MOTOR_CONFIG_KI_MAX ? MOTOR_CONFIG_KI_MAX : ki;
+}
 static int running(const MotorControl *c, uint8_t i)
 {
   return c->feedback.mode == MOTOR_SPEED
@@ -229,12 +242,12 @@ void MotorControl_Tick(MotorControl *c, const uint16_t counts[MOTOR_COUNT])
       f->ramp_rpm += clip(f->target_rpm - f->ramp_rpm, step);
       f->error_rpm = f->ramp_rpm - f->control_rpm;
       f->ramp_mps = f->ramp_rpm * c->mps_per_rpm;
-      /* Ki remains editable in the manufacturer's per-10ms units. Scale it
-         by dt, so increasing update frequency does not multiply integration. */
+      /* The base Ki is in per-10ms units. Apply the speed schedule before
+         scaling by dt; the accumulated PI state remains continuous. */
       f->error_mps = f->error_rpm * c->mps_per_rpm;
-      output = MotorPI_UpdateDiscrete(&c->pi[i], f->error_mps, p->kp, p->ki * c->ki_period_scale,
-                                      /* Preserve multiply-then-divide rounding for the editable
-                       limit; its variable numerator cannot become a reciprocal. */
+      float ki = speed_loop_ki(p->ki, f->target_rpm);
+      output = MotorPI_UpdateDiscrete(&c->pi[i], f->error_mps, p->kp, ki * c->ki_period_scale,
+                                      /* Keep multiply-then-divide rounding for the editable limit. */
                                       (float)p->output_limit * MOTOR_REFERENCE_PWM_PERIOD /
                                           (float)MOTOR_PWM_FULL_SCALE);
       f->integral_counts = c->pi[i].integral;

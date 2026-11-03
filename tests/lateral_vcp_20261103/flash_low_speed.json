@@ -1,0 +1,16 @@
+{
+  "flash": {
+    "success": true,
+    "message": "programmed",
+    "halted": true,
+    "probe_id": "005300515000000556305941",
+    "target_name": "stm32h743xx"
+  },
+  "port": "COM3",
+  "state_frames": 63,
+  "crc_errors": 1,
+  "modes": [
+    0
+  ],
+  "voltage_mv": 12536
+}

@@ -11,13 +11,13 @@ int main(void)
 {
  MS901MParser p;MS901M_Init(&p);
  const uint8_t angle[]={0x55,0x55,1,6,0,0,0,0,0,0x40,0xF1};
- MS901M_Feed(&p,angle,11,10);assert(p.packets==1 && fabs(p.sample.angle_rad[2]-IMU_YAW_SIGN*1.5707963267948966)<1e-12);
- puts("MS901M PASS 01 documented attitude frame, checksum, yaw sign and units");
+ MS901M_Feed(&p,angle,11,10);assert(p.packets==1 && fabs(p.sample.angle_rad[2]-1.5707963267948966)<1e-12);
+ puts("MS901M PASS 01 documented attitude frame, checksum and sensor-frame units");
  uint8_t b[40],d[12]={0,0x40,0,0x80,0,0x20,0,0x80,0,0,0,0x40};unsigned n=frame(b,0x55,3,d,12);
  MS901M_Feed(&p,b,n,20);assert(!(p.sample.valid_mask&MS901M_GYRO));
  for(unsigned g=0;g<4;++g)for(unsigned a=0;a<4;++a){range(&p,g,a);MS901M_Feed(&p,b,n,30);
  assert(p.sample.acceleration_g[0]==(double)(1U<<a));assert(p.sample.acceleration_g[1]==-(double)(2U<<a));
- assert(fabs(p.sample.gyro_rad_s[2]-IMU_YAW_SIGN*(double)(250U<<g)*.5*3.14159265358979323846/180)<1e-12);}
+ assert(fabs(p.sample.gyro_rad_s[2]-(double)(250U<<g)*.5*3.14159265358979323846/180)<1e-12);}
  assert(p.sample.gyro_ms==30 && p.sample.acceleration_ms==30);
  puts("MS901M PASS 02 no guessed scales; all 16 range combinations and signed accel/gyro offsets");
  uint8_t q[6];MS901M_ReadRangeCommand(3,q);const uint8_t expect[]={0x55,0xAF,0x83,1,0,0x88};assert(!memcmp(q,expect,6));

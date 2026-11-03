@@ -1,12 +1,21 @@
 # 测试记录索引
 
-更新于2026-11-02。前一新引脚配置版及匹配源码/固件保存在 `../archive/architecture_config_before_20261101.zip`。当前配置及后续事项见[工程状态](../当前状态与下一步.md)。本索引区分主机模拟、编译、板端通信/寄存器和机构实测；历史报告中的通过结论仅对相应版本和当次条件成立。
+更新于 2026-11-03。当前配置和复测顺序见[工程状态](../当前状态与下一步.md)。主机回归、板端读回和机构实测分列，历史结果对应各自固件和现场条件。
 
 ## 最新固件与板端记录
 
-当前本地11-02 RX恢复修复版HEX SHA256：`3c6d64197f3888f1881fd2af4b97c91bcef95370f751e1a8d51d0eab5c69f6c9`。本轮没有烧录或板端访问；前一阶段“已烧录”只保留为历史记录。匹配固件与符号保存在 [firmware_3c6d6419.zip](communication_review_20261102/firmware_3c6d6419.zip)。
+当前板端为 11-03 横移航向补偿候选版，HEX SHA256 为 `39928a3d5609cc81cc37b792db2913aef50621135f4dfb0d6e777b8d61f7810e`。Flash 与 AXF 逐字节核对 110016 字节，烧录后收到 67 帧有效 STOP。见[烧录读回](lateral_vcp_20261103/flash_field_heading.json)和[匹配的 HEX、AXF、MAP 与 Keil 日志](lateral_vcp_20261103/firmware_39928a3d.zip)。
 
-本轮[独立复核摘要](communication_review_20261102/validation_summary.json)：7套通信C测试、RX DMA 13组及5项诊断测试通过；IOC拨码检查失败。11-02现存PC抓包状态帧均0，双向通信未验收。
+| 项目 | 报告与原始证据 | 已验证范围 |
+| --- | --- | --- |
+| 大场地横移，拆除擦地物并理线后 | [报告](lateral_vcp_20261103/README.md)、[右 350](lateral_vcp_20261103/field_clear_right_350/capture.json)、[左 350](lateral_vcp_20261103/field_clear_left_350/capture.json) | 350 mm/s 双向各完成 2.85 s，IMU 最大绝对偏航 2.53°、3.10° |
+| 450 mm/s 分向测试 | [右移](lateral_vcp_20261103/field_clear_right_450/capture.json)、[左移](lateral_vcp_20261103/field_clear_left_450/capture.json) | 右移完成 4 s，里程计估计 1.66 m。左移约 2.44 s 因 IMU 姿态超限停车。测试时开发板未固定到底盘，待固定后复测车体航向 |
+| 候选版主机与 Keil | [主机回归](lateral_vcp_20261103/host_field_heading_elevated.log)、[Keil 日志](lateral_vcp_20261103/keil_field_heading_elevated.log) | 全量回归通过，含 RX DMA PASS 13，Keil 0 错误、0 警告 |
+| 新连接板、低速横移和 VCP 双向通信 | [横移报告](lateral_vcp_20261103/README.md)、[低速补偿汇总](lateral_vcp_20261103/heading_final_summary.json) | 60、100 mm/s 横移修复前后对照、IMU +X 朝上安装核验、前后/旋转、舵机 PWM、断连停车。真实树莓派和外部平移轨迹待验收 |
+
+## 11-02 及更早的阶段记录
+
+11-02 RX 恢复修复版保存在 [firmware_3c6d6419.zip](communication_review_20261102/firmware_3c6d6419.zip)。当次独立复核记录 IOC 拨码检查失败和 PC 抓包零状态帧，后续 VCP 板端记录见上节。
 
 | 项目 | 报告/原始证据 | 已验证范围 |
 | --- | --- | --- |
@@ -15,7 +24,7 @@
 | USART1 ORE接收恢复及烧录 | [修复报告](../树莓派串口接收死锁修复_20261101.md)、[check2.json](pi_link_ping_20261101/check2.json) | 报告记录烧录成功、向量读回一致；PC侧110帧、CRC/长度错误0，NAV模式出现；真实Pi未复测 |
 | 双舵机协议控制 | [报告](../舵机串口协议驱动测试_20261101.md)、[servo_both.json](pi_servo_20261101/servo_both.json) | 558帧、错误0，状态/输出脉宽/CCR匹配，轮PWM0；云台机械动作尚未确认 |
 | 舵机引脚采样 | [pins2.json](pi_servo_20261101/pins2.json) | GPIO高电平占比统计，不能当作示波器波形或机械到位证明 |
-| 最新引脚配置及编译 | [检查报告](../引脚配置与供电滤波检查_20261101.md)、[验证摘要](schematic_pin_config_20261101/validation_summary.json)、[Keil日志](schematic_pin_config_20261101/keil_final.log) | 完整主机回归及全部16种拨码组合通过，0错误/0警告；ROM100156B，静态RAM24360B；未烧录 |
+| 11-01 引脚配置及编译 | [检查报告](../引脚配置与供电滤波检查_20261101.md)、[验证摘要](schematic_pin_config_20261101/validation_summary.json)、[Keil日志](schematic_pin_config_20261101/keil_final.log) | 当次完成主机回归及全部16种拨码组合，Keil 0错误/0警告；ROM100156B，静态RAM24360B；当次仅编译 |
 | 接收修复主机验证 | [修复报告](../树莓派串口接收死锁修复_20261101.md)、[零散输出归档](../archive/整理前接续与分项记录_20261101.zip) | 报告记录全量回归退出0；归档中 `tests/uart_rx_dma_results.txt` 为12组通过。未找到该次独立的全量回归合并日志，不虚构新运行记录 |
 
 `check.json`、`servo.json`、`pins.json`是同日早一轮记录，保留用于对照；使用上表明确列出的文件判断后续结果。所有串口号仅为当次记录，不固定复用。
@@ -65,7 +74,7 @@
 
 `fixtures/`、`rtos/`、`mock_*.h`、测试C/Python源码、`synthetic_csv_wire.txt`均为输入依赖，不能当作临时文件删除。实际驱动电机/舵机的 `tools/` 工具与主机回归分开，按对应报告选择；本次整理没有运行硬件工具。
 
-## 本次整理
+## 11-01 历史归档
 
 [清理清单](../archive/cleanup_manifest_20261101.json)记录逐文件原路径、大小和SHA256；[整理检查](cleanup_20261101/validation.json)记录归档校验、保留文件校验及集成检查结果。
 

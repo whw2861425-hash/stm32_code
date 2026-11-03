@@ -1,0 +1,173 @@
+{
+  "heading_final_a": {
+    "frames": 1039,
+    "crc_errors": 0,
+    "length_errors": 0,
+    "phases": {
+      "forward": {
+        "projected_heading_deg": 1.1732670098566018,
+        "peak_abs_projected_heading_deg": 1.1732670098566018,
+        "fused_heading_deg": 0.7442576624068238,
+        "wheel_heading_deg": 0.1866951145287601,
+        "max_abs_trim_rad_s": 0,
+        "mean_count_rpm": [
+          17.107881803852084,
+          17.739345183088563,
+          17.43687953084924,
+          16.56132106384068
+        ]
+      },
+      "reverse": {
+        "projected_heading_deg": 1.3463149775815282,
+        "peak_abs_projected_heading_deg": 1.3467719271223189,
+        "fused_heading_deg": 1.4380777696843836,
+        "wheel_heading_deg": -0.2553507372909394,
+        "max_abs_trim_rad_s": 0,
+        "mean_count_rpm": [
+          -17.2989127421085,
+          -17.686281033572893,
+          -17.606684809299384,
+          -17.341364061721034
+        ]
+      },
+      "ccw": {
+        "projected_heading_deg": 6.866021624130525,
+        "peak_abs_projected_heading_deg": 8.22444556742127,
+        "fused_heading_deg": 8.02831459866161,
+        "wheel_heading_deg": 8.54461382236778,
+        "max_abs_trim_rad_s": 0,
+        "mean_count_rpm": [
+          -15.038379972740946,
+          17.3148319869632,
+          17.309525572011633,
+          -15.123282611966019
+        ]
+      },
+      "cw": {
+        "projected_heading_deg": -7.406477907718795,
+        "peak_abs_projected_heading_deg": 8.436415915021712,
+        "fused_heading_deg": -8.920755770076596,
+        "wheel_heading_deg": -9.192626542474045,
+        "max_abs_trim_rad_s": 0,
+        "mean_count_rpm": [
+          17.68812030887483,
+          -16.40652596314198,
+          -9.786720458323558,
+          15.60155761375606
+        ]
+      },
+      "right": {
+        "projected_heading_deg": 1.3144482263614066,
+        "peak_abs_projected_heading_deg": 2.211307985758083,
+        "fused_heading_deg": 1.6781800868484424,
+        "wheel_heading_deg": -9.028214393227756,
+        "max_abs_trim_rad_s": 0.2090000304646841,
+        "mean_count_rpm": [
+          -4.332756340988905,
+          7.112260408793109,
+          -26.44779870635341,
+          26.57859889777949
+        ]
+      },
+      "left": {
+        "projected_heading_deg": 2.373401503145459,
+        "peak_abs_projected_heading_deg": 2.373401503145459,
+        "fused_heading_deg": 2.337398025628687,
+        "wheel_heading_deg": 0.15296954545260633,
+        "max_abs_trim_rad_s": 0.18300000677546252,
+        "mean_count_rpm": [
+          14.813121679003578,
+          -16.287893837332632,
+          15.67967294720136,
+          -14.786961640718363
+        ]
+      },
+      "right_100": {
+        "projected_heading_deg": -0.46888101816728067,
+        "peak_abs_projected_heading_deg": 0.7570480977697116,
+        "fused_heading_deg": -0.2832252165919442,
+        "wheel_heading_deg": -8.614473929739859,
+        "max_abs_trim_rad_s": 0.20800003869000022,
+        "mean_count_rpm": [
+          -18.729110846617164,
+          20.205767912799683,
+          -36.24980628835474,
+          36.823471623418456
+        ]
+      },
+      "left_100": {
+        "projected_heading_deg": 1.5919717390411563,
+        "peak_abs_projected_heading_deg": 1.7121831700211487,
+        "fused_heading_deg": 1.1459928847918661,
+        "wheel_heading_deg": -0.009033634573995641,
+        "max_abs_trim_rad_s": 0.16000002628099003,
+        "mean_count_rpm": [
+          28.622802248752528,
+          -27.18211058940208,
+          28.12665245078101,
+          -27.418246054746813
+        ]
+      }
+    },
+    "watchdog_stop_observed_s": 0.20300000000042928
+  },
+  "heading_final_b": {
+    "frames": 468,
+    "crc_errors": 1,
+    "length_errors": 0,
+    "phases": {
+      "right": {
+        "projected_heading_deg": -1.250677038205481,
+        "peak_abs_projected_heading_deg": 1.250677038205481,
+        "fused_heading_deg": -0.4093717128847345,
+        "wheel_heading_deg": -6.8709824569631905,
+        "max_abs_trim_rad_s": 0.15300001221691123,
+        "mean_count_rpm": [
+          -6.579414132040067,
+          8.839966434223394,
+          -23.323158673320023,
+          25.303180675376698
+        ]
+      },
+      "left": {
+        "projected_heading_deg": 1.718594274269634,
+        "peak_abs_projected_heading_deg": 2.022477778101461,
+        "fused_heading_deg": 1.3939232488946232,
+        "wheel_heading_deg": -0.9635876878903389,
+        "max_abs_trim_rad_s": 0.2090000304646841,
+        "mean_count_rpm": [
+          12.061292135730525,
+          -20.242591025523367,
+          14.644688312108226,
+          -14.719806026465605
+        ]
+      },
+      "right_100": {
+        "projected_heading_deg": -1.4352096717526592,
+        "peak_abs_projected_heading_deg": 1.4352096717526592,
+        "fused_heading_deg": -1.2317583216267565,
+        "wheel_heading_deg": -8.907163689936539,
+        "max_abs_trim_rad_s": 0.25000004766258693,
+        "mean_count_rpm": [
+          -19.750476449732464,
+          20.63134133169259,
+          -35.77319639598909,
+          36.07035563327685
+        ]
+      },
+      "left_100": {
+        "projected_heading_deg": 0.8244212776131405,
+        "peak_abs_projected_heading_deg": 1.3640840496615567,
+        "fused_heading_deg": 0.4650125990975198,
+        "wheel_heading_deg": 1.2195406674862284,
+        "max_abs_trim_rad_s": 0.12200002211308175,
+        "mean_count_rpm": [
+          27.865360451942063,
+          -26.63019846482088,
+          29.349675286250783,
+          -29.5034078940899
+        ]
+      }
+    }
+  }
+}

@@ -10,7 +10,7 @@ typedef enum { MOTOR_IDLE = 0, MOTOR_SPEED, MOTOR_OPEN_LOOP } MotorMode;
 enum { MOTOR_FAULT_TIMEOUT = 1U, MOTOR_FAULT_NO_FEEDBACK = 2U, MOTOR_FAULT_TIMING = 4U };
 typedef struct {
   float kp; /* reference PWM counts / (m/s) */
-  float ki; /* reference PWM counts / (m/s), per 10 ms update */
+  float ki; /* base reference PWM counts / (m/s) per 10 ms, before speed scheduling */
   float slew_rpm_s;
   int16_t output_limit; /* 1..1000 permille */
   int8_t encoder_sign;  /* raw -> physical forward; A/B/C/D=-1/+1/+1/-1 */

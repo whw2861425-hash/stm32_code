@@ -1,0 +1,25 @@
+{
+  "plan": [
+    [
+      "right",
+      250,
+      0,
+      0,
+      2.0,
+      [
+        -1,
+        1,
+        -1,
+        1
+      ]
+    ]
+  ],
+  "states": [],
+  "samples": [],
+  "commands": [],
+  "clearance_m": 5.0,
+  "port": "COM3",
+  "baud": 921600,
+  "axf_sha256": "49493d0a89dc590da60b035950bdde3fb710e9b6e9989d9bfd0b3ab521d17457",
+  "error": "RuntimeError: ST-Link probe missing"
+}

@@ -1,0 +1,2 @@
+[-] 编译失败：Build produced no image at C:\Users\whw\Desktop\32\TB6612\MDK-ARM\TB6612\TB6612.axf
+    C:\Users\whw\Desktop\32\TB6612\Core\Src\fused_odometry.c:201 too few arguments to function call, expected 3, have 2

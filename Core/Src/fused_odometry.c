@@ -7,6 +7,25 @@ static double wrap(double a)
 {
   return remainder(a, 2.0 * pi);
 }
+static uint8_t planar_heading(const MS901MSample *imu, double up[3], double *heading)
+{
+  const double roll = imu->angle_rad[0], pitch = imu->angle_rad[1], yaw = imu->angle_rad[2];
+  if (!isfinite(roll) || !isfinite(pitch) || !isfinite(yaw))
+    return 0;
+  const double sr = sin(roll), cr = cos(roll), sp = sin(pitch), cp = cos(pitch);
+  /* Third row of Rz(yaw) Ry(pitch) Rx(roll): world up in sensor axes. */
+  up[0] = -sp;
+  up[1] = sr * cp;
+  up[2] = cr * cp;
+  const int axis = IMU_MOUNT_UP_AXIS;
+  if (up[axis > 0 ? axis - 1 : -axis - 1] * (axis > 0 ? 1.0 : -1.0) < IMU_MIN_UP_COS)
+    return 0;
+  /* Heading of a fixed horizontal reference. With sensor X near vertical,
+     use projected sensor Y, whose XY components before Rz are (sp*sr, cr). */
+  const double reference = (axis == 1 || axis == -1) ? atan2(cr, sp * sr) : 0.0;
+  *heading = wrap((yaw + reference) * IMU_YAW_SIGN);
+  return 1;
+}
 void FusedOdometry_Init(FusedOdometry *s)
 {
   memset(s, 0, sizeof *s);
@@ -24,11 +43,11 @@ ChassisResult FusedOdometry_Reset(FusedOdometry *s, const MotorSnapshot *m)
   s->initialized = 1;
   return CHASSIS_OK;
 }
-static void anchor(FusedOdometry *s, const MS901MSample *imu)
+static void anchor(FusedOdometry *s, const MS901MSample *imu, double heading)
 {
-  s->imu_anchor = imu->angle_rad[2];
+  s->imu_anchor = heading;
   s->fused_anchor = s->feedback.pose.yaw_rad;
-  s->previous_imu_yaw = imu->angle_rad[2];
+  s->previous_imu_yaw = heading;
   s->previous_imu_ms = imu->angle_ms;
   s->imu_seq = imu->angle_seq;
   s->imu_epoch = imu->epoch;
@@ -37,7 +56,7 @@ static void anchor(FusedOdometry *s, const MS901MSample *imu)
 /* Learn only from distinct, fresh sensor packets after a continuous stationary
    window. Acceleration and all gyro axes reject vibration/tilt transitions. */
 static uint8_t stationary_bias(FusedOdometry *s, const MS901MSample *imu, uint32_t now,
-                               uint8_t stopped, uint8_t gyro_good)
+                               uint8_t stopped, uint8_t gyro_good, double yaw_rate)
 {
   uint8_t quiet = (uint8_t)(stopped && gyro_good && (imu->valid_mask & MS901M_ACCEL) &&
                             (uint32_t)(now - imu->acceleration_ms) <= IMU_STALE_MS);
@@ -67,9 +86,9 @@ static uint8_t stationary_bias(FusedOdometry *s, const MS901MSample *imu, uint32
   }
   /* Welford 在线统计：仅使用新收到的静止样本，重复轮询不会增加样本数。 */
   ++s->bias_count;
-  double error = imu->gyro_rad_s[2] - s->bias_mean;
+  double error = yaw_rate - s->bias_mean;
   s->bias_mean += error / s->bias_count;
-  s->bias_m2 += error * (imu->gyro_rad_s[2] - s->bias_mean);
+  s->bias_m2 += error * (yaw_rate - s->bias_mean);
   if (s->bias_count > 1 && s->bias_m2 / (s->bias_count - 1) > IMU_BIAS_VARIANCE_MAX) {
     s->bias_count = 0;
     s->still_active = 0;
@@ -82,7 +101,7 @@ static uint8_t stationary_bias(FusedOdometry *s, const MS901MSample *imu, uint32
     else {
       double dt = sample_dt * 0.001;
       s->feedback.gyro_bias_rad_s +=
-          dt / (IMU_BIAS_TRACK_TAU_S + dt) * (imu->gyro_rad_s[2] - s->feedback.gyro_bias_rad_s);
+          dt / (IMU_BIAS_TRACK_TAU_S + dt) * (yaw_rate - s->feedback.gyro_bias_rad_s);
     }
     s->bias_ready = 1;
     s->still_active = 1;
@@ -130,16 +149,15 @@ ChassisResult FusedOdometry_Update(FusedOdometry *s, const MotorSnapshot *m,
   double angle = wheel;
   uint32_t flags = IMU_ENABLE ? ODOM_IMU_STALE : ODOM_IMU_DISABLED, age = UINT32_MAX;
   uint8_t good = 0, gyro_good = 0;
+  double heading = 0.0, yaw_rate = 0.0, up[3];
   if (imu && (imu->valid_mask & MS901M_ANGLE)) {
     age = now - imu->angle_ms;
-    good = (uint8_t)(age <= IMU_STALE_MS && isfinite(imu->angle_rad[0]) &&
-                     isfinite(imu->angle_rad[1]) && isfinite(imu->angle_rad[2]) &&
-                     fabs(imu->angle_rad[0]) <= IMU_MAX_TILT_RAD &&
-                     fabs(imu->angle_rad[1]) <= IMU_MAX_TILT_RAD);
-    gyro_good =
-        (uint8_t)(good && (imu->valid_mask & MS901M_GYRO) &&
-                  (uint32_t)(now - imu->gyro_ms) <= IMU_STALE_MS && isfinite(imu->gyro_rad_s[2]) &&
-                  fabs(imu->gyro_rad_s[2]) <= IMU_MAX_YAW_RATE_RAD_S);
+    good = age <= IMU_STALE_MS && planar_heading(imu, up, &heading);
+    if (good && (imu->valid_mask & MS901M_GYRO) && (uint32_t)(now - imu->gyro_ms) <= IMU_STALE_MS) {
+      yaw_rate = (up[0] * imu->gyro_rad_s[0] + up[1] * imu->gyro_rad_s[1] +
+                  up[2] * imu->gyro_rad_s[2]) * IMU_YAW_SIGN;
+      gyro_good = isfinite(yaw_rate) && fabs(yaw_rate) <= IMU_MAX_YAW_RATE_RAD_S;
+    }
   }
   /* 轮编码器给出平移/回退航向；IMU 有效时叠加角速度预测与航向纠正。
    * 重连只重建航向锚点，绝不把模块的绝对角直接写入底盘位姿。 */
@@ -151,36 +169,36 @@ ChassisResult FusedOdometry_Update(FusedOdometry *s, const MotorSnapshot *m,
       s->feedback.gyro_bias_rad_s = 0;
     }
     if (!s->imu_aligned || s->imu_epoch != imu->epoch || ms > IMU_STALE_MS) {
-      anchor(s, imu);
+      anchor(s, imu, heading);
       flags |= ODOM_REANCHORED;
       /* First/reconnected sample establishes an offset, never a heading jump. */
     } else {
       if (gyro_good)
-        angle = IMU_GYRO_WEIGHT * (imu->gyro_rad_s[2] - s->feedback.gyro_bias_rad_s) * dt +
+        angle = IMU_GYRO_WEIGHT * (yaw_rate - s->feedback.gyro_bias_rad_s) * dt +
                 (1.0 - IMU_GYRO_WEIGHT) * wheel;
       if (s->imu_seq != imu->angle_seq) {
         uint32_t imu_ms = imu->angle_ms - s->previous_imu_ms;
-        double change = wrap(imu->angle_rad[2] - s->previous_imu_yaw);
+        double change = wrap(heading - s->previous_imu_yaw);
         if (imu_ms > IMU_STALE_MS ||
             fabs(change) > IMU_MAX_YAW_RATE_RAD_S * (imu_ms * 0.001) + IMU_YAW_JUMP_MARGIN_RAD) {
-          anchor(s, imu);
+          anchor(s, imu, heading);
           flags |= ODOM_IMU_REJECTED | ODOM_REANCHORED;
           ++s->feedback.rejected_steps;
           angle = wheel;
         } else {
-          double measured = wrap(s->fused_anchor + wrap(imu->angle_rad[2] - s->imu_anchor));
+          double measured = wrap(s->fused_anchor + wrap(heading - s->imu_anchor));
           double error = wrap(measured - wrap(s->feedback.pose.yaw_rad + angle));
           double interval = imu_ms * 0.001, gain = interval / (IMU_YAW_CORRECTION_TAU_S + interval);
           angle += gain * error;
-          s->previous_imu_yaw = imu->angle_rad[2];
+          s->previous_imu_yaw = heading;
           s->previous_imu_ms = imu->angle_ms;
           s->imu_seq = imu->angle_seq;
         }
       }
     }
-    if (stationary_bias(s, imu, now, stationary, gyro_good)) {
+    if (stationary_bias(s, imu, now, stationary, gyro_good, yaw_rate)) {
       angle = 0;
-      anchor(s, imu);
+      anchor(s, imu, heading);
       flags |= ODOM_STATIONARY;
     }
     if (s->bias_ready)

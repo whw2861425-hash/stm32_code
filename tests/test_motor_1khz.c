@@ -129,5 +129,22 @@ int main(void)
   for(unsigned k=0;k<500;++k)step(147,-147,147,-147);
   assert(c.feedback.faults==MOTOR_FAULT_TIMEOUT && c.feedback.motor[0].pwm_permille==0);
   puts("1KHZ PASS 11 large targets stay unscaled, ramps exceed 390RPM, PWM stays valid and timeout still stops");
+  const float scheduled_targets[] = {15.0f, -30.0f, 45.0f, -60.0f, 120.0f};
+  const float scheduled_ki[] = {740.0f, 740.0f, 555.0f, 370.0f, 370.0f};
+  for (unsigned i = 0; i < sizeof scheduled_targets / sizeof scheduled_targets[0]; ++i) {
+    init();
+    assert(MotorControl_SetTarget(&c, 0, scheduled_targets[i]) == MOTOR_OK);
+    step(0, 0, 0, 0);
+    near(c.pi[0].integral, scheduled_ki[i] * c.ki_period_scale * c.feedback.motor[0].error_mps,
+         0.00001f);
+  }
+  init();
+  MotorConfig no_i = c.config[0];
+  no_i.ki = 0.0f;
+  assert(MotorControl_Configure(&c, 0, &no_i) == MOTOR_OK);
+  assert(MotorControl_SetTarget(&c, 0, 15.0f) == MOTOR_OK);
+  step(0, 0, 0, 0);
+  assert(c.pi[0].integral == 0.0f);
+  puts("1KHZ PASS 12 signed low-speed Ki, linear fade, high-speed gain and zero-I override");
   return 0;
 }

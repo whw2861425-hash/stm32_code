@@ -8,7 +8,7 @@
 
 - 代码、工程、驱动、测试输入、原始历史数据、报告与归档纳入Git。
 - 可重建的Keil对象、主机测试EXE、Python缓存及本地工作流状态不纳入。
-- 当前匹配HEX/AXF/MAP及构建日志保存在 `tests/communication_review_20261102/firmware_3c6d6419.zip`，避免仅保存HEX而丢失调试符号。
+- 当前横移候选版的匹配 HEX、AXF、MAP 及构建日志保存在 [firmware_39928a3d.zip](tests/lateral_vcp_20261103/firmware_39928a3d.zip)。11-02 接收恢复修复版保存在 [firmware_3c6d6419.zip](tests/communication_review_20261102/firmware_3c6d6419.zip)。
 - `backups/gongchuang-robot-stm32-20261102.bundle` 为离线Git备份，不纳入自身提交。用 `git bundle verify` 验证；需要恢复时执行 `git clone <bundle完整路径> <新目录>`。
 
 ## 公开协作
@@ -23,4 +23,4 @@ git switch -c debug/your-topic
 
 在各自分支调试，提交中注明修改原因、对应测试及未验收项。上传保留已有提交，不使用force覆盖远端历史；推送后核对远端main与本地HEAD的完整哈希。公开仓库可以被克隆；直接推送权限仍由仓库所有者管理。
 
-本轮固件保持原样，未重新编译、烧录或连接硬件。通信分项通过、IOC集成失败和端到端回帧未验收均已在[通信问题复盘](通信问题复盘_20261102.md)及[验证摘要](tests/communication_review_20261102/validation_summary.json)中明确。
+11-02 的 IOC 集成失败与 PC 零状态帧保留在[通信问题复盘](通信问题复盘_20261102.md)。后续 IOC 修复、VCP 双向回帧和大场地横移记录见[测试索引](tests/README.md)。

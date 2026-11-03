@@ -1,0 +1,19 @@
+{
+  "port": "COM3",
+  "baud": 921600,
+  "fault_clear": null,
+  "state_frames": 80,
+  "crc_errors": 1,
+  "length_errors": 0,
+  "modes": [
+    0
+  ],
+  "nav_frames": 0,
+  "v_y_observed": 0,
+  "seq_first": 47,
+  "seq_last": 126,
+  "x_mm": 0,
+  "y_mm": -4,
+  "voltage_mv": 12510,
+  "flags": 1
+}

@@ -5,6 +5,7 @@
 #include "app_config.h"
 enum { MS901M_ACCEL = 1U, MS901M_GYRO = 2U, MS901M_ANGLE = 4U };
 typedef struct {
+  /* Sensor frame. Mounting and heading sign are applied by planar odometry. */
   double acceleration_g[3], gyro_rad_s[3], angle_rad[3];
   uint32_t acceleration_ms, gyro_ms, angle_ms;
   uint32_t gyro_seq, angle_seq, epoch;

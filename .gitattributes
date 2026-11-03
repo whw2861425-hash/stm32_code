@@ -1,0 +1,2 @@
+# Preserve the published SHA-256 of the Keil firmware image on every platform.
+MDK-ARM/TB6612/TB6612.hex -text -diff

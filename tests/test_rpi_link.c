@@ -235,5 +235,47 @@ int main(void)
     assert(fabsf(target.yaw_rad_s-w*.001f)<.00002f);
   }
   puts("RPI PASS 23 all signed int16 three-axis extremes accepted without scaling");
+  reset();
+  g_odometry_feedback = (OdometryFeedback){.pose={0,0,3.138,0,1}, .flags=ODOM_IMU_USED};
+  send_axes(1,PROTO_NAV,0,60,0);
+  assert(fabsf(target.yaw_rad_s + .066f) < .00001f);
+  g_odometry_feedback.pose.yaw_rad = -3.138;
+  send_axes(2,PROTO_NAV,0,60,0);
+  assert(updates==2 && target.yaw_rad_s < -.1f && target.yaw_rad_s > -.14f);
+  send_axes(3,PROTO_NAV,0,60,0);
+  assert(renewals==1);
+  g_odometry_feedback.pose.yaw_rad = -2;
+  send_axes(4,PROTO_NAV,0,60,0);
+  assert(fabsf(target.yaw_rad_s + .209f) < .00001f);
+  feedback.time_ms = ODOM_STALE_MS + 1;
+  send_axes(5,PROTO_NAV,0,60,0);
+  assert(target.yaw_rad_s == 0);
+  g_odometry_feedback.pose.time_ms = feedback.time_ms;
+  send_axes(6,PROTO_NAV,0,-60,0);
+  assert(fabsf(target.yaw_rad_s - .066f) < .00001f);
+  g_odometry_feedback.pose.yaw_rad = -2.04;
+  send_axes(7,PROTO_NAV,0,-60,0);
+  assert(target.yaw_rad_s > .1f);
+  send_axes(8,PROTO_NAV,0,-60,-100);
+  assert(fabsf(target.yaw_rad_s + .1f) < .00001f);
+  send_axes(9,PROTO_NAV,0,-60,0);
+  assert(fabsf(target.yaw_rad_s - .066f) < .00001f);
+  g_odometry_feedback.pose.yaw_rad = -2.08;
+  send_axes(10,PROTO_ALIGN,0,-60,0);
+  assert(target.yaw_rad_s == 0);
+  send_axes(11,PROTO_NAV,0,INT16_MAX,0);
+  assert(fabsf(target.yaw_rad_s + .11f) < .00001f && target.vy_mps < -32);
+  for (int direction = -1; direction <= 1; direction += 2) {
+    reset();
+    g_odometry_feedback = (OdometryFeedback){.pose={0,0,0,0,1}, .flags=ODOM_IMU_USED};
+    send_axes(1,PROTO_NAV,0,(int16_t)(250*direction),0);
+    g_odometry_feedback.pose.yaw_rad = 0.3*direction;
+    send_axes(2,PROTO_NAV,0,(int16_t)(250*direction),0);
+    assert(fabsf(target.vy_mps + .250f*direction) < .00001f);
+    assert(fabsf(target.yaw_rad_s + .871f*direction) < .00001f);
+    send_axes(3,PROTO_NAV,0,(int16_t)(500*direction),0);
+    assert(fabsf(target.yaw_rad_s + .900f*direction) < .00001f);
+  }
+  puts("RPI PASS 24 pure lateral NAV uses signed feedforward and bounded feedback, with wrap, stale fallback and turn precedence");
   return 0;
 }

@@ -1,0 +1,7 @@
+Project integration check failed: DIP_SW1 input mode matches schematic
+At C:\Users\whw\Desktop\32\TB6612\tests\check_project.ps1:14 char:38
++ ... match $pattern) { throw "Project integration check failed: $reason" }
++                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Project integra...tches schematic:String) [], RuntimeException
+    + FullyQualifiedErrorId : Project integration check failed: DIP_SW1 input mode matches schematic
+ 

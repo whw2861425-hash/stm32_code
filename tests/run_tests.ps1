@@ -35,7 +35,7 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Equal-pulse servo compilation failed' }
   & ./tests/test_servo_equal.exe | Tee-Object -FilePath tests/servo_equal_results.txt
   if ($LASTEXITCODE -ne 0) { throw 'Equal-pulse servo tests failed' }
-  & gcc -std=c11 -O2 -Wall -Wextra -Werror -DMOTOR_HOST_TEST -DMOTOR_PERIOD_MS=10U -ICore/Inc -Itests -Itests/fixtures tests/test_motor.c tests/fixtures/factory_pi_reference.c Core/Src/motor_pi.c Core/Src/motor_control.c Core/Src/motor_encoder.c Core/Src/motor_output.c Core/Src/motor_driver.c Core/Src/motor_tuning_example.c Core/Src/chassis_command.c Core/Src/chassis_serial.c -lm -o tests/test_motor.exe
+  & gcc -std=c11 -O2 -Wall -Wextra -Werror -DMOTOR_HOST_TEST -DMOTOR_PERIOD_MS=10U '-DMOTOR_LOW_SPEED_KI_MULTIPLIER=1.0f' -ICore/Inc -Itests -Itests/fixtures tests/test_motor.c tests/fixtures/factory_pi_reference.c Core/Src/motor_pi.c Core/Src/motor_control.c Core/Src/motor_encoder.c Core/Src/motor_output.c Core/Src/motor_driver.c Core/Src/motor_tuning_example.c Core/Src/chassis_command.c Core/Src/chassis_serial.c -lm -o tests/test_motor.exe
   if ($LASTEXITCODE -ne 0) { throw 'Host compilation failed' }
   & ./tests/test_motor.exe | Tee-Object -FilePath tests/results.txt
   if ($LASTEXITCODE -ne 0) { throw 'Motor tests failed' }
@@ -63,12 +63,15 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'MS901M parser compilation failed' }
   & ./tests/test_ms901m.exe
   if ($LASTEXITCODE -ne 0) { throw 'MS901M parser tests failed' }
-  & gcc -std=c11 -O2 -Wall -Wextra -Werror -DIMU_YAW_SIGN=-1 -ICore/Inc tests/test_ms901m.c Core/Src/ms901m.c -lm -o tests/test_ms901m_reverse.exe
-  if ($LASTEXITCODE -ne 0) { throw 'MS901M reverse orientation compilation failed' }
-  & ./tests/test_ms901m_reverse.exe
-  if ($LASTEXITCODE -ne 0) { throw 'MS901M reverse orientation tests failed' }
+  foreach ($sign in 1,-1) {
+    $mountExe = "tests/test_imu_mount_$sign.exe"
+    & gcc -std=c11 -O2 -Wall -Wextra -Werror -DIMU_MOUNT_UP_AXIS=1 "-DIMU_YAW_SIGN=$sign" -ICore/Inc tests/test_imu_mount.c Core/Src/fused_odometry.c -lm -o $mountExe
+    if ($LASTEXITCODE -ne 0) { throw 'IMU mounting compilation failed' }
+    & "./$mountExe"
+    if ($LASTEXITCODE -ne 0) { throw 'IMU mounting test failed' }
+  }
 
-  & gcc -std=c11 -O2 -Wall -Wextra -Werror -DIMU_ENABLE=1 -ICore/Inc tests/test_fused_odometry.c Core/Src/fused_odometry.c -lm -o tests/test_fused_odometry.exe
+  & gcc -std=c11 -O2 -Wall -Wextra -Werror -DIMU_ENABLE=1 -DIMU_MOUNT_UP_AXIS=3 -ICore/Inc tests/test_fused_odometry.c Core/Src/fused_odometry.c -lm -o tests/test_fused_odometry.exe
   if ($LASTEXITCODE -ne 0) { throw 'Fusion compilation failed' }
   & ./tests/test_fused_odometry.exe
   if ($LASTEXITCODE -ne 0) { throw 'Fusion tests failed' }
@@ -106,7 +109,7 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Command extension compilation failed' }
   & ./tests/test_chassis_serial_hooks.exe | Tee-Object -FilePath tests/command_hook_results.txt
   if ($LASTEXITCODE -ne 0) { throw 'Command extension tests failed' }
-  & gcc -std=c11 -O2 -Wall -Wextra -Werror -DRTOS_HOST_TEST -DMOTOR_HOST_TEST -Itests/rtos -ICore/Inc -Itests tests/test_rtos.c Core/Src/fused_odometry.c Core/Src/app_rtos.c Core/Src/motor_control.c Core/Src/motor_pi.c Core/Src/motor_driver.c Core/Src/motor_output.c Core/Src/motor_encoder.c Core/Src/motor_tuning_example.c Core/Src/chassis_command.c Core/Src/chassis_serial.c -lm -o tests/test_rtos.exe
+  & gcc -std=c11 -O2 -Wall -Wextra -Werror -DRTOS_HOST_TEST -DMOTOR_HOST_TEST -DIMU_MOUNT_UP_AXIS=3 -Itests/rtos -ICore/Inc -Itests tests/test_rtos.c Core/Src/fused_odometry.c Core/Src/app_rtos.c Core/Src/motor_control.c Core/Src/motor_pi.c Core/Src/motor_driver.c Core/Src/motor_output.c Core/Src/motor_encoder.c Core/Src/motor_tuning_example.c Core/Src/chassis_command.c Core/Src/chassis_serial.c -lm -o tests/test_rtos.exe
   if ($LASTEXITCODE -ne 0) { throw 'RTOS hardware simulation compilation failed' }
   & ./tests/test_rtos.exe | Tee-Object -FilePath tests/rtos_results.txt
   if ($LASTEXITCODE -ne 0) { throw 'RTOS hardware simulation tests failed' }
@@ -114,9 +117,10 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Response model compilation failed' }
   & ./tests/test_motor_response.exe | Tee-Object -FilePath tests/response_results.txt
   if ($LASTEXITCODE -ne 0) { throw 'Response model checks failed' }
+  # Keep archived equivalence comparisons in the original gain mode.
   foreach ($period in 1,2,10) {
     $executable = "tests/test_motor_equivalence_${period}ms.exe"
-    & gcc -std=c11 -O2 -Wall -Wextra -Werror "-DMOTOR_PERIOD_MS=${period}U" -ICore/Inc tests/test_motor_equivalence.c tests/fixtures/motor_control_reference.c Core/Src/motor_control.c Core/Src/motor_pi.c -lm -o $executable
+    & gcc -std=c11 -O2 -Wall -Wextra -Werror "-DMOTOR_PERIOD_MS=${period}U" '-DMOTOR_LOW_SPEED_KI_MULTIPLIER=1.0f' -ICore/Inc tests/test_motor_equivalence.c tests/fixtures/motor_control_reference.c Core/Src/motor_control.c Core/Src/motor_pi.c -lm -o $executable
     if ($LASTEXITCODE -ne 0) { throw "Equivalence compilation failed: ${period}ms" }
     & "./$executable" | Tee-Object -FilePath "tests/equivalence_${period}ms_results.txt"
     if ($LASTEXITCODE -ne 0) { throw "Control equivalence failed: ${period}ms" }

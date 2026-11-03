@@ -1,0 +1,17 @@
+{
+  "port": "COM3",
+  "hex_sha256": "39928a3d5609cc81cc37b792db2913aef50621135f4dfb0d6e777b8d61f7810e",
+  "flash": {
+    "success": true,
+    "message": "programmed",
+    "halted": true,
+    "probe_id": "005300515000000556305941",
+    "target_name": "stm32h743xx"
+  },
+  "verified_flash_bytes": 110016,
+  "state_frames": 67,
+  "crc_errors": 0,
+  "modes": [
+    0
+  ]
+}

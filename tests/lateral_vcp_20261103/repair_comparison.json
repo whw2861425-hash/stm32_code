@@ -1,0 +1,397 @@
+{
+  "ki370": {
+    "steps": {
+      "right": {
+        "mean_rpm": [
+          -10.529875773317897,
+          14.183885431556098,
+          -14.724076933301978,
+          10.344667258433596
+        ],
+        "target_magnitude_rpm": 17.629470619409947,
+        "mae_rpm": 5.183844270257555,
+        "estimated_forward_mm": -0.33477470565304035,
+        "estimated_right_mm": 33.47747056530396,
+        "estimated_yaw_deg": -0.3384601966608474,
+        "peak_pwm_permille": 96,
+        "nav_state_frames": 58
+      },
+      "left": {
+        "mean_rpm": [
+          13.37371595324725,
+          -14.977325349548208,
+          14.760934684023262,
+          -8.002590505395856
+        ],
+        "target_magnitude_rpm": 17.629470619409947,
+        "mae_rpm": 4.850828996356302,
+        "estimated_forward_mm": 1.732685300879922,
+        "estimated_right_mm": -33.72628960328933,
+        "estimated_yaw_deg": -0.7226908113754745,
+        "peak_pwm_permille": 105,
+        "nav_state_frames": 58
+      },
+      "right_100": {
+        "mean_rpm": [
+          -23.623141695755542,
+          25.671654111561683,
+          -26.99484139051202,
+          29.14046846899341
+        ],
+        "target_magnitude_rpm": 29.38245103234991,
+        "mae_rpm": 3.0249246156442453,
+        "estimated_forward_mm": 5.385801176756001,
+        "estimated_right_mm": 95.71163594795316,
+        "estimated_yaw_deg": -2.3722325883399953,
+        "peak_pwm_permille": 119,
+        "nav_state_frames": 68
+      },
+      "left_100": {
+        "mean_rpm": [
+          23.405228905775992,
+          -26.100119269360356,
+          26.042523187348987,
+          -24.232793663097173
+        ],
+        "target_magnitude_rpm": 29.38245103234991,
+        "mae_rpm": 4.437284775954282,
+        "estimated_forward_mm": -0.48859011095308347,
+        "estimated_right_mm": -88.18146706201416,
+        "estimated_yaw_deg": -0.1999444578138821,
+        "peak_pwm_permille": 118,
+        "nav_state_frames": 68
+      }
+    },
+    "state_frames": 1806,
+    "crc_errors": 0,
+    "mean_lateral_error_rpm": 4.374220664553096
+  },
+  "ki550": {
+    "steps": {
+      "right": {
+        "mean_rpm": [
+          -14.078564864849245,
+          17.908366034980652,
+          -17.708014263504964,
+          17.62325005249602
+        ],
+        "target_magnitude_rpm": 17.629470619409947,
+        "mae_rpm": 0.9786413452850882,
+        "estimated_forward_mm": 3.6010900770245886,
+        "estimated_right_mm": 46.92274658153144,
+        "estimated_yaw_deg": -0.8335034024530471,
+        "peak_pwm_permille": 109,
+        "nav_state_frames": 58
+      },
+      "left": {
+        "mean_rpm": [
+          15.36628723530522,
+          -15.508638919758473,
+          17.536188587511568,
+          -14.912300782184033
+        ],
+        "target_magnitude_rpm": 17.629470619409947,
+        "mae_rpm": 1.7986167382201232,
+        "estimated_forward_mm": -0.9975381431958823,
+        "estimated_right_mm": -43.41439814593777,
+        "estimated_yaw_deg": -0.0042156963996901504,
+        "peak_pwm_permille": 123,
+        "nav_state_frames": 58
+      },
+      "right_100": {
+        "mean_rpm": [
+          -27.90984879361217,
+          29.859021463786238,
+          -28.985986115403453,
+          32.344747108487226
+        ],
+        "target_magnitude_rpm": 29.38245103234991,
+        "mae_rpm": 1.3269834158144604,
+        "estimated_forward_mm": 3.3635809953112847,
+        "estimated_right_mm": 109.8626532355573,
+        "estimated_yaw_deg": -1.332762304644938,
+        "peak_pwm_permille": 124,
+        "nav_state_frames": 68
+      },
+      "left_100": {
+        "mean_rpm": [
+          27.34688204270981,
+          -27.42882253934206,
+          27.83549018929469,
+          -27.535041701643117
+        ],
+        "target_magnitude_rpm": 29.38245103234991,
+        "mae_rpm": 1.8458919141024897,
+        "estimated_forward_mm": -0.25560501174860306,
+        "estimated_right_mm": -104.96770416100881,
+        "estimated_yaw_deg": 0.11984622621976541,
+        "peak_pwm_permille": 121,
+        "nav_state_frames": 68
+      }
+    },
+    "state_frames": 1806,
+    "crc_errors": 0,
+    "mean_lateral_error_rpm": 1.4875333533555404
+  },
+  "ki740": {
+    "steps": {
+      "right": {
+        "mean_rpm": [
+          -18.16135942798673,
+          19.942718299540328,
+          -17.60879040709267,
+          18.6521025444451
+        ],
+        "target_magnitude_rpm": 17.629470619409947,
+        "mae_rpm": 0.9721121565148989,
+        "estimated_forward_mm": 1.3142169188136208,
+        "estimated_right_mm": 52.79261388673171,
+        "estimated_yaw_deg": -0.8943298790771494,
+        "peak_pwm_permille": 99,
+        "nav_state_frames": 58
+      },
+      "left": {
+        "mean_rpm": [
+          17.201240819879512,
+          -16.07069717693992,
+          17.61795997836919,
+          -14.180026920829341
+        ],
+        "target_magnitude_rpm": 17.629470619409947,
+        "mae_rpm": 1.3619893954054563,
+        "estimated_forward_mm": 0.6152616212001814,
+        "estimated_right_mm": -50.2795416030795,
+        "estimated_yaw_deg": -0.0325210865118972,
+        "peak_pwm_permille": 123,
+        "nav_state_frames": 57
+      },
+      "right_100": {
+        "mean_rpm": [
+          -29.21940181618635,
+          30.362229338201313,
+          -29.42553516233228,
+          29.422503789594845
+        ],
+        "target_magnitude_rpm": 29.38245103234991,
+        "mae_rpm": 0.3064911023105683,
+        "estimated_forward_mm": 3.967532660239403,
+        "estimated_right_mm": 115.60132504800164,
+        "estimated_yaw_deg": -1.0948765792338435,
+        "peak_pwm_permille": 122,
+        "nav_state_frames": 68
+      },
+      "left_100": {
+        "mean_rpm": [
+          28.694347987328964,
+          -29.149572968619218,
+          29.577484451032056,
+          -28.95837847647731
+        ],
+        "target_magnitude_rpm": 29.38245103234991,
+        "mae_rpm": 0.3850217708265955,
+        "estimated_forward_mm": 0.3709665657236343,
+        "estimated_right_mm": -112.52954092450958,
+        "estimated_yaw_deg": 0.0421569639969034,
+        "peak_pwm_permille": 119,
+        "nav_state_frames": 68
+      }
+    },
+    "state_frames": 1806,
+    "crc_errors": 0,
+    "mean_lateral_error_rpm": 0.7564036062643797
+  },
+  "ki925": {
+    "steps": {
+      "right": {
+        "mean_rpm": [
+          -17.70152926374622,
+          18.397070688647837,
+          -17.26488381366909,
+          19.911805347322478
+        ],
+        "target_magnitude_rpm": 17.629470619409947,
+        "mae_rpm": 0.8716450618068876,
+        "estimated_forward_mm": 1.841260881091717,
+        "estimated_right_mm": 56.29191435730773,
+        "estimated_yaw_deg": -0.5829705878428832,
+        "peak_pwm_permille": 106,
+        "nav_state_frames": 58
+      },
+      "left": {
+        "mean_rpm": [
+          18.033843500088103,
+          -16.60025534098532,
+          16.480467651141154,
+          -17.187601433124467
+        ],
+        "target_magnitude_rpm": 17.629470619409947,
+        "mae_rpm": 0.7561150784142638,
+        "estimated_forward_mm": 0.49085210220749786,
+        "estimated_right_mm": -55.837254115170836,
+        "estimated_yaw_deg": 0.136709011818527,
+        "peak_pwm_permille": 119,
+        "nav_state_frames": 58
+      },
+      "right_100": {
+        "mean_rpm": [
+          -29.331562607471636,
+          29.846895972836474,
+          -29.51344497171805,
+          29.39825280769532
+        ],
+        "target_magnitude_rpm": 29.38245103234991,
+        "mae_rpm": 0.16553227001959847,
+        "estimated_forward_mm": 2.5945039688110576,
+        "estimated_right_mm": 120.7609270993164,
+        "estimated_yaw_deg": -0.7040212987482741,
+        "peak_pwm_permille": 124,
+        "nav_state_frames": 68
+      },
+      "left_100": {
+        "mean_rpm": [
+          29.771713776382562,
+          -29.416638290976167,
+          28.967482976103117,
+          -28.891612145888075
+        ],
+        "target_magnitude_rpm": 29.38245103234991,
+        "mae_rpm": 0.33231423634188406,
+        "estimated_forward_mm": -0.0814316851588508,
+        "estimated_right_mm": -117.15305104852858,
+        "estimated_yaw_deg": 0.14815161633197155,
+        "peak_pwm_permille": 115,
+        "nav_state_frames": 68
+      }
+    },
+    "state_frames": 1806,
+    "crc_errors": 0,
+    "mean_lateral_error_rpm": 0.5314016616456585
+  },
+  "repaired": {
+    "steps": {
+      "right": {
+        "mean_rpm": [
+          -17.087694355666777,
+          18.524833024136612,
+          -16.46352152914637,
+          19.341651784768256
+        ],
+        "target_magnitude_rpm": 17.629470619409947,
+        "mae_rpm": 1.0788172310229305,
+        "estimated_forward_mm": 2.617123881355182,
+        "estimated_right_mm": 53.45763931552896,
+        "estimated_yaw_deg": -0.5811638608144445,
+        "peak_pwm_permille": 107,
+        "nav_state_frames": 58
+      },
+      "left": {
+        "mean_rpm": [
+          17.129639647715997,
+          -17.19919379020616,
+          18.254098284640282,
+          -16.260212866588972
+        ],
+        "target_magnitude_rpm": 17.629470619409947,
+        "mae_rpm": 0.7309983047372617,
+        "estimated_forward_mm": -1.6082757818872366,
+        "estimated_right_mm": -51.34041550139893,
+        "estimated_yaw_deg": 0.2860651128361249,
+        "peak_pwm_permille": 135,
+        "nav_state_frames": 58
+      },
+      "right_100": {
+        "mean_rpm": [
+          -29.070864552051777,
+          29.51344497171805,
+          -29.6377312539531,
+          28.507029222887894
+        ],
+        "target_magnitude_rpm": 29.38245103234991,
+        "mae_rpm": 0.3933206126828699,
+        "estimated_forward_mm": 0.4953760847163231,
+        "estimated_right_mm": 113.38683560993188,
+        "estimated_yaw_deg": -0.5450293202456705,
+        "peak_pwm_permille": 129,
+        "nav_state_frames": 68
+      },
+      "left_100": {
+        "mean_rpm": [
+          28.532091563094138,
+          -29.349630003297406,
+          28.61081748696556,
+          -28.407946836989193
+        ],
+        "target_magnitude_rpm": 29.38245103234991,
+        "mae_rpm": 0.6573295597633351,
+        "estimated_forward_mm": -0.5451398923133937,
+        "estimated_right_mm": -112.31012777283156,
+        "estimated_yaw_deg": -0.039145752282838196,
+        "peak_pwm_permille": 116,
+        "nav_state_frames": 68
+      },
+      "forward": {
+        "mean_rpm": [
+          17.902545668460693,
+          17.49952627545032,
+          19.00554611248908,
+          18.17829577946779
+        ],
+        "target_magnitude_rpm": 17.629470619409947,
+        "mae_rpm": 0.5819800115368361,
+        "estimated_forward_mm": 36.99939094842412,
+        "estimated_right_mm": 0.029405886307362294,
+        "estimated_yaw_deg": -0.04516817571096671,
+        "peak_pwm_permille": 75,
+        "nav_state_frames": 43
+      },
+      "reverse": {
+        "mean_rpm": [
+          -17.643505980422194,
+          -16.804346423399718,
+          -18.47561377646129,
+          -18.88461591349746
+        ],
+        "target_magnitude_rpm": 17.629470619409947,
+        "mae_rpm": 0.7351120020403332,
+        "estimated_forward_mm": -36.587708540121056,
+        "estimated_right_mm": -0.2013172216427055,
+        "estimated_yaw_deg": -0.11021034873475971,
+        "peak_pwm_permille": 80,
+        "nav_state_frames": 43
+      },
+      "ccw": {
+        "mean_rpm": [
+          -18.418693312140643,
+          16.99751966310407,
+          17.81769948045851,
+          -15.590487045401197
+        ],
+        "target_magnitude_rpm": 17.704689694052764,
+        "mae_rpm": 0.9120965210234715,
+        "estimated_forward_mm": -0.2804869155471419,
+        "estimated_right_mm": -1.1445675747326884,
+        "estimated_yaw_deg": 9.545541133584393,
+        "peak_pwm_permille": 80,
+        "nav_state_frames": 43
+      },
+      "cw": {
+        "mean_rpm": [
+          18.42576382780749,
+          -17.81769948045851,
+          -18.086379075798757,
+          15.51271137306586
+        ],
+        "target_magnitude_rpm": 17.704689694052764,
+        "mae_rpm": 0.8519379057233425,
+        "estimated_forward_mm": -1.0518259333017816,
+        "estimated_right_mm": 0.5541878573310441,
+        "estimated_yaw_deg": -9.577459977753477,
+        "peak_pwm_permille": 83,
+        "nav_state_frames": 43
+      }
+    },
+    "state_frames": 806,
+    "crc_errors": 1,
+    "mean_lateral_error_rpm": 0.7151164270515993
+  }
+}

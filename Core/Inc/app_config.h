@@ -22,6 +22,12 @@
 #define MOTOR_REFERENCE_PWM_PERIOD 16800.0f /* 原厂 PI 的参考单位，非 TIM5 ARR */
 #define MOTOR_DEFAULT_KP 700.0f /* P：参考 PWM counts/(m/s)，不是 RPM 单位 */
 #define MOTOR_DEFAULT_KI 370.0f /* I：每 10ms 的离散增益；1ms 时自动换算为 37 */
+/* 低速负载下缩短起步欠速。按目标轮速绝对值调度，30～60 RPM 线性退回基础 Ki。 */
+#ifndef MOTOR_LOW_SPEED_KI_MULTIPLIER
+#define MOTOR_LOW_SPEED_KI_MULTIPLIER 2.0f
+#endif
+#define MOTOR_LOW_SPEED_KI_FULL_RPM 30.0f
+#define MOTOR_LOW_SPEED_KI_END_RPM 60.0f
 #define MOTOR_DEFAULT_SLEW_RPM_S 780.0f /* 目标斜坡 RPM/s，控制器不固定限速 */
 #define MOTOR_DEFAULT_OUTPUT_LIMIT 1000 /* Full PWM range, permille; user requested. */
 #define MOTOR_TIMEOUT_MS 500U
@@ -125,7 +131,15 @@
 #define IMU_STALE_MS 250U
 #define IMU_FRAME_TIMEOUT_MS 100U
 #define IMU_RANGE_QUERY_MS 100U
-/* Z-up mounting; reverse yaw and gyro Z together if required. */
+/* Signed sensor axis nearest chassis up: +/-1=X, +/-2=Y, +/-3=Z.
+ * New connection board: stationary acceleration is about [+0.97,+0.03,-0.08] g. */
+#ifndef IMU_MOUNT_UP_AXIS
+#define IMU_MOUNT_UP_AXIS 1
+#endif
+#if IMU_MOUNT_UP_AXIS == 0 || IMU_MOUNT_UP_AXIS < -3 || IMU_MOUNT_UP_AXIS > 3
+#error "IMU_MOUNT_UP_AXIS must select a signed X, Y or Z axis"
+#endif
+/* Heading sign after projecting into the horizontal plane. */
 #ifndef IMU_YAW_SIGN
 #define IMU_YAW_SIGN 1
 #endif
@@ -142,7 +156,7 @@
 #define IMU_YAW_CORRECTION_TAU_S 0.5
 #define IMU_MAX_YAW_RATE_RAD_S 8.0
 
-#define IMU_MAX_TILT_RAD (3.14159265358979323846 / 6.0)
+#define IMU_MIN_UP_COS 0.8660254037844386 /* cos(30 degrees) relative to mounting */
 #define IMU_YAW_JUMP_MARGIN_RAD 0.05
 #define IMU_BIAS_MAX_SAMPLES 10000U
 
@@ -203,6 +217,16 @@
 
 /* 8. 树莓派看门狗与状态上报周期 ms */
 #define RPI_WATCHDOG_MS 200U
+#define RPI_LATERAL_HOLD_KP 7.0
+#define RPI_LATERAL_HOLD_KD 0.25
+/* Lateral cross-coupling measured on the new board. Feedforward opposes
+ * the observed yaw from the start of a pure strafe, in rad per lateral m. */
+#define RPI_LATERAL_HOLD_FF_RAD_PER_M 1.1
+#define RPI_LATERAL_HOLD_FF_MAX_RAD_S 0.11
+/* Allow faster strafes more heading authority. At 60/100 mm/s the
+ * wheel-fraction limit still gives the same cap as before. */
+#define RPI_LATERAL_HOLD_MAX_RAD_S 0.90
+#define RPI_LATERAL_HOLD_MAX_WHEEL_FRACTION 0.75
 #define RPI_STATE_PERIOD_MS 20U
 /* Pi owns trajectory/speed limits. MCU accepts representable finite targets
    without speed clipping; CRC/enum/watchdog/fault/PWM checks remain. */

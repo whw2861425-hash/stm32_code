@@ -27,6 +27,9 @@ static uint32_t rx_epoch, stop_seen, tx_last_ms;
 static uint8_t tx_seq, last_servo, last_mech;
 static uint8_t have_target;
 static int16_t last_v_y, last_v_x, last_omega;
+static int16_t last_yaw_trim;
+static int8_t lateral_direction;
+static double lateral_heading;
 
 void RPiLink_Init(void)
 {
@@ -38,6 +41,7 @@ void RPiLink_Init(void)
   g_rpi_online = g_rpi_last_seq = 0;
   heartbeat_ms = 0;
   have_target = 0;
+  lateral_direction = 0;
   rx_epoch = 0;
   stop_seen = g_motor_stop_generation;
   tx_last_ms = HAL_GetTick() - RPI_STATE_PERIOD_MS;
@@ -80,6 +84,42 @@ static void actuator(const RPiActuator *a, uint8_t action, uint8_t *previous)
   else
     *previous = action; /* A failed application can retry on the next frame. */
 }
+/* Called under the command lock. A fresh IMU heading is required; a stale
+   sample, explicit turn or a new lateral direction releases the old anchor. */
+static int16_t lateral_yaw_trim(const proto_motion_t *m, uint32_t motor_ms)
+{
+  if (m->mode != PROTO_NAV || !m->v_x_mm_s || m->v_y_mm_s || m->omega_mrad_s) {
+    lateral_direction = 0;
+    return 0;
+  }
+  uint32_t flags = g_odometry_feedback.flags;
+  ChassisPose pose = g_odometry_feedback.pose;
+  double yaw_rate = g_odometry_feedback.yaw_rate_rad_s;
+  if (!(flags & ODOM_IMU_USED) || (flags & (ODOM_IMU_REJECTED | ODOM_REANCHORED)) ||
+      !pose.valid || (uint32_t)(motor_ms - pose.time_ms) > ODOM_STALE_MS ||
+      !isfinite(pose.yaw_rad) || !isfinite(yaw_rate)) {
+    lateral_direction = 0;
+    return 0;
+  }
+  int8_t direction = m->v_x_mm_s > 0 ? 1 : -1;
+  double lateral_mps = fabs((double)m->v_x_mm_s) / 1000.0;
+  double trim = -direction * fmin(RPI_LATERAL_HOLD_FF_MAX_RAD_S,
+                                  RPI_LATERAL_HOLD_FF_RAD_PER_M * lateral_mps);
+  if (lateral_direction != direction) {
+    lateral_heading = pose.yaw_rad;
+    lateral_direction = direction;
+  } else {
+    const double pi = 3.14159265358979323846;
+    double error = remainder(lateral_heading - pose.yaw_rad, 2.0 * pi);
+    trim += RPI_LATERAL_HOLD_KP * error - RPI_LATERAL_HOLD_KD * yaw_rate;
+  }
+  /* Keep the trim smaller than the lateral wheel contribution so it cannot
+     reverse a wheel or turn a tiny lateral request into a spin. */
+  double limit = fmin(RPI_LATERAL_HOLD_MAX_RAD_S,
+                      RPI_LATERAL_HOLD_MAX_WHEEL_FRACTION * lateral_mps / CHASSIS_YAW_LEVER_M);
+  trim = fmin(limit, fmax(-limit, trim));
+  return (int16_t)(trim * 1000.0);
+}
 static void motion(uint8_t type, const uint8_t *p, uint8_t n, void *context)
 {
   (void)context;
@@ -110,6 +150,7 @@ static void motion(uint8_t type, const uint8_t *p, uint8_t n, void *context)
       Motor_StopAll();
     stop_seen = g_motor_stop_generation;
     have_target = 0;
+    lateral_direction = 0;
     g_rpi_mode = PROTO_STOP;
     g_chassis_serial_active = 0;
   } else {
@@ -120,10 +161,12 @@ static void motion(uint8_t type, const uint8_t *p, uint8_t n, void *context)
       return;
     }
     /* Protocol velocities: forward/right. Chassis axes: forward/left. */
-    ChassisVelocity v = {m.v_y_mm_s / 1000.0f, -m.v_x_mm_s / 1000.0f, m.omega_mrad_s / 1000.0f};
+    int16_t trim = lateral_yaw_trim(&m, s.time_ms);
+    ChassisVelocity v = {m.v_y_mm_s / 1000.0f, -m.v_x_mm_s / 1000.0f,
+                         (m.omega_mrad_s + trim) / 1000.0f};
     MotorResult keep = MOTOR_INVALID;
     if (have_target && m.v_y_mm_s == last_v_y && m.v_x_mm_s == last_v_x &&
-        m.omega_mrad_s == last_omega && s.mode == MOTOR_SPEED)
+        m.omega_mrad_s == last_omega && trim == last_yaw_trim && s.mode == MOTOR_SPEED)
       keep = Motor_KeepAlive();
     if (keep != MOTOR_OK) {
       if (Chassis_SetVelocity(&v) != CHASSIS_OK) {
@@ -136,6 +179,7 @@ static void motion(uint8_t type, const uint8_t *p, uint8_t n, void *context)
     last_v_y = m.v_y_mm_s;
     last_v_x = m.v_x_mm_s;
     last_omega = m.omega_mrad_s;
+    last_yaw_trim = trim;
     g_rpi_mode = m.mode;
     g_chassis_serial_active = 1; /* Also excludes existing manual motor clients. */
   }
@@ -155,6 +199,7 @@ void RPiLink_Service(void)
   if (stop_seen != g_motor_stop_generation) {
     stop_seen = g_motor_stop_generation;
     have_target = 0;
+    lateral_direction = 0;
     g_rpi_mode = PROTO_STOP;
     last_servo = last_mech = 0;
     (void)UART1_DiscardReceive();

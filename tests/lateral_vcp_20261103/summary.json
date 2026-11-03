@@ -1,0 +1,312 @@
+{
+  "run2": {
+    "verified_flash_bytes": 107936,
+    "state_frames": 413,
+    "crc_errors": 0,
+    "phases": {
+      "right": {
+        "wire_nav_frames": 37,
+        "received_nav_states": 58,
+        "target_rpm": [
+          -17.629470825195312,
+          17.629470825195312,
+          -17.629470825195312,
+          17.629470825195312
+        ],
+        "mean_count_rpm": [
+          -9.733715829595443,
+          12.689766885427327,
+          -15.699915607640447,
+          13.091635264259374
+        ],
+        "mean_count_rpm_window_s": 0.688,
+        "peak_abs_pwm_permille": [
+          100,
+          86,
+          69,
+          59
+        ],
+        "estimated_forward_mm": 2.3366369658080393,
+        "estimated_right_mm": 34.59715623623812,
+        "estimated_yaw_deg": -1.6254520832520052,
+        "stop_faults": 0,
+        "stop_pwm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "odom_flags": [
+          2
+        ],
+        "min_voltage_mv": 12561
+      },
+      "left": {
+        "wire_nav_frames": 37,
+        "received_nav_states": 57,
+        "target_rpm": [
+          17.629470825195312,
+          -17.629470825195312,
+          17.629470825195312,
+          -17.629470825195312
+        ],
+        "mean_count_rpm": [
+          4.691040499058701,
+          -14.405435733517988,
+          14.718429374723717,
+          -10.239915422162733
+        ],
+        "mean_count_rpm_window_s": 0.688,
+        "peak_abs_pwm_permille": [
+          122,
+          73,
+          68,
+          96
+        ],
+        "estimated_forward_mm": -3.1034520010538538,
+        "estimated_right_mm": -29.99852801601765,
+        "estimated_yaw_deg": 0.8792738205068271,
+        "stop_faults": 0,
+        "stop_pwm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "odom_flags": [
+          2
+        ],
+        "min_voltage_mv": 12555
+      },
+      "forward": {
+        "wire_nav_frames": 28,
+        "received_nav_states": 43,
+        "target_rpm": [
+          17.629470825195312,
+          17.629470825195312,
+          17.629470825195312,
+          17.629470825195312
+        ],
+        "mean_count_rpm": [
+          1.7746994323790024,
+          6.709919367839336,
+          13.964268442026015,
+          10.096696372259823
+        ],
+        "mean_count_rpm_window_s": 0.376,
+        "peak_abs_pwm_permille": [
+          56,
+          81,
+          66,
+          75
+        ],
+        "estimated_forward_mm": 19.32192929519098,
+        "estimated_right_mm": -4.519458526316035,
+        "estimated_yaw_deg": -0.5432225932172319,
+        "stop_faults": 0,
+        "stop_pwm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "odom_flags": [
+          2
+        ],
+        "min_voltage_mv": 12558
+      },
+      "ccw": {
+        "wire_nav_frames": 28,
+        "received_nav_states": 43,
+        "target_rpm": [
+          -17.70469093322754,
+          17.70469093322754,
+          17.70469093322754,
+          -17.70469093322754
+        ],
+        "mean_count_rpm": [
+          -11.878466320305673,
+          11.503728989962697,
+          13.518825955014552,
+          -10.103766887926671
+        ],
+        "mean_count_rpm_window_s": 0.376,
+        "peak_abs_pwm_permille": [
+          69,
+          71,
+          64,
+          75
+        ],
+        "estimated_forward_mm": 1.1739734610400516,
+        "estimated_right_mm": 0.4546602421368995,
+        "estimated_yaw_deg": 5.296721405039416,
+        "stop_faults": 0,
+        "stop_pwm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "odom_flags": [
+          2
+        ],
+        "min_voltage_mv": 12560
+      }
+    }
+  },
+  "run4": {
+    "verified_flash_bytes": 107936,
+    "state_frames": 491,
+    "crc_errors": 0,
+    "phases": {
+      "right": {
+        "wire_nav_frames": 37,
+        "received_nav_states": 58,
+        "target_rpm": [
+          -17.629470825195312,
+          17.629470825195312,
+          -17.629470825195312,
+          17.629470825195312
+        ],
+        "mean_count_rpm": [
+          -9.90585393199984,
+          13.689420077944545,
+          -15.773849085028138,
+          17.28419320846024
+        ],
+        "mean_count_rpm_window_s": 0.69,
+        "peak_abs_pwm_permille": [
+          97,
+          82,
+          66,
+          77
+        ],
+        "estimated_forward_mm": 3.6078760507878247,
+        "estimated_right_mm": 36.6329483652093,
+        "estimated_yaw_deg": -1.5724547570844702,
+        "stop_faults": 0,
+        "stop_pwm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "odom_flags": [
+          2
+        ],
+        "min_voltage_mv": 12552
+      },
+      "left": {
+        "wire_nav_frames": 37,
+        "received_nav_states": 58,
+        "target_rpm": [
+          17.629470825195312,
+          -17.629470825195312,
+          17.629470825195312,
+          -17.629470825195312
+        ],
+        "mean_count_rpm": [
+          9.283576808575617,
+          -8.207052315810614,
+          14.438547139522012,
+          -7.736314007146348
+        ],
+        "mean_count_rpm_window_s": 0.689,
+        "peak_abs_pwm_permille": [
+          100,
+          58,
+          66,
+          102
+        ],
+        "estimated_forward_mm": -0.19226925662505678,
+        "estimated_right_mm": -33.18114971097594,
+        "estimated_yaw_deg": -0.21620500106982948,
+        "stop_faults": 0,
+        "stop_pwm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "odom_flags": [
+          2
+        ],
+        "min_voltage_mv": 12554
+      },
+      "right_100": {
+        "wire_nav_frames": 44,
+        "received_nav_states": 68,
+        "target_rpm": [
+          -29.3824520111084,
+          29.3824520111084,
+          -29.3824520111084,
+          29.3824520111084
+        ],
+        "mean_count_rpm": [
+          -23.516922533454483,
+          27.128374051690493,
+          -26.682253570026045,
+          30.994751559449046
+        ],
+        "mean_count_rpm_window_s": 0.876,
+        "peak_abs_pwm_permille": [
+          122,
+          94,
+          90,
+          68
+        ],
+        "estimated_forward_mm": 6.629896366682825,
+        "estimated_right_mm": 95.58044045519723,
+        "estimated_yaw_deg": -2.1445849827567214,
+        "stop_faults": 0,
+        "stop_pwm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "odom_flags": [
+          2
+        ],
+        "min_voltage_mv": 12553
+      },
+      "left_100": {
+        "wire_nav_frames": 43,
+        "received_nav_states": 68,
+        "target_rpm": [
+          29.3824520111084,
+          -29.3824520111084,
+          29.3824520111084,
+          -29.3824520111084
+        ],
+        "mean_count_rpm": [
+          23.63528102858995,
+          -25.8840924361638,
+          26.09956559397452,
+          -22.94940872344597
+        ],
+        "mean_count_rpm_window_s": 0.876,
+        "peak_abs_pwm_permille": [
+          120,
+          95,
+          94,
+          121
+        ],
+        "estimated_forward_mm": 0.692169323850198,
+        "estimated_right_mm": -88.2764706946995,
+        "estimated_yaw_deg": -0.046974902739407916,
+        "stop_faults": 0,
+        "stop_pwm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "odom_flags": [
+          2
+        ],
+        "min_voltage_mv": 12550
+      }
+    }
+  }
+}
