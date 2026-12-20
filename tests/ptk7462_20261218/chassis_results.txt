@@ -1,0 +1,7 @@
+CHASSIS PASS 01 X mapping atomic submit/uncapped speeds/faults; unframed bytes cannot command motors
+CHASSIS PASS 02 six physical direction patterns and known combined command use confirmed geometry/order
+CHASSIS PASS 03 count delta odometry: initial baseline, forward/reverse/sideways, counters beyond 2^53
+CHASSIS PASS 04 both yaw directions, anchored reset and body-to-local-frame translation
+CHASSIS PASS 05 analytic circular arc, sample partition invariance and reverse path closure
+CHASSIS PASS 06 yaw wrap, uint32 timestamp wrap and duplicate snapshots without extra travel
+CHASSIS PASS 07 invalid inputs/count history/backward time/overflow latch invalid until explicit reset

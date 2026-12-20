@@ -1,0 +1,24 @@
+{
+  "port": "COM16",
+  "frames_received": {
+    "19": 27
+  },
+  "invalid_frames": 0,
+  "final_state": {
+    "seq": 101,
+    "x_mm": 53,
+    "y_mm": 17,
+    "yaw_cdeg": 116,
+    "v_y": 0,
+    "v_x": 0,
+    "omega": 0,
+    "voltage_mv": 12701,
+    "session": 0,
+    "epoch": 0,
+    "stamp": 53230,
+    "odom_flags": 457,
+    "faults": 2,
+    "status": 0,
+    "mode": 0
+  }
+}

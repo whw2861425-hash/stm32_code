@@ -13,6 +13,7 @@
 #include "motor_telemetry.h"
 #ifndef RTOS_HOST_TEST
 #include "debug_uart.h"
+#include "s288_servo.h"
 #include "servo.h"
 #include "voltage_monitor.h"
 #endif
@@ -27,11 +28,15 @@
 
 volatile AppRTOSStats g_rtos_stats;
 volatile ChassisPose g_chassis_pose;
+volatile uint32_t g_chassis_pose_epoch;
 volatile OdometryFeedback g_odometry_feedback;
+volatile WheelSpinReport g_wheel_spin_report;
 volatile uint32_t g_chassis_pose_reset_request;
 volatile ChassisResult g_chassis_pose_reset_result = CHASSIS_OK;
 static FusedOdometry fused_odometry;
+#if UART2_DEBUG_ENABLE
 static uint32_t service_stop_seen;
+#endif
 static uint8_t stack_sampled;
 static uint32_t last_stack_sample_ms;
 static uint8_t background_sampled;
@@ -143,8 +148,13 @@ static void communication_entry(void *argument)
   TickType_t last = xTaskGetTickCount();
   (void)argument;
   for (;;) {
-    MotorTelemetry_Process(); /* Debug USART2: JustFloat unless CSV selected. */
-    MileageLog_Process();
+#if S288_ENABLE && !defined(RTOS_HOST_TEST)
+    S288_Process(); /* UART5 PB13 6Mbps half-duplex S288 (500Hz, non-IRQ-blocking). */
+#endif
+    if (UART2_DEBUG_ENABLE) {
+      MotorTelemetry_Process(); /* Debug USART2: JustFloat unless CSV selected. */
+      MileageLog_Process();
+    }
     RPiLink_Transmit(); /* Pi USART1: independent 50Hz binary state. */
     vTaskDelayUntil(&last, pdMS_TO_TICKS(APP_RTOS_COMM_PERIOD_MS));
   }
@@ -152,6 +162,7 @@ static void communication_entry(void *argument)
 /* 里程计状态只由 service 任务修改；通信任务只读取发布后的快照。 */
 static void update_odometry(const MotorSnapshot *snapshot)
 {
+  int reset_applied = 0;
   if (g_chassis_odom_reset_request) {
     g_chassis_odom_reset_request = 0;
     g_chassis_pose_reset_request = 1;
@@ -161,6 +172,7 @@ static void update_odometry(const MotorSnapshot *snapshot)
     g_chassis_pose_reset_result = MotorFeedback_IsStopped(snapshot, ODOM_RESET_MAX_RPM)
                                       ? FusedOdometry_Reset(&fused_odometry, snapshot)
                                       : CHASSIS_BUSY;
+    reset_applied = g_chassis_pose_reset_result == CHASSIS_OK;
   }
 #if IMU_ENABLE
   MS901MSample imu;
@@ -177,6 +189,9 @@ static void update_odometry(const MotorSnapshot *snapshot)
   __disable_irq();
   g_chassis_pose = fused_odometry.feedback.pose;
   g_odometry_feedback = fused_odometry.feedback;
+  g_wheel_spin_report = fused_odometry.spin.report;
+  if (reset_applied)
+    ++g_chassis_pose_epoch;
   __set_PRIMASK(key);
 }
 
@@ -215,9 +230,10 @@ static void sample_stack_usage(uint32_t now_ms)
 static void service_step(void)
 {
   uint32_t start = DWT->CYCCNT;
+  RPiLink_Service();
+#if UART2_DEBUG_ENABLE
   uint8_t bytes[APP_DEBUG_RX_BUDGET];
   uint32_t epoch;
-  RPiLink_Service();
   Chassis_SerialSetMotionAllowed((uint8_t)RPiLink_DebugMotionAllowed());
   if (service_stop_seen != g_motor_stop_generation) {
     (void)UART2_DiscardReceive();
@@ -227,14 +243,17 @@ static void service_step(void)
   Chassis_SerialPoll(HAL_GetTick(), epoch);
   if (count)
     Chassis_ReceiveBytes(bytes, count);
+#endif
   /* RX, debugger mailboxes and bounded test clients have one task owner. */
   Motor_Process();
   MotorTuningExample_Process();
+#if UART2_DEBUG_ENABLE
   if (service_stop_seen != g_motor_stop_generation) {
     epoch = UART2_DiscardReceive();
     service_stop_seen = g_motor_stop_generation;
   }
   Chassis_SerialPoll(HAL_GetTick(), epoch);
+#endif
   Servo_Process();
   g_rtos_stats.service_cycles = DWT->CYCCNT - start;
   if (g_rtos_stats.service_cycles > g_rtos_stats.service_max_cycles)
@@ -246,7 +265,8 @@ static void service_step(void)
       g_chassis_pose_reset_request || g_chassis_odom_reset_request) {
     background_step(now_ms);
   }
-  sample_stack_usage(now_ms);
+  if (!stack_sampled || g_motor_feedback.mode == MOTOR_IDLE)
+    sample_stack_usage(now_ms);
 }
 #ifdef RTOS_HOST_TEST
 void AppRTOS_TestServiceStep(void)
@@ -268,12 +288,14 @@ void AppRTOS_Init(void)
 {
   FusedOdometry_Init(&fused_odometry);
   IMU_Init();
+#if UART2_DEBUG_ENABLE
   MileageLog_Init();
   Chassis_SerialInit();
+  service_stop_seen = g_motor_stop_generation;
+#endif
   RPiLink_Init();
   stack_sampled = 0;
   background_sampled = 0;
-  service_stop_seen = g_motor_stop_generation;
   g_chassis_pose = fused_odometry.feedback.pose;
   CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
   DWT->CYCCNT = 0;

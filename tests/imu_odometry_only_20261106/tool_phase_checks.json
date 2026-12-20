@@ -1,0 +1,7 @@
+[
+  "NAV accepted with invalid IMU and 5000 mrad/s reported yaw",
+  "latched motor fault",
+  "wheel PWM",
+  "NAV status missing",
+  "Opt-in IMU motion gate retained"
+]

@@ -36,7 +36,7 @@ def main():
             'execution':'Attach without reset/halt/flash; existing firmware open-loop diagnostic',
             'conditions':'User confirmed all four wheels lifted and fixed',
             'device':{'description':port.description,'serial_number':port.serial_number,'runtime_port':port.device},
-            'max_output_permille':200,'wheel_order':['A rear-left','B rear-right','C front-right','D front-left']}
+            'max_output_permille':200,'wheel_order':['A front-left','B rear-left','C rear-right','D front-right']}
     try:
         if not monitor.open():raise RuntimeError(monitor.open_error)
         monitor._ser.write(encode(stop=True));monitor._ser.flush()

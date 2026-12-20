@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "C:\Users\whw\Desktop\32\TB6612\tests\test_pc_navigation.py", line 18, in <module>
+    from rescue_view.cruise import CruiseEngine
+  File "C:\Users\whw\Desktop\������\26������\rescue_view\cruise.py", line 30, in <module>
+    import requests
+ModuleNotFoundError: No module named 'requests'

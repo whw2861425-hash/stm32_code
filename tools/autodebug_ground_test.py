@@ -26,7 +26,7 @@ from motion_command import encode, encode_clear
 from pid_bench_metrics import PERIMETER_M, count_speed
 from autodebug_servo_test import select_serial_port
 
-LEVER_M = .2152
+from ground_dynamics_metrics import CURRENT_ORDER, CURRENT_LEVER_M, wheel_targets, body_delta as decode_delta
 
 
 class GroundSpeedGuard:
@@ -83,16 +83,8 @@ class GroundDirectionGuard:
                 raise AssertionError(f'Sustained opposite encoder direction, wheel {ch}')
 
 
-def wheel_targets(vx, vy, yaw):
-    turn = LEVER_M*yaw
-    return [v/(PERIMETER_M*1000/60) for v in
-            (vx+vy-turn, vx-vy+turn, vx+vy+turn, vx-vy-turn)]
-
-
 def body_delta(first, last):
-    d = [b-a for a, b in zip(first['distance_m'], last['distance_m'])]
-    return {'body_dx_m': sum(d)/4, 'body_dy_m': (d[0]-d[1]+d[2]-d[3])/4,
-            'yaw_rad': (-d[0]+d[1]+d[2]-d[3])/(4*LEVER_M)}
+    return decode_delta(first, last, order=CURRENT_ORDER, lever=CURRENT_LEVER_M)
 
 
 def validate_phase(vx, vy, yaw, seconds):
@@ -264,7 +256,7 @@ class GroundBench(PIDBench):
                 data = bytes(self.t.read_memory_block8(self.s['control']+16*ch, 16))
                 kp, ki, slew, limit, sign = struct.unpack('<fffhb', data[:15])
                 if ((kp,ki,slew,limit) != (700.,370.,780.,1000) or
-                        sign != (-1,1,1,-1)[ch]):
+                        sign != (1,-1,-1,1)[ch]):
                     raise AssertionError(f'Unexpected firmware configuration, channel {ch}')
                 self.saved.append(data)
                 limited = bytearray(data)
@@ -319,6 +311,7 @@ class GroundBench(PIDBench):
             except BaseException as exc:
                 cleanup_error = str(exc)
             payload = {'completed': completed and cleanup_error is None, 'stage':self.stage,
+                'wheel_order':CURRENT_ORDER, 'yaw_lever_m':CURRENT_LEVER_M,
                 'error':error, 'cleanup_error':cleanup_error,
                 'conditions':self.conditions,
                 'execution':self.execution,

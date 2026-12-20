@@ -1,10 +1,22 @@
 # 测试记录索引
 
-更新于 2026-11-03。当前配置和复测顺序见[工程状态](../当前状态与下一步.md)。主机回归、板端读回和机构实测分列，历史结果对应各自固件和现场条件。
+更新于 2026-12-10。当前配置和复测顺序见[工程状态](../当前状态与下一步.md)。主机回归、板端读回和机构实测分列，历史结果对应各自固件和现场条件。
 
 ## 最新固件与板端记录
 
-当前板端为 11-03 横移航向补偿候选版，HEX SHA256 为 `39928a3d5609cc81cc37b792db2913aef50621135f4dfb0d6e777b8d61f7810e`。Flash 与 AXF 逐字节核对 110016 字节，烧录后收到 67 帧有效 STOP。见[烧录读回](lateral_vcp_20261103/flash_field_heading.json)和[匹配的 HEX、AXF、MAP 与 Keil 日志](lateral_vcp_20261103/firmware_39928a3d.zip)。
+2026-12-10 新版连接板已烧录，拨码 1～4 独立 ON/OFF 实测通过，结束为 `0x0`。PE14 电磁铁控制及四轮 PWM 均保持零。见[板端记录](dip_latest_board_20261210/board_check.json)和[固件主机回归](dip_latest_board_20261210/firmware_host.log)。
+
+### 11-06 新车头及轮位记录
+
+11-06 新车头及轮位适配版的 HEX SHA256 为 `4bf561d6041c25afb856075a5ad56ea6434366fc51d72dc8e2dddcf31daabc7a`。A右前/B左前/C左后/D右后，Flash 与 AXF 逐字节核对 109504 字节。全量主机回归通过，PD5/PD6 保存了 50 条有效里程；上位机约 20.1 Hz 连续显示，板端停车自检通过。见[当轮报告](chassis_reorientation_20261106/README.md)和[匹配固件与符号](chassis_reorientation_20261106/firmware_4bf561d6.zip)。
+
+此前同日旧轮位的 IMU 仅修正里程计版及其无有效 IMU 时的零速验证见[历史阶段](imu_odometry_only_20261106/README.md)。
+
+里程上位机软件验证见 [mileage_monitor_20261106](mileage_monitor_20261106/README.md)。8 项新回归及现有里程解析器 10 项回归通过，实际收帧及原生界面显示已在新布局阶段验证。
+
+### 11-03 板端记录
+
+下表对应启用横移航向补偿的历史版本。其匹配固件与符号见 [firmware_39928a3d.zip](lateral_vcp_20261103/firmware_39928a3d.zip)。
 
 | 项目 | 报告与原始证据 | 已验证范围 |
 | --- | --- | --- |

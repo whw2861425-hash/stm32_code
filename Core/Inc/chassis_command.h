@@ -16,8 +16,18 @@ typedef enum {
   CHASSIS_MOTOR_REJECTED,
   CHASSIS_BUSY
 } ChassisResult;
+/* Signed travel (m) or speed (m/s) in A/B/C/D order. */
+static inline double Chassis_Left(const double w[4])
+{
+  return (-w[0] + w[1] - w[2] + w[3]) * 0.25;
+}
+static inline double Chassis_Yaw(const double w[4])
+{
+  return (-w[0] - w[1] + w[2] + w[3]) / (4.0 * CHASSIS_YAW_LEVER_M);
+}
+
 /* User-confirmed X mecanum; standard 45-degree rollers assumed.
-   Order A RL / B RR / C FR / D FL (2026-10-18 connector reassignment).
+   Order A FL / B RL / C RR / D FR.
    Serial: $V,vx_mm_s,vy_mm_s,yaw_mrad_s*CRC16\r\n or $STOP*CRC16\r\n.
    CRC-16/CCITT-FALSE covers payload between '$' and '*'. LF alone allowed.
    ParseBytes validates ONE complete frame; a zero velocity means STOP. */
@@ -45,6 +55,7 @@ ChassisResult Chassis_OdometryReset(ChassisOdometry *state, const MotorSnapshot 
 ChassisResult Chassis_OdometryUpdate(ChassisOdometry *state, const MotorSnapshot *s);
 /* Published by the service task; copy under a short interrupt mask. */
 extern volatile ChassisPose g_chassis_pose;
+extern volatile uint32_t g_chassis_pose_epoch;
 extern volatile uint32_t g_chassis_pose_reset_request;
 extern volatile ChassisResult g_chassis_pose_reset_result;
 #endif

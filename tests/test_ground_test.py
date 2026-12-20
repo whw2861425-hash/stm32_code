@@ -64,8 +64,14 @@ class GroundChecks(unittest.TestCase):
         forward=wheel_targets(100,0,0)
         self.assertTrue(all(abs(v-forward[0])<1e-8 for v in forward))
         self.assertAlmostEqual(forward[0],29.38245,places=3)
-        self.assertEqual([1 if v>0 else -1 for v in wheel_targets(0,60,0)],[1,-1,1,-1])
-        self.assertEqual([1 if v>0 else -1 for v in wheel_targets(0,0,200)],[-1,1,1,-1])
+        self.assertEqual([1 if v>0 else -1 for v in wheel_targets(0,60,0)],[-1,1,-1,1])
+        self.assertEqual([1 if v>0 else -1 for v in wheel_targets(0,0,200)],[-1,-1,1,1])
+
+    def test_new_layout_combined(self):
+        delta = body_delta({'distance_m':[0]*4}, {'distance_m':[.10692,.02692,.17308,.09308]})
+        self.assertAlmostEqual(delta['body_dx_m'], .1)
+        self.assertAlmostEqual(delta['body_dy_m'], -.04)
+        self.assertAlmostEqual(delta['yaw_rad'], .2)
 
     def test_unbounded_requests_rejected_before_motion(self):
         for values in ((151,0,0,2),(0,0,501,1),(30,0,0,7),(100,0,0,4),
@@ -93,7 +99,7 @@ class GroundChecks(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError,'translation'):
             check_travel(origin,{'distance_m':[.2,-.2,.2,-.2]},30,0,0,1.5)
         with self.assertRaisesRegex(AssertionError,'yaw'):
-            check_travel(origin,{'distance_m':[-.1,.1,.1,-.1]},30,0,0,1.5)
+            check_travel(origin,{'distance_m':[-.1,-.1,.1,.1]},30,0,0,1.5)
 
     def test_probe_failure_still_stops_and_saves_raw_evidence(self):
         import json

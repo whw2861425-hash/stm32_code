@@ -6,6 +6,8 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Central configuration checks failed' }
   & python (Join-Path $PSScriptRoot 'test_link_diagnosis.py')
   if ($LASTEXITCODE -ne 0) { throw 'Communication diagnosis checks failed' }
+  & python (Join-Path $PSScriptRoot 'test_pc_navigation.py')
+  if ($LASTEXITCODE -ne 0) { throw 'PC waypoint navigation checks failed' }
   & gcc -std=c11 -O2 -Wall -Wextra -Werror -Itests/gpio -ICore/Inc tests/test_schematic_gpio.c Core/Src/gpio.c -o tests/test_schematic_gpio.exe
   if ($LASTEXITCODE -ne 0) { throw 'Schematic GPIO compilation failed' }
   & ./tests/test_schematic_gpio.exe
@@ -25,17 +27,24 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Servo compilation failed' }
   & ./tests/test_servo.exe | Tee-Object -FilePath tests/servo_results.txt
   if ($LASTEXITCODE -ne 0) { throw 'Servo tests failed' }
+  foreach ($boot in @('GRIPPER_CLOSE_US,GIMBAL_DOWN_US,ARM_UP_US', '1420U,1510U,1620U')) {
+    $grip, $gimbal, $arm = $boot.Split(',')
+    & gcc -std=c11 -O2 -Wall -Wextra -Werror -DSERVO_HOST_TEST "-DGRIPPER_BOOT_US=$grip" "-DGIMBAL_BOOT_US=$gimbal" "-DARM_BOOT_US=$arm" -ICore/Inc -Itests tests/test_servo.c Core/Src/servo.c -o tests/test_servo_boot.exe
+    if ($LASTEXITCODE -ne 0) { throw "Servo boot compilation failed ($boot)" }
+    & ./tests/test_servo_boot.exe
+    if ($LASTEXITCODE -ne 0) { throw "Servo boot tests failed ($boot)" }
+  }
   # Override all state pulses to catch swapped/unused compile-time configuration.
-  & gcc -std=c11 -O2 -Wall -Wextra -Werror -DSERVO_HOST_TEST -DGRIPPER_OPEN_US=1100U -DGRIPPER_CLOSE_US=1200U -DGIMBAL_UP_US=1800U -DGIMBAL_DOWN_US=1900U -ICore/Inc -Itests tests/test_servo.c Core/Src/servo.c -o tests/test_servo_config.exe
+  & gcc -std=c11 -O2 -Wall -Wextra -Werror -DSERVO_HOST_TEST -DGRIPPER_OPEN_US=1410U -DGRIPPER_CLOSE_US=1580U -DGIMBAL_UP_US=1800U -DGIMBAL_DOWN_US=1900U -DARM_UP_US=1750U -DARM_DOWN_US=1250U -ICore/Inc -Itests tests/test_servo.c Core/Src/servo.c -o tests/test_servo_config.exe
   if ($LASTEXITCODE -ne 0) { throw 'Servo configuration compilation failed' }
   & ./tests/test_servo_config.exe | Tee-Object -FilePath tests/servo_config_results.txt
   if ($LASTEXITCODE -ne 0) { throw 'Servo configuration tests failed' }
   # Equal pulses must still preserve the explicit OPEN/CLOSE and UP/DOWN states.
-  & gcc -std=c11 -O2 -Wall -Wextra -Werror -DSERVO_HOST_TEST -DGRIPPER_OPEN_US=1500U -DGRIPPER_CLOSE_US=1500U -DGIMBAL_UP_US=1500U -DGIMBAL_DOWN_US=1500U -ICore/Inc -Itests tests/test_servo.c Core/Src/servo.c -o tests/test_servo_equal.exe
+  & gcc -std=c11 -O2 -Wall -Wextra -Werror -DSERVO_HOST_TEST -DGRIPPER_OPEN_US=1500U -DGRIPPER_CLOSE_US=1500U -DGIMBAL_UP_US=1500U -DGIMBAL_DOWN_US=1500U -DARM_UP_US=1500U -DARM_DOWN_US=1500U -ICore/Inc -Itests tests/test_servo.c Core/Src/servo.c -o tests/test_servo_equal.exe
   if ($LASTEXITCODE -ne 0) { throw 'Equal-pulse servo compilation failed' }
   & ./tests/test_servo_equal.exe | Tee-Object -FilePath tests/servo_equal_results.txt
   if ($LASTEXITCODE -ne 0) { throw 'Equal-pulse servo tests failed' }
-  & gcc -std=c11 -O2 -Wall -Wextra -Werror -DMOTOR_HOST_TEST -DMOTOR_PERIOD_MS=10U '-DMOTOR_LOW_SPEED_KI_MULTIPLIER=1.0f' -ICore/Inc -Itests -Itests/fixtures tests/test_motor.c tests/fixtures/factory_pi_reference.c Core/Src/motor_pi.c Core/Src/motor_control.c Core/Src/motor_encoder.c Core/Src/motor_output.c Core/Src/motor_driver.c Core/Src/motor_tuning_example.c Core/Src/chassis_command.c Core/Src/chassis_serial.c -lm -o tests/test_motor.exe
+  & gcc -std=c11 -O2 -Wall -Wextra -Werror -DMOTOR_HOST_TEST -DMOTOR_PERIOD_MS=10U '-DMOTOR_LOW_SPEED_KI_MULTIPLIER=1.0f' '-DMOTOR_LAUNCH_PERMILLE=0U' -ICore/Inc -Itests -Itests/fixtures tests/test_motor.c tests/fixtures/factory_pi_reference.c Core/Src/motor_pi.c Core/Src/motor_control.c Core/Src/motor_encoder.c Core/Src/motor_output.c Core/Src/motor_driver.c Core/Src/motor_tuning_example.c Core/Src/chassis_command.c Core/Src/chassis_serial.c -lm -o tests/test_motor.exe
   if ($LASTEXITCODE -ne 0) { throw 'Host compilation failed' }
   & ./tests/test_motor.exe | Tee-Object -FilePath tests/results.txt
   if ($LASTEXITCODE -ne 0) { throw 'Motor tests failed' }
@@ -55,6 +64,10 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Pi actuator-disabled compilation failed' }
   & ./tests/test_rpi_disabled.exe
   if ($LASTEXITCODE -ne 0) { throw 'Pi actuator-disabled tests failed' }
+  & gcc -std=c11 -O2 -Wall -Wextra -Werror -DUART_HOST_TEST -DRPI_LATERAL_HOLD_ENABLE=1 -ICore/Inc -Itests tests/test_rpi_link.c Core/Src/rpi_link.c Core/Src/stm32_protocol.c Core/Src/chassis_command.c -lm -o tests/test_rpi_heading_hold.exe
+  if ($LASTEXITCODE -ne 0) { throw 'Pi heading-hold compilation failed' }
+  & ./tests/test_rpi_heading_hold.exe
+  if ($LASTEXITCODE -ne 0) { throw 'Pi heading-hold tests failed' }
   & gcc -std=c11 -O2 -Wall -Wextra -Werror -DUART_HOST_TEST -DUART1_RX_DMA_ENABLE=0 -ICore/Inc -Itests tests/test_dual_uart.c tests/stub_imu_callbacks.c Core/Src/control_uart.c Core/Src/control_uart_rx.c Core/Src/debug_uart.c -o tests/test_dual_uart.exe
   if ($LASTEXITCODE -ne 0) { throw 'Dual UART compilation failed' }
   & ./tests/test_dual_uart.exe
@@ -109,7 +122,11 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Command extension compilation failed' }
   & ./tests/test_chassis_serial_hooks.exe | Tee-Object -FilePath tests/command_hook_results.txt
   if ($LASTEXITCODE -ne 0) { throw 'Command extension tests failed' }
-  & gcc -std=c11 -O2 -Wall -Wextra -Werror -DRTOS_HOST_TEST -DMOTOR_HOST_TEST -DIMU_MOUNT_UP_AXIS=3 -Itests/rtos -ICore/Inc -Itests tests/test_rtos.c Core/Src/fused_odometry.c Core/Src/app_rtos.c Core/Src/motor_control.c Core/Src/motor_pi.c Core/Src/motor_driver.c Core/Src/motor_output.c Core/Src/motor_encoder.c Core/Src/motor_tuning_example.c Core/Src/chassis_command.c Core/Src/chassis_serial.c -lm -o tests/test_rtos.exe
+  & gcc -std=c11 -O2 -Wall -Wextra -Werror -DS288_HOST_TEST -ICore/Inc tests/test_s288_servo.c Core/Src/s288_servo.c -lm -o tests/test_s288_servo.exe
+  if ($LASTEXITCODE -ne 0) { throw 'S288 servo compilation failed' }
+  & ./tests/test_s288_servo.exe
+  if ($LASTEXITCODE -ne 0) { throw 'S288 servo tests failed' }
+  & gcc -std=c11 -O2 -Wall -Wextra -Werror -DRTOS_HOST_TEST -DMOTOR_HOST_TEST -DIMU_MOUNT_UP_AXIS=3 -DUART2_DEBUG_ENABLE=1 -Itests/rtos -ICore/Inc -Itests tests/test_rtos.c Core/Src/fused_odometry.c Core/Src/app_rtos.c Core/Src/motor_control.c Core/Src/motor_pi.c Core/Src/motor_driver.c Core/Src/motor_output.c Core/Src/motor_encoder.c Core/Src/motor_tuning_example.c Core/Src/chassis_command.c Core/Src/chassis_serial.c -lm -o tests/test_rtos.exe
   if ($LASTEXITCODE -ne 0) { throw 'RTOS hardware simulation compilation failed' }
   & ./tests/test_rtos.exe | Tee-Object -FilePath tests/rtos_results.txt
   if ($LASTEXITCODE -ne 0) { throw 'RTOS hardware simulation tests failed' }
@@ -120,7 +137,7 @@ try {
   # Keep archived equivalence comparisons in the original gain mode.
   foreach ($period in 1,2,10) {
     $executable = "tests/test_motor_equivalence_${period}ms.exe"
-    & gcc -std=c11 -O2 -Wall -Wextra -Werror "-DMOTOR_PERIOD_MS=${period}U" '-DMOTOR_LOW_SPEED_KI_MULTIPLIER=1.0f' -ICore/Inc tests/test_motor_equivalence.c tests/fixtures/motor_control_reference.c Core/Src/motor_control.c Core/Src/motor_pi.c -lm -o $executable
+    & gcc -std=c11 -O2 -Wall -Wextra -Werror "-DMOTOR_PERIOD_MS=${period}U" '-DMOTOR_LOW_SPEED_KI_MULTIPLIER=1.0f' '-DMOTOR_LAUNCH_PERMILLE=0U' -ICore/Inc tests/test_motor_equivalence.c tests/fixtures/motor_control_reference.c Core/Src/motor_control.c Core/Src/motor_pi.c -lm -o $executable
     if ($LASTEXITCODE -ne 0) { throw "Equivalence compilation failed: ${period}ms" }
     & "./$executable" | Tee-Object -FilePath "tests/equivalence_${period}ms_results.txt"
     if ($LASTEXITCODE -ne 0) { throw "Control equivalence failed: ${period}ms" }

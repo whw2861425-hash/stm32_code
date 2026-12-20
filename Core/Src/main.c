@@ -29,6 +29,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "servo.h"
+#include "s288_servo.h"
 #include "control_uart.h"
 #include "debug_uart.h"
 #include "imu_uart.h"
@@ -111,7 +112,7 @@ int main(void)
   PeriphCommonClock_Config();
 
   /* USER CODE BEGIN SysInit */
-
+  S288_RecoverUartClockMux();
   /* USER CODE END SysInit */
 
   /* Initialize all configured peripherals */
@@ -126,7 +127,7 @@ int main(void)
   MX_USART1_UART_Init();
   MX_ADC1_Init();
   MX_TIM6_Init();
-  MX_TIM16_Init();
+  MX_TIM2_Init();
   MX_USART3_UART_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
@@ -134,10 +135,13 @@ int main(void)
   VoltageMonitor_Init();
   VoltageMonitor_RequestSample();
   if (UART1_StartReceive() != HAL_OK) Error_Handler();
-  if (UART2_StartReceive() != HAL_OK) Error_Handler();
+#if S288_ENABLE
+  S288_Init();
+#endif
+  if (UART2_DEBUG_ENABLE && UART2_StartReceive() != HAL_OK) Error_Handler();
   if (IMU_ENABLE && IMUUART_StartReceive() != HAL_OK) Error_Handler();
   Motor_Init();
-  MotorTelemetry_Init();
+  if (UART2_DEBUG_ENABLE) MotorTelemetry_Init();
 
   /* USER CODE END 2 */
 

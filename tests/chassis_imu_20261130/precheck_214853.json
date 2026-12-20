@@ -1,0 +1,90 @@
+{
+  "flash_bytes": 112408,
+  "hex_sha256": "cbd7a88dcbdcf5e5ba52aef076ddde447841b31d583c840f42272dcdea9f3f10",
+  "vcp_device": "COM3",
+  "vcp_passive": {
+    "rx_frames": 125,
+    "crc_errors": 0,
+    "length_errors": 0,
+    "first_yaw_deg": 0.0,
+    "last_yaw_deg": -0.09,
+    "last_voltage_mv": 12401,
+    "last_servo_cdeg": 32767,
+    "last_stamp_ms": 2612
+  },
+  "mcu": {
+    "usart3_brr": 833,
+    "imu_online": 1,
+    "imu_rx_bytes": 33110,
+    "imu_rx_dropped": 0,
+    "imu_rx_errors": 0,
+    "imu_queries": 4,
+    "imu_tx_errors": 0,
+    "imu_sample_age_ms": 1,
+    "imu_detected_baud": 115200,
+    "parser": {
+      "ranges_valid": 3,
+      "gyro_range": 3,
+      "accel_range": 1,
+      "packets": 1772,
+      "checksum_errors": 0,
+      "unknown_packets": 647,
+      "timeouts": 0,
+      "length_errors": 0
+    },
+    "sample": {
+      "accel_g": [
+        0.9729,
+        -0.0323,
+        0.088
+      ],
+      "gyro_rad_s": [
+        -0.00639,
+        -0.00213,
+        -0.00107
+      ],
+      "angle_deg": [
+        -19.396,
+        -84.518,
+        123.821
+      ],
+      "quat": [
+        -0.4435,
+        -0.5261,
+        0.4221,
+        -0.5902
+      ],
+      "mag": [
+        -10,
+        -58,
+        -234
+      ],
+      "valid_mask": 31,
+      "gyro_sat": 0,
+      "accel_sat": 0,
+      "gyro_seq": 565,
+      "angle_seq": 586,
+      "epoch": 2
+    },
+    "odom": {
+      "x_m": 0.0,
+      "y_m": 0.0,
+      "yaw_deg": -0.09,
+      "valid": 1,
+      "imu_age_ms": 4,
+      "gyro_age_ms": 3,
+      "flags": 457,
+      "rejected_steps": 0,
+      "gyro_bias_rad_s": -0.000629,
+      "gyro_yaw_rate_rad_s": 0.0
+    },
+    "voltage_mv": 12402,
+    "voltage_valid": 1,
+    "tim5_ccr": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

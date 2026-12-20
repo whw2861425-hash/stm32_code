@@ -1,0 +1,6 @@
+{"serial_description": "mock USB", "runtime_port": "selected-device", "hwid": "mock"}
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.139s
+
+OK

@@ -1,0 +1,21 @@
+{
+  "frames_received": 27,
+  "invalid_frames": 0,
+  "final_state": {
+    "seq": 236,
+    "x_mm": -32,
+    "y_mm": 33,
+    "yaw_cdeg": -84,
+    "v_y": 0,
+    "v_x": 0,
+    "omega": 0,
+    "voltage_mv": 12674,
+    "session": 0,
+    "epoch": 0,
+    "stamp": 342651,
+    "odom_flags": 457,
+    "faults": 0,
+    "status": 3,
+    "mode": 0
+  }
+}

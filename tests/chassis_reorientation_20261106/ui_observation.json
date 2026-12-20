@@ -1,0 +1,13 @@
+{
+  "method": "Native application window observed through computer-use",
+  "board_time_s": 182.08,
+  "frames": 2126,
+  "rx_hz": 20.1,
+  "crc_or_format_errors": 0,
+  "imu_flags": "0x41",
+  "imu_age_ms": 4,
+  "forward_m": 0,
+  "left_m": 0,
+  "distance_m": 0,
+  "note": "Live serial stream; no commanded physical movement. GUI save dialog closed without recording."
+}

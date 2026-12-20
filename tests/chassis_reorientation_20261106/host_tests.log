@@ -1,0 +1,30 @@
+PROJECT INTEGRATION CHECK PASSED (400 MHz, 1kHz RTOS, 20kHz PWM, UART DMA, TIM7, sources, IRQ)
+test_editing_config_reaches_control_and_odometry (__main__.AppConfigTests.test_editing_config_reaches_control_and_odometry) ... FAIL
+test_parameter_definitions_have_one_owner (__main__.AppConfigTests.test_parameter_definitions_have_one_owner) ... ok
+test_regeneration_restores_parameters_and_is_idempotent (__main__.AppConfigTests.test_regeneration_restores_parameters_and_is_idempotent) ... ok
+
+======================================================================
+FAIL: test_editing_config_reaches_control_and_odometry (__main__.AppConfigTests.test_editing_config_reaches_control_and_odometry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\whw\Desktop\32\TB6612\tests\test_app_config.py", line 93, in test_editing_config_reaches_control_and_odometry
+    run(str(executable))
+  File "C:\Users\whw\Desktop\32\TB6612\tests\test_app_config.py", line 17, in run
+    raise AssertionError(result.stdout + result.stderr)
+AssertionError: Assertion failed!
+
+Program: C:\Users\whw\AppData\Local\Temp\tb6612_config_gf74_zk3\probe.exe
+File: C:\Users\whw\AppData\Local\Temp\tb6612_config_gf74_zk3\probe.c, Line 14
+
+Expression: fabsf(control.feedback.motor[1].raw_rpm - 60.0f) < 0.001f
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 8.435s
+
+FAILED (failures=1)
+Exception: C:\Users\whw\Desktop\32\TB6612\tests\run_tests.ps1:6
+Line |
+   6 |  … ($LASTEXITCODE -ne 0) { throw 'Central configuration checks failed' }
+     |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Central configuration checks failed

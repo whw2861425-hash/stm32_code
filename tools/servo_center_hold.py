@@ -1,4 +1,4 @@
-"""Center PB14/PB15, optionally test direct angle steps, then hold center.
+"""Center PB14/PB10, optionally test direct angle steps, then hold center.
 
 Uses the existing SWD mailbox helper. Does not flash, reset, clear motor
 faults, or command the wheels. Verifies the flash image before any write.
@@ -10,7 +10,7 @@ import sys
 import time
 from datetime import datetime
 
-from servo_swd_test import Bench, ROOT, TIM12, symbols
+from servo_swd_test import Bench, ROOT, TIM12, TIM2, symbols
 from elftools.elf.elffile import ELFFile
 from pyocd.core.helpers import ConnectHelper
 
@@ -19,7 +19,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', default='tests/servo_center_20261030/center90.json')
     parser.add_argument('--direct-test', action='store_true',
-                        help='Center both, PB15 to 150, PB14 to 60, then center both; no ramp')
+                        help='Center both, PB10 to 150, PB14 to 87, then center both; no ramp')
     args = parser.parse_args()
     stamp = datetime.now().astimezone().isoformat()
     output = (ROOT / args.output).resolve()
@@ -34,7 +34,7 @@ def main():
                     and 0x08000000 <= s['p_paddr'] < 0x08200000]
     assert segments, 'No flash image available for identity check'
     result = {'started_at': stamp, 'passed': False, 'channels': [0, 1],
-              'pins': ['PB14', 'PB15'], 'logical_angle_degrees': 90,
+              'pins': ['PB14', 'PB10'], 'logical_angle_degrees': 90,
               'requested_us': [1500, 1500], 'hold_after_disconnect': True,
               'direct_test': args.direct_test, 'software_ramp_s': 0,
               'elf_sha256': hashlib.sha256(elf_path.read_bytes()).hexdigest(),
@@ -76,21 +76,23 @@ def main():
             timer = {name: target.read32(TIM12 + offset) for name, offset in
                      [('cr1', 0), ('ccer', 0x20), ('psc', 0x28), ('arr', 0x2c)]}
             result['timer'] = timer
-            assert timer['psc'] == 199 and timer['arr'] == 19999
-            assert timer['cr1'] & 1 and timer['ccer'] & 0x33 == 0x11
+            assert timer['psc'] == 199 and timer['arr'] == 3002
+            assert timer['cr1'] & 1 and timer['ccer'] & 0x33 == 1
+            assert target.read32(TIM2 + 0x28) == 199 and target.read32(TIM2 + 0x2c) == 19999
+            assert target.read32(TIM2 + 0x20) & 0x3300 == 0x1100
             plan = [('both_center_90', [(0, 1500), (1, 1500)], [90, 90])]
             if args.direct_test:
-                plan += [('pb15_direct_150', [(1, 2167)], [90, 150]),
-                         ('pb14_direct_60', [(0, 1167)], [60, 150]),
+                plan += [('pb10_direct_150', [(1, 2167)], [90, 150]),
+                         ('pb14_direct_87', [(0, 1467)], [87, 150]),
                          ('both_return_90', [(0, 1500), (1, 1500)], [90, 90])]
             expected = result['before']['applied_us'].copy()
             attempted_write = False
             try:
                 for label, writes, angles in plan:
-                    stage = {'label': label, 'angles_pb14_pb15': angles,
+                    stage = {'label': label, 'angles_pb14_pb10': angles,
                              'writes': [], 'samples': []}
                     result['stages'].append(stage)
-                    print(f'{label}: PB14={angles[0]} deg, PB15={angles[1]} deg; direct step', flush=True)
+                    print(f'{label}: PB14={angles[0]} deg, PB10={angles[1]} deg; direct step', flush=True)
                     for channel, pulse in writes:
                         attempted_write = True
                         bench.request(channel, pulse)

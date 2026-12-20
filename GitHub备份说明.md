@@ -8,7 +8,7 @@
 
 - 代码、工程、驱动、测试输入、原始历史数据、报告与归档纳入Git。
 - 可重建的Keil对象、主机测试EXE、Python缓存及本地工作流状态不纳入。
-- 当前横移候选版的匹配 HEX、AXF、MAP 及构建日志保存在 [firmware_39928a3d.zip](tests/lateral_vcp_20261103/firmware_39928a3d.zip)。11-02 接收恢复修复版保存在 [firmware_3c6d6419.zip](tests/communication_review_20261102/firmware_3c6d6419.zip)。
+- 当前新布局版的匹配 HEX、AXF、MAP 及构建日志保存在 [firmware_4bf561d6.zip](tests/chassis_reorientation_20261106/firmware_4bf561d6.zip)。此前同日旧轮位版见 [firmware_5e634acf.zip](tests/imu_odometry_only_20261106/firmware_5e634acf.zip)，11-03 横移候选版见 [firmware_39928a3d.zip](tests/lateral_vcp_20261103/firmware_39928a3d.zip)，11-02 接收恢复修复版见 [firmware_3c6d6419.zip](tests/communication_review_20261102/firmware_3c6d6419.zip)。
 - `backups/gongchuang-robot-stm32-20261102.bundle` 为离线Git备份，不纳入自身提交。用 `git bundle verify` 验证；需要恢复时执行 `git clone <bundle完整路径> <新目录>`。
 
 ## 公开协作

@@ -1,0 +1,1223 @@
+{
+  "time": "2026-11-26T10:06:49.223733+08:00",
+  "image_sha256": "f6207bbceb1bcc722a8d4dc4a6c7deabaca942a664f247b7cef3fc2fc1dc834f",
+  "probe": "002700543400000B56315933",
+  "runs": [
+    {
+      "rpm": 23.5,
+      "before": {
+        "ticks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rpm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pwm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "faults": 0,
+        "motor_mode": 0,
+        "link_mode": 0,
+        "mcu_ms": 1215,
+        "ccr": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "samples": [
+        {
+          "elapsed_ms": 78,
+          "ticks": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            5,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 1300,
+          "driver_b": {
+            "ccr": 160,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 2
+          },
+          "fault_channels": 0,
+          "tim1_count": 65529
+        },
+        {
+          "elapsed_ms": 172,
+          "ticks": [
+            0,
+            27,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            1.06,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            35,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 1385,
+          "driver_b": {
+            "ccr": 440,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 2
+          },
+          "fault_channels": 0,
+          "tim1_count": 65487
+        },
+        {
+          "elapsed_ms": 266,
+          "ticks": [
+            0,
+            134,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            15.42,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            63,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 1489,
+          "driver_b": {
+            "ccr": 660,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 2
+          },
+          "fault_channels": 0,
+          "tim1_count": 65078
+        },
+        {
+          "elapsed_ms": 359,
+          "ticks": [
+            0,
+            740,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            20.2,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            69,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 1575,
+          "driver_b": {
+            "ccr": 690,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 2
+          },
+          "fault_channels": 0,
+          "tim1_count": 64378
+        },
+        {
+          "elapsed_ms": 453,
+          "ticks": [
+            0,
+            1594,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            21.8,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            70,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 1678,
+          "driver_b": {
+            "ccr": 700,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 2
+          },
+          "fault_channels": 0,
+          "tim1_count": 63465
+        },
+        {
+          "elapsed_ms": 547,
+          "ticks": [
+            0,
+            2399,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            22.86,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            70,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 1767,
+          "driver_b": {
+            "ccr": 700,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 2
+          },
+          "fault_channels": 0,
+          "tim1_count": 62714
+        },
+        {
+          "elapsed_ms": 641,
+          "ticks": [
+            0,
+            3263,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            22.33,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            69,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 1864,
+          "driver_b": {
+            "ccr": 690,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 2
+          },
+          "fault_channels": 0,
+          "tim1_count": 61814
+        },
+        {
+          "elapsed_ms": 719,
+          "ticks": [
+            0,
+            4062,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            23.39,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            69,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 1951,
+          "driver_b": {
+            "ccr": 680,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 2
+          },
+          "fault_channels": 0,
+          "tim1_count": 61051
+        },
+        {
+          "elapsed_ms": 828,
+          "ticks": [
+            0,
+            4940,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            23.93,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            68,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 2051,
+          "driver_b": {
+            "ccr": 680,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 2
+          },
+          "fault_channels": 0,
+          "tim1_count": 60117
+        },
+        {
+          "elapsed_ms": 922,
+          "ticks": [
+            0,
+            5751,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            22.86,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            68,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 2141,
+          "driver_b": {
+            "ccr": 670,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 2
+          },
+          "fault_channels": 0,
+          "tim1_count": 59326
+        },
+        {
+          "elapsed_ms": 1016,
+          "ticks": [
+            0,
+            6660,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            25.52,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            67,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 2243,
+          "driver_b": {
+            "ccr": 670,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 2
+          },
+          "fault_channels": 0,
+          "tim1_count": 58401
+        },
+        {
+          "elapsed_ms": 1109,
+          "ticks": [
+            0,
+            7464,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            23.93,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            67,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 2331,
+          "driver_b": {
+            "ccr": 670,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 2
+          },
+          "fault_channels": 0,
+          "tim1_count": 57665
+        },
+        {
+          "elapsed_ms": 1203,
+          "ticks": [
+            0,
+            8295,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            22.86,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            67,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 2424,
+          "driver_b": {
+            "ccr": 670,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 2
+          },
+          "fault_channels": 0,
+          "tim1_count": 56810
+        },
+        {
+          "elapsed_ms": 1281,
+          "ticks": [
+            0,
+            9049,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            22.86,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            67,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 2511,
+          "driver_b": {
+            "ccr": 670,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 2
+          },
+          "fault_channels": 0,
+          "tim1_count": 56042
+        }
+      ],
+      "after": {
+        "ticks": [
+          0,
+          10175,
+          0,
+          0
+        ],
+        "rpm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pwm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "faults": 0,
+        "motor_mode": 0,
+        "link_mode": 0,
+        "mcu_ms": 2917,
+        "ccr": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "encoder_delta": 10175,
+      "peak_output_percent": 7.0,
+      "direction_pin_masks": [
+        2
+      ],
+      "passed": true
+    },
+    {
+      "rpm": -23.5,
+      "before": {
+        "ticks": [
+          0,
+          10175,
+          0,
+          0
+        ],
+        "rpm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pwm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "faults": 0,
+        "motor_mode": 0,
+        "link_mode": 0,
+        "mcu_ms": 3273,
+        "ccr": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "samples": [
+        {
+          "elapsed_ms": 79,
+          "ticks": [
+            0,
+            10175,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            -10,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 3366,
+          "driver_b": {
+            "ccr": 190,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 1
+          },
+          "fault_channels": 0,
+          "tim1_count": 55367
+        },
+        {
+          "elapsed_ms": 157,
+          "ticks": [
+            0,
+            10149,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            -1.06,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            -38,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 3448,
+          "driver_b": {
+            "ccr": 470,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 1
+          },
+          "fault_channels": 0,
+          "tim1_count": 55405
+        },
+        {
+          "elapsed_ms": 266,
+          "ticks": [
+            0,
+            9955,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            -14.89,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            -66,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 3557,
+          "driver_b": {
+            "ccr": 670,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 1
+          },
+          "fault_channels": 0,
+          "tim1_count": 55903
+        },
+        {
+          "elapsed_ms": 344,
+          "ticks": [
+            0,
+            9358,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            -20.74,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            -70,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 3640,
+          "driver_b": {
+            "ccr": 700,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 1
+          },
+          "fault_channels": 0,
+          "tim1_count": 56578
+        },
+        {
+          "elapsed_ms": 438,
+          "ticks": [
+            0,
+            8548,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            -24.46,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            -70,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 3735,
+          "driver_b": {
+            "ccr": 700,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 1
+          },
+          "fault_channels": 0,
+          "tim1_count": 57426
+        },
+        {
+          "elapsed_ms": 532,
+          "ticks": [
+            0,
+            7780,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            -22.86,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            -70,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 3820,
+          "driver_b": {
+            "ccr": 690,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 1
+          },
+          "fault_channels": 0,
+          "tim1_count": 58165
+        },
+        {
+          "elapsed_ms": 625,
+          "ticks": [
+            0,
+            6929,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            -22.86,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            -69,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 3914,
+          "driver_b": {
+            "ccr": 690,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 1
+          },
+          "fault_channels": 0,
+          "tim1_count": 59008
+        },
+        {
+          "elapsed_ms": 704,
+          "ticks": [
+            0,
+            6205,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            -26.05,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            -68,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 3996,
+          "driver_b": {
+            "ccr": 690,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 1
+          },
+          "fault_channels": 0,
+          "tim1_count": 59747
+        },
+        {
+          "elapsed_ms": 813,
+          "ticks": [
+            0,
+            5240,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            -23.93,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            -68,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 4106,
+          "driver_b": {
+            "ccr": 690,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 1
+          },
+          "fault_channels": 0,
+          "tim1_count": 60753
+        },
+        {
+          "elapsed_ms": 907,
+          "ticks": [
+            0,
+            4456,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            -23.39,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            -69,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 4193,
+          "driver_b": {
+            "ccr": 680,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 1
+          },
+          "fault_channels": 0,
+          "tim1_count": 61498
+        },
+        {
+          "elapsed_ms": 1016,
+          "ticks": [
+            0,
+            3491,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            -24.46,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            -69,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 4303,
+          "driver_b": {
+            "ccr": 680,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 1
+          },
+          "fault_channels": 0,
+          "tim1_count": 62492
+        },
+        {
+          "elapsed_ms": 1094,
+          "ticks": [
+            0,
+            2714,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            -23.93,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            -68,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 4390,
+          "driver_b": {
+            "ccr": 690,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 1
+          },
+          "fault_channels": 0,
+          "tim1_count": 63240
+        },
+        {
+          "elapsed_ms": 1188,
+          "ticks": [
+            0,
+            1862,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            -23.93,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            -68,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 4486,
+          "driver_b": {
+            "ccr": 690,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 1
+          },
+          "fault_channels": 0,
+          "tim1_count": 64089
+        },
+        {
+          "elapsed_ms": 1282,
+          "ticks": [
+            0,
+            1113,
+            0,
+            0
+          ],
+          "rpm": [
+            0.0,
+            -22.86,
+            0.0,
+            0.0
+          ],
+          "pwm": [
+            0,
+            -68,
+            0,
+            0
+          ],
+          "faults": 0,
+          "motor_mode": 1,
+          "link_mode": 0,
+          "mcu_ms": 4571,
+          "driver_b": {
+            "ccr": 680,
+            "arr": 9999,
+            "pwm_mode": 6,
+            "pwm_enabled": 1,
+            "direction_pins": 1
+          },
+          "fault_channels": 0,
+          "tim1_count": 64866
+        }
+      ],
+      "after": {
+        "ticks": [
+          0,
+          7,
+          0,
+          0
+        ],
+        "rpm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pwm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "faults": 0,
+        "motor_mode": 0,
+        "link_mode": 0,
+        "mcu_ms": 4977,
+        "ccr": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "encoder_delta": -10168,
+      "peak_output_percent": 7.0,
+      "direction_pin_masks": [
+        1
+      ],
+      "passed": true
+    }
+  ],
+  "mcu": {
+    "device_id": "0x450",
+    "revision_id": "0x2003",
+    "flash_kib": 2048
+  },
+  "flash": {
+    "success": true,
+    "message": "programmed",
+    "halted": true,
+    "probe_id": "002700543400000B56315933",
+    "target_name": "stm32h743xx"
+  },
+  "verified_flash_bytes": 116000,
+  "serial": {
+    "port": "COM16",
+    "baud": 921600,
+    "identity": "USB VID:PID=0483:374B SER=002700543400000B56315933 LOCATION=1-3:x.2",
+    "halted_at_open": true
+  },
+  "boot_uart": {
+    "valid_frames": 40,
+    "invalid_frames": 0,
+    "last": {
+      "seq": 39,
+      "x_mm": 0,
+      "y_mm": 0,
+      "yaw_cdeg": -5,
+      "v_y": 0,
+      "v_x": 0,
+      "omega": -3,
+      "voltage_mv": 12402
+    }
+  },
+  "initial": {
+    "ticks": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rpm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pwm": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "faults": 0,
+    "motor_mode": 0,
+    "link_mode": 0,
+    "mcu_ms": 850,
+    "ccr": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "supply_mv": 12393,
+  "passed": true,
+  "final_stop": {
+    "ticks": [
+      0,
+      7,
+      0,
+      0
+    ],
+    "rpm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pwm": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "faults": 0,
+    "motor_mode": 0,
+    "link_mode": 0,
+    "mcu_ms": 5337,
+    "ccr": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "final_b_driver": {
+    "ccr": 0,
+    "arr": 9999,
+    "pwm_mode": 4,
+    "pwm_enabled": 1,
+    "direction_pins": 0
+  },
+  "parked_uart": {
+    "valid_frames": 25,
+    "last": {
+      "seq": 36,
+      "x_mm": 0,
+      "y_mm": 0,
+      "yaw_cdeg": 19,
+      "v_y": 0,
+      "v_x": 0,
+      "omega": 1,
+      "voltage_mv": 12391,
+      "session": 0,
+      "epoch": 0,
+      "stamp": 5850,
+      "odom_flags": 449,
+      "faults": 0,
+      "status": 1,
+      "mode": 0
+    }
+  }
+}

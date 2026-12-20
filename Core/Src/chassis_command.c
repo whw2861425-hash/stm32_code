@@ -16,9 +16,9 @@ CHASSIS_WEAK ChassisResult Chassis_MapWheels(const ChassisVelocity *v, float whe
   if (!v || !wheel_mps || !isfinite(v->vx_mps) || !isfinite(v->vy_mps) || !isfinite(v->yaw_rad_s))
     return CHASSIS_INVALID;
   float turn = CHASSIS_YAW_LEVER_M * v->yaw_rad_s;
-  /* Physical connector order: A rear-left, B rear-right, C front-right, D front-left. */
-  float candidate[4] = {v->vx_mps + v->vy_mps - turn, v->vx_mps - v->vy_mps + turn,
-                        v->vx_mps + v->vy_mps + turn, v->vx_mps - v->vy_mps - turn};
+  /* A front-left, B rear-left, C rear-right, D front-right. */
+  float candidate[4] = {v->vx_mps - v->vy_mps - turn, v->vx_mps + v->vy_mps - turn,
+                        v->vx_mps - v->vy_mps + turn, v->vx_mps + v->vy_mps + turn};
   for (unsigned i = 0; i < 4; ++i)
     if (!isfinite(candidate[i]))
       return CHASSIS_INVALID;
@@ -158,8 +158,8 @@ ChassisResult Chassis_OdometryUpdate(ChassisOdometry *state, const MotorSnapshot
            (double)MOTOR_COUNTS_PER_REV;
   }
   dx = (d[0] + d[1] + d[2] + d[3]) * 0.25;
-  dy = (d[0] - d[1] + d[2] - d[3]) * 0.25;
-  angle = (-d[0] + d[1] + d[2] - d[3]) / (4.0 * (double)CHASSIS_YAW_LEVER_M);
+  dy = Chassis_Left(d);
+  angle = Chassis_Yaw(d);
   if (fabs(angle) < ODOM_SMALL_ANGLE_RAD) {
     double square = angle * angle;
     a = 1.0 - square / 6.0;

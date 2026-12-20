@@ -1,0 +1,167 @@
+{
+  "sha": "efe3c9fce0f8bc7a3825b7d9e6d5986f7dc34461a990f6aeff79eec0e96035d3",
+  "probe": "002700543400000B56315933",
+  "date": "2026-12-17 18:10:52.506948",
+  "chip": "0x20036450",
+  "verified": 110936,
+  "samples": [
+    {
+      "motor": {
+        "time_ms": 2998,
+        "mode": 0,
+        "faults": 0,
+        "fault_channels": 0,
+        "tim5_ccr": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "voltage_v": 11.505,
+        "tuning_state": 0,
+        "tuning_result": 0,
+        "wheels": [
+          {
+            "wheel": "A_FL",
+            "total_count": 2,
+            "target_rpm": 0.0,
+            "ramp_rpm": 0.0,
+            "raw_rpm": 0.0,
+            "filtered_rpm": -0.0,
+            "control_rpm": 0.0,
+            "pwm_permille": 0
+          },
+          {
+            "wheel": "B_RL",
+            "total_count": 0,
+            "target_rpm": 0.0,
+            "ramp_rpm": 0.0,
+            "raw_rpm": 0.0,
+            "filtered_rpm": 0.0,
+            "control_rpm": 0.0,
+            "pwm_permille": 0
+          },
+          {
+            "wheel": "C_RR",
+            "total_count": 0,
+            "target_rpm": 0.0,
+            "ramp_rpm": 0.0,
+            "raw_rpm": 0.0,
+            "filtered_rpm": 0.0,
+            "control_rpm": 0.0,
+            "pwm_permille": 0
+          },
+          {
+            "wheel": "D_FR",
+            "total_count": -1,
+            "target_rpm": 0.0,
+            "ramp_rpm": 0.0,
+            "raw_rpm": 0.0,
+            "filtered_rpm": 0.0,
+            "control_rpm": 0.0,
+            "pwm_permille": 0
+          }
+        ]
+      },
+      "idle": true,
+      "pins": {
+        "K1": [
+          0,
+          1,
+          1
+        ],
+        "K2": [
+          0,
+          1,
+          1
+        ],
+        "D1": [
+          0,
+          0,
+          1
+        ],
+        "D2": [
+          0,
+          0,
+          1
+        ],
+        "D3": [
+          0,
+          0,
+          1
+        ],
+        "D4": [
+          0,
+          0,
+          1
+        ]
+      },
+      "imu": {
+        "ms": 3020,
+        "acc": [
+          0.9735107421875,
+          0.006591796875,
+          0.0184326171875
+        ],
+        "gx": -0.30517578125,
+        "yaw": 3.9014401181905565,
+        "rate": 0.6798641659143042,
+        "flags": 449,
+        "age": 5,
+        "mask": 31,
+        "seq": 578,
+        "errors": 3
+      },
+      "servo": [
+        625,
+        1300,
+        575
+      ],
+      "magnet": 0,
+      "events": {
+        "start_event": 0,
+        "sent_event": 0,
+        "start_last_ms": 0
+      },
+      "state": {
+        "rpi_mode": 1,
+        "rpi_online": 1,
+        "rpi_accepted": 152,
+        "uart1_tx_errors": 0,
+        "uart1_tx_timeouts": 0,
+        "arm_state": 2
+      },
+      "s288": {
+        "tx": 1519,
+        "rx": 297,
+        "crc": 0,
+        "missed": 1222,
+        "uart": 2,
+        "brr": 16,
+        "hz": 96000000,
+        "ms": 602,
+        "error": 8,
+        "warn": 0,
+        "temp": 59,
+        "sensor": 42,
+        "volts": 5.0,
+        "pos": 1.9959322214126587,
+        "ex": 2.0026118755340576,
+        "speed": 0.0,
+        "torque": 0.0,
+        "home": 1.996314525604248,
+        "cmd": 1.996314525604248,
+        "vel": 0.0,
+        "cdeg": -2,
+        "target": 150,
+        "valid": 0,
+        "mode": 0,
+        "anchored": 1,
+        "armed": 0,
+        "fault": 1,
+        "reason": 1,
+        "integral": 0.0
+      }
+    }
+  ]
+}

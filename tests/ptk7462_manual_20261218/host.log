@@ -1,0 +1,100 @@
+SERVO PASS 01 boot applies all configured positions
+SERVO PASS 02 all three reference angle tables and monotonic full travel
+SERVO PASS 03 invalid IDs/angles/pulses rejected without changing any output
+SERVO PASS 04 independent disable, stop all, invalid stop
+SERVO PASS 05 timed moves require a starting pulse; immediate and input validation
+SERVO PASS 06 three concurrent moves on two timers, independent direction/duration/completion
+SERVO PASS 07 retarget from current command and same-target no-op
+SERVO PASS 08 HAL tick wrap-around interpolation and completion
+SERVO PASS 09 maximum duration and missed service interval finish at target
+SERVO PASS 10 debugger pulse/disable overrides and invalid mailbox rejection
+SERVO PASS 11 stop cancels motion; successful reinitialization reapplies all boot positions
+SERVO PASS 12 both timers validated before any start; PWM start failure enters error handler
+SERVO PASS 13 four configured state pulses route only to PB14/PB15
+SERVO PASS 14 state mailboxes are one-shot; later raw pulse edits remain effective
+SERVO PASS 15 invalid named states are rejected once without changing outputs
+SERVO PASS 16 named states cancel ramps and can repeat after stop
+SERVO PASS 17 reinitialization discards pending requests and restores all boot positions
+SERVO PASS 18 software state follows named/raw/debug output, invalid commands preserve state, ramp/stop clears it
+SERVO PASS 19 arm boot, independent presets, priority, invalid command, ramp and stop
+ALL SERVO TESTS PASSED (19 groups)
+SERVO PASS 01 boot applies all configured positions
+SERVO PASS 02 all three reference angle tables and monotonic full travel
+SERVO PASS 03 invalid IDs/angles/pulses rejected without changing any output
+SERVO PASS 04 independent disable, stop all, invalid stop
+SERVO PASS 05 timed moves require a starting pulse; immediate and input validation
+SERVO PASS 06 three concurrent moves on two timers, independent direction/duration/completion
+SERVO PASS 07 retarget from current command and same-target no-op
+SERVO PASS 08 HAL tick wrap-around interpolation and completion
+SERVO PASS 09 maximum duration and missed service interval finish at target
+SERVO PASS 10 debugger pulse/disable overrides and invalid mailbox rejection
+SERVO PASS 11 stop cancels motion; successful reinitialization reapplies all boot positions
+SERVO PASS 12 both timers validated before any start; PWM start failure enters error handler
+SERVO PASS 13 four configured state pulses route only to PB14/PB15
+SERVO PASS 14 state mailboxes are one-shot; later raw pulse edits remain effective
+SERVO PASS 15 invalid named states are rejected once without changing outputs
+SERVO PASS 16 named states cancel ramps and can repeat after stop
+SERVO PASS 17 reinitialization discards pending requests and restores all boot positions
+SERVO PASS 18 software state follows named/raw/debug output, invalid commands preserve state, ramp/stop clears it
+SERVO PASS 19 arm boot, independent presets, priority, invalid command, ramp and stop
+ALL SERVO TESTS PASSED (19 groups)
+SERVO PASS 01 boot applies all configured positions
+SERVO PASS 02 all three reference angle tables and monotonic full travel
+SERVO PASS 03 invalid IDs/angles/pulses rejected without changing any output
+SERVO PASS 04 independent disable, stop all, invalid stop
+SERVO PASS 05 timed moves require a starting pulse; immediate and input validation
+SERVO PASS 06 three concurrent moves on two timers, independent direction/duration/completion
+SERVO PASS 07 retarget from current command and same-target no-op
+SERVO PASS 08 HAL tick wrap-around interpolation and completion
+SERVO PASS 09 maximum duration and missed service interval finish at target
+SERVO PASS 10 debugger pulse/disable overrides and invalid mailbox rejection
+SERVO PASS 11 stop cancels motion; successful reinitialization reapplies all boot positions
+SERVO PASS 12 both timers validated before any start; PWM start failure enters error handler
+SERVO PASS 13 four configured state pulses route only to PB14/PB15
+SERVO PASS 14 state mailboxes are one-shot; later raw pulse edits remain effective
+SERVO PASS 15 invalid named states are rejected once without changing outputs
+SERVO PASS 16 named states cancel ramps and can repeat after stop
+SERVO PASS 17 reinitialization discards pending requests and restores all boot positions
+SERVO PASS 18 software state follows named/raw/debug output, invalid commands preserve state, ramp/stop clears it
+SERVO PASS 19 arm boot, independent presets, priority, invalid command, ramp and stop
+ALL SERVO TESTS PASSED (19 groups)
+SERVO PASS 01 boot applies all configured positions
+SERVO PASS 02 all three reference angle tables and monotonic full travel
+SERVO PASS 03 invalid IDs/angles/pulses rejected without changing any output
+SERVO PASS 04 independent disable, stop all, invalid stop
+SERVO PASS 05 timed moves require a starting pulse; immediate and input validation
+SERVO PASS 06 three concurrent moves on two timers, independent direction/duration/completion
+SERVO PASS 07 retarget from current command and same-target no-op
+SERVO PASS 08 HAL tick wrap-around interpolation and completion
+SERVO PASS 09 maximum duration and missed service interval finish at target
+SERVO PASS 10 debugger pulse/disable overrides and invalid mailbox rejection
+SERVO PASS 11 stop cancels motion; successful reinitialization reapplies all boot positions
+SERVO PASS 12 both timers validated before any start; PWM start failure enters error handler
+SERVO PASS 13 four configured state pulses route only to PB14/PB15
+SERVO PASS 14 state mailboxes are one-shot; later raw pulse edits remain effective
+SERVO PASS 15 invalid named states are rejected once without changing outputs
+SERVO PASS 16 named states cancel ramps and can repeat after stop
+SERVO PASS 17 reinitialization discards pending requests and restores all boot positions
+SERVO PASS 18 software state follows named/raw/debug output, invalid commands preserve state, ramp/stop clears it
+SERVO PASS 19 arm boot, independent presets, priority, invalid command, ramp and stop
+ALL SERVO TESTS PASSED (19 groups)
+SERVO PASS 01 boot applies all configured positions
+SERVO PASS 02 all three reference angle tables and monotonic full travel
+SERVO PASS 03 invalid IDs/angles/pulses rejected without changing any output
+SERVO PASS 04 independent disable, stop all, invalid stop
+SERVO PASS 05 timed moves require a starting pulse; immediate and input validation
+SERVO PASS 06 three concurrent moves on two timers, independent direction/duration/completion
+SERVO PASS 07 retarget from current command and same-target no-op
+SERVO PASS 08 HAL tick wrap-around interpolation and completion
+SERVO PASS 09 maximum duration and missed service interval finish at target
+SERVO PASS 10 debugger pulse/disable overrides and invalid mailbox rejection
+SERVO PASS 11 stop cancels motion; successful reinitialization reapplies all boot positions
+SERVO PASS 12 both timers validated before any start; PWM start failure enters error handler
+SERVO PASS 13 four configured state pulses route only to PB14/PB15
+SERVO PASS 14 state mailboxes are one-shot; later raw pulse edits remain effective
+SERVO PASS 15 invalid named states are rejected once without changing outputs
+SERVO PASS 16 named states cancel ramps and can repeat after stop
+SERVO PASS 17 reinitialization discards pending requests and restores all boot positions
+SERVO PASS 18 software state follows named/raw/debug output, invalid commands preserve state, ramp/stop clears it
+SERVO PASS 19 arm boot, independent presets, priority, invalid command, ramp and stop
+ALL SERVO TESTS PASSED (19 groups)

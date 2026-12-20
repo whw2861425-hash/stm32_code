@@ -1,0 +1,47 @@
+{
+  "time": "2026-11-22T17:10:39.121434+08:00",
+  "pins_in_switch_order": [
+    "PE13",
+    "PE12",
+    "PE14",
+    "PE15"
+  ],
+  "probe": "002700543400000B56315933",
+  "expected": [
+    0,
+    1,
+    0,
+    2,
+    0,
+    4,
+    0,
+    8,
+    0
+  ],
+  "stable_transitions": [],
+  "passed": false,
+  "config": [
+    {
+      "pin": "PE13",
+      "mode": 3,
+      "pull": 3
+    },
+    {
+      "pin": "PE12",
+      "mode": 3,
+      "pull": 3
+    },
+    {
+      "pin": "PE14",
+      "mode": 3,
+      "pull": 3
+    },
+    {
+      "pin": "PE15",
+      "mode": 3,
+      "pull": 3
+    }
+  ],
+  "cpu_halted": false,
+  "error": "RuntimeError: GPIO input/pull-down setup differs: [{'pin': 'PE13', 'mode': 3, 'pull': 3}, {'pin': 'PE12', 'mode': 3, 'pull': 3}, {'pin': 'PE14', 'mode': 3, 'pull': 3}, {'pin': 'PE15', 'mode': 3, 'pull': 3}]"
+}

@@ -100,7 +100,7 @@ static void forced(void)
 }
 static void tuning_tick(uint16_t counts[4], const int delta[4])
 {
-  static const int encoder_sign[4]={-1,1,1,-1};
+  static const int encoder_sign[4]={-1,-1,1,1};
   for(unsigned i=0;i<4;++i)
     counts[i]=(uint16_t)(counts[i]+delta[i]*encoder_sign[i]);
   mock_dwt.CYCCNT+=400000U;
@@ -385,8 +385,10 @@ static void body_tests(uint16_t counts[4])
   }
   assert(g_tuning_state==MOTOR_TUNING_DONE); targets_are(0); forced();
   begin_body((ChassisVelocity){.1f,0,0});
+  uint32_t pose_epoch = g_chassis_pose_epoch;
   g_chassis_pose_reset_request=1; service();
   assert(g_chassis_pose_reset_result==CHASSIS_BUSY && !g_chassis_pose_reset_request);
+  assert(g_chassis_pose_epoch==pose_epoch);
   ++g_tuning_request_seq; g_motor_stop_request=1; service();
   assert(g_tuning_state==MOTOR_TUNING_CANCELLED && g_tuning_ack_seq==g_tuning_request_seq); forced();
   begin_body((ChassisVelocity){.1f,0,0});
@@ -409,12 +411,14 @@ static void body_tests(uint16_t counts[4])
   MotorSnapshot before=feedback();
   g_chassis_pose_reset_request=1; service();
   assert(g_chassis_pose_reset_result==CHASSIS_OK && g_chassis_pose.valid);
+  assert(g_chassis_pose_epoch==pose_epoch+1);
   assert(g_chassis_pose.x_m==0 && g_chassis_pose.y_m==0 && g_chassis_pose.yaw_rad==0);
   for(unsigned i=0;i<4;++i) assert(feedback().motor[i].total_count==before.motor[i].total_count);
   const int coast[4]={3,3,3,3}; tuning_tick(counts,coast); service();
   /* Commands are serviced at 2ms; odometry still integrates at 10ms. */
   for(unsigned k=1;k<APP_RTOS_BACKGROUND_PERIOD_MS;++k) {tuning_tick(counts,zero);service();}
   assert(g_chassis_pose.x_m>0 && feedback().mode==MOTOR_IDLE);
+  assert(g_chassis_pose_epoch==pose_epoch+1);
   assert(fabs(g_chassis_pose.x_m-3.0*(double)MOTOR_WHEEL_PERIMETER_M/22569.0)<1e-12);
   assert(g_chassis_pose.time_ms==feedback().time_ms && mock_primask==0);
   targets_are(0); forced();
@@ -597,7 +601,7 @@ int main(void)
   assert(creations==3 && base_starts==1 && g_rtos_stats.core_clock_hz==400000000);
   puts("RTOS PASS 01 static task priorities/stacks, no TIM6 before control task starts");
   assert(Motor_SetOpenLoop(0,250)==MOTOR_OK);
-  mock_dwt.CYCCNT=400000; counts[0]=65535; /* Physical-forward A raw delta=-1. */
+  mock_dwt.CYCCNT=400000; counts[0]=UINT16_MAX; /* A forward: raw delta -1 across counter wrap. */
   AppRTOS_TimerISR(counts);
   assert(g_rtos_stats.sample_seq==1 && g_rtos_stats.completed_seq==0);
   assert(feedback().motor[0].delta==0); /* ISR captured, did not compute PI. */
@@ -690,7 +694,8 @@ int main(void)
   begin_all(5000);g_tuning_rpm=-6000;++g_tuning_request_seq;service();targets_are(-6000);
   Motor_StopAll();service();
   begin_body((ChassisVelocity){2,-3,4});
-  const float expected_fast[4]={-1.8608f,5.8608f,-.1392f,4.1392f};
+  const float turn=4.0f*CHASSIS_YAW_LEVER_M;
+  const float expected_fast[4]={5.0f-turn,-1.0f-turn,5.0f+turn,-1.0f+turn};
   for(unsigned i=0;i<4;++i)assert(fabsf(feedback().motor[i].target_mps-expected_fast[i])<.00001f);
   Motor_StopAll();service();targets_are(0);forced();
   puts("RTOS PASS 35 manual RPM and combined body requests above former limits reach the real motor driver");

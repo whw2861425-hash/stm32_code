@@ -40,9 +40,11 @@ void MX_GPIO_Init(void);
 
 /* USER CODE BEGIN Prototypes */
 
-/* Raw SW1 bitmask: bit0=in1/PE13, bit1=in2/PE12,
-   bit2=in3/PE14, bit3=in4/PE15. Closed/ON=1. No debounce or mode changes. */
+/* SW1 mask: bit0=PB2, bit1=PE8, bit2=PE10, bit3=PE12.
+   Closed/ON reads electrically low and returns 1. No debounce or mode changes. */
 uint8_t GPIO_ReadDipSwitches(void);
+/* bit0=K1, bit1=K2; set bits mean pressed. */
+uint8_t GPIO_ReadStartKeys(void);
 
 /* USER CODE END Prototypes */
 

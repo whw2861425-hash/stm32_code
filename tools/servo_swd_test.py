@@ -2,7 +2,7 @@
 
 Attaches to the running target, clears the timing fault that a debugger halt
 latches, then drives ``g_servo_request_us`` and checks the applied pulse, the
-TIM12/TIM16 compare registers and the GPIOB pad levels. Wheel outputs must
+TIM12/TIM2 compare registers and the GPIOB pad levels. Wheel outputs must
 stay at zero duty for the whole run. This is a register/pad check, not an
 external waveform or shaft-position measurement.
 """
@@ -21,11 +21,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from elftools.elf.elffile import ELFFile
 from pyocd.core.helpers import ConnectHelper
 
-TIM12, TIM16 = 0x40001800, 0x40014400
+TIM12, TIM2 = 0x40001800, 0x40000000
 TIM5 = 0x40000C00
 GPIOB = 0x58020400
-CCR = (TIM12 + 0x34, TIM12 + 0x38, TIM16 + 0x34)   # PB14, PB15, PB8
-PIN = (14, 15, 8)
+CCR = (TIM12 + 0x34, TIM2 + 0x3c, TIM2 + 0x40)   # PB14, PB10, PB11
+PIN = (14, 10, 11)
 FRAME_US = 20000
 PULSES = (1500, 1400, 1600)
 INVALID = (1, 499, 2501, 65535)
@@ -139,27 +139,28 @@ class Bench:
         self.checks.append({'check': name, **data})
 
     def run(self, channels):
-        counters = (TIM12 + 0x24, TIM16 + 0x24)
+        counters = (TIM12 + 0x24, TIM2 + 0x24)
         before = [self.t.read32(c) & 0xFFFF for c in counters]
         time.sleep(0.02)
         after = [self.t.read32(c) & 0xFFFF for c in counters]
         assert before != after, 'Servo timers are not counting'
         self.record('timers_running', counter_before=before, counter_after=after)
 
-        # Timers must run at 1us/tick (PSC=199, ARR=19999) with active-high PWM.
-        for timer, mask, shifts in ((TIM12, 0x11, (0, 8)), (TIM16, 1, (0,))):
+        # Timers must run at 1us/tick (PSC=199, ARR=3002/19999) with active-high PWM.
+        for timer, mask, ccmr, shifts in ((TIM12, 0x1, 0x18, (0,)),
+                                          (TIM2, 0x1100, 0x1c, (0, 8))):
             regs = {name: self.t.read32(timer + offset) for name, offset in
-                    (('cr1', 0), ('ccmr1', 0x18), ('ccer', 0x20), ('psc', 0x28), ('arr', 0x2c))}
-            assert regs['psc'] == 199 and regs['arr'] == FRAME_US - 1, f'{timer:#x} timebase'
+                    (('cr1', 0), ('ccmr', ccmr), ('ccer', 0x20), ('psc', 0x28), ('arr', 0x2c))}
+            assert regs['psc'] == 199 and regs['arr'] == (3003 if timer == TIM12 else FRAME_US) - 1, f'{timer:#x} timebase'
             assert regs['cr1'] & 1 and regs['ccer'] & mask == mask and not regs['ccer'] & (mask << 1)
             for shift in shifts:
-                assert (regs['ccmr1'] >> shift) & 0x10073 == 0x60
-            if timer == TIM16:
-                assert self.t.read32(timer + 0x44) & 0x8000
+                assert (regs['ccmr'] >> shift) & 0x10073 == 0x60
+            if timer == TIM12:
+                assert regs['ccer'] & 0x10 == 0, 'PB15 must stay disabled'
             self.record(f'timebase_{timer:#x}', **{k: v for k, v in regs.items()})
         moderator = self.t.read32(GPIOB)
         afrh = self.t.read32(GPIOB + 0x24)
-        for pin, af in zip(PIN, (2, 2, 1)):
+        for pin, af in zip(PIN, (2, 1, 1)):
             assert (moderator >> (2 * pin)) & 3 == 2, f'PB{pin} not in AF mode'
             assert (afrh >> (4 * (pin - 8))) & 15 == af, f'PB{pin} wrong AF'
         self.record('pin_configuration', moder=moderator, afrh=afrh)
@@ -280,7 +281,7 @@ def main():
                 'passed': passed, 'error': error,
                 'execution': 'pyocd attach, clear debugger timing latch, SWD mailbox drive',
                 'transport': 'SWD only; no UART and no flash in this run',
-                'pulse_bounds_us': [500, 2500], 'validated_pulses_us': list(PULSES),
+                'pulse_bounds_us': [[500, 2500], [500, 2500], [500, 2500]], 'validated_pulses_us': list(PULSES),
                 'channels': list(channels), 'checks': bench.checks, 'samples': bench.rows,
                 'final_state': final,
                 'firmware': {

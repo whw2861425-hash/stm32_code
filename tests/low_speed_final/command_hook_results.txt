@@ -1,0 +1,1 @@
+COMMANDHOOK PASS 01 incomplete/nonfinite weak parser cannot submit or accidentally STOP; complete velocity and STOP remain supported

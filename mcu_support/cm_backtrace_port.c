@@ -21,6 +21,7 @@ void cm_backtrace_putchar(char c)
     /* Stop motors before any UART wait, including faults before UART init.
        Disable the DMA request so the crash dump cannot interleave telemetry. */
     Motor_EmergencyStop();
+    if (!UART2_DEBUG_ENABLE) return;
     CM_BT_UART->CR3 &= ~USART_CR3_DMAT;
     uint32_t attempts = 1000000U;
     while ((CM_BT_UART->ISR & CM_BT_TXE) == 0U) {

@@ -1,0 +1,115 @@
+test_browser_api_rejects_start_without_anchor_and_reset_revokes (__main__.DirectNavigation.test_browser_api_rejects_start_without_anchor_and_reset_revokes) ... ERROR
+test_pose_reset_wrap_and_direction_transform (__main__.DirectNavigation.test_pose_reset_wrap_and_direction_transform) ... ERROR
+test_single_waypoint_requires_direction_and_lost_link_never_resumes (__main__.DirectNavigation.test_single_waypoint_requires_direction_and_lost_link_never_resumes) ... ERROR
+test_stale_control_sample_is_not_replaced_with_new_stamp (__main__.DirectNavigation.test_stale_control_sample_is_not_replaced_with_new_stamp) ... ERROR
+test_three_waypoints_with_asymmetric_velocity_and_yaw_disturbance (__main__.DirectNavigation.test_three_waypoints_with_asymmetric_velocity_and_yaw_disturbance) ... ERROR
+test_turn_in_place_uses_short_arc_and_stops_on_displacement (__main__.DirectNavigation.test_turn_in_place_uses_short_arc_and_stops_on_displacement) ... ERROR
+test_waypoint_turn_after_translation_and_keep_new_heading (__main__.DirectNavigation.test_waypoint_turn_after_translation_and_keep_new_heading) ... ERROR
+test_serial_stop_can_write_while_reader_waits (__main__.HostResources.test_serial_stop_can_write_while_reader_waits) ... ok
+test_trajectory_stalled_disk_preserves_event_and_bounds_queue (__main__.HostResources.test_trajectory_stalled_disk_preserves_event_and_bounds_queue) ... ok
+test_crc_recovery_and_reserved_legacy_packet (__main__.NavigationUnits.test_crc_recovery_and_reserved_legacy_packet) ... ok
+test_heading_preempts_translation_and_arrival_requires_distinct_samples (__main__.NavigationUnits.test_heading_preempts_translation_and_arrival_requires_distinct_samples) ... ok
+test_missing_or_busy_serial_keeps_preview_available (__main__.NavigationUnits.test_missing_or_busy_serial_keeps_preview_available) ... ok
+test_port_selection_prefers_usb_and_requires_explicit_vcp (__main__.NavigationUnits.test_port_selection_prefers_usb_and_requires_explicit_vcp) ... ok
+test_preview_opens_engine_without_serial_and_keeps_start_disabled (__main__.NavigationUnits.test_preview_opens_engine_without_serial_and_keeps_start_disabled) ... ERROR
+
+======================================================================
+ERROR: test_browser_api_rejects_start_without_anchor_and_reset_revokes (__main__.DirectNavigation.test_browser_api_rejects_start_without_anchor_and_reset_revokes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\whw\Desktop\32\TB6612\tests\test_pc_navigation.py", line 129, in setUp
+    self.engine = CruiseEngine({"motion_mode": "continuous"}, stats, self.link)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\whw\Desktop\工创赛\26工创赛\rescue_view\cruise.py", line 127, in __init__
+    self.link = UdpLink(str(cfg["control_host"]), int(cfg["control_port"]), stats,
+                            ~~~^^^^^^^^^^^^^^^^
+KeyError: 'control_host'
+
+======================================================================
+ERROR: test_pose_reset_wrap_and_direction_transform (__main__.DirectNavigation.test_pose_reset_wrap_and_direction_transform)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\whw\Desktop\32\TB6612\tests\test_pc_navigation.py", line 129, in setUp
+    self.engine = CruiseEngine({"motion_mode": "continuous"}, stats, self.link)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\whw\Desktop\工创赛\26工创赛\rescue_view\cruise.py", line 127, in __init__
+    self.link = UdpLink(str(cfg["control_host"]), int(cfg["control_port"]), stats,
+                            ~~~^^^^^^^^^^^^^^^^
+KeyError: 'control_host'
+
+======================================================================
+ERROR: test_single_waypoint_requires_direction_and_lost_link_never_resumes (__main__.DirectNavigation.test_single_waypoint_requires_direction_and_lost_link_never_resumes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\whw\Desktop\32\TB6612\tests\test_pc_navigation.py", line 129, in setUp
+    self.engine = CruiseEngine({"motion_mode": "continuous"}, stats, self.link)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\whw\Desktop\工创赛\26工创赛\rescue_view\cruise.py", line 127, in __init__
+    self.link = UdpLink(str(cfg["control_host"]), int(cfg["control_port"]), stats,
+                            ~~~^^^^^^^^^^^^^^^^
+KeyError: 'control_host'
+
+======================================================================
+ERROR: test_stale_control_sample_is_not_replaced_with_new_stamp (__main__.DirectNavigation.test_stale_control_sample_is_not_replaced_with_new_stamp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\whw\Desktop\32\TB6612\tests\test_pc_navigation.py", line 129, in setUp
+    self.engine = CruiseEngine({"motion_mode": "continuous"}, stats, self.link)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\whw\Desktop\工创赛\26工创赛\rescue_view\cruise.py", line 127, in __init__
+    self.link = UdpLink(str(cfg["control_host"]), int(cfg["control_port"]), stats,
+                            ~~~^^^^^^^^^^^^^^^^
+KeyError: 'control_host'
+
+======================================================================
+ERROR: test_three_waypoints_with_asymmetric_velocity_and_yaw_disturbance (__main__.DirectNavigation.test_three_waypoints_with_asymmetric_velocity_and_yaw_disturbance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\whw\Desktop\32\TB6612\tests\test_pc_navigation.py", line 129, in setUp
+    self.engine = CruiseEngine({"motion_mode": "continuous"}, stats, self.link)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\whw\Desktop\工创赛\26工创赛\rescue_view\cruise.py", line 127, in __init__
+    self.link = UdpLink(str(cfg["control_host"]), int(cfg["control_port"]), stats,
+                            ~~~^^^^^^^^^^^^^^^^
+KeyError: 'control_host'
+
+======================================================================
+ERROR: test_turn_in_place_uses_short_arc_and_stops_on_displacement (__main__.DirectNavigation.test_turn_in_place_uses_short_arc_and_stops_on_displacement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\whw\Desktop\32\TB6612\tests\test_pc_navigation.py", line 129, in setUp
+    self.engine = CruiseEngine({"motion_mode": "continuous"}, stats, self.link)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\whw\Desktop\工创赛\26工创赛\rescue_view\cruise.py", line 127, in __init__
+    self.link = UdpLink(str(cfg["control_host"]), int(cfg["control_port"]), stats,
+                            ~~~^^^^^^^^^^^^^^^^
+KeyError: 'control_host'
+
+======================================================================
+ERROR: test_waypoint_turn_after_translation_and_keep_new_heading (__main__.DirectNavigation.test_waypoint_turn_after_translation_and_keep_new_heading)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\whw\Desktop\32\TB6612\tests\test_pc_navigation.py", line 129, in setUp
+    self.engine = CruiseEngine({"motion_mode": "continuous"}, stats, self.link)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\whw\Desktop\工创赛\26工创赛\rescue_view\cruise.py", line 127, in __init__
+    self.link = UdpLink(str(cfg["control_host"]), int(cfg["control_port"]), stats,
+                            ~~~^^^^^^^^^^^^^^^^
+KeyError: 'control_host'
+
+======================================================================
+ERROR: test_preview_opens_engine_without_serial_and_keeps_start_disabled (__main__.NavigationUnits.test_preview_opens_engine_without_serial_and_keeps_start_disabled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\whw\Desktop\32\TB6612\tests\test_pc_navigation.py", line 344, in test_preview_opens_engine_without_serial_and_keeps_start_disabled
+    engine = CruiseEngine({}, Stats(), link)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\whw\Desktop\工创赛\26工创赛\rescue_view\cruise.py", line 127, in __init__
+    self.link = UdpLink(str(cfg["control_host"]), int(cfg["control_port"]), stats,
+                            ~~~^^^^^^^^^^^^^^^^
+KeyError: 'control_host'
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.068s
+
+FAILED (errors=8)

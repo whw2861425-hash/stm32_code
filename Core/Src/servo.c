@@ -1,20 +1,23 @@
 #include "servo.h"
 #ifndef SERVO_HOST_TEST
 #include "tim.h"
+#if IMU_UART_PINMAP == IMU_UART_PB10_PB11
+#error "PB10/PB11 are reserved for servo PWM; use PC10/PC11 for the IMU"
+#endif
 #endif
 
 const ServoConfig g_servo_config[SERVO_COUNT] = {
+    {GRIPPER_MIN_US, GRIPPER_CENTER_US, GRIPPER_MAX_US, SERVO_MAX_ANGLE_DEGREES}, /* PB14 PTK7462 */
     {SERVO_MIN_PULSE_US, SERVO_CENTER_PULSE_US, SERVO_MAX_PULSE_US,
-     SERVO_MAX_ANGLE_DEGREES}, /* PB14 */
+     SERVO_MAX_ANGLE_DEGREES}, /* PB10 */
     {SERVO_MIN_PULSE_US, SERVO_CENTER_PULSE_US, SERVO_MAX_PULSE_US,
-     SERVO_MAX_ANGLE_DEGREES}, /* PB15 */
-    {SERVO_MIN_PULSE_US, SERVO_CENTER_PULSE_US, SERVO_MAX_PULSE_US,
-     SERVO_MAX_ANGLE_DEGREES} /* PB8 */
+     SERVO_MAX_ANGLE_DEGREES} /* PB11 */
 };
 
 volatile uint32_t g_gripper_request = 0;
 volatile uint32_t g_gimbal_request = 0;
-volatile uint8_t g_gripper_state = 0, g_gimbal_state = 0;
+volatile uint32_t g_arm_request = 0;
+volatile uint8_t g_gripper_state = 0, g_gimbal_state = 0, g_arm_state = 0;
 volatile uint16_t g_servo_request_us[SERVO_COUNT] = {0};
 volatile uint16_t g_servo_applied_us[SERVO_COUNT] = {0};
 volatile uint32_t g_servo_invalid_requests = 0;
@@ -24,7 +27,7 @@ typedef struct {
   uint32_t channel;
 } ServoOutput;
 static const ServoOutput servo_outputs[SERVO_COUNT] = {
-    {&htim12, TIM_CHANNEL_1}, {&htim12, TIM_CHANNEL_2}, {&htim16, TIM_CHANNEL_1}};
+    {&htim12, TIM_CHANNEL_1}, {&htim2, TIM_CHANNEL_3}, {&htim2, TIM_CHANNEL_4}};
 typedef struct {
   uint16_t start_us, target_us;
   uint32_t started_ms, duration_ms;
@@ -55,17 +58,17 @@ static void apply(uint8_t servo, uint16_t pulse_us)
 {
   const ServoOutput *out = &servo_outputs[servo];
   __HAL_TIM_SET_COMPARE(out->timer, out->channel, pulse_us);
-  volatile uint8_t *state = servo == SERVO_ANALOG ? &g_gripper_state : &g_gimbal_state;
-  uint16_t first = servo == SERVO_ANALOG ? GRIPPER_OPEN_US : GIMBAL_UP_US;
-  uint16_t second = servo == SERVO_ANALOG ? GRIPPER_CLOSE_US : GIMBAL_DOWN_US;
-  if (servo != SERVO_THIRD) {
-    if (!pulse_us)
-      *state = 0;
-    else if (first != second)
-      *state = pulse_us == first ? 1U : (pulse_us == second ? 2U : 0U);
-    else if (pulse_us != g_servo_applied_us[servo])
-      *state = 0;
-  }
+  static volatile uint8_t *const states[SERVO_COUNT] = {
+      &g_gripper_state, &g_gimbal_state, &g_arm_state};
+  static const uint16_t first[SERVO_COUNT] = {GRIPPER_OPEN_US, GIMBAL_UP_US, ARM_UP_US};
+  static const uint16_t second[SERVO_COUNT] = {GRIPPER_CLOSE_US, GIMBAL_DOWN_US, ARM_DOWN_US};
+  volatile uint8_t *state = states[servo];
+  if (!pulse_us)
+    *state = 0;
+  else if (first[servo] != second[servo])
+    *state = pulse_us == first[servo] ? 1U : (pulse_us == second[servo] ? 2U : 0U);
+  else if (pulse_us != g_servo_applied_us[servo])
+    *state = 0;
   g_servo_applied_us[servo] = pulse_us;
   g_servo_request_us[servo] = pulse_us;
 }
@@ -97,8 +100,8 @@ static HAL_StatusTypeDef angle_to_pulse(uint8_t servo, uint16_t angle, uint16_t 
 void Servo_Init(void)
 {
   g_servo_invalid_requests = 0;
-  g_gripper_request = g_gimbal_request = 0;
-  g_gripper_state = g_gimbal_state = 0;
+  g_gripper_request = g_gimbal_request = g_arm_request = 0;
+  g_gripper_state = g_gimbal_state = g_arm_state = 0;
   for (uint8_t i = 0; i < SERVO_COUNT; ++i) {
     if (!valid_config(i)) {
       Error_Handler();
@@ -107,12 +110,12 @@ void Servo_Init(void)
     g_servo_moving[i] = 0U;
     apply(i, 0U);
   }
-  /* Both APB timer kernels are 200MHz in this project. Validate every
-     output's 1us tick / 20ms frame before starting any PWM channel. */
+  /* The servo timer kernels run at 200MHz in this project. Validate every
+     output's 1us tick and channel-specific frame before starting any PWM channel. */
   for (uint8_t i = 0; i < SERVO_COUNT; ++i) {
     const TIM_HandleTypeDef *timer = servo_outputs[i].timer;
     if (timer->Init.Prescaler != SERVO_TIMER_PRESCALER ||
-        timer->Init.Period != SERVO_FRAME_US - 1U) {
+        timer->Init.Period != (i == SERVO_GRIPPER ? GRIPPER_FRAME_US : SERVO_FRAME_US) - 1U) {
       Error_Handler();
       return;
     }
@@ -123,9 +126,20 @@ void Servo_Init(void)
       return;
     }
   }
-  /* Apply boot commands only after every output has initialized successfully. */
-  if (Servo_SetGripperState(GRIPPER_CLOSE) != HAL_OK || Servo_SetGimbalState(GIMBAL_UP) != HAL_OK)
+  /* apply() recognizes named positions and marks custom pulses as state 0. */
+  if (Servo_SetPulseUs(SERVO_GRIPPER, GRIPPER_BOOT_US) != HAL_OK ||
+      Servo_SetPulseUs(SERVO_DIGITAL, GIMBAL_BOOT_US) != HAL_OK ||
+      Servo_SetPulseUs(SERVO_ARM, ARM_BOOT_US) != HAL_OK) {
     Error_Handler();
+    return;
+  }
+  /* Preserve the original startup states for coincident calibration points. */
+  if (GRIPPER_OPEN_US == GRIPPER_CLOSE_US && GRIPPER_BOOT_US == GRIPPER_OPEN_US)
+    g_gripper_state = GRIPPER_OPEN;
+  if (GIMBAL_UP_US == GIMBAL_DOWN_US && GIMBAL_BOOT_US == GIMBAL_UP_US)
+    g_gimbal_state = GIMBAL_UP;
+  if (ARM_UP_US == ARM_DOWN_US && ARM_BOOT_US == ARM_DOWN_US)
+    g_arm_state = ARM_DOWN;
 }
 
 HAL_StatusTypeDef Servo_SetPulseUs(uint8_t servo, uint16_t pulse_us)
@@ -150,7 +164,7 @@ HAL_StatusTypeDef Servo_SetGripperState(GripperState state)
   if (state != GRIPPER_OPEN && state != GRIPPER_CLOSE)
     return reject();
   HAL_StatusTypeDef result =
-      Servo_SetPulseUs(SERVO_ANALOG, state == GRIPPER_OPEN ? GRIPPER_OPEN_US : GRIPPER_CLOSE_US);
+      Servo_SetPulseUs(SERVO_GRIPPER, state == GRIPPER_OPEN ? GRIPPER_OPEN_US : GRIPPER_CLOSE_US);
   if (result == HAL_OK)
     g_gripper_state = (uint8_t)state;
   return result;
@@ -164,6 +178,16 @@ HAL_StatusTypeDef Servo_SetGimbalState(GimbalState state)
       Servo_SetPulseUs(SERVO_DIGITAL, state == GIMBAL_UP ? GIMBAL_UP_US : GIMBAL_DOWN_US);
   if (result == HAL_OK)
     g_gimbal_state = (uint8_t)state;
+  return result;
+}
+
+HAL_StatusTypeDef Servo_SetArmState(ArmState state)
+{
+  if (state != ARM_UP && state != ARM_DOWN)
+    return reject();
+  HAL_StatusTypeDef result = Servo_SetPulseUs(SERVO_ARM, state == ARM_UP ? ARM_UP_US : ARM_DOWN_US);
+  if (result == HAL_OK)
+    g_arm_state = (uint8_t)state;
   return result;
 }
 
@@ -185,20 +209,24 @@ HAL_StatusTypeDef Servo_MoveToAngle(uint8_t servo, uint16_t angle_degrees, uint3
   g_servo_request_us[servo] = g_servo_applied_us[servo];
   g_servo_moving[servo] = (uint8_t)(pulse_us != g_servo_applied_us[servo]);
   if (g_servo_moving[servo]) {
-    if (servo == SERVO_ANALOG)
+    if (servo == SERVO_GRIPPER)
       g_gripper_state = 0;
     if (servo == SERVO_DIGITAL)
       g_gimbal_state = 0;
+    if (servo == SERVO_ARM)
+      g_arm_state = 0;
   }
   return HAL_OK;
 }
 
 HAL_StatusTypeDef Servo_Stop(uint8_t servo)
 {
-  if (servo == SERVO_ANALOG)
+  if (servo == SERVO_GRIPPER)
     g_gripper_request = 0;
   if (servo == SERVO_DIGITAL)
     g_gimbal_request = 0;
+  if (servo == SERVO_ARM)
+    g_arm_request = 0;
   return Servo_SetPulseUs(servo, 0U);
 }
 
@@ -214,6 +242,7 @@ void Servo_Process(void)
      Consume before applying: a held state never overrides later pulse edits. */
   uint32_t gripper = g_gripper_request;
   uint32_t gimbal = g_gimbal_request;
+  uint32_t arm = g_arm_request;
   if (gripper != 0U) {
     g_gripper_request = 0;
     (void)Servo_SetGripperState((GripperState)gripper);
@@ -221,6 +250,13 @@ void Servo_Process(void)
   if (gimbal != 0U) {
     g_gimbal_request = 0;
     (void)Servo_SetGimbalState((GimbalState)gimbal);
+  }
+  if (arm != 0U) {
+    g_arm_request = 0;
+    if (arm == ARM_UP || arm == ARM_DOWN)
+      (void)Servo_SetArmState((ArmState)arm);
+    else
+      (void)reject();
   }
   for (uint8_t i = 0; i < SERVO_COUNT; ++i) {
     uint16_t requested = g_servo_request_us[i];

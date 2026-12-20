@@ -48,13 +48,11 @@ static void stopped(void)
 static void core_tests(void)
 {
   memset(counts,0,sizeof counts); MotorControl_Init(&c,counts); stopped();
-  const int expected_encoder_sign[4]={-1,1,1,-1};
+  const int expected_encoder_sign[4]={-1,-1,1,1};
   for (unsigned i=0;i<4;++i) assert(c.config[i].encoder_sign==expected_encoder_sign[i]);
-  /* Ground observation identified historical logical reverse as physical
-     forward. Replay those archived counts without rewriting the captures;
-     both output pins and encoder defaults must follow the corrected frame. */
-  const int forward_raw[4]={-22172,23877,26037,-25408};
-  const int reverse_raw[4]={23206,-23696,-25739,25136};
+  /* Archived pre-reversal samples permuted from old B/C/D/A into new A/B/C/D. */
+  const int forward_raw[4]={23877,26037,-25408,-22172};
+  const int reverse_raw[4]={-23696,-25739,25136,23206};
   int previous_raw[4]={0};
   for (int k=1;k<=100;++k) {
     int step[4];
@@ -66,7 +64,7 @@ static void core_tests(void)
   }
   for (unsigned i=0;i<4;++i)
     assert(c.feedback.motor[i].total_count==forward_raw[i]*expected_encoder_sign[i] &&
-           c.feedback.motor[i].total_count>0);
+           c.feedback.motor[i].total_count<0);
   memset(counts,0,sizeof counts); MotorControl_Init(&c,counts);
   memset(previous_raw,0,sizeof previous_raw);
   for (int k=1;k<=100;++k) {
@@ -79,8 +77,8 @@ static void core_tests(void)
   }
   for (unsigned i=0;i<4;++i)
     assert(c.feedback.motor[i].total_count==reverse_raw[i]*expected_encoder_sign[i] &&
-           c.feedback.motor[i].total_count<0);
-  pass("board-calibrated encoder defaults: replay measured positive/negative PWM count signs");
+           c.feedback.motor[i].total_count>0);
+  pass("reoriented encoder defaults: archived old forward/reverse reverse sign in the new frame");
   init(); stopped();
   for (unsigned i=0;i<4;++i) assert(c.config[i].output_limit==1000);
   assert(g_motor_config_request.output_limit==1000);
@@ -352,9 +350,9 @@ static void hardware_tick(int a,int b,int cc,int d)
 {
   /* Physical-forward raw counts after paired output/feedback correction. */
   htim3.Instance->CNT=(uint16_t)(htim3.Instance->CNT-a);
-  htim1.Instance->CNT=(uint16_t)(htim1.Instance->CNT+b);
+  htim1.Instance->CNT=(uint16_t)(htim1.Instance->CNT-b);
   htim8.Instance->CNT=(uint16_t)(htim8.Instance->CNT+cc);
-  htim4.Instance->CNT=(uint16_t)(htim4.Instance->CNT-d);
+  htim4.Instance->CNT=(uint16_t)(htim4.Instance->CNT+d);
   mock_time_ms+=MOTOR_PERIOD_MS;
   HAL_TIM_PeriodElapsedCallback(&htim6);
 }
@@ -379,7 +377,7 @@ static void driver_tests(void)
   Motor_StopAll(); all_forced();
   pass("hardware maps full positive/negative duty to ARR+1 and stop forces low");
   /* Connector pins stay fixed while the physical motors change channels. */
-  const uint16_t forward_pin[4]={1,4,512,2048}, reverse_pin[4]={2,8,256,1024};
+  const uint16_t forward_pin[4]={1,8,512,1024}, reverse_pin[4]={2,4,256,2048};
   for(unsigned i=0;i<4;++i) {
     GPIO_TypeDef *port=i<2 ? GPIOC : GPIOD;
     for(int direction=1;direction>=-1;direction-=2) {
@@ -390,7 +388,7 @@ static void driver_tests(void)
       Motor_StopAll(); all_forced();
     }
   }
-  pass("ground-corrected polarity: A/B forward use IN1, C/D use IN2; reverse and stop verified");
+  pass("reoriented polarity: A/D forward use IN1, B/C use IN2; reverse and stop verified");
   /* Isolate this new direction sweep from subsequent boot-state scenarios. */
   Motor_Init(); all_forced();
   g_motor_target_rpm[0]=30; Motor_Process(); hardware_tick(0,0,0,0);
@@ -449,6 +447,10 @@ static void driver_tests(void)
   ++g_motor_config_seq; Motor_Process(); assert(g_motor_last_result==MOTOR_OK);
   assert(Motor_GetConfig(2,&p)==MOTOR_OK && p.encoder_sign==1 && p.output_limit==250);
   assert(g_motor_config_ack==g_motor_config_seq); pass("debugger configuration mailbox");
+  /* Restore physical calibration after the arbitrary mailbox/config probes. */
+  p.encoder_sign=MOTOR_ENCODER_SIGN_C; assert(Motor_Configure(2,&p)==MOTOR_OK);
+  assert(Motor_GetConfig(3,&p)==MOTOR_OK);
+  p.encoder_sign=MOTOR_ENCODER_SIGN_D; assert(Motor_Configure(3,&p)==MOTOR_OK);
   g_test_request=1; Motor_Process(); hardware_tick(1,0,0,0); Motor_Process();
   assert(g_test_state==1); Motor_StopAll(); Motor_Process(); hardware_tick(0,0,0,0);
   assert(g_test_state==5 && snapshot().mode==MOTOR_IDLE); all_forced();
@@ -502,12 +504,12 @@ static void driver_tests(void)
   hardware_tick(1,1,1,1); hardware_tick(1,1,1,1);
   s=snapshot();
   for (unsigned i=0;i<4;++i) assert(s.motor[i].pwm_permille==200 && s.motor[i].delta==1);
-  assert(mock_gpio_c.ODR==(1U|4U) && mock_gpio_d.ODR==(512U|2048U));
+  assert(mock_gpio_c.ODR==(1U|8U) && mock_gpio_d.ODR==(512U|1024U));
   for (unsigned i=0;i<4;++i) assert(Motor_SetOpenLoop((uint8_t)i,-200)==MOTOR_OK);
   hardware_tick(-1,-1,-1,-1); all_forced();
   hardware_tick(-1,-1,-1,-1); s=snapshot();
   for (unsigned i=0;i<4;++i) assert(s.motor[i].pwm_permille==-200 && s.motor[i].delta==-1);
-  assert(mock_gpio_c.ODR==(2U|8U) && mock_gpio_d.ODR==(256U|1024U));
+  assert(mock_gpio_c.ODR==(2U|4U) && mock_gpio_d.ODR==(256U|2048U));
   Motor_StopAll(); all_forced();
   pass("migrated motor pairs: forward/reverse GPIO, feedback and 10 ms reversal blank");
 

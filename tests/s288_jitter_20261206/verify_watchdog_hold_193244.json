@@ -1,0 +1,82 @@
+{
+  "timestamp": "2026-12-06T19:32:44",
+  "flash": {
+    "probe_uid": "002700543400000B56315933",
+    "checked_bytes": 123200,
+    "hex_sha256": "645275e292ffdd5fb9522761a968ebca5508dd9552fb0642470322ec50653123"
+  },
+  "wd_at_150": {
+    "wd_before": 0,
+    "wd_after": 1,
+    "modes": [
+      1
+    ],
+    "armeds": [
+      1
+    ],
+    "pos_p2p_deg": 0.0005,
+    "servo_deg_end": 0.01,
+    "tor_min_max": [
+      -0.0068,
+      -0.0034
+    ],
+    "int_tor_min_max": [
+      0.0,
+      0.0
+    ],
+    "temp_end": 71,
+    "rx_end": 2494,
+    "tx_end": 2494,
+    "crc_err": 0,
+    "uart_err": 0
+  },
+  "wd_at_120": {
+    "wd_before": 1,
+    "wd_after": 2,
+    "modes": [
+      1
+    ],
+    "armeds": [
+      1
+    ],
+    "pos_p2p_deg": 0.0006,
+    "servo_deg_end": -29.99,
+    "tor_min_max": [
+      -0.0237,
+      -0.0225
+    ],
+    "int_tor_min_max": [
+      -0.0182,
+      -0.0182
+    ],
+    "temp_end": 71,
+    "rx_end": 4504,
+    "tx_end": 4504,
+    "crc_err": 0,
+    "uart_err": 0
+  },
+  "end": {
+    "pos_deg": 114.3709,
+    "servo_deg": -0.01,
+    "spd": 0.0,
+    "tor": 0.0225,
+    "int_tor": 0.0286,
+    "tgt": 150,
+    "mode": 1,
+    "armed": 1,
+    "fault": 0,
+    "T": 72,
+    "rx": 5525,
+    "tx": 5525,
+    "crc": 0,
+    "uerr": 0,
+    "rpi_on": 0,
+    "rpi_wd": 2
+  },
+  "tim5_ccr": [
+    0,
+    0,
+    0,
+    0
+  ]
+}

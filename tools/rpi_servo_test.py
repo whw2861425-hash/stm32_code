@@ -1,16 +1,16 @@
 """Drive the gimbal servo the way the Raspberry Pi would, and verify the output.
 
 The wire protocol has no separate servo frame: the motion frame (0x10) carries a
-`servo` byte (0 hold, 1 up, 2 down) and a `mech` byte (0 hold, 1 open, 2 close).
+`servo` byte (0 hold, 1 up, 2 down) and a `mech` byte (0 hold, 1 close, 2 open).
 This tool sends those frames over the real USART1 link - on this bench the
 ST-Link VCP is wired to PA9/PA10 - and keeps an SWD session open to sample what
 the firmware actually applied.
 
 Mapping under test:
   Core/Src/rpi_link.c:19-20  servo -> channel 1 (gimbal), mech -> channel 0 (gripper)
-  servo_config.h             gimbal up 1500 us / down 1000 us,
-                             gripper open 1000 us / close 1450 us
-  servo.h:43-44              PB15 / TIM12_CH2 (gimbal), PB14 / TIM12_CH1 (gripper)
+  app_config.h             gimbal up 1300 us / down 1700 us,
+                             gripper open 1450 us / close 1550 us
+  servo.h:43-44              PB10 / TIM2_CH3 (gimbal), PB14 / TIM12_CH1 (gripper)
 
 Every frame is mode STOP, so the four wheels must stay at zero duty for the whole
 run; a motion mode would need a fault-free board and a clear floor.
@@ -27,21 +27,20 @@ import serial.tools.list_ports
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from rpi_link_drive import (StateParser, motion_frame, PROTO_STOP, PERIOD_S,  # noqa: E402
-                            PROTO_HOLD)
+from rpi_link_drive import StateParser, motion_frame, PROTO_STOP, PERIOD_S  # noqa: E402
 
 ELF = ROOT / 'MDK-ARM/TB6612/TB6612.axf'
 TIM12_CCR1 = 0x40001834
-TIM12_CCR2 = 0x40001838
+TIM2_CCR3 = 0x4000003C
 TIM5_CCR = [0x40000C34, 0x40000C38, 0x40000C3C, 0x40000C40]
-# gimbal (servo byte -> channel 1): up 1500 us, down 1000 us
-# gripper (mech byte -> channel 0): open 1000 us, close 1450 us
-EXPECTED_SERVO = {1: (1500, 1), 2: (1000, 2)}
-EXPECTED_MECH = {1: (1000, 1), 2: (1450, 2)}
+# gimbal (servo byte -> channel 1): up 1300 us, down 1700 us
+# Gripper wire commands map to the existing SWD states (1 open, 2 close).
+EXPECTED_SERVO = {1: (1300, 1), 2: (1700, 2)}
+EXPECTED_MECH = {1: (1550, 2), 2: (1450, 1)}
 
 # servo byte, mech byte, seconds; both boot states are already applied
 DEFAULT_STEPS = ('0:0:1.0,1:0:1.2,0:0:0.6,2:0:1.2,0:0:0.6,1:0:1.0,0:0:0.4,'
-                 '0:1:1.2,0:0:0.6,0:2:1.2,0:0:0.4,0:1:1.0,0:0:0.4')
+                 '0:2:1.2,0:0:0.6,0:1:1.2,0:0:0.4,0:2:1.0,0:0:0.4')
 SAMPLE_S = 0.15
 
 
@@ -101,10 +100,10 @@ def sample(target, symbols):
     invalid = int.from_bytes(bytes(target.read_memory_block8(
         symbols['g_servo_invalid_requests'], 4)), 'little')
     ccr1 = target.read32(TIM12_CCR1)
-    ccr2 = target.read32(TIM12_CCR2)
+    ccr3 = target.read32(TIM2_CCR3)
     wheels = [target.read32(addr) >> 16 for addr in TIM5_CCR]
     return {'applied': applied, 'gimbal_state': state, 'gripper_state': gripper,
-            'invalid': invalid, 'ccr1': ccr1, 'ccr2': ccr2, 'wheels': wheels}
+            'invalid': invalid, 'ccr1': ccr1, 'ccr3': ccr3, 'wheels': wheels}
 
 
 def main():
@@ -158,10 +157,10 @@ def main():
                 failures.append(f'step {index}: no settled sample')
                 continue
             bad = [s for s in settled if s['applied'][1] != expected
-                   or s['gimbal_state'] != want_state or s['ccr2'] != expected]
+                   or s['gimbal_state'] != want_state or s['ccr3'] != expected]
             if bad:
                 failures.append(f'step {index} servo={servo}: applied={bad[0]["applied"][1]} '
-                                f'state={bad[0]["gimbal_state"]} ccr2={bad[0]["ccr2"]} '
+                                f'state={bad[0]["gimbal_state"]} ccr3={bad[0]["ccr3"]} '
                                 f'want {expected}/{want_state}')
         if mech:
             expected, want_state = EXPECTED_MECH[mech]
@@ -190,7 +189,6 @@ def main():
         'state_frames': len(states),
         'crc_errors': parser.crc_errors,
         'length_errors': parser.length_errors,
-        'modes': sorted({s.mode for s in states}),
         'voltage_mv': states[-1].voltage_mv if states else None,
         'invalid_requests_delta': (last.get('invalid', 0) - base['invalid']),
         'passed': not failures,
@@ -200,7 +198,7 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps({k: report[k] for k in
-                      ('port', 'state_frames', 'crc_errors', 'modes', 'voltage_mv',
+                      ('port', 'state_frames', 'crc_errors', 'voltage_mv',
                        'invalid_requests_delta', 'passed', 'failures')}))
     if failures:
         print('VERDICT: servo did not follow the wire command: ' + '; '.join(failures))

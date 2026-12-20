@@ -1,0 +1,140 @@
+{
+  "time": "2026-11-26T09:32:42.984723+08:00",
+  "image_sha256": "f6207bbceb1bcc722a8d4dc4a6c7deabaca942a664f247b7cef3fc2fc1dc834f",
+  "probe": "002700543400000B56315933",
+  "runs": [
+    {
+      "rpm": 23.5,
+      "before": {
+        "ticks": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "rpm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pwm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "faults": 0,
+        "motor_mode": 0,
+        "link_mode": 0,
+        "mcu_ms": 223071,
+        "ccr": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "samples": [],
+      "after": {
+        "ticks": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "rpm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pwm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "faults": 0,
+        "motor_mode": 0,
+        "link_mode": 0,
+        "mcu_ms": 223459,
+        "ccr": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "initial": {
+    "ticks": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "rpm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pwm": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "faults": 0,
+    "motor_mode": 0,
+    "link_mode": 0,
+    "mcu_ms": 222700,
+    "ccr": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "supply_mv": 12689,
+  "error": "AssertionError: address and size must be word aligned",
+  "final_stop": {
+    "ticks": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "rpm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pwm": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "faults": 0,
+    "motor_mode": 0,
+    "link_mode": 0,
+    "mcu_ms": 223821,
+    "ccr": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "final_b_driver": {
+    "ccr": 0,
+    "arr": 9999,
+    "pwm_mode": 4,
+    "pwm_enabled": 1,
+    "direction_pins": 0
+  }
+}

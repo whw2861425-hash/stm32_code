@@ -1,0 +1,391 @@
+{
+  "scope": "SWD register test, disconnected PA9 and PA10, internal weak pull-up, no servo",
+  "flash_read_bytes_each": 116000,
+  "flash_programmed": false,
+  "device_idcode": "0x20036450",
+  "original_flash_sha256": "a21f5c18eb38fd63c1701d79fa01b9a1ee0cfa82fc022b807eefe70ed8d6e6d1",
+  "original_uart": {
+    "usart1_cr1": "0x0000000d",
+    "usart1_cr3": "0x00000041",
+    "usart1_brr": 109,
+    "pa9_mode": 2,
+    "pa9_open_drain": false,
+    "pa9_af": 7
+  },
+  "pa9_input_with_internal_bias": {
+    "pull_up_high": true,
+    "pull_down_high": false
+  },
+  "clock_registers": {
+    "rcc_cr": "0x0c00c025",
+    "pllckselr": "0x02008200",
+    "pllcfgr": "0x01ff00c0",
+    "pll2divr": "0x0103022f",
+    "d2ccip2r": "0x00000008"
+  },
+  "od_low_speed_self_echo": {
+    "nominal_baud": 115246.09843937575,
+    "registers": {
+      "usart1_cr1": "0x0000000d",
+      "usart1_cr3": "0x00000008",
+      "usart1_brr": 833,
+      "pa9_mode": 2,
+      "pa9_open_drain": true,
+      "pa9_af": 7
+    },
+    "samples": [
+      {
+        "sent": 0,
+        "received": 0,
+        "error_flags": 0
+      },
+      {
+        "sent": 85,
+        "received": 85,
+        "error_flags": 0
+      },
+      {
+        "sent": 170,
+        "received": 170,
+        "error_flags": 0
+      },
+      {
+        "sent": 255,
+        "received": 255,
+        "error_flags": 0
+      },
+      {
+        "sent": 254,
+        "received": 254,
+        "error_flags": 0
+      },
+      {
+        "sent": 238,
+        "received": 238,
+        "error_flags": 0
+      },
+      {
+        "sent": 252,
+        "received": 252,
+        "error_flags": 0
+      },
+      {
+        "sent": 57,
+        "received": 57,
+        "error_flags": 0
+      },
+      {
+        "sent": 0,
+        "received": 0,
+        "error_flags": 0
+      },
+      {
+        "sent": 85,
+        "received": 85,
+        "error_flags": 0
+      },
+      {
+        "sent": 170,
+        "received": 170,
+        "error_flags": 0
+      },
+      {
+        "sent": 255,
+        "received": 255,
+        "error_flags": 0
+      },
+      {
+        "sent": 254,
+        "received": 254,
+        "error_flags": 0
+      },
+      {
+        "sent": 238,
+        "received": 238,
+        "error_flags": 0
+      },
+      {
+        "sent": 252,
+        "received": 252,
+        "error_flags": 0
+      },
+      {
+        "sent": 57,
+        "received": 57,
+        "error_flags": 0
+      },
+      {
+        "sent": 0,
+        "received": 0,
+        "error_flags": 0
+      },
+      {
+        "sent": 85,
+        "received": 85,
+        "error_flags": 0
+      },
+      {
+        "sent": 170,
+        "received": 170,
+        "error_flags": 0
+      },
+      {
+        "sent": 255,
+        "received": 255,
+        "error_flags": 0
+      },
+      {
+        "sent": 254,
+        "received": 254,
+        "error_flags": 0
+      },
+      {
+        "sent": 238,
+        "received": 238,
+        "error_flags": 0
+      },
+      {
+        "sent": 252,
+        "received": 252,
+        "error_flags": 0
+      },
+      {
+        "sent": 57,
+        "received": 57,
+        "error_flags": 0
+      },
+      {
+        "sent": 0,
+        "received": 0,
+        "error_flags": 0
+      },
+      {
+        "sent": 85,
+        "received": 85,
+        "error_flags": 0
+      },
+      {
+        "sent": 170,
+        "received": 170,
+        "error_flags": 0
+      },
+      {
+        "sent": 255,
+        "received": 255,
+        "error_flags": 0
+      },
+      {
+        "sent": 254,
+        "received": 254,
+        "error_flags": 0
+      },
+      {
+        "sent": 238,
+        "received": 238,
+        "error_flags": 0
+      },
+      {
+        "sent": 252,
+        "received": 252,
+        "error_flags": 0
+      },
+      {
+        "sent": 57,
+        "received": 57,
+        "error_flags": 0
+      }
+    ],
+    "matched_without_error": 32
+  },
+  "od_6m_self_echo": {
+    "nominal_baud": 6000000.0,
+    "registers": {
+      "usart1_cr1": "0x0000000d",
+      "usart1_cr3": "0x00000008",
+      "usart1_brr": 16,
+      "pa9_mode": 2,
+      "pa9_open_drain": true,
+      "pa9_af": 7
+    },
+    "samples": [
+      {
+        "sent": 0,
+        "received": 0,
+        "error_flags": 2
+      },
+      {
+        "sent": 85,
+        "received": 0,
+        "error_flags": 2
+      },
+      {
+        "sent": 170,
+        "received": 0,
+        "error_flags": 4
+      },
+      {
+        "sent": 255,
+        "received": 254,
+        "error_flags": 4
+      },
+      {
+        "sent": 254,
+        "received": 252,
+        "error_flags": 4
+      },
+      {
+        "sent": 238,
+        "received": 204,
+        "error_flags": 4
+      },
+      {
+        "sent": 252,
+        "received": 248,
+        "error_flags": 4
+      },
+      {
+        "sent": 57,
+        "received": 48,
+        "error_flags": 6
+      },
+      {
+        "sent": 0,
+        "received": 0,
+        "error_flags": 2
+      },
+      {
+        "sent": 85,
+        "received": 0,
+        "error_flags": 2
+      },
+      {
+        "sent": 170,
+        "received": 0,
+        "error_flags": 4
+      },
+      {
+        "sent": 255,
+        "received": 254,
+        "error_flags": 4
+      },
+      {
+        "sent": 254,
+        "received": 252,
+        "error_flags": 4
+      },
+      {
+        "sent": 238,
+        "received": 204,
+        "error_flags": 4
+      },
+      {
+        "sent": 252,
+        "received": 248,
+        "error_flags": 4
+      },
+      {
+        "sent": 57,
+        "received": 48,
+        "error_flags": 6
+      },
+      {
+        "sent": 0,
+        "received": 0,
+        "error_flags": 2
+      },
+      {
+        "sent": 85,
+        "received": 0,
+        "error_flags": 2
+      },
+      {
+        "sent": 170,
+        "received": 0,
+        "error_flags": 4
+      },
+      {
+        "sent": 255,
+        "received": 254,
+        "error_flags": 4
+      },
+      {
+        "sent": 254,
+        "received": 252,
+        "error_flags": 4
+      },
+      {
+        "sent": 238,
+        "received": 204,
+        "error_flags": 4
+      },
+      {
+        "sent": 252,
+        "received": 248,
+        "error_flags": 4
+      },
+      {
+        "sent": 57,
+        "received": 48,
+        "error_flags": 6
+      },
+      {
+        "sent": 0,
+        "received": 0,
+        "error_flags": 2
+      },
+      {
+        "sent": 85,
+        "received": 0,
+        "error_flags": 2
+      },
+      {
+        "sent": 170,
+        "received": 0,
+        "error_flags": 4
+      },
+      {
+        "sent": 255,
+        "received": 254,
+        "error_flags": 4
+      },
+      {
+        "sent": 254,
+        "received": 252,
+        "error_flags": 4
+      },
+      {
+        "sent": 238,
+        "received": 204,
+        "error_flags": 4
+      },
+      {
+        "sent": 252,
+        "received": 248,
+        "error_flags": 4
+      },
+      {
+        "sent": 57,
+        "received": 48,
+        "error_flags": 6
+      }
+    ],
+    "matched_without_error": 0
+  },
+  "turnaround": {
+    "last_byte_tc": true,
+    "teack_after_switch": false,
+    "reack_after_switch": true,
+    "rx_data_with_no_servo": false
+  },
+  "original_firmware_running_again": true,
+  "restored_uart": {
+    "usart1_cr1": "0x0000000d",
+    "usart1_cr3": "0x00000041",
+    "usart1_brr": 109,
+    "pa9_mode": 2,
+    "pa9_open_drain": false,
+    "pa9_af": 7
+  },
+  "after_flash_sha256": "a21f5c18eb38fd63c1701d79fa01b9a1ee0cfa82fc022b807eefe70ed8d6e6d1",
+  "flash_unchanged": true
+}

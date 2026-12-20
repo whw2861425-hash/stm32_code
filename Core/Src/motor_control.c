@@ -10,6 +10,12 @@ static int8_t sign(float x)
 {
   return x > 0.0f ? 1 : (x < 0.0f ? -1 : 0);
 }
+static float creep_weight(float speed)
+{
+  if (speed <= MOTOR_CREEP_FULL_RPM)
+    return 1.0f;
+  return (MOTOR_CREEP_END_RPM - speed) / (MOTOR_CREEP_END_RPM - MOTOR_CREEP_FULL_RPM);
+}
 static float speed_loop_ki(float base_ki, float target_rpm)
 {
   float speed = fabsf(target_rpm);
@@ -21,6 +27,8 @@ static float speed_loop_ki(float base_ki, float target_rpm)
   if (weight > 1.0f)
     weight = 1.0f;
   float ki = base_ki * (1.0f + weight * (MOTOR_LOW_SPEED_KI_MULTIPLIER - 1.0f));
+  if (speed < MOTOR_CREEP_END_RPM)
+    ki += base_ki * (MOTOR_CREEP_KI_MULTIPLIER - MOTOR_LOW_SPEED_KI_MULTIPLIER) * creep_weight(speed);
   return ki > MOTOR_CONFIG_KI_MAX ? MOTOR_CONFIG_KI_MAX : ki;
 }
 static int running(const MotorControl *c, uint8_t i)
@@ -49,6 +57,7 @@ static void reset_pi(MotorControl *c, uint8_t i)
 static void reset_axis(MotorControl *c, uint8_t i)
 {
   MotorFeedback *f = &c->feedback.motor[i];
+  c->launch_pending[i] = 0;
   f->target_rpm = f->ramp_rpm = f->integral = f->error_rpm = 0.0f;
   f->target_mps = f->ramp_mps = f->error_mps = 0.0f;
   f->pwm_reference_counts = 0.0f;
@@ -60,9 +69,7 @@ static void reset_axis(MotorControl *c, uint8_t i)
 }
 void MotorControl_Init(MotorControl *c, const uint16_t counts[MOTOR_COUNT])
 {
-  /* Ground observation corrected the physical forward direction. Change
-     feedback signs together with motor_output.c, preserving negative
-     feedback and forward-positive odometry. A RL, B RR, C FR, D FL. */
+  /* FL, RL, RR, FR. Calibration follows each motor and its encoder together. */
   static const int8_t encoder_sign[MOTOR_COUNT] = {MOTOR_ENCODER_SIGN_A, MOTOR_ENCODER_SIGN_B,
                                                    MOTOR_ENCODER_SIGN_C, MOTOR_ENCODER_SIGN_D};
   memset(c, 0, sizeof(*c));
@@ -104,6 +111,7 @@ static void set_target(MotorControl *c, uint8_t i, float rpm)
     reset_axis(c, i);
   else {
     if (sign(rpm) != sign(f->target_rpm)) {
+      c->launch_pending[i] = (f->target_rpm == 0.0f);
       reset_pi(c, i);
       c->started_ms[i] = c->feedback.time_ms;
       c->no_feedback_ms[i] = 0;
@@ -233,11 +241,28 @@ void MotorControl_Tick(MotorControl *c, const uint16_t counts[MOTOR_COUNT])
     const MotorConfig *p = &c->config[i];
     int16_t previous_pwm = f->pwm_permille;
     float output = 0.0f;
+    float launch = 0.0f;
     /* Init, zero commands, stop and faults already reset inactive axes.
        Keep sampling counts above, without rewriting the same PI state at 1kHz. */
     if (!running(c, i))
       continue;
     if (s->mode == MOTOR_SPEED) {
+      /* Only a fresh zero-to-motion command can arm launch.
+         A full quiet speed window prevents preload on a rolling restart. */
+      if (MOTOR_LAUNCH_PERMILLE && c->launch_pending[i] && !previous_pwm &&
+          p->ki > 0.0f && fabsf(f->target_rpm) < MOTOR_CREEP_END_RPM &&
+          c->speed_used[i] == MOTOR_SPEED_WINDOW && c->speed_sum[i] == 0) {
+        float speed = fabsf(f->target_rpm);
+        for (unsigned k = 0; k < MOTOR_SPEED_WINDOW; ++k)
+          if (c->speed_history[i][k])
+            speed = 0.0f;
+        float weight = speed < MOTOR_LAUNCH_RAMP_RPM ? speed / MOTOR_LAUNCH_RAMP_RPM
+                                                      : creep_weight(speed);
+        launch = clip(sign(f->target_rpm) * (float)MOTOR_LAUNCH_PERMILLE * weight,
+                      (float)p->output_limit) * c->reference_counts_per_permille;
+        c->pi[i].integral = c->pi[i].output = launch;
+      }
+      c->launch_pending[i] = 0;
       float step = p->slew_rpm_s * c->period_s;
       f->ramp_rpm += clip(f->target_rpm - f->ramp_rpm, step);
       f->error_rpm = f->ramp_rpm - f->control_rpm;
@@ -269,6 +294,8 @@ void MotorControl_Tick(MotorControl *c, const uint16_t counts[MOTOR_COUNT])
           f->reversing = 1;
           c->blank_ms[i] = s->time_ms;
           reset_pi(c, i);
+          /* Retain only a fresh launch across the mandatory blank tick. */
+          c->pi[i].integral = c->pi[i].output = launch;
           c->no_feedback_ms[i] = 0;
         }
         if ((uint32_t)(s->time_ms - c->blank_ms[i]) < MOTOR_PERIOD_MS)

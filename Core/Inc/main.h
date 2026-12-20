@@ -61,6 +61,8 @@ void Motor_StopAll(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define K1_Pin GPIO_PIN_3
+#define K1_GPIO_Port GPIOE
 #define MOTOR_AIN1_Pin GPIO_PIN_0
 #define MOTOR_AIN1_GPIO_Port GPIOC
 #define MOTOR_AIN2_Pin GPIO_PIN_1
@@ -71,10 +73,24 @@ void Motor_StopAll(void);
 #define MOTOR_BIN2_GPIO_Port GPIOC
 #define D24A_VOLTAGE_ADC_Pin GPIO_PIN_4
 #define D24A_VOLTAGE_ADC_GPIO_Port GPIOA
+#define K2_Pin GPIO_PIN_5
+#define K2_GPIO_Port GPIOC
+#define DIP_SW1_Pin GPIO_PIN_2
+#define DIP_SW1_GPIO_Port GPIOB
+#define DIP_SW2_Pin GPIO_PIN_8
+#define DIP_SW2_GPIO_Port GPIOE
+#define DIP_SW3_Pin GPIO_PIN_10
+#define DIP_SW3_GPIO_Port GPIOE
+#define DIP_SW4_Pin GPIO_PIN_12
+#define DIP_SW4_GPIO_Port GPIOE
+#define MAGNET_CTRL_Pin GPIO_PIN_14
+#define MAGNET_CTRL_GPIO_Port GPIOE
+#define SERVO2_PWM_Pin GPIO_PIN_10
+#define SERVO2_PWM_GPIO_Port GPIOB
+#define SERVO3_PB11_PWM_Pin GPIO_PIN_11
+#define SERVO3_PB11_PWM_GPIO_Port GPIOB
 #define SERVO1_PWM_Pin GPIO_PIN_14
 #define SERVO1_PWM_GPIO_Port GPIOB
-#define SERVO2_PWM_Pin GPIO_PIN_15
-#define SERVO2_PWM_GPIO_Port GPIOB
 #define MOTOR_CIN1_Pin GPIO_PIN_8
 #define MOTOR_CIN1_GPIO_Port GPIOD
 #define MOTOR_CIN2_Pin GPIO_PIN_9
@@ -95,29 +111,8 @@ void Motor_StopAll(void);
 #define DEBUG_TX_GPIO_Port GPIOD
 #define DEBUG_RX_Pin GPIO_PIN_6
 #define DEBUG_RX_GPIO_Port GPIOD
-#define SERVO3_PWM_Pin GPIO_PIN_8
-#define SERVO3_PWM_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
-/* SCH_Schematic1_2026-11-01: DIP switch net order is not GPIO bit order.
-   Each input is fed through 10k and SW1 from MCU 3.3V: ON=high, OFF=low
-   after the internal pull-downs are enabled by MX_GPIO_Init(). */
-#ifndef DIP_SW1_Pin
-#define DIP_SW1_Pin GPIO_PIN_13
-#define DIP_SW1_GPIO_Port GPIOE
-#define DIP_SW2_Pin GPIO_PIN_12
-#define DIP_SW2_GPIO_Port GPIOE
-#define DIP_SW3_Pin GPIO_PIN_14
-#define DIP_SW3_GPIO_Port GPIOE
-#define DIP_SW4_Pin GPIO_PIN_15
-#define DIP_SW4_GPIO_Port GPIOE
-#endif
-/* PE8 -> R1 -> Q2 gate. Low keeps the electromagnet switched off. */
-#ifndef MAGNET_CTRL_Pin
-#define MAGNET_CTRL_Pin GPIO_PIN_8
-#define MAGNET_CTRL_GPIO_Port GPIOE
-#endif
-
 /* MS901M PINMAP BEGIN */
 #include "imu_uart_config.h"
 #undef IMU_TX_Pin

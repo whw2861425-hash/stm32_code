@@ -1,0 +1,369 @@
+{
+  "date": "2026-12-16 18:41:54.437909",
+  "runs": [
+    {
+      "wheel": "A_FL",
+      "rpm": 20,
+      "before": {
+        "time_ms": 28646,
+        "mode": 0,
+        "faults": 0,
+        "fault_channels": 0,
+        "tim5_ccr": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "voltage_v": 11.316,
+        "tuning_state": 3,
+        "tuning_result": 0,
+        "wheels": [
+          {
+            "wheel": "A_FL",
+            "total_count": 0,
+            "target_rpm": 0.0,
+            "ramp_rpm": 0.0,
+            "raw_rpm": 0.0,
+            "filtered_rpm": 0.0,
+            "control_rpm": 0.0,
+            "pwm_permille": 0
+          },
+          {
+            "wheel": "B_RL",
+            "total_count": 0,
+            "target_rpm": 0.0,
+            "ramp_rpm": 0.0,
+            "raw_rpm": 0.0,
+            "filtered_rpm": 0.0,
+            "control_rpm": 0.0,
+            "pwm_permille": 0
+          },
+          {
+            "wheel": "C_RR",
+            "total_count": 0,
+            "target_rpm": 0.0,
+            "ramp_rpm": 0.0,
+            "raw_rpm": 0.0,
+            "filtered_rpm": 0.0,
+            "control_rpm": 0.0,
+            "pwm_permille": 0
+          },
+          {
+            "wheel": "D_FR",
+            "total_count": 0,
+            "target_rpm": 0.0,
+            "ramp_rpm": 0.0,
+            "raw_rpm": 0.0,
+            "filtered_rpm": 0.0,
+            "control_rpm": 0.0,
+            "pwm_permille": 0
+          }
+        ]
+      },
+      "samples": [
+        {
+          "time_ms": 28728,
+          "mode": 1,
+          "faults": 0,
+          "fault_channels": 0,
+          "tim5_ccr": [
+            200,
+            0,
+            0,
+            0
+          ],
+          "voltage_v": 11.317,
+          "tuning_state": 1,
+          "tuning_result": 0,
+          "wheels": [
+            {
+              "wheel": "A_FL",
+              "total_count": 0,
+              "target_rpm": 20.0,
+              "ramp_rpm": 20.0,
+              "raw_rpm": 0.0,
+              "filtered_rpm": 0.0,
+              "control_rpm": 0.0,
+              "pwm_permille": 19
+            },
+            {
+              "wheel": "B_RL",
+              "total_count": 0,
+              "target_rpm": 0.0,
+              "ramp_rpm": 0.0,
+              "raw_rpm": 0.0,
+              "filtered_rpm": 0.0,
+              "control_rpm": 0.0,
+              "pwm_permille": 0
+            },
+            {
+              "wheel": "C_RR",
+              "total_count": 0,
+              "target_rpm": 0.0,
+              "ramp_rpm": 0.0,
+              "raw_rpm": 0.0,
+              "filtered_rpm": 0.0,
+              "control_rpm": 0.0,
+              "pwm_permille": 0
+            },
+            {
+              "wheel": "D_FR",
+              "total_count": 0,
+              "target_rpm": 0.0,
+              "ramp_rpm": 0.0,
+              "raw_rpm": 0.0,
+              "filtered_rpm": 0.0,
+              "control_rpm": 0.0,
+              "pwm_permille": 0
+            }
+          ]
+        },
+        {
+          "time_ms": 28806,
+          "mode": 1,
+          "faults": 0,
+          "fault_channels": 0,
+          "tim5_ccr": [
+            440,
+            0,
+            0,
+            0
+          ],
+          "voltage_v": 11.317,
+          "tuning_state": 1,
+          "tuning_result": 0,
+          "wheels": [
+            {
+              "wheel": "A_FL",
+              "total_count": 0,
+              "target_rpm": 20.0,
+              "ramp_rpm": 20.0,
+              "raw_rpm": 0.0,
+              "filtered_rpm": 0.0,
+              "control_rpm": 0.0,
+              "pwm_permille": 42
+            },
+            {
+              "wheel": "B_RL",
+              "total_count": 0,
+              "target_rpm": 0.0,
+              "ramp_rpm": 0.0,
+              "raw_rpm": 0.0,
+              "filtered_rpm": 0.0,
+              "control_rpm": 0.0,
+              "pwm_permille": 0
+            },
+            {
+              "wheel": "C_RR",
+              "total_count": 0,
+              "target_rpm": 0.0,
+              "ramp_rpm": 0.0,
+              "raw_rpm": 0.0,
+              "filtered_rpm": 0.0,
+              "control_rpm": 0.0,
+              "pwm_permille": 0
+            },
+            {
+              "wheel": "D_FR",
+              "total_count": 0,
+              "target_rpm": 0.0,
+              "ramp_rpm": 0.0,
+              "raw_rpm": 0.0,
+              "filtered_rpm": 0.0,
+              "control_rpm": 0.0,
+              "pwm_permille": 0
+            }
+          ]
+        },
+        {
+          "time_ms": 28884,
+          "mode": 1,
+          "faults": 0,
+          "fault_channels": 0,
+          "tim5_ccr": [
+            670,
+            0,
+            0,
+            0
+          ],
+          "voltage_v": 11.321,
+          "tuning_state": 1,
+          "tuning_result": 0,
+          "wheels": [
+            {
+              "wheel": "A_FL",
+              "total_count": -1,
+              "target_rpm": 20.0,
+              "ramp_rpm": 20.0,
+              "raw_rpm": 0.0,
+              "filtered_rpm": -0.01,
+              "control_rpm": 0.0,
+              "pwm_permille": 66
+            },
+            {
+              "wheel": "B_RL",
+              "total_count": 0,
+              "target_rpm": 0.0,
+              "ramp_rpm": 0.0,
+              "raw_rpm": 0.0,
+              "filtered_rpm": 0.0,
+              "control_rpm": 0.0,
+              "pwm_permille": 0
+            },
+            {
+              "wheel": "C_RR",
+              "total_count": 0,
+              "target_rpm": 0.0,
+              "ramp_rpm": 0.0,
+              "raw_rpm": 0.0,
+              "filtered_rpm": 0.0,
+              "control_rpm": 0.0,
+              "pwm_permille": 0
+            },
+            {
+              "wheel": "D_FR",
+              "total_count": 0,
+              "target_rpm": 0.0,
+              "ramp_rpm": 0.0,
+              "raw_rpm": 0.0,
+              "filtered_rpm": 0.0,
+              "control_rpm": 0.0,
+              "pwm_permille": 0
+            }
+          ]
+        },
+        {
+          "time_ms": 28962,
+          "mode": 1,
+          "faults": 0,
+          "fault_channels": 0,
+          "tim5_ccr": [
+            920,
+            0,
+            0,
+            0
+          ],
+          "voltage_v": 11.32,
+          "tuning_state": 1,
+          "tuning_result": 0,
+          "wheels": [
+            {
+              "wheel": "A_FL",
+              "total_count": -33,
+              "target_rpm": 20.0,
+              "ramp_rpm": 20.0,
+              "raw_rpm": -2.66,
+              "filtered_rpm": -1.88,
+              "control_rpm": -4.79,
+              "pwm_permille": 91
+            },
+            {
+              "wheel": "B_RL",
+              "total_count": 0,
+              "target_rpm": 0.0,
+              "ramp_rpm": 0.0,
+              "raw_rpm": 0.0,
+              "filtered_rpm": 0.0,
+              "control_rpm": 0.0,
+              "pwm_permille": 0
+            },
+            {
+              "wheel": "C_RR",
+              "total_count": 0,
+              "target_rpm": 0.0,
+              "ramp_rpm": 0.0,
+              "raw_rpm": 0.0,
+              "filtered_rpm": 0.0,
+              "control_rpm": 0.0,
+              "pwm_permille": 0
+            },
+            {
+              "wheel": "D_FR",
+              "total_count": 0,
+              "target_rpm": 0.0,
+              "ramp_rpm": 0.0,
+              "raw_rpm": 0.0,
+              "filtered_rpm": 0.0,
+              "control_rpm": 0.0,
+              "pwm_permille": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "final": {
+    "time_ms": 29531,
+    "mode": 0,
+    "faults": 0,
+    "fault_channels": 0,
+    "tim5_ccr": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "voltage_v": 11.313,
+    "tuning_state": 3,
+    "tuning_result": 0,
+    "wheels": [
+      {
+        "wheel": "A_FL",
+        "total_count": 20,
+        "target_rpm": 0.0,
+        "ramp_rpm": 0.0,
+        "raw_rpm": 0.0,
+        "filtered_rpm": 0.0,
+        "control_rpm": 0.0,
+        "pwm_permille": 0
+      },
+      {
+        "wheel": "B_RL",
+        "total_count": 0,
+        "target_rpm": 0.0,
+        "ramp_rpm": 0.0,
+        "raw_rpm": 0.0,
+        "filtered_rpm": 0.0,
+        "control_rpm": 0.0,
+        "pwm_permille": 0
+      },
+      {
+        "wheel": "C_RR",
+        "total_count": 0,
+        "target_rpm": 0.0,
+        "ramp_rpm": 0.0,
+        "raw_rpm": 0.0,
+        "filtered_rpm": 0.0,
+        "control_rpm": 0.0,
+        "pwm_permille": 0
+      },
+      {
+        "wheel": "D_FR",
+        "total_count": 0,
+        "target_rpm": 0.0,
+        "ramp_rpm": 0.0,
+        "raw_rpm": 0.0,
+        "filtered_rpm": 0.0,
+        "control_rpm": 0.0,
+        "pwm_permille": 0
+      }
+    ]
+  },
+  "imu": {
+    "ms": 29540,
+    "acc": [
+      0.941650390625,
+      0.0028076171875,
+      0.25
+    ],
+    "gx": -0.12207031249999999,
+    "yaw": 0.007987670295666651,
+    "rate": -0.07441957661139721,
+    "flags": 449,
+    "age": 3,
+    "mask": 31,
+    "seq": 5842,
+    "errors": 1
+  }
+}

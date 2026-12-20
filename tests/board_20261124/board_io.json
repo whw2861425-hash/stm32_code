@@ -1,0 +1,533 @@
+{
+  "time": "2026-11-24T22:22:39.222389+08:00",
+  "parts": {
+    "servos": {
+      "pass": true,
+      "data": [
+        {
+          "name": "PB14 open",
+          "requested_us": [
+            1000,
+            1600,
+            500
+          ],
+          "applied_us": [
+            1000,
+            1600,
+            500
+          ],
+          "ccr_us": [
+            1000,
+            1600,
+            500
+          ],
+          "frames": 573
+        },
+        {
+          "name": "PB14 close",
+          "requested_us": [
+            1625,
+            1600,
+            500
+          ],
+          "applied_us": [
+            1625,
+            1600,
+            500
+          ],
+          "ccr_us": [
+            1625,
+            1600,
+            500
+          ],
+          "frames": 75
+        },
+        {
+          "name": "PB15 down",
+          "requested_us": [
+            1625,
+            800,
+            500
+          ],
+          "applied_us": [
+            1625,
+            800,
+            500
+          ],
+          "ccr_us": [
+            1625,
+            800,
+            500
+          ],
+          "frames": 76
+        },
+        {
+          "name": "PB15 up",
+          "requested_us": [
+            1625,
+            1600,
+            500
+          ],
+          "applied_us": [
+            1625,
+            1600,
+            500
+          ],
+          "ccr_us": [
+            1625,
+            1600,
+            500
+          ],
+          "frames": 76
+        },
+        {
+          "name": "PB11 63 deg",
+          "requested_us": [
+            1625,
+            1600,
+            1200
+          ],
+          "applied_us": [
+            1625,
+            1600,
+            1200
+          ],
+          "ccr_us": [
+            1625,
+            1600,
+            1200
+          ],
+          "frames": 75
+        },
+        {
+          "name": "PB11 117 deg",
+          "requested_us": [
+            1625,
+            1600,
+            1800
+          ],
+          "applied_us": [
+            1625,
+            1600,
+            1800
+          ],
+          "ccr_us": [
+            1625,
+            1600,
+            1800
+          ],
+          "frames": 76
+        },
+        {
+          "name": "PB11 0 deg",
+          "requested_us": [
+            1625,
+            1600,
+            500
+          ],
+          "applied_us": [
+            1625,
+            1600,
+            500
+          ],
+          "ccr_us": [
+            1625,
+            1600,
+            500
+          ],
+          "frames": 76
+        }
+      ]
+    },
+    "motors": {
+      "pass": false,
+      "error": "RuntimeError: Wheel safety limit during motion: {'ticks': [-4, 64, 1026, 55], 'rpm': [1.37, 1.52, 22.14, 2.41], 'pwm': [540, 540, 70, 520], 'mode': 1, 'faults': 0, 't': 0.141}"
+    },
+    "dips": {
+      "pass": false,
+      "error": "RuntimeError: Only 3 of 9 expected stable readings"
+    }
+  },
+  "wheels": [
+    "A right front",
+    "B left front",
+    "C left rear",
+    "D right rear"
+  ],
+  "port": "COM16",
+  "flash_verified_bytes": 116000,
+  "initial_stop": {
+    "v3_frames": 67,
+    "nav_frames": 33,
+    "accepted": 21,
+    "nav_last": {
+      "x": 0.0,
+      "y": 0.0,
+      "yaw": -1.3877112882606915,
+      "forward_mm_s": 0,
+      "right_mm_s": 0,
+      "omega": 0.0,
+      "voltage_mv": 12705,
+      "session": 0,
+      "epoch": 0,
+      "stamp": 82910,
+      "odom_flags": 1993,
+      "faults": 0,
+      "status": 3,
+      "mode": 0
+    },
+    "peak_mm_s": 0,
+    "wheels": [],
+    "wheel_stop": {
+      "ticks": [
+        -3,
+        -11,
+        0,
+        0
+      ],
+      "rpm": [
+        -0.0,
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": 0,
+      "faults": 0
+    }
+  },
+  "boot_servo_us": [
+    1625,
+    1600,
+    500
+  ],
+  "imu": {
+    "rx_byte_delta": 1369,
+    "online": 1,
+    "sample_age_ms": 1,
+    "rx_errors": 1
+  },
+  "servo_checks": [
+    {
+      "name": "PB14 open",
+      "requested_us": [
+        1000,
+        1600,
+        500
+      ],
+      "applied_us": [
+        1000,
+        1600,
+        500
+      ],
+      "ccr_us": [
+        1000,
+        1600,
+        500
+      ],
+      "frames": 573
+    },
+    {
+      "name": "PB14 close",
+      "requested_us": [
+        1625,
+        1600,
+        500
+      ],
+      "applied_us": [
+        1625,
+        1600,
+        500
+      ],
+      "ccr_us": [
+        1625,
+        1600,
+        500
+      ],
+      "frames": 75
+    },
+    {
+      "name": "PB15 down",
+      "requested_us": [
+        1625,
+        800,
+        500
+      ],
+      "applied_us": [
+        1625,
+        800,
+        500
+      ],
+      "ccr_us": [
+        1625,
+        800,
+        500
+      ],
+      "frames": 76
+    },
+    {
+      "name": "PB15 up",
+      "requested_us": [
+        1625,
+        1600,
+        500
+      ],
+      "applied_us": [
+        1625,
+        1600,
+        500
+      ],
+      "ccr_us": [
+        1625,
+        1600,
+        500
+      ],
+      "frames": 76
+    },
+    {
+      "name": "PB11 63 deg",
+      "requested_us": [
+        1625,
+        1600,
+        1200
+      ],
+      "applied_us": [
+        1625,
+        1600,
+        1200
+      ],
+      "ccr_us": [
+        1625,
+        1600,
+        1200
+      ],
+      "frames": 75
+    },
+    {
+      "name": "PB11 117 deg",
+      "requested_us": [
+        1625,
+        1600,
+        1800
+      ],
+      "applied_us": [
+        1625,
+        1600,
+        1800
+      ],
+      "ccr_us": [
+        1625,
+        1600,
+        1800
+      ],
+      "frames": 76
+    },
+    {
+      "name": "PB11 0 deg",
+      "requested_us": [
+        1625,
+        1600,
+        500
+      ],
+      "applied_us": [
+        1625,
+        1600,
+        500
+      ],
+      "ccr_us": [
+        1625,
+        1600,
+        500
+      ],
+      "frames": 76
+    }
+  ],
+  "servo_stop": {
+    "v3_frames": 1,
+    "nav_frames": 32,
+    "accepted": 20,
+    "nav_last": {
+      "x": 0.0,
+      "y": 0.0,
+      "yaw": -1.3664182713863606,
+      "forward_mm_s": 0,
+      "right_mm_s": 0,
+      "omega": 0.0,
+      "voltage_mv": 12701,
+      "session": 0,
+      "epoch": 0,
+      "stamp": 112950,
+      "odom_flags": 457,
+      "faults": 0,
+      "status": 3,
+      "mode": 0
+    },
+    "peak_mm_s": 0,
+    "wheels": [],
+    "wheel_stop": {
+      "ticks": [
+        -3,
+        -11,
+        0,
+        0
+      ],
+      "rpm": [
+        -0.0,
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": 0,
+      "faults": 0
+    }
+  },
+  "motor_checks": [],
+  "final_stop": {
+    "v3_frames": 0,
+    "nav_frames": 36,
+    "accepted": 21,
+    "nav_last": {
+      "x": 0.003,
+      "y": -0.003,
+      "yaw": -1.3603096190043804,
+      "forward_mm_s": 0,
+      "right_mm_s": 0,
+      "omega": 0.0,
+      "voltage_mv": 12702,
+      "session": 0,
+      "epoch": 0,
+      "stamp": 115690,
+      "odom_flags": 457,
+      "faults": 0,
+      "status": 3,
+      "mode": 0
+    },
+    "peak_mm_s": 0,
+    "wheels": [],
+    "wheel_stop": {
+      "ticks": [
+        96,
+        154,
+        1292,
+        129
+      ],
+      "rpm": [
+        -0.0,
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": 0,
+      "faults": 0
+    }
+  },
+  "dip_observations": [
+    {
+      "t": 0.234,
+      "mask": 0
+    },
+    {
+      "t": 23.922,
+      "mask": 1
+    },
+    {
+      "t": 24.687,
+      "mask": 0
+    },
+    {
+      "t": 26.703,
+      "mask": 1
+    },
+    {
+      "t": 35.656,
+      "mask": 3
+    },
+    {
+      "t": 39.094,
+      "mask": 7
+    },
+    {
+      "t": 43.172,
+      "mask": 15
+    },
+    {
+      "t": 48.625,
+      "mask": 14
+    },
+    {
+      "t": 51.453,
+      "mask": 12
+    },
+    {
+      "t": 53.265,
+      "mask": 8
+    },
+    {
+      "t": 54.984,
+      "mask": 0
+    }
+  ],
+  "last_stop": {
+    "v3_frames": 483,
+    "nav_frames": 41,
+    "accepted": 21,
+    "nav_last": {
+      "x": 0.003,
+      "y": -0.003,
+      "yaw": -1.1887437535333378,
+      "forward_mm_s": 0,
+      "right_mm_s": 0,
+      "omega": 0.0,
+      "voltage_mv": 12696,
+      "session": 0,
+      "epoch": 0,
+      "stamp": 221290,
+      "odom_flags": 457,
+      "faults": 0,
+      "status": 3,
+      "mode": 0
+    },
+    "peak_mm_s": 0,
+    "wheels": [],
+    "wheel_stop": {
+      "ticks": [
+        96,
+        154,
+        1292,
+        129
+      ],
+      "rpm": [
+        -0.0,
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": 0,
+      "faults": 0
+    }
+  },
+  "crc_errors": 2
+}

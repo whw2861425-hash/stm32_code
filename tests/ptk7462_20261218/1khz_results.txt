@@ -1,0 +1,12 @@
+1KHZ PASS 01 bidirectional counter wrap and 64-bit accumulation
+1KHZ PASS 02 390 RPM quantization: 146.6985 counts/ms; 5ms estimator error <0.54 RPM
+1KHZ PASS 03 native Ki=370/10ms becomes 37/1ms; equal integration over one second
+1KHZ PASS 04 display filter keeps the former physical time constant
+1KHZ PASS 05 500ms timeout; invalid command cannot renew; fault clear cannot restart
+1KHZ PASS 06 exact 300ms grace + 500ms no-feedback stops all axes
+1KHZ PASS 07 reversal holds PWM zero for one complete 1ms cycle
+1KHZ PASS 08 saturation/PI stop; cumulative position survives stop/clear, counts coasting, resets on init
+1KHZ PASS 09 +/-29 RPM cannot bypass missing-encoder protection at high output
+1KHZ PASS 10 low-output threshold and movement reset preserve no-feedback timing
+1KHZ PASS 11 large targets stay unscaled, ramps exceed 390RPM, PWM stays valid and timeout still stops
+1KHZ PASS 12 signed low-speed Ki, linear fade, high-speed gain and zero-I override

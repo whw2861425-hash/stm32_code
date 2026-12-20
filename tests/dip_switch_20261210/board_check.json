@@ -1,0 +1,90 @@
+{
+  "timestamp": "2026-12-10T18:17:39+08:00",
+  "hex_sha256": "43f318798da344906925014192ceb676be9f23c2e2375126f8a1d2ca2b90c105",
+  "geometry_mm": {
+    "wheelbase": 160.0,
+    "inner_gap": 180.4,
+    "wheel_width": 30.4,
+    "track": 210.8,
+    "yaw_lever": 185.4
+  },
+  "dip_pins": {
+    "1": "PE13",
+    "2": "PE12",
+    "3": "PE14",
+    "4": "PE15"
+  },
+  "transitions": [
+    {
+      "s": 0.0,
+      "mask": 2,
+      "gpioe_idr": "0x1800"
+    },
+    {
+      "s": 104.703,
+      "mask": 0,
+      "gpioe_idr": "0x800"
+    },
+    {
+      "s": 108.265,
+      "mask": 2,
+      "gpioe_idr": "0x1800"
+    },
+    {
+      "s": 295.14,
+      "mask": 0,
+      "gpioe_idr": "0x800"
+    }
+  ],
+  "sample_count": 5690,
+  "verified_switches": [
+    2
+  ],
+  "passed": false,
+  "target_uid": "37002d000f51333232393737",
+  "flash": {
+    "success": true,
+    "message": "programmed",
+    "halted": true,
+    "probe_id": "002700543400000B56315933",
+    "target_name": "stm32h743xx"
+  },
+  "flash_verified_bytes": 109208,
+  "vcp": {
+    "port": "COM16",
+    "baud": 921600
+  },
+  "last_stamp_ms": 301231,
+  "gpioe": {
+    "moder": "0xb9ffff",
+    "pupdr": "0xaa020000",
+    "dip_modes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "dip_pulls": [
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "initial_gpioe_idr": "0x1800",
+  "initial_mask": 2,
+  "initial_pe8_output": 0,
+  "rx_frames": 15062,
+  "rx_crc_errors": 0,
+  "rx_length_errors": 0,
+  "final_mask": 2,
+  "final_pwm": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "final_pe8_output": 0,
+  "motor_faults": 0,
+  "error": "RuntimeError: Not all physical switch ON/OFF cycles were observed"
+}

@@ -20,10 +20,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from elftools.elf.elffile import ELFFile
 from pyocd.core.helpers import ConnectHelper
 
-TIM12, TIM16 = 0x40001800, 0x40014400
-TIM5 = 0x40000C00
-CCR = (TIM12 + 0x34, TIM12 + 0x38, TIM16 + 0x34)  # PB14, PB15, PB8
-PIN_NAMES = ('PB14 (TIM12_CH1)', 'PB15 (TIM12_CH2)', 'PB8 (TIM16_CH1)')
+from servo_swd_test import CCR, TIM5
+
+PIN_NAMES = ('PB14 (TIM12_CH1)', 'PB10 (TIM2_CH3)', 'PB11 (TIM2_CH4)')
 CENTER_US = 1500
 DEFAULT_STEPS = ((1500, 3.0), (1200, 3.0), (1500, 2.0), (1800, 3.0), (0, 2.0))
 
@@ -99,7 +98,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--channel', type=int, choices=(0, 1, 2), required=True)
     parser.add_argument('--steps', default=None,
-                        help='comma list pulse[:hold_s], default is a +-300us sweep')
+                        help='comma list pulse[:hold_s], default is a +-50us gripper or +-300us other sweep')
     parser.add_argument('--output', default='tests/servo_hold_20261030/summary.json')
     args = parser.parse_args()
     output = (ROOT / args.output).resolve()
@@ -107,7 +106,8 @@ def main():
         parser.error('Output must be project-local JSON')
     if output.exists():
         parser.error('Do not overwrite existing evidence')
-    steps = parse_steps(args.steps) if args.steps else DEFAULT_STEPS
+    defaults = ((1500, 3), (1450, 3), (1500, 2), (1550, 3), (0, 2)) if args.channel == 0 else DEFAULT_STEPS
+    steps = parse_steps(args.steps) if args.steps else defaults
     output.parent.mkdir(parents=True, exist_ok=True)
 
     session = ConnectHelper.session_with_chosen_probe(

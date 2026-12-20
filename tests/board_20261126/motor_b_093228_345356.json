@@ -1,0 +1,38 @@
+{
+  "time": "2026-11-26T09:32:27.833799+08:00",
+  "image_sha256": "f6207bbceb1bcc722a8d4dc4a6c7deabaca942a664f247b7cef3fc2fc1dc834f",
+  "probe": "002700543400000B56315933",
+  "runs": [],
+  "initial": {
+    "ticks": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "rpm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pwm": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "faults": 0,
+    "motor_mode": 0,
+    "link_mode": 0,
+    "mcu_ms": 207547,
+    "ccr": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "supply_mv": 12693,
+  "passed": true
+}

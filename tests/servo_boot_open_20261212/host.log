@@ -1,0 +1,32 @@
+PROJECT INTEGRATION CHECK PASSED (400 MHz, 1kHz RTOS, 20kHz PWM, UART DMA, TIM7, sources, IRQ)
+test_editing_config_reaches_control_and_odometry (__main__.AppConfigTests.test_editing_config_reaches_control_and_odometry) ... ERROR
+test_parameter_definitions_have_one_owner (__main__.AppConfigTests.test_parameter_definitions_have_one_owner) ... ok
+test_regeneration_restores_parameters_and_is_idempotent (__main__.AppConfigTests.test_regeneration_restores_parameters_and_is_idempotent) ... ok
+
+======================================================================
+ERROR: test_editing_config_reaches_control_and_odometry (__main__.AppConfigTests.test_editing_config_reaches_control_and_odometry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\whw\Desktop\32\TB6612\tests\test_app_config.py", line 89, in test_editing_config_reaches_control_and_odometry
+    run("gcc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror",
+  File "C:\Users\whw\Desktop\32\TB6612\tests\test_app_config.py", line 14, in run
+    result = subprocess.run(args, cwd=ROOT, capture_output=True, text=True,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\whw\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\whw\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Users\whw\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 623] {无效的系统 DLL 重定位}
+
+系统 DLL %hs 在内存中重定位。应用程序将不能正常运行。
+
+由于 DLL %hs 占用了为 Windows 系统 DLL 保存的地址范围而产生了错误。应当与提供该 DLL 的供应商联系以得到新的 DLL。
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.134s
+
+FAILED (errors=1)

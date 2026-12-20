@@ -1,0 +1,4 @@
+RESPONSE PASS 01 648 approximate plant cases: worst 2% settling regression <=20ms, overshoot <5%, valid signs and PWM limits
+RESPONSE PASS 02 mean high-speed 2% settling gain >0.20s across the model grid
+ESTIMATE ONLY mean high-speed gain 0.284s; worst regression 0.02s; worst overshoot 4.776%; hardware unverified
+ESTIMATE ONLY 390RPM baseline: 5%=1.50s 2%=1.74s; selected: 5%=1.16s 2%=1.40s

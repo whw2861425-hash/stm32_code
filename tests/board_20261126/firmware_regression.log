@@ -1,0 +1,406 @@
+PROJECT INTEGRATION CHECK PASSED (400 MHz, 1kHz RTOS, 20kHz PWM, UART DMA, TIM7, sources, IRQ)
+test_editing_config_reaches_control_and_odometry (__main__.AppConfigTests.test_editing_config_reaches_control_and_odometry) ... ok
+test_parameter_definitions_have_one_owner (__main__.AppConfigTests.test_parameter_definitions_have_one_owner) ... ok
+test_regeneration_restores_parameters_and_is_idempotent (__main__.AppConfigTests.test_regeneration_restores_parameters_and_is_idempotent) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.230s
+
+OK
+test_acceptance_does_not_prove_return_path (__main__.LinkDiagnosisTests.test_acceptance_does_not_prove_return_path) ... ok
+test_counted_bytes_without_frames (__main__.LinkDiagnosisTests.test_counted_bytes_without_frames) ... ok
+test_error_storm_is_not_assigned_to_wiring (__main__.LinkDiagnosisTests.test_error_storm_is_not_assigned_to_wiring) ... ok
+test_parsed_rejected_commands (__main__.LinkDiagnosisTests.test_parsed_rejected_commands) ... ok
+test_silent_zero_counters_remain_undetermined (__main__.LinkDiagnosisTests.test_silent_zero_counters_remain_undetermined) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+PASS 1: DIP input pull-downs and safe PE8 initialization
+PASS 2: all 16 DIP states and unrelated input rejection
+PASS 3: switch reads have no output or reinitialization side effects
+RX DMA PASS 01 short frames delivered without IDLE/byte interrupts; stale cache replaced
+RX DMA PASS 02 bounded reads preserve unread data; zero capacity and null output are safe
+RX DMA PASS 03 physical ring wrap copies two aligned cache ranges in order
+RX DMA PASS 04 18400 continuous simulated bytes: no loss, no restart, no HT/TC interrupts
+RX DMA PASS 05 unread backlog overflow discards the discontinuous stream, then recovers
+RX DMA PASS 06 missed poll and exact deadline reject ambiguous full revolutions
+RX DMA PASS 07 HAL tick wrap and explicit STOP discard maintain continuity epochs
+RX DMA PASS 08 RX error during an unmasked copy rejects all copied bytes and restarts in task
+RX DMA PASS 09 DMA overwrite/preemption during copy is detected before publishing data
+RX DMA PASS 10 a stale enabled stream is aborted before the task re-arms it
+RX DMA PASS 11 receive-start failure retries; per-call work is bounded to 256 bytes
+RX DMA PASS 12 overrun with a stale enabled stream recovers on the next read
+RX DMA PASS 13 a ready UART with a stale enabled stream re-arms without an error callback
+ALL RX DMA TESTS PASSED (13 groups)
+PINMAP PASS GPIO clock and pins select the expected single port
+PINMAP PASS GPIO clock and pins select the expected single port
+SERVO PASS 01 boot closes PB14, raises PB15 and holds PB11 at logical 0 degrees
+SERVO PASS 02 all three reference angle tables and monotonic full travel
+SERVO PASS 03 invalid IDs/angles/pulses rejected without changing any output
+SERVO PASS 04 independent disable, stop all, invalid stop
+SERVO PASS 05 timed moves require a starting pulse; immediate and input validation
+SERVO PASS 06 three concurrent moves on two timers, independent direction/duration/completion
+SERVO PASS 07 retarget from current command and same-target no-op
+SERVO PASS 08 HAL tick wrap-around interpolation and completion
+SERVO PASS 09 maximum duration and missed service interval finish at target
+SERVO PASS 10 debugger pulse/disable overrides and invalid mailbox rejection
+SERVO PASS 11 stop cancels motion; successful reinitialization reapplies all boot positions
+SERVO PASS 12 both timers validated before any start; PWM start failure enters error handler
+SERVO PASS 13 four configured state pulses route only to PB14/PB15
+SERVO PASS 14 state mailboxes are one-shot; later raw pulse edits remain effective
+SERVO PASS 15 invalid named states are rejected once without changing outputs
+SERVO PASS 16 named states cancel ramps and can repeat after stop
+SERVO PASS 17 reinitialization discards pending requests and restores all boot positions
+SERVO PASS 18 software state follows named/raw/debug output, invalid commands preserve state, ramp/stop clears it
+ALL SERVO TESTS PASSED (18 groups)
+SERVO PASS 01 boot closes PB14, raises PB15 and holds PB11 at logical 0 degrees
+SERVO PASS 02 all three reference angle tables and monotonic full travel
+SERVO PASS 03 invalid IDs/angles/pulses rejected without changing any output
+SERVO PASS 04 independent disable, stop all, invalid stop
+SERVO PASS 05 timed moves require a starting pulse; immediate and input validation
+SERVO PASS 06 three concurrent moves on two timers, independent direction/duration/completion
+SERVO PASS 07 retarget from current command and same-target no-op
+SERVO PASS 08 HAL tick wrap-around interpolation and completion
+SERVO PASS 09 maximum duration and missed service interval finish at target
+SERVO PASS 10 debugger pulse/disable overrides and invalid mailbox rejection
+SERVO PASS 11 stop cancels motion; successful reinitialization reapplies all boot positions
+SERVO PASS 12 both timers validated before any start; PWM start failure enters error handler
+SERVO PASS 13 four configured state pulses route only to PB14/PB15
+SERVO PASS 14 state mailboxes are one-shot; later raw pulse edits remain effective
+SERVO PASS 15 invalid named states are rejected once without changing outputs
+SERVO PASS 16 named states cancel ramps and can repeat after stop
+SERVO PASS 17 reinitialization discards pending requests and restores all boot positions
+SERVO PASS 18 software state follows named/raw/debug output, invalid commands preserve state, ramp/stop clears it
+ALL SERVO TESTS PASSED (18 groups)
+SERVO PASS 01 boot closes PB14, raises PB15 and holds PB11 at logical 0 degrees
+SERVO PASS 02 all three reference angle tables and monotonic full travel
+SERVO PASS 03 invalid IDs/angles/pulses rejected without changing any output
+SERVO PASS 04 independent disable, stop all, invalid stop
+SERVO PASS 05 timed moves require a starting pulse; immediate and input validation
+SERVO PASS 06 three concurrent moves on two timers, independent direction/duration/completion
+SERVO PASS 07 retarget from current command and same-target no-op
+SERVO PASS 08 HAL tick wrap-around interpolation and completion
+SERVO PASS 09 maximum duration and missed service interval finish at target
+SERVO PASS 10 debugger pulse/disable overrides and invalid mailbox rejection
+SERVO PASS 11 stop cancels motion; successful reinitialization reapplies all boot positions
+SERVO PASS 12 both timers validated before any start; PWM start failure enters error handler
+SERVO PASS 13 four configured state pulses route only to PB14/PB15
+SERVO PASS 14 state mailboxes are one-shot; later raw pulse edits remain effective
+SERVO PASS 15 invalid named states are rejected once without changing outputs
+SERVO PASS 16 named states cancel ramps and can repeat after stop
+SERVO PASS 17 reinitialization discards pending requests and restores all boot positions
+SERVO PASS 18 software state follows named/raw/debug output, invalid commands preserve state, ramp/stop clears it
+ALL SERVO TESTS PASSED (18 groups)
+PASS 01 reoriented encoder defaults: archived old forward/reverse reverse sign in the new frame
+PASS 02 boot stopped / full PWM defaults and configuration mailbox
+PASS 03 four-axis speed PI exceeds old cap in both directions and stays within full range
+PASS 04 native 65 mm wheel, 10 ms period, m/s error, 700/370 discrete counts gains
+PASS 05 16-bit wrap in both directions
+PASS 06 64-bit accumulation
+PASS 07 390 RPM accumulated quantization (1466.985 counts / 10 ms)
+PASS 08 RPM conversion and alpha 0.25
+PASS 09 independent encoder signs
+PASS 10 atomic four-axis commands and independent PI / slew
+PASS 11 PI saturation blocks outward integration
+PASS 12 discrete integral per 10 ms update and saturation recovery
+PASS 13 zero target immediately resets integral and output
+PASS 14 reversal blank lasts a full control cycle
+PASS 15 target reversal clears integral
+PASS 16 finite RPM above the former cap accepted; NaN / infinity / invalid channel / null rejected
+PASS 17 config validation and per-axis stopped-only edits
+PASS 18 diagnostic / PI exclusion and shared output limit
+PASS 19 500 ms timeout boundary; invalid update does not renew
+PASS 20 fault latching and clear does not restart
+PASS 21 single-channel update cannot hide another channel timeout
+PASS 22 watchdog survives uint32 clock wrap
+PASS 23 300 ms grace + 500 ms no-feedback, diagnostic path
+PASS 24 speed-loop no-feedback detector and movement resets its timer
+PASS 25 29 RPM with high output and missing feedback faults and stops all axes
+PASS 26 output below 20 percent does not trigger no-feedback
+PASS 27 reversal restarts no-feedback grace
+PASS 28 four-axis unsaturated trace agrees with extracted WHEELTEC PI bodies
+PASS 29 100 Hz / 200 Hz match for one second using explicit Ki period scaling
+PASS 30 saturated PWM history follows incremental recurrence, not position PI
+PASS 31 positive / negative anti-windup and recovery from saturation
+PASS 32 sub-permille integral increments survive hardware output quantization
+PASS 33 integral contribution limit and complete PI history reset
+PASS 34 zero gains produce no accumulated PWM
+PASS 35 actual driver boot: four PWM + four encoders + TIM6 start
+PASS 36 hardware maps full positive/negative duty to ARR+1 and stop forces low
+PASS 37 reoriented polarity: A/B forward use IN2, C/D use IN1; reverse and stop verified
+PASS 38 debugger array alone cannot start; sequence commits
+PASS 39 native m/s public API: atomic conversion, old nominal speed and numerical overflow rejection
+PASS 40 coherent snapshot and PRIMASK restoration
+PASS 41 real output module: forced-low before GPIO reversal, preload restored, other channel preserved
+PASS 42 stop immediately forces low and discards debugger targets
+PASS 43 hardware timeout stops all; clear discards pending commands
+PASS 44 late-axis no-feedback fault also zeroes earlier-axis hardware outputs
+PASS 45 debugger configuration mailbox
+PASS 46 manual diagnostic remains stopped after explicit stop
+PASS 47 optional tuning client: manual start, 100 ms renewal, automatic five-second stop
+PASS 48 optional tuning client never restarts after stop
+PASS 49 tuning-client absence still triggers watchdog; clear cannot resume it
+PASS 50 full manual A-D forward / pause / reverse diagnostic completes and stops
+PASS 51 integrated tuning client rejects manual forward, idle pause and reverse phases
+PASS 52 migrated motor pairs: forward/reverse GPIO, feedback and 10 ms reversal blank
+PASS 53 pending tuning request is discarded by explicit stop
+PASS 54 fault clear discards a pending tuning request, requiring a new sequence
+PASS 55 tuning client rejects invalid channel, zero, NaN and infinity without starting
+PASS 56 busy request traffic cannot starve renewal, extend five seconds or restart
+PASS 57 all four tuning channels: +/-30, +/-60, +/-70, fractional and +/-390 RPM, exclusive axis, renewal and exact five-second stop
+PASS 58 manual diagnostic cannot interrupt or queue behind the five-second speed test
+PASS 59 manual diagnostic rejects all four inverted feedback signs even when directions are opposite
+STATUS SIZE: 16 bytes; feedback 400 bytes
+PASS 60 status-only snapshot: null/uninitialized/IRQ mask/coherence; repeated status reads cannot renew watchdog
+PASS 61 large native m/s targets pass without clipping; late-axis numerical overflow rejects atomically
+ALL 61 TEST GROUPS PASSED
+SERIAL PASS 01 reference wire format: little-endian floats, exact footer, completion statistics
+SERIAL PASS 02 32 channels fit; copied packet survives caller changes and busy retries
+SERIAL PASS 03 36-channel distance frame fits DMA buffer with exact footer and immutable payload
+SERIAL PASS 04 invalid lengths, non-finite values and ISR calls cannot start a transfer
+SERIAL PASS 05 FireWater formatting and exact capacity boundary reject truncation safely
+SERIAL PASS 06 HAL start errors release ownership; callbacks from other UARTs are ignored
+SERIAL PASS 07 100 ms TX timeout across tick wrap recovers while preserving RX and PRIMASK
+SERIAL PASS 08 RX overflow flush, coherent continuity epoch, mask restoration and error recovery concurrent with TX
+SERIAL PASS 09 50 Hz, coherent four-axis mapping, voltage/status channels and busy-drop recovery
+SERIAL PASS 10 stale voltage validity, disabled stream, unavailable feedback and scheduler tick wrap
+SERIAL PASS 11 native and RPM/permille mappings preserve the original 32 slots; appended distance stays metres
+SERIAL PASS 12 signed 64-bit counts, idle/coasting distance and single-count resolution at calibration distances
+SERIAL PASS 13 optional legacy 32-channel recording and return to 36 channels preserve status layout
+SERIAL PASS 14 41-channel pose/timestamp/validity, stale or future pose rejected; 32/36 compatibility maintained
+SERIAL PASS 15 DMA abort is asynchronous: copied buffer stays owned, stale completion ignored, RX remains armed
+SERIAL PASS 16 DMA transfer error releases packet, records TX error and permits next send
+SERIAL PASS 17 stop flush preserves interrupt mask; failed RX rearm discards bytes and service retries recover reception
+SERIAL PASS 18 opt-in AutoDebug report: idle checks, DMA-busy retry, one-shot acknowledgement and active-target rejection
+ALL 18 SERIAL TEST GROUPS PASSED
+PROTO PASS 01 published downlink vector and independent Modbus check value
+PROTO PASS 02 exact 27-byte published uplink vector and packed sizes
+PROTO PASS 03 every split and byte-at-a-time reception
+PROTO PASS 04 coalesced frames, noise and overlapping AA headers
+PROTO PASS 05 CRC failure drops one byte and recovers an embedded valid frame
+PROTO PASS 06 oversized length, unknown types, empty and maximum payload
+PROTO PASS 07 partial timeout boundary and uint32 clock wrap
+PROTO PASS 08 signed speed limits, forced-zero STOP and invalid modes/actions
+PROTO PASS 09 explicit little-endian encoding of signed extrema
+PROTO PASS 10 deterministic noise stress with bounded storage and valid frame recovery
+PROTO PASS 11 v1/v2 payload lengths and invalid mech/angle rejected
+RPI PASS 01 direct NAV after boot, forced-zero STOP speeds and body-forward command conversion
+RPI PASS 02 duplicate target renewals, mode changes and sequence wrap
+RPI PASS 03 CRC, invalid fields and v2 frames never refresh the independent 200ms deadline
+RPI PASS 04 timeout/debug stop cancels queued commands; subsequent fresh NAV needs no private handshake
+RPI PASS 05 coalesced STOP then NAV processed in wire order
+RPI PASS 06 motor faults and an active manual client prevent motion
+RPI PASS 07 configured actuator mapping, deduplication, hold, failed-action retry and reconnect
+RPI PASS 08 UART continuity gaps cannot splice a valid command
+RPI PASS 09 watchdog uint32 wrap boundary
+RPI PASS 10 active boot telemetry, forward/left position, retained heading zero and 50Hz pacing
+RPI PASS 11 busy TX does not consume sequence, stale ADC and nonfinite pose are bounded
+RPI PASS 12 measured wheel inverse kinematics for current forward speed and yaw rate at v3 offsets
+RPI PASS 13 idle STOP heartbeat does not repeatedly flush debug recording commands
+RPI PASS 14 fresh fused angular rate uses the v3 21-byte state format
+RPI PASS 15 out-of-range inputs leave the last valid wheel target unchanged
+RPI PASS 16 state rounding keeps ties away from zero and saturates signed 32-bit boundaries
+RPI PASS 17 v3 standard command axes, lateral-only changes bypass keepalive, STOP ignores all axes
+RPI PASS 18 actual left/right and combined feedback; position axes remain forward/left
+RPI PASS 19 combined and lateral speeds above the old wheel limit remain unscaled
+RPI PASS 20 legacy and unknown frames cannot move or renew heartbeat
+RPI PASS 21 coalesced NAV then STOP ends stopped
+RPI PASS 22 wire angle drives the third servo across its configured travel; local state and HOLD are retained
+RPI PASS 23 all v3 three-axis speed limits accepted without scaling
+RPI PASS 24 IMU state cannot alter motor targets or stop NAV with lateral hold disabled
+RPI PASS 25 gimbal_deg drives the third servo through its configured travel, resending the same angle does not rewrite PWM
+RPI PASS 26 guarded round trip, stopped arm, no actuator changes on discovery/arm, speed bound and signed lateral mapping
+RPI PASS 27 odometry reset, stale gyro, motion feedback age and reboot invalidate the navigation session
+RPI PASS 01 direct NAV after boot, forced-zero STOP speeds and body-forward command conversion
+RPI PASS 02 duplicate target renewals, mode changes and sequence wrap
+RPI PASS 03 CRC, invalid fields and v2 frames never refresh the independent 200ms deadline
+RPI PASS 04 timeout/debug stop cancels queued commands; subsequent fresh NAV needs no private handshake
+RPI PASS 05 coalesced STOP then NAV processed in wire order
+RPI PASS 06 motor faults and an active manual client prevent motion
+RPI PASS 07 compile-time actuator disable prevents all output requests
+RPI PASS 08 UART continuity gaps cannot splice a valid command
+RPI PASS 09 watchdog uint32 wrap boundary
+RPI PASS 10 active boot telemetry, forward/left position, retained heading zero and 50Hz pacing
+RPI PASS 11 busy TX does not consume sequence, stale ADC and nonfinite pose are bounded
+RPI PASS 12 measured wheel inverse kinematics for current forward speed and yaw rate at v3 offsets
+RPI PASS 13 idle STOP heartbeat does not repeatedly flush debug recording commands
+RPI PASS 14 fresh fused angular rate uses the v3 21-byte state format
+RPI PASS 15 out-of-range inputs leave the last valid wheel target unchanged
+RPI PASS 16 state rounding keeps ties away from zero and saturates signed 32-bit boundaries
+RPI PASS 17 v3 standard command axes, lateral-only changes bypass keepalive, STOP ignores all axes
+RPI PASS 18 actual left/right and combined feedback; position axes remain forward/left
+RPI PASS 19 combined and lateral speeds above the old wheel limit remain unscaled
+RPI PASS 20 legacy and unknown frames cannot move or renew heartbeat
+RPI PASS 21 coalesced NAV then STOP ends stopped
+RPI PASS 22 wire angle drives the third servo across its configured travel; local state and HOLD are retained
+RPI PASS 23 all v3 three-axis speed limits accepted without scaling
+RPI PASS 24 IMU state cannot alter motor targets or stop NAV with lateral hold disabled
+RPI PASS 25 gimbal_deg drives the third servo through its configured travel, resending the same angle does not rewrite PWM
+RPI PASS 26 guarded round trip, stopped arm, no actuator changes on discovery/arm, speed bound and signed lateral mapping
+RPI PASS 27 odometry reset, stale gyro, motion feedback age and reboot invalidate the navigation session
+RPI PASS 01 direct NAV after boot, forced-zero STOP speeds and body-forward command conversion
+RPI PASS 02 duplicate target renewals, mode changes and sequence wrap
+RPI PASS 03 CRC, invalid fields and v2 frames never refresh the independent 200ms deadline
+RPI PASS 04 timeout/debug stop cancels queued commands; subsequent fresh NAV needs no private handshake
+RPI PASS 05 coalesced STOP then NAV processed in wire order
+RPI PASS 06 motor faults and an active manual client prevent motion
+RPI PASS 07 configured actuator mapping, deduplication, hold, failed-action retry and reconnect
+RPI PASS 08 UART continuity gaps cannot splice a valid command
+RPI PASS 09 watchdog uint32 wrap boundary
+RPI PASS 10 active boot telemetry, forward/left position, retained heading zero and 50Hz pacing
+RPI PASS 11 busy TX does not consume sequence, stale ADC and nonfinite pose are bounded
+RPI PASS 12 measured wheel inverse kinematics for current forward speed and yaw rate at v3 offsets
+RPI PASS 13 idle STOP heartbeat does not repeatedly flush debug recording commands
+RPI PASS 14 fresh fused angular rate uses the v3 21-byte state format
+RPI PASS 15 out-of-range inputs leave the last valid wheel target unchanged
+RPI PASS 16 state rounding keeps ties away from zero and saturates signed 32-bit boundaries
+RPI PASS 17 v3 standard command axes, lateral-only changes bypass keepalive, STOP ignores all axes
+RPI PASS 18 actual left/right and combined feedback; position axes remain forward/left
+RPI PASS 19 combined and lateral speeds above the old wheel limit remain unscaled
+RPI PASS 20 legacy and unknown frames cannot move or renew heartbeat
+RPI PASS 21 coalesced NAV then STOP ends stopped
+RPI PASS 22 wire angle drives the third servo across its configured travel; local state and HOLD are retained
+RPI PASS 23 all v3 three-axis speed limits accepted without scaling
+RPI PASS 24 pure lateral NAV uses signed feedforward and bounded feedback, with wrap, stale fallback and turn precedence
+RPI PASS 25 gimbal_deg drives the third servo through its configured travel, resending the same angle does not rewrite PWM
+RPI PASS 26 guarded round trip, stopped arm, no actuator changes on discovery/arm, speed bound and signed lateral mapping
+RPI PASS 27 odometry reset, stale gyro, motion feedback age and reboot invalidate the navigation session
+DUAL UART PASS 01 separate DMA buffers, busy state, callback dispatch and TX statistics
+DUAL UART PASS 02 separate RX rings and independent discard/continuity epochs
+DUAL UART PASS 03 errors and overflow on one UART do not corrupt the other
+DUAL UART PASS 04 independent timeout/abort and buffer lifetime until abort completion
+MS901M PASS 01 documented attitude frame, checksum and sensor-frame units
+MS901M PASS 02 no guessed scales; all 16 range combinations and signed accel/gyro offsets
+MS901M PASS 03 exact read-only register command and invalid range rejection
+MS901M PASS 04 every split and byte-wise arrival
+MS901M PASS 05 checksum/length corruption and overlapping header recovery
+MS901M PASS 06 wrong known length and unsupported frames never publish samples
+MS901M PASS 07 timeout wrap and stream gap invalidate samples and range configuration
+MS901M PASS 08 bounded noisy-stream stress and recovery
+MS901M PASS 09 quaternion/magnetic/temperature signed fields, independent range and stream validity
+IMU MOUNT PASS: X-up, signed projected gyro, Euler singularity, quaternion continuity and tilt rejection
+IMU MOUNT PASS: X-up, signed projected gyro, Euler singularity, quaternion continuity and tilt rejection
+FUSION PASS 01 boot/reset anchors counts, pose, distance and heading without movement
+FUSION PASS 02 forward/back path accumulates positive distance while net displacement cancels
+FUSION PASS 03 sideways mecanum displacement contributes to center path length
+FUSION PASS 04 pure in-place yaw has zero center path length
+FUSION PASS 05 exact constant-curvature arc in encoder-only fallback
+FUSION PASS 06 arbitrary absolute IMU angle anchors without a jump; gyro/angle aids subsequent heading
+FUSION PASS 07 +179 to -179 degree wrap produces a small continuous rotation
+FUSION PASS 08 stale sensor falls back to wheel yaw; reconnect reanchors without position/heading reset
+FUSION PASS 09 abrupt sensor yaw reset/spike is rejected and reanchored
+FUSION PASS 10 continuous stationary window freezes yaw and estimates gyro bias
+FUSION PASS 11 excessive tilt and nonfinite attitude cannot contaminate planar odometry
+FUSION PASS 12 angle-only output still provides slow heading correction without a gyro packet
+FUSION PASS 13 subtracting int64 counts before double conversion preserves small increments above 2^53
+FUSION PASS 14 millisecond clock wrap retains correct distance integration
+FUSION PASS 15 impossible timestamps/count overflow latch invalid until explicit reset
+FUSION PASS 16 simulated 60s 0.02rad/s drift: raw=1.2rad, output=0.019628159rad, no growth after dwell
+FUSION PASS 17 commanded rotation exits hold immediately and preserves learned bias
+FUSION PASS 18 duplicate/stale sensor samples cannot qualify a stationary calibration
+FUSION PASS 19 vibration, non-gravity acceleration and commanded slow motion reject bias learning
+FUSION PASS 20 stream/range change discards calibration and reanchors without yaw jump
+FUSION PASS 21 all three biases are learned before tilt projection
+FUSION PASS 22 pure roll about a pitched forward reference does not induce a false yaw rate
+FUSION PASS 23 quaternion sign invariance and disagreeing quaternion fallback preserve heading continuity
+FUSION PASS 24 wheel-slip yaw and moderate attitude jumps are rejected independently; gyro saturation invalidates rate
+FUSION PASS 25 a 1 g acceleration norm cannot pass stationary qualification when its direction disagrees with gravity
+FUSION PASS 26 magnetic anomaly gates attitude during a turn, then resumes without applying discarded offset
+FUSION PASS 27 cached attitude still expires each source on time and refreshes after epoch/sequence change
+FUSION PASS 28 measured stationary noise can learn bias after the full dwell
+IMUUART PASS 01 three-way RX callback dispatch and independent sensor/command/debug rings
+IMUUART PASS 02 sensor errors invalidate its epoch without aborting either independent DMA TX
+IMUUART PASS 03 bounded read-only range queries, TX timeout recovery and ACK decode
+IMUUART PASS 04 sensor overflow resynchronizes; command ports remain independent
+IMUUART PASS 05 delayed queued packets stay stale; a fresh packet restores online status
+IMUUART PASS 06 a receive-time partial-frame gap cannot be hidden by batched parsing
+IMUUART PASS 07 bounded multi-pass draining preserves receive order and packet timestamps
+IMUUART PASS 08 fresh quaternion alone keeps the link online until it goes stale
+WHEELONLY PASS 01 disabled IMU never arms RX or sends range queries; missing hardware cannot fail startup
+WHEELONLY PASS 02 dormant sensor callbacks leave command UARTs and diagnostics untouched
+WHEELONLY PASS 03 forward/reverse/sideways mileage ignores even fresh and nonfinite sensor data
+WHEELONLY PASS 04 yaw comes from wheel counts and in-place rotation adds no center mileage
+WHEELONLY PASS 05 wheel-only arc integration and explicit pose/mileage reset remain available
+MILEAGE PASS 01 disabled by default; header and CRC-framed right/forward-coordinate CSV rows
+MILEAGE PASS 02 20Hz pacing, no backlog bursts and visible busy drops
+MILEAGE PASS 03 leaving CSV mode resets its header state without resetting mileage
+1KHZ PASS 01 bidirectional counter wrap and 64-bit accumulation
+1KHZ PASS 02 390 RPM quantization: 146.6985 counts/ms; 5ms estimator error <0.54 RPM
+1KHZ PASS 03 native Ki=370/10ms becomes 37/1ms; equal integration over one second
+1KHZ PASS 04 display filter keeps the former physical time constant
+1KHZ PASS 05 500ms timeout; invalid command cannot renew; fault clear cannot restart
+1KHZ PASS 06 exact 300ms grace + 500ms no-feedback stops all axes
+1KHZ PASS 07 reversal holds PWM zero for one complete 1ms cycle
+1KHZ PASS 08 saturation/PI stop; cumulative position survives stop/clear, counts coasting, resets on init
+1KHZ PASS 09 +/-29 RPM cannot bypass missing-encoder protection at high output
+1KHZ PASS 10 low-output threshold and movement reset preserve no-feedback timing
+1KHZ PASS 11 large targets stay unscaled, ramps exceed 390RPM, PWM stays valid and timeout still stops
+1KHZ PASS 12 signed low-speed Ki, linear fade, high-speed gain and zero-I override
+CHASSIS PASS 01 X mapping atomic submit/uncapped speeds/faults; unframed bytes cannot command motors
+CHASSIS PASS 02 six physical direction patterns and known combined command use confirmed geometry/order
+CHASSIS PASS 03 count delta odometry: initial baseline, forward/reverse/sideways, counters beyond 2^53
+CHASSIS PASS 04 both yaw directions, anchored reset and body-to-local-frame translation
+CHASSIS PASS 05 analytic circular arc, sample partition invariance and reverse path closure
+CHASSIS PASS 06 yaw wrap, uint32 timestamp wrap and duplicate snapshots without extra travel
+CHASSIS PASS 07 invalid inputs/count history/backward time/overflow latch invalid until explicit reset
+CHASSIS PASS hooks: atomic validated wheels, uncapped speed, motor fault, complete/invalid frames
+COMMAND PASS 01 CCITT-FALSE standard vector, STOP vector, signed integers, CRLF/LF and planar/yaw boundary
+COMMAND PASS 02 CRC-valid malformed/overflow/noninteger/unknown/out-of-range frames never submit or mutate output
+COMMAND PASS 03 every possible split, byte-at-a-time and coalesced frames accept once; duplicate frames renew
+COMMAND PASS 04 all single-bit payload/checksum corruptions rejected; hex case accepted; noise/start-marker/overlong recovery
+COMMAND PASS 05 100ms total partial-frame deadline across tick wrap, RX discontinuity and external stop reset
+COMMAND PASS 06 debug/manual/raw-client exclusion, STOP override, latched faults and failed motor submissions
+COMMAND PASS 07 unchanged velocity renews watchdog only; changed targets apply once and renewal errors remain visible
+COMMAND PASS 08 serial RPM selects A-D or all, commits signed updates, renews duplicates and zero stops all
+COMMAND PASS 09 RPM/clear grammar, CRC, limits and every frame split reject malformed commands without side effects
+COMMAND PASS 10 CLEAR only when idle and coasted; explicit fault recovery cannot restart or execute trailing moves
+COMMAND PASS 11 Pi ownership blocks debug motion while STOP/CLEAR remain available; explicit release restores debug control
+COMMAND PASS 12 CSV switch works during Pi ownership; odometry reset requires a stopped/coasted chassis
+COMMAND PASS 13 debug V and RPM accept their numeric field ranges without old speed caps
+ALL 13 COMMAND TEST GROUPS PASSED
+COMMANDHOOK PASS 01 incomplete/nonfinite weak parser cannot submit or accidentally STOP; complete velocity and STOP remain supported
+RTOS PASS 01 static task priorities/stacks, no TIM6 before control task starts
+RTOS PASS 02 ISR capture/notification and task-only four-axis output commit
+RTOS PASS 03 missing completion stops PWM from ISR and latches timing fault
+RTOS PASS 04 clearing fault discards targets and cannot restart
+RTOS PASS 05 delayed timer ISR (>1.5ms) independently latches timing fault
+RTOS PASS 06 DWT wrap, consistent completion and interrupt mask restored
+RTOS PASS 07 all-wheel +/-30/60/150/300/390 RPM, same first 1ms ramp, renewal and exact 5s stop
+RTOS PASS 08 all-wheel selector/RPM validation rejects without partial start
+RTOS PASS 09 busy single-wheel requests cannot replace all-wheel targets, starve renewal or extend deadline
+RTOS PASS 10 explicit stop/clear cancels all wheels and consumes stale requests without restart
+RTOS PASS 11 absent all-wheel renewal still trips 500ms watchdog for all four axes
+RTOS PASS 12 missing C-wheel feedback stops all four hardware outputs and cannot resume on clear
+RTOS PASS 13 body +/-forward, +/-sideways, +/-yaw through real driver, renewal and exact five-second stop
+RTOS PASS 14 zero/NaN/Inf/unknown body mode reject atomically
+RTOS PASS 15 body busy requests do not extend/restart; stop, 500ms timeout and missing C feedback stop all
+RTOS PASS 16 service pose publication, reset only stopped, preserves encoder counts, idle coasting still integrates
+RTOS PASS 17 real UART-read/service/parser/X-mapping/driver path for all six directions and immediate STOP
+RTOS PASS 18 6s live serial control; debug/test/target exclusion; invalid frames and debug keepalive cannot defeat exact 500ms watchdog
+RTOS PASS 19 serial cannot seize debug/manual clients; STOP/zero cancel pending work; external stop releases serial ownership
+RTOS PASS 20 transport discontinuity cannot join frame halves; CRC failures cannot start, next complete valid frame recovers
+RTOS PASS 21 STOP priority discards trailing copied/queued frames; external stop discards stale full commands
+RTOS PASS 22 live serial renewals preserve missing-wheel-feedback all-output stop and explicit fault-clear semantics
+RTOS PASS 30 serial single/all RPM selection, live signed updates, duplicate-only renewal and zero stop
+RTOS PASS 31 serial RPM watchdog cannot be renewed by invalid frames; CLEAR requires coasted idle and leaves zero targets
+RTOS PASS 32 CLEAR discards trailing moves; fresh serial RPM starts, excludes debugger clients and STOP cancels it
+RTOS PASS 24 live single-wheel RPM commit, staged-value isolation, ramp and applied readbacks
+RTOS PASS 25 all selectors accept live signed RPM; +/-zero stops every output without restart
+RTOS PASS 26 invalid live RPM stops all axes, preserves rejection and needs a fresh sequence
+RTOS PASS 27 continuous valid updates keep the original five-second deadline and consume the boundary request
+RTOS PASS 28 channel/mode changes stay BUSY, are consumed, and successful keepalive preserves the result
+RTOS PASS 29 low-RPM missing feedback through the service/control tasks stops all hardware outputs
+RTOS PASS 23 stack diagnostics: initial sample, once-per-second boundary and timestamp wrap; control/RX/service still run every pass
+RTOS PASS 33 fresh MS901M data reaches published pose without an initial heading jump
+RTOS PASS 34 commands/servo every 2ms, background/ADC every 10ms, actual task delays verified
+RTOS PASS 35 manual RPM and combined body requests above former limits reach the real motor driver
+ALL RTOS TEST GROUPS PASSED
+RESPONSE PASS 01 648 approximate plant cases: worst 2% settling regression <=20ms, overshoot <5%, valid signs and PWM limits
+RESPONSE PASS 02 mean high-speed 2% settling gain >0.20s across the model grid
+ESTIMATE ONLY mean high-speed gain 0.284s; worst regression 0.02s; worst overshoot 4.776%; hardware unverified
+ESTIMATE ONLY 390RPM baseline: 5%=1.50s 2%=1.74s; selected: 5%=1.16s 2%=1.40s
+EQUIVALENCE PASS period=1ms: 202456 bit-for-bit public state comparisons, 100000 random steps within legacy +/-390 RPM plus fault/idle/reversal paths
+EQUIVALENCE PASS period=2ms: 201731 bit-for-bit public state comparisons, 100000 random steps within legacy +/-390 RPM plus fault/idle/reversal paths
+EQUIVALENCE PASS period=10ms: 201151 bit-for-bit public state comparisons, 100000 random steps within legacy +/-390 RPM plus fault/idle/reversal paths

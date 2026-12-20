@@ -83,7 +83,10 @@ void MX_USART2_UART_Init(void)
 {
 
   /* USER CODE BEGIN USART2_Init 0 */
-
+  if (!UART2_DEBUG_ENABLE) {
+    HAL_NVIC_DisableIRQ(DMA1_Stream1_IRQn); /* Dedicated USART2 TX stream. */
+    return;
+  }
   /* USER CODE END USART2_Init 0 */
 
   /* USER CODE BEGIN USART2_Init 1 */

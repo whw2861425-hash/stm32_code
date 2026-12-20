@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from rpi_link_drive import (StateParser, clear_timing_fault, motion_frame,  # noqa: E402
-                            stop_frame, PROTO_NAV, PROTO_STOP, PERIOD_S)
+                            stop_frame, PROTO_NAV, PROTO_SPEED_LIMIT, PERIOD_S)
 
 
 def pick_port(requested):
@@ -39,12 +39,14 @@ def send(ser, parser, frame, states):
 
 
 def phase(ser, parser, name, seconds, builder, states, period=PERIOD_S):
+    start = len(states)
     end = time.time() + seconds
     seq = 0
     while time.time() < end:
         send(ser, parser, builder(seq), states)
         seq += 1
         time.sleep(period)
+    return states[start:]
 
 
 def main():
@@ -60,10 +62,13 @@ def main():
                          'before sending; the SWD session is held open for the whole run')
     ap.add_argument('--probe', default='005300515000000556305941')
     args = ap.parse_args()
+    if abs(args.v_y) > PROTO_SPEED_LIMIT:
+        ap.error('v3 speed must be within [-30000, 30000] mm/s')
 
     port = pick_port(args.port)
     parser = StateParser()
     states = []
+    nav_states = []
     swd = None
     cleared = None
     if args.clear_faults:
@@ -78,8 +83,8 @@ def main():
             time.sleep(0.2)
             phase(ser, parser, 'park', args.park, stop_frame, states)
             if args.v_y:
-                phase(ser, parser, 'nav', args.drive,
-                      lambda seq: motion_frame(seq, PROTO_NAV, args.v_y, 0, 0), states)
+                nav_states = phase(ser, parser, 'nav', args.drive,
+                                   lambda seq: motion_frame(seq, PROTO_NAV, args.v_y, 0, 0), states)
             phase(ser, parser, 'stop', 0.6, stop_frame, states)
     finally:
         if swd is not None:
@@ -88,8 +93,8 @@ def main():
             except Exception:
                 pass
 
-    modes = sorted({s.mode for s in states})
-    nav_states = [s for s in states if s.mode == PROTO_NAV]
+    direction = -1 if args.v_y < 0 else 1
+    observed = max((s.v_y_mm_s for s in nav_states), key=lambda speed: direction * speed, default=0)
     report = {
         'port': port,
         'baud': args.baud,
@@ -97,28 +102,26 @@ def main():
         'state_frames': len(states),
         'crc_errors': parser.crc_errors,
         'length_errors': parser.length_errors,
-        'modes': modes,
-        'nav_frames': len(nav_states),
-        'v_y_observed': max((s.v_y_mm_s for s in nav_states), default=0),
+        'state_frames_during_nav': len(nav_states),
+        'v_y_observed': observed,
         'seq_first': states[0].seq if states else None,
         'seq_last': states[-1].seq if states else None,
         'x_mm': states[-1].x_mm if states else None,
         'y_mm': states[-1].y_mm if states else None,
         'voltage_mv': states[-1].voltage_mv if states else None,
-        'flags': states[-1].flags if states else None,
     }
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps(report))
     if not states:
-        print('VERDICT: no state frame came back - PA9 TX to USB-TTL RX, or baud')
+        print('VERDICT: no v3 state frame received')
     elif parser.crc_errors:
         print('VERDICT: state frames with CRC errors - baud/level problem')
-    elif args.v_y and not nav_states:
-        print('VERDICT: STOP accepted, NAV not accepted - mode/fault gate')
+    elif args.v_y and direction * observed <= 0:
+        print('VERDICT: state frames received, no wheel speed observed in the commanded direction')
     else:
-        print('VERDICT: link is up' + (' and NAV was accepted' if nav_states else ''))
+        print('VERDICT: v3 state frames received' + (' and wheel speed observed' if args.v_y else ''))
     return 0
 
 

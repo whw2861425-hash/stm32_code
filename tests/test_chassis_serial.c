@@ -206,7 +206,7 @@ int main(void)
   assert(!g_chassis_odom_reset_request && g_chassis_last_result==CHASSIS_BUSY);
   pass("CSV switch works during Pi ownership; odometry reset requires a stopped/coasted chassis");
   reset();feed("V,32767,-32767,32767");assert(g_chassis_last_result==CHASSIS_OK && submits==1);
-  assert(fabsf(wheels[1]-(65.534f+.2152f*32.767f))<.0001f);
+  assert(fabsf(wheels[2]-(65.534f+CHASSIS_YAW_LEVER_M*32.767f))<.0001f);
   feed("STOP");feed("R,4,99999");assert(g_chassis_last_result==CHASSIS_OK && rpm_submits==1);
   for(unsigned i=0;i<4;++i)assert(wheels[i]==99999);
   feed("R,4,-99999");for(unsigned i=0;i<4;++i)assert(wheels[i]==-99999);

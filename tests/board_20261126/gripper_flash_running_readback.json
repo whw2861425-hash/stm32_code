@@ -1,0 +1,101 @@
+{
+  "hex_sha256": "c59018437e07839a57c24a266fb0afcb10720b628972b7c5ffe4a2aea97fd15b",
+  "samples": [
+    {
+      "ticks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "faults": 0,
+      "motor_mode": 0,
+      "link_mode": 1,
+      "mcu_ms": 43433,
+      "pwms_ccr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "gripper": {
+        "applied_us": [
+          1625,
+          1900,
+          1500
+        ],
+        "ccr_us": [
+          1625,
+          1900,
+          1500
+        ]
+      },
+      "rpi_online": 1,
+      "last_seq": 45,
+      "rpi_accepted": 1906,
+      "rpi_rejected": 0,
+      "rpi_tx_frames": 2173,
+      "rx_bytes": 32402
+    },
+    {
+      "ticks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "faults": 0,
+      "motor_mode": 0,
+      "link_mode": 1,
+      "mcu_ms": 44064,
+      "pwms_ccr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "gripper": {
+        "applied_us": [
+          1625,
+          1900,
+          1500
+        ],
+        "ccr_us": [
+          1625,
+          1900,
+          1500
+        ]
+      },
+      "rpi_online": 1,
+      "last_seq": 71,
+      "rpi_accepted": 1932,
+      "rpi_rejected": 0,
+      "rpi_tx_frames": 2205,
+      "rx_bytes": 32844
+    }
+  ]
+}

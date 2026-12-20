@@ -9,10 +9,8 @@
 
 static const uint16_t in1[4] = {MOTOR_AIN1_Pin, MOTOR_BIN1_Pin, MOTOR_CIN1_Pin, MOTOR_DIN1_Pin};
 static const uint16_t in2[4] = {MOTOR_AIN2_Pin, MOTOR_BIN2_Pin, MOTOR_CIN2_Pin, MOTOR_DIN2_Pin};
-/* Wheel order: A rear-left, B rear-right, C front-right, D front-left.
-   2026-10-18 ground observation: the previous logical +command moved the
-   vehicle backward. Reverse all four physical outputs together with the
-   encoder calibration: A/B electrical positive, C/D negative = forward.
+/* A front-left, B rear-left, C rear-right, D front-right.
+   Forward uses IN1 on A/D and IN2 on B/C.
    Electrical positive = IN1 high, IN2 low. */
 static const int8_t output_sign[4] = {MOTOR_OUTPUT_SIGN_A, MOTOR_OUTPUT_SIGN_B, MOTOR_OUTPUT_SIGN_C,
                                       MOTOR_OUTPUT_SIGN_D};

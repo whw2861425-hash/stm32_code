@@ -1,8 +1,8 @@
 #ifndef MOTOR_DRIVER_H
 #define MOTOR_DRIVER_H
 #include "motor_control.h"
-/* Channel 0=A rear-left, 1=B rear-right, 2=C front-right, 3=D front-left.
-   Positive RPM/duty = physical forward: A/B electrical positive, C/D negative. */
+/* Channel 0=A front-left, 1=B rear-left, 2=C rear-right, 3=D front-right.
+   Positive wheel RPM/duty moves the chassis forward. */
 /* Call after GPIO/TIM1/3/4/5/6/8 initialization; starts TIM6 interrupt. */
 void Motor_Init(void);
 /* No software speed cap. Reject nonfinite inputs/conversion overflow atomically.

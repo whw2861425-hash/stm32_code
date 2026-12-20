@@ -1,0 +1,198 @@
+{
+  "timestamp": "2026-12-10T18:40:00+08:00",
+  "hex_sha256": "3c93efca9e616cc34ede556ba2518edaa114c5d14cdcc2305f3897f054b9a81f",
+  "pins": [
+    "PB2",
+    "PE8",
+    "PE10",
+    "PE12"
+  ],
+  "on_level": 0,
+  "transitions": [
+    {
+      "s": 0.0,
+      "mask": 0,
+      "pin_levels": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "gpiob_idr": "0x2054",
+      "gpioe_idr": "0x1d00"
+    },
+    {
+      "s": 77.578,
+      "mask": 1,
+      "pin_levels": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "gpiob_idr": "0x2050",
+      "gpioe_idr": "0x1d00"
+    },
+    {
+      "s": 86.203,
+      "mask": 0,
+      "pin_levels": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "gpiob_idr": "0x2054",
+      "gpioe_idr": "0x1d00"
+    },
+    {
+      "s": 87.156,
+      "mask": 2,
+      "pin_levels": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "gpiob_idr": "0x2854",
+      "gpioe_idr": "0x1c00"
+    },
+    {
+      "s": 90.344,
+      "mask": 0,
+      "pin_levels": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "gpiob_idr": "0x2054",
+      "gpioe_idr": "0x1d00"
+    },
+    {
+      "s": 92.859,
+      "mask": 4,
+      "pin_levels": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "gpiob_idr": "0xe854",
+      "gpioe_idr": "0x1900"
+    },
+    {
+      "s": 97.25,
+      "mask": 0,
+      "pin_levels": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "gpiob_idr": "0x2054",
+      "gpioe_idr": "0x1d00"
+    },
+    {
+      "s": 98.656,
+      "mask": 8,
+      "pin_levels": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "gpiob_idr": "0x2054",
+      "gpioe_idr": "0xd00"
+    },
+    {
+      "s": 103.031,
+      "mask": 0,
+      "pin_levels": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "gpiob_idr": "0x2054",
+      "gpioe_idr": "0x1d00"
+    }
+  ],
+  "samples": 2615,
+  "passed": true,
+  "uid": "37002d000f51333232393737",
+  "flash": {
+    "success": true,
+    "message": "programmed",
+    "halted": true,
+    "probe_id": "002700543400000B56315933",
+    "target_name": "stm32h743xx"
+  },
+  "flash_verified_bytes": 109208,
+  "vcp": {
+    "port": "COM16",
+    "baud": 921600
+  },
+  "last_stamp_ms": 104551,
+  "pin_config": {
+    "PB2": {
+      "mode": 0,
+      "pull": 0
+    },
+    "PE8": {
+      "mode": 0,
+      "pull": 0
+    },
+    "PE10": {
+      "mode": 0,
+      "pull": 0
+    },
+    "PE12": {
+      "mode": 0,
+      "pull": 0
+    }
+  },
+  "magnet_config": {
+    "mode": 1,
+    "output_type": 0,
+    "pull": 2
+  },
+  "initial_outputs": {
+    "pwm": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pe14_odr": 0,
+    "pe14_idr": 0
+  },
+  "initial_mask": 0,
+  "initial_levels": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "rx_frames": 5228,
+  "rx_crc_errors": 0,
+  "rx_length_errors": 0,
+  "final_mask": 0,
+  "final_levels": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "final_outputs": {
+    "pwm": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pe14_odr": 0,
+    "pe14_idr": 0
+  },
+  "motor_faults": 0
+}

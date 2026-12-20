@@ -1,0 +1,1 @@
+EQUIVALENCE PASS period=1ms: 202456 bit-for-bit public state comparisons, 100000 random steps within legacy +/-390 RPM plus fault/idle/reversal paths

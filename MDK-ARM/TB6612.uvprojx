@@ -471,6 +471,16 @@
               <FilePath>../Core/Src/ms901m.c</FilePath>
             </File>
             <File>
+              <FileName>s288_protocol.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Src\s288_protocol.c</FilePath>
+            </File>
+            <File>
+              <FileName>s288_servo.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Src\s288_servo.c</FilePath>
+            </File>
+            <File>
               <FileName>main.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Core/Src/main.c</FilePath>

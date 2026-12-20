@@ -152,6 +152,9 @@ static void process(MotorStatus s)
 
 void MotorTuningExample_Process(void)
 {
+  if (!active && g_tuning_request_seq == g_tuning_ack_seq &&
+      stop_seen == g_motor_stop_generation && !g_motor_feedback.faults)
+    return;
   MotorStatus s;
   if (Motor_GetStatus(&s) != MOTOR_OK)
     return;

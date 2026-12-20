@@ -1,0 +1,18 @@
+before tx 625 ack 625 rx 587 crc 1
+80 t100 1058 1450 miss 3 500ms/total 0.107 0.329 peak 21.268
+25 t100 614 1175 miss 0 500ms/total 0.179 0.659 peak 28.18
+40 t100 438 609 miss 0 500ms/total 0.228 0.75 peak 29.244
+150 t100 656 884 miss 0 500ms/total 0.087 0.612 peak 25.522
+0 t100 692 1450 miss 3 500ms/total 0.15 0.587 peak 29.244
+ki25 tx 638 ack 638 rx 581 crc 0
+80 t100 636 1244 miss 0 500ms/total 0.263 0.625 peak 23.927
+25 t100 434 783 miss 0 500ms/total 0.305 0.772 peak 26.053
+40 t100 350 494 miss 0 500ms/total 0.366 0.81 peak 28.18
+150 t100 354 556 miss 0 500ms/total 0.435 0.829 peak 24.99
+0 t100 443 1244 miss 0 500ms/total 0.342 0.759 peak 28.18
+ki35 tx 627 ack 627 rx 584 crc 1
+80 t100 408 717 miss 0 500ms/total 0.395 0.727 peak 21.8
+25 t100 362 604 miss 0 500ms/total 0.497 0.855 peak 22.332
+40 t100 299 409 miss 0 500ms/total 0.451 0.834 peak 31.37
+150 t100 266 465 miss 0 500ms/total 0.506 0.85 peak 26.585
+0 t100 334 717 miss 0 500ms/total 0.462 0.817 peak 31.37

@@ -24,7 +24,7 @@ Require-Match $tim '(?m)^TIM_HandleTypeDef\s+htim6\s*;' 'tim.c must define htim6
 Require-Match $tim 'htim6\.Init\.Prescaler\s*=\s*199\s*;' 'TIM6 hardware prescaler'
 Require-Match $tim 'htim6\.Init\.Period\s*=\s*999\s*;' 'TIM6 hardware period'
 Require-Match (Get-Content (Join-Path $root 'Core/Inc/app_config.h') -Raw) '(?m)^#define MOTOR_PERIOD_MS 1U\r?$' 'Control calculations must use the same 1 ms as TIM6'
-foreach ($timerConfig in @(@(5,'MOTOR_PWM_PERIOD','PWM'), @(6,'MOTOR_CONTROL_TIMER_PERIOD','Base'), @(12,'SERVO_FRAME_US - 1U','PWM'), @(16,'SERVO_FRAME_US - 1U','Base'))) {
+foreach ($timerConfig in @(@(5,'MOTOR_PWM_PERIOD','PWM'), @(6,'MOTOR_CONTROL_TIMER_PERIOD','Base'), @(12,'GRIPPER_FRAME_US - 1U','PWM'), @(2,'SERVO_FRAME_US - 1U','Base'))) {
   $timerNumber,$periodMacro,$initKind = $timerConfig
   $escapedPeriod = [regex]::Escape($periodMacro)
   Require-Match $tim "htim$timerNumber\.Init\.Period = $escapedPeriod;\s*/\* USER CODE END TIM${timerNumber}_AppConfig \*/\s*if \(HAL_TIM_${initKind}_Init" "TIM$timerNumber must apply central parameters before HAL initialization"
@@ -50,12 +50,24 @@ foreach ($n in 1,3,4,8) {
   Require-Match $tim "htim$n\.Init\.Period\s*=\s*65535\s*;" "TIM$n must retain 16-bit counting"
 }
 $files = @($project.Project.Targets.Target.Groups.Group.Files.File.FileName)
-foreach ($name in 'motor_pi','motor_control','motor_encoder','motor_output','motor_driver','servo','control_uart','control_uart_rx','debug_uart','stm32_protocol','rpi_link','ms901m','imu_uart','fused_odometry','mileage_log','voltage_monitor','motor_tuning_example','vofa','motor_telemetry','app_rtos','chassis_command','chassis_serial') {
+foreach ($name in 'motor_pi','motor_control','motor_encoder','motor_output','motor_driver','servo','s288_protocol','s288_servo','control_uart','control_uart_rx','debug_uart','stm32_protocol','rpi_link','ms901m','imu_uart','fused_odometry','mileage_log','voltage_monitor','motor_tuning_example','vofa','motor_telemetry','app_rtos','chassis_command','chassis_serial') {
   if (@($files | Where-Object { $_ -eq "$name.c" }).Count -ne 1) {
     throw "Project integration check failed: $name.c must appear exactly once in the Keil project"
   }
 }
 Require-Match $main 'MotorTelemetry_Init\s*\(\s*\)\s*;' 'Telemetry must initialize its scheduler'
+Require-Match $main 'S288_RecoverUartClockMux\s*\(\s*\)\s*;' 'STM32H7 soft-reset UART clock mux recovery must run before MX_USART3_UART_Init'
+Require-Match $main 'S288_Init\s*\(\s*\)\s*;' 'S288 initialization must be wired in main.c'
+$s288Source = Get-Content (Join-Path $root 'Core/Src/s288_servo.c') -Raw
+Require-Match $s288Source '#define\s+S288_PORT\s+UART5\b' 'S288 must use UART5'
+Require-Match $s288Source '#define\s+S288_GPIO\s+GPIOB\b' 'S288 must use GPIOB'
+Require-Match $s288Source '#define\s+S288_PIN\s+GPIO_PIN_13\b' 'S288 must use PB13'
+Require-Match $s288Source 'GPIO_AF14_UART5\b' 'PB13 must use AF14 for UART5'
+Require-Match $s288Source '__HAL_RCC_UART5_CLK_ENABLE\s*\(\s*\)' 'UART5 clock must be enabled before register access'
+Require-Match $s288Source 'USART2->BRR\s*=' 'USART2 BRR must be re-synced after switching USART234578 to PLL2Q'
+Require-Match $s288Source 'USART3->BRR\s*=' 'USART3 BRR must be re-synced after switching USART234578 to PLL2Q'
+Require-Match $main 'S288_Init\s*\(\s*\)\s*;[\s\S]*UART2_StartReceive\s*\(\s*\)' 'S288 clock switch must precede UART2 RX start'
+if ($ioc -match '(?m)^PB13\.') { throw 'PB13 is reserved for S288 UART5; do not assign a conflicting signal in CubeMX' }
 
 Require-Match $irq 'HAL_UART_IRQHandler\s*\(\s*&huart1\s*\)' 'USART1 must dispatch its RX/TX interrupt'
 Require-Match $ioc '(?m)^USART1\.BaudRate=921600\r?$' 'Raspberry Pi binary port must use 921600 baud'
@@ -68,17 +80,28 @@ Require-Match $ioc '(?m)^PC11\.Signal=USART3_RX\r?$' 'MS901M IOC default RX PC11
 
 $mainHeader = Get-Content (Join-Path $root 'Core/Inc/main.h') -Raw
 $gpioSource = Get-Content (Join-Path $root 'Core/Src/gpio.c') -Raw
-foreach ($entry in @(@('PE13','DIP_SW1',13), @('PE12','DIP_SW2',12), @('PE14','DIP_SW3',14), @('PE15','DIP_SW4',15))) {
-  $pad,$label,$bit = $entry
+foreach ($entry in @(@('PE3','K1',3,'GPIOE'), @('PC5','K2',5,'GPIOC'))) {
+  $pad,$label,$bit,$port = $entry
+  foreach ($setting in @('Signal=GPIO_Input', "GPIO_Label=$label", 'GPIO_PuPd=GPIO_PULLUP')) {
+    Require-Match $ioc "(?m)^$pad\.$setting\r?`$" "$label $setting"
+  }
+  Require-Match $mainHeader "#define\s+${label}_Pin\s+GPIO_PIN_$bit\b" "$label pin"
+  Require-Match $mainHeader "#define\s+${label}_GPIO_Port\s+$port\b" "$label port"
+}
+foreach ($entry in @(@('PB2','DIP_SW1',2,'GPIOB'), @('PE8','DIP_SW2',8,'GPIOE'), @('PE10','DIP_SW3',10,'GPIOE'), @('PE12','DIP_SW4',12,'GPIOE'))) {
+  $pad,$label,$bit,$port = $entry
   Require-Match $ioc "(?m)^$pad\.Signal=GPIO_Input\r?`$" "$label input mode matches schematic"
   Require-Match $ioc "(?m)^$pad\.GPIO_Label=$label\r?`$" "$label IOC label matches schematic"
-  Require-Match $ioc "(?m)^$pad\.GPIO_PuPd=GPIO_PULLDOWN\r?`$" "$label open switch must read low"
+  Require-Match $ioc "(?m)^$pad\.GPIO_PuPd=GPIO_NOPULL\r?`$" "$label uses the external pull-up"
   Require-Match $mainHeader "#define\s+${label}_Pin\s+GPIO_PIN_$bit\b" "$label physical pin matches schematic"
+  Require-Match $mainHeader "#define\s+${label}_GPIO_Port\s+$port\b" "$label GPIO port matches schematic"
 }
-Require-Match $ioc '(?m)^PE8\.Signal=GPIO_Output\r?$' 'PE8 Q2 gate output enabled'
-Require-Match $ioc '(?m)^PE8\.PinState=GPIO_PIN_RESET\r?$' 'Q2 gate starts low'
-Require-Match $gpioSource 'HAL_GPIO_WritePin\(MAGNET_CTRL_GPIO_Port, MAGNET_CTRL_Pin, GPIO_PIN_RESET\)' 'Q2 gate must be preloaded low'
-Require-Match $gpioSource 'GPIO_ReadDipSwitches\s*\(void\)' 'Raw DIP input reader is available'
+Require-Match $ioc '(?m)^PE14\.GPIO_Label=MAGNET_CTRL\r?$' 'PE14 is the Q1 gate control'
+Require-Match $ioc '(?m)^PE14\.Signal=GPIO_Output\r?$' 'PE14 Q1 gate output enabled'
+Require-Match $ioc '(?m)^PE14\.PinState=GPIO_PIN_RESET\r?$' 'Q1 gate starts low'
+Require-Match $mainHeader '#define\s+MAGNET_CTRL_Pin\s+GPIO_PIN_14\b' 'Q1 control pin matches schematic'
+Require-Match $gpioSource 'HAL_GPIO_WritePin\(MAGNET_CTRL_GPIO_Port, MAGNET_CTRL_Pin, GPIO_PIN_RESET\)' 'Q1 gate must be preloaded low'
+Require-Match $gpioSource 'GPIO_ReadDipSwitches\s*\(void\)' 'DIP input reader is available'
 $uartSource = Get-Content (Join-Path $root 'Core/Src/usart.c') -Raw
 foreach ($role in 'TX','RX') {
   Require-Match $mainHeader "#define\s+IMU_${role}_Pin\s+IMU_UART_${role}_PIN\b" "MS901M $role configurable pin macro"
@@ -122,12 +145,13 @@ Require-Match $main 'PLLN\s*=\s*50' '400 MHz PLL'
 Require-Match $main 'SCB_EnableICache' 'Instruction cache'
 Require-Match $main 'SCB_EnableDCache' 'Data cache'
 Require-Match $tim 'htim5\.Init\.Period\s*=\s*9999' '20 kHz PWM at 200 MHz'
-Require-Match $tim 'htim12\.Init\.Prescaler\s*=\s*199' 'Servo must retain 50 Hz'
-Require-Match $tim 'htim12\.Init\.Period\s*=\s*19999\s*;' 'Servo frame must be 20 ms'
+Require-Match $tim 'htim12\.Init\.Prescaler\s*=\s*199' 'PTK7462 requires 1 us ticks'
+Require-Match $tim 'htim12\.Init\.Period\s*=\s*3002\s*;' 'Servo frame must be 3003 us'
 Require-Match $ioc '(?m)^TIM12\.Prescaler=199\r?$' 'IOC servo tick must be 1 us'
-Require-Match $ioc '(?m)^TIM12\.Period=19999\r?$' 'IOC servo frame must be 20 ms'
-Require-Match $ioc '(?m)^PB14\.Signal=S_TIM12_CH1\r?$' 'Analog servo PB14 / CH1'
-Require-Match $ioc '(?m)^PB15\.Signal=S_TIM12_CH2\r?$' 'Digital servo PB15 / CH2'
+Require-Match $ioc '(?m)^TIM12\.Period=3002\r?$' 'IOC servo frame must be 3003 us'
+Require-Match $ioc '(?m)^PB14\.Signal=S_TIM12_CH1\r?$' 'PTK7462 PB14 / CH1'
+Require-Match $appConfig '(?m)^#define GRIPPER_FRAME_US\s+3003U' '333 Hz gripper'
+if ($ioc -match 'S_TIM12_CH2|PB15\.Signal' -or $tim -match 'htim12, &sConfigOC, TIM_CHANNEL_2') { throw 'PB15 must stay unused' }
 Require-Match $main 'MX_TIM12_Init\s*\(\s*\)\s*;[\s\S]*Servo_Init\s*\(\s*\)\s*;' 'Servo initialization after timer'
 Require-Match $rtos 'Servo_Process\s*\(\s*\)\s*;' 'Nonblocking servo service must be scheduled'
 Require-Match $rtos 'RPiLink_WatchdogTick\s*\(\s*HAL_GetTick\s*\(\s*\)\s*\)' '1kHz independent Pi watchdog'
@@ -138,22 +162,39 @@ Require-Match $rtos 'MileageLog_Process\s*\(' 'CSV record TX scheduled'
 Require-Match $rtos 'UART2_ReadStream\s*\(' 'ASCII debug RX routed to USART3'
 Require-Match (Get-Content (Join-Path $root 'Core/Src/vofa.c') -Raw) 'UART2_SendAsync\s*\(' 'VOFA must use debug USART3'
 Require-Match (Get-Content (Join-Path $root 'mcu_support/cm_backtrace_port.c') -Raw) '#define\s+CM_BT_UART\s+USART2' 'Crash text must use debug port'
-Require-Match $ioc '(?m)^PB8\.Signal=S_TIM16_CH1\r?$' 'Third servo PB8 / TIM16 CH1'
-Require-Match $ioc '(?m)^PB8\.GPIO_Label=SERVO3_PWM\r?$' 'Third servo pin label'
-Require-Match $ioc '(?m)^RCC\.APB2Freq_Value=100000000\r?$' 'TIM16 requires the configured 200MHz timer kernel'
+Require-Match $ioc '(?m)^PB11\.Signal=S_TIM2_CH4\r?$' 'Third servo PB11 / TIM2 CH4'
+Require-Match $ioc '(?m)^PB10\.Signal=S_TIM2_CH3\r?$' 'Gimbal PB10 / TIM2 CH3'
 $servoSource = Get-Content (Join-Path $root 'Core/Src/servo.c') -Raw
-Require-Match $ioc '(?m)^TIM16\.Prescaler=199\r?$' 'IOC TIM16 1 us tick'
-Require-Match $ioc '(?m)^TIM16\.Period=19999\r?$' 'IOC TIM16 20 ms frame'
-Require-Match $ioc '(?m)^VP_TIM16_VS_ClockSourceINT\.Mode=Enable_Timer\r?$' 'TIM16 internal clock required for regeneration'
-Require-Match $header 'extern\s+TIM_HandleTypeDef\s+htim16\s*;' 'Shared generated TIM16 handle'
-Require-Match $tim 'htim16\.Init\.Prescaler\s*=\s*199\s*;' 'TIM16 generated prescaler'
-Require-Match $tim 'htim16\.Init\.Period\s*=\s*19999\s*;' 'TIM16 generated period'
-Require-Match $tim '__HAL_RCC_TIM16_CLK_ENABLE\s*\(' 'TIM16 clock must be enabled'
-Require-Match $tim 'GPIO_AF1_TIM16' 'PB8 alternate function must be AF1'
-Require-Match $main 'MX_TIM16_Init\s*\(\s*\)\s*;[\s\S]*Servo_Init\s*\(\s*\)\s*;' 'Generated TIM16 initialized before Servo_Init'
-Require-Match $servoSource '\{&htim16,\s*TIM_CHANNEL_1\}' 'Third servo uses generated TIM16 handle'
+foreach ($pin in 10,11) {
+  $label = if ($pin -eq 10) { "SERVO2_PWM" } else { "SERVO3_PB11_PWM" }
+  Require-Match $ioc "(?m)^PB$pin\.GPIO_Label=${label}\r?$" "Distinct PB$pin label"
+  Require-Match $ioc "(?m)^PB$pin\.GPIO_PuPd=GPIO_PULLDOWN\r?$" "PB$pin pull-down"
+  Require-Match $mainHeader "#define\s+${label}_Pin\s+GPIO_PIN_$pin\b" "PB$pin pin definition"
+}
+foreach ($clock in 1,2) {
+  Require-Match $ioc "(?m)^RCC\.Tim${clock}OutputFreq_Value=200000000\r?$" '200MHz timer kernel'
+}
+Require-Match $ioc '(?m)^TIM2\.Prescaler=199\r?$' 'IOC TIM2 1 us tick'
+Require-Match $ioc '(?m)^TIM2\.Period=19999\r?$' 'IOC TIM2 20 ms frame'
+Require-Match $header 'extern\s+TIM_HandleTypeDef\s+htim2\s*;' 'Generated TIM2 handle'
+Require-Match $tim 'htim2\.Init\.Prescaler\s*=\s*199\s*;' 'TIM2 generated prescaler'
+Require-Match $tim 'htim2\.Init\.Period\s*=\s*19999\s*;' 'TIM2 generated period'
+Require-Match $tim '__HAL_RCC_TIM2_CLK_ENABLE\s*\(' 'TIM2 clock enable'
+Require-Match $tim 'GPIO_AF1_TIM2\b' 'TIM2 alternate function AF1'
+Require-Match $main 'MX_TIM2_Init\s*\(\s*\)\s*;[\s\S]*Servo_Init\s*\(\s*\)\s*;' 'TIM2 initialized before Servo_Init'
+foreach ($ch in 3,4) {
+  Require-Match $ioc "(?m)^TIM2\.Pulse-PWM\\ Generation$ch\\ CH$ch=0\r?$" "IOC TIM2 CH$ch initial zero pulse"
+  Require-Match $tim "HAL_TIM_PWM_ConfigChannel\(&htim2,\s*&sConfigOC,\s*TIM_CHANNEL_$ch\)" "TIM2 PWM channel $ch"
+}
+Require-Match $ioc '(?m)^VP_TIM2_VS_ClockSourceINT\.Mode=Internal\r?$' 'TIM2 internal clock required for regeneration'
+Require-Match $tim 'GPIO_InitStruct\.Pin\s*=\s*SERVO2_PWM_Pin\s*\|\s*SERVO3_PB11_PWM_Pin' 'TIM2 GPIO routes CH3 and CH4 to PB10 and PB11'
+Require-Match $servoSource '\{&htim2,\s*TIM_CHANNEL_4\}' 'Third servo routes to PB11'
+Require-Match $servoSource '\{&htim12,\s*TIM_CHANNEL_1\},\s*\{&htim2,\s*TIM_CHANNEL_3\}' 'Gripper PB14 and gimbal PB10'
+if ($servoSource -match 'htim12,\s*TIM_CHANNEL_2' -or $ioc -match 'S_TIM16_CH1' -or $tim -match '\bhtim16\b') {
+  throw 'PB15 and former PB8 servo output must stay disabled'
+}
 Require-Match (Get-Content (Join-Path $root 'Core/Inc/servo.h') -Raw) '#include "servo_config.h"' 'Servo must use the centralized configuration'
-Require-Match (Get-Content (Join-Path $root 'Core/Inc/app_config.h') -Raw) '(?m)^#define SERVO_COUNT\s+3U\r?$' 'Exactly three servo outputs'
+Require-Match $appConfig '(?m)^#define SERVO_COUNT\s+3U\r?$' 'Exactly three logical servo outputs'
 $config = Get-Content (Join-Path $root 'Core/Inc/FreeRTOSConfig.h') -Raw
 Require-Match $config 'configUSE_TIMERS\s+0' 'Unused software timer service must not reserve a task/queue'
 Require-Match $config 'configUSE_OS2_TIMER\s+0' 'CMSIS timer wrapper agrees with kernel configuration'

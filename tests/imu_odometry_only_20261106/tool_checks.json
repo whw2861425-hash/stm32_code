@@ -1,0 +1,6 @@
+[
+  "field_clear_right_350 default gate verified",
+  "field_candidate_final_stop default gate verified",
+  "field_candidate_right_250 default gate verified",
+  "Absent/rejected/NaN IMU accepted by default, optional IMU guard rejects it"
+]

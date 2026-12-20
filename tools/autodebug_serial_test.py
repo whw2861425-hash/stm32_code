@@ -8,6 +8,7 @@ import argparse
 import csv
 import json
 import math
+from ground_dynamics_metrics import wheel_targets
 import struct
 import sys
 import time
@@ -139,9 +140,7 @@ class SerialBench(MotorBench):
             before_renewals = self.u32('g_chassis_renewals')
             for vx,vy,yaw in ((100,0,0),(-100,0,0),(0,100,0),(0,-100,0),
                               (0,0,200),(0,0,-200)):
-                turn = .2152*yaw
-                expected = [v/(math.pi*65/60) for v in
-                            (vx+vy-turn,vx-vy+turn,vx+vy+turn,vx-vy-turn)]
+                expected = wheel_targets(vx, vy, yaw)
                 duration = 6.0 if (vx,vy,yaw) == (100,0,0) else 1.5
                 rows = self.phase(f'V_{vx}_{vy}_{yaw}', encode(vx,vy,yaw), duration, expected)
                 means = [self.mean_rpm(rows,i) for i in range(4)]

@@ -1,0 +1,5 @@
+{
+  "scope": "live SWD readback only; no UART or motion commands",
+  "samples": [],
+  "error": "RuntimeError: Core is halted; read-only inspection did not resume it"
+}

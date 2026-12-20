@@ -146,5 +146,38 @@ int main(void)
   step(0, 0, 0, 0);
   assert(c.pi[0].integral == 0.0f);
   puts("1KHZ PASS 12 signed low-speed Ki, linear fade, high-speed gain and zero-I override");
+  for (int dir=-1; dir<=1; dir+=2) {
+    init();
+    for (int j=0;j<6;j++) step(0,0,0,0);
+    assert(MotorControl_SetTarget(&c,0,dir*4.0f)==MOTOR_OK);
+    step(0,0,0,0);
+    float seed=dir*(float)MOTOR_LAUNCH_PERMILLE*c.reference_counts_per_permille;
+    float ki=MOTOR_DEFAULT_KI*MOTOR_CREEP_KI_MULTIPLIER*c.ki_period_scale;
+    near(c.pi[0].integral,seed+ki*c.feedback.motor[0].error_mps,.001f);
+    float old=c.pi[0].integral;
+    assert(MotorControl_SetTarget(&c,0,dir*4.5f)==MOTOR_OK);
+    step(0,0,0,0);
+    near(c.pi[0].integral,old+ki*c.feedback.motor[0].error_mps,.001f);
+    MotorControl_Stop(&c);
+    assert(!c.feedback.motor[0].pwm_permille && !c.pi[0].output);
+    assert(MotorControl_SetTarget(&c,0,-dir*4.0f)==MOTOR_OK);
+    step(0,0,0,0);
+    assert(!c.feedback.motor[0].pwm_permille);
+    step(0,0,0,0);
+    assert(c.feedback.motor[0].pwm_permille*dir<=-(int)MOTOR_LAUNCH_PERMILLE);
+    MotorControl_Stop(&c);
+    step(2,0,0,0);step(-2,0,0,0);
+    assert(MotorControl_SetTarget(&c,0,-dir*4.0f)==MOTOR_OK);
+    step(0,0,0,0);
+    assert(fabsf(c.pi[0].integral)<1);
+  }
+  init();
+  for(int j=0;j<6;j++)step(0,0,0,0);
+  assert(MotorControl_SetTarget(&c,0,10.5f)==MOTOR_OK);
+  step(0,0,0,0);
+  near(c.pi[0].integral, .5f*MOTOR_LAUNCH_PERMILLE*c.reference_counts_per_permille+
+       .5f*(MOTOR_CREEP_KI_MULTIPLIER+MOTOR_LOW_SPEED_KI_MULTIPLIER)*
+       MOTOR_DEFAULT_KI*c.ki_period_scale*c.feedback.motor[0].error_mps,.001f);
+  puts("1KHZ PASS 13 signed launch, once only, stop, blank, moving restart and fade");
   return 0;
 }

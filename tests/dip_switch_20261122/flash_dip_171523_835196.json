@@ -1,0 +1,245 @@
+{
+  "time": "2026-11-22T17:15:23.835196+08:00",
+  "probe": "002700543400000B56315933",
+  "pins_in_switch_order": [
+    "PE13",
+    "PE12",
+    "PE14",
+    "PE15"
+  ],
+  "expected": [
+    0,
+    1,
+    0,
+    2,
+    0,
+    4,
+    0,
+    8,
+    0
+  ],
+  "stable_transitions": [
+    {
+      "elapsed_s": 0.266,
+      "mask": 10,
+      "levels": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "gpioe_idr": "0x00009000"
+    },
+    {
+      "elapsed_s": 54.953,
+      "mask": 2,
+      "levels": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "gpioe_idr": "0x00001000"
+    },
+    {
+      "elapsed_s": 55.859,
+      "mask": 0,
+      "levels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "gpioe_idr": "0x00000000"
+    },
+    {
+      "elapsed_s": 65.016,
+      "mask": 1,
+      "levels": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "gpioe_idr": "0x00002000"
+    },
+    {
+      "elapsed_s": 65.312,
+      "mask": 0,
+      "levels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "gpioe_idr": "0x00000000"
+    },
+    {
+      "elapsed_s": 67.187,
+      "mask": 1,
+      "levels": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "gpioe_idr": "0x00002000"
+    },
+    {
+      "elapsed_s": 70.344,
+      "mask": 0,
+      "levels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "gpioe_idr": "0x00000000"
+    },
+    {
+      "elapsed_s": 71.812,
+      "mask": 6,
+      "levels": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "gpioe_idr": "0x00005000"
+    },
+    {
+      "elapsed_s": 72.625,
+      "mask": 2,
+      "levels": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "gpioe_idr": "0x00001000"
+    },
+    {
+      "elapsed_s": 75.219,
+      "mask": 0,
+      "levels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "gpioe_idr": "0x00000000"
+    },
+    {
+      "elapsed_s": 80.297,
+      "mask": 4,
+      "levels": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "gpioe_idr": "0x00004000"
+    },
+    {
+      "elapsed_s": 84.937,
+      "mask": 0,
+      "levels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "gpioe_idr": "0x00000000"
+    },
+    {
+      "elapsed_s": 87.937,
+      "mask": 8,
+      "levels": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "gpioe_idr": "0x00008000"
+    },
+    {
+      "elapsed_s": 89.203,
+      "mask": 0,
+      "levels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "gpioe_idr": "0x00000000"
+    },
+    {
+      "elapsed_s": 90.781,
+      "mask": 8,
+      "levels": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "gpioe_idr": "0x00008000"
+    },
+    {
+      "elapsed_s": 92.75,
+      "mask": 0,
+      "levels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "gpioe_idr": "0x00000000"
+    }
+  ],
+  "passed": false,
+  "hex_sha256": "9581b780d175472857ec9ee6c3b22dfba5a754a7cbdc24efaf90f2028044a4e8",
+  "old_vector": [
+    "0x24000780",
+    "0x08000375",
+    "0x08003581",
+    "0x08002d51"
+  ],
+  "flash": {
+    "success": true,
+    "message": "programmed",
+    "halted": true,
+    "probe_id": "002700543400000B56315933",
+    "target_name": "stm32h743xx"
+  },
+  "verified_flash_bytes": 116128,
+  "rcc_ahb4enr": "0x0000009f",
+  "config": [
+    {
+      "pin": "PE13",
+      "mode": 0,
+      "pull": 2
+    },
+    {
+      "pin": "PE12",
+      "mode": 0,
+      "pull": 2
+    },
+    {
+      "pin": "PE14",
+      "mode": 0,
+      "pull": 2
+    },
+    {
+      "pin": "PE15",
+      "mode": 0,
+      "pull": 2
+    }
+  ],
+  "pe8": {
+    "mode": 1,
+    "odr": 0
+  },
+  "tick_advance_before_sampling": 123,
+  "samples": 1953,
+  "error": "Expected complete switch sequence was not observed"
+}

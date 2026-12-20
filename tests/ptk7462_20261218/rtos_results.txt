@@ -1,0 +1,36 @@
+RTOS PASS 01 static task priorities/stacks, no TIM6 before control task starts
+RTOS PASS 02 ISR capture/notification and task-only four-axis output commit
+RTOS PASS 03 missing completion stops PWM from ISR and latches timing fault
+RTOS PASS 04 clearing fault discards targets and cannot restart
+RTOS PASS 05 delayed timer ISR (>1.5ms) independently latches timing fault
+RTOS PASS 06 DWT wrap, consistent completion and interrupt mask restored
+RTOS PASS 07 all-wheel +/-30/60/150/300/390 RPM, same first 1ms ramp, renewal and exact 5s stop
+RTOS PASS 08 all-wheel selector/RPM validation rejects without partial start
+RTOS PASS 09 busy single-wheel requests cannot replace all-wheel targets, starve renewal or extend deadline
+RTOS PASS 10 explicit stop/clear cancels all wheels and consumes stale requests without restart
+RTOS PASS 11 absent all-wheel renewal still trips 500ms watchdog for all four axes
+RTOS PASS 12 missing C-wheel feedback stops all four hardware outputs and cannot resume on clear
+RTOS PASS 13 body +/-forward, +/-sideways, +/-yaw through real driver, renewal and exact five-second stop
+RTOS PASS 14 zero/NaN/Inf/unknown body mode reject atomically
+RTOS PASS 15 body busy requests do not extend/restart; stop, 500ms timeout and missing C feedback stop all
+RTOS PASS 16 service pose publication, reset only stopped, preserves encoder counts, idle coasting still integrates
+RTOS PASS 17 real UART-read/service/parser/X-mapping/driver path for all six directions and immediate STOP
+RTOS PASS 18 6s live serial control; debug/test/target exclusion; invalid frames and debug keepalive cannot defeat exact 500ms watchdog
+RTOS PASS 19 serial cannot seize debug/manual clients; STOP/zero cancel pending work; external stop releases serial ownership
+RTOS PASS 20 transport discontinuity cannot join frame halves; CRC failures cannot start, next complete valid frame recovers
+RTOS PASS 21 STOP priority discards trailing copied/queued frames; external stop discards stale full commands
+RTOS PASS 22 live serial renewals preserve missing-wheel-feedback all-output stop and explicit fault-clear semantics
+RTOS PASS 30 serial single/all RPM selection, live signed updates, duplicate-only renewal and zero stop
+RTOS PASS 31 serial RPM watchdog cannot be renewed by invalid frames; CLEAR requires coasted idle and leaves zero targets
+RTOS PASS 32 CLEAR discards trailing moves; fresh serial RPM starts, excludes debugger clients and STOP cancels it
+RTOS PASS 24 live single-wheel RPM commit, staged-value isolation, ramp and applied readbacks
+RTOS PASS 25 all selectors accept live signed RPM; +/-zero stops every output without restart
+RTOS PASS 26 invalid live RPM stops all axes, preserves rejection and needs a fresh sequence
+RTOS PASS 27 continuous valid updates keep the original five-second deadline and consume the boundary request
+RTOS PASS 28 channel/mode changes stay BUSY, are consumed, and successful keepalive preserves the result
+RTOS PASS 29 low-RPM missing feedback through the service/control tasks stops all hardware outputs
+RTOS PASS 23 stack diagnostics: initial sample, once-per-second boundary and timestamp wrap; control/RX/service still run every pass
+RTOS PASS 33 fresh MS901M data reaches published pose without an initial heading jump
+RTOS PASS 34 commands/servo every 2ms, background/ADC every 10ms, actual task delays verified
+RTOS PASS 35 manual RPM and combined body requests above former limits reach the real motor driver
+ALL RTOS TEST GROUPS PASSED

@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-10T18:23:23+08:00",
+  "condition": "User reported all DIP switches OFF; no additional switches requested",
+  "transitions": [
+    {
+      "t_s": 0.0,
+      "mask": 2,
+      "raw_gpioe_idr": "0x1800"
+    }
+  ],
+  "final_mask": 2,
+  "sample_counts": {
+    "0x2": 265
+  },
+  "tim5_ccr": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "pe8_output": 0
+}

@@ -29,7 +29,7 @@ def main(text):
     # select a shorter latency for its default silicon revision.
     text = re.sub(r'(HAL_RCC_ClockConfig\(&RCC_ClkInitStruct, )FLASH_LATENCY_\d+',
                   r'\g<1>FLASH_LATENCY_4', text)
-    includes = ['servo', 'control_uart', 'debug_uart', 'imu_uart', 'voltage_monitor',
+    includes = ['servo', 's288_servo', 'control_uart', 'debug_uart', 'imu_uart', 'voltage_monitor',
                 'motor_driver', 'motor_telemetry']
     if (root / 'mcu_support/cm_backtrace_lite.h').exists():
         includes.append('cm_backtrace_lite')
@@ -39,14 +39,18 @@ def main(text):
     cache_calls = '\n'.join('  '+call+'();' for call in ('SCB_EnableICache', 'SCB_EnableDCache')
                             if call+'(' not in text)
     text = block(text, 'Init', cache_calls)
+    text = block(text, 'SysInit', '  S288_RecoverUartClockMux();')
     text = block(text, '2', '''  Servo_Init();
   VoltageMonitor_Init();
   VoltageMonitor_RequestSample();
   if (UART1_StartReceive() != HAL_OK) Error_Handler();
-  if (UART2_StartReceive() != HAL_OK) Error_Handler();
+#if S288_ENABLE
+  S288_Init();
+#endif
+  if (UART2_DEBUG_ENABLE && UART2_StartReceive() != HAL_OK) Error_Handler();
   if (IMU_ENABLE && IMUUART_StartReceive() != HAL_OK) Error_Handler();
   Motor_Init();
-  MotorTelemetry_Init();
+  if (UART2_DEBUG_ENABLE) MotorTelemetry_Init();
 ''')
     text = block(text, 'WHILE', '  while (1)\n  {')
     text = block(text, '3', '  }')
@@ -98,8 +102,8 @@ def timer_config(text):
     for num, prescaler, period, kind in (
         (5, 'MOTOR_PWM_PRESCALER', 'MOTOR_PWM_PERIOD', 'PWM'),
         (6, 'APP_TIMER_US_PRESCALER', 'MOTOR_CONTROL_TIMER_PERIOD', 'Base'),
-        (12, 'SERVO_TIMER_PRESCALER', 'SERVO_FRAME_US - 1U', 'PWM'),
-        (16, 'SERVO_TIMER_PRESCALER', 'SERVO_FRAME_US - 1U', 'Base'),
+        (12, 'SERVO_TIMER_PRESCALER', 'GRIPPER_FRAME_US - 1U', 'PWM'),
+        (2, 'SERVO_TIMER_PRESCALER', 'SERVO_FRAME_US - 1U', 'Base'),
     ):
         text = init_override(text, f'TIM{num}_AppConfig',
             f'  if (HAL_TIM_{kind}_Init(&htim{num}) != HAL_OK)',
@@ -168,9 +172,11 @@ def add(group, path):
     ET.SubElement(f, 'FilePath').text = path
     existing.add(path)
 for n in ('motor_pi', 'motor_control', 'motor_encoder', 'motor_output', 'motor_driver',
-          'motor_tuning_example', 'servo', 'control_uart', 'control_uart_rx', 'voltage_monitor',
-          'vofa', 'motor_telemetry', 'app_rtos', 'chassis_command', 'chassis_serial', 'dma',
-          'freertos', 'stm32h7xx_hal_timebase_tim', 'debug_uart', 'stm32_protocol', 'rpi_link', 'ms901m', 'imu_uart', 'fused_odometry', 'mileage_log'):
+          'motor_tuning_example', 'servo', 's288_protocol', 's288_servo', 'control_uart',
+          'control_uart_rx', 'voltage_monitor', 'vofa', 'motor_telemetry', 'app_rtos',
+          'chassis_command', 'chassis_serial', 'dma', 'freertos', 'stm32h7xx_hal_timebase_tim',
+          'debug_uart', 'stm32_protocol', 'rpi_link', 'ms901m', 'imu_uart', 'fused_odometry',
+          'mileage_log'):
     add(app, '../Core/Src/'+n+'.c')
 group = next((g for g in groups if g.findtext('GroupName') == 'FreeRTOS/Kernel'), None)
 if group is None:
@@ -230,8 +236,12 @@ if (root / 'mcu_support/cm_backtrace_lite.c').exists():
     # CubeMX regenerates the .uvprojx and exception stubs. The customised UART
     # port (motor stop + bounded register wait) is preserved by install-tracer.
     import subprocess
-    skill = Path.home() / '.codex/skills/stm32-autodebug'
-    subprocess.run([str(skill / '.venv/Scripts/python.exe'), '-B',
+    skill = next((p for p in (
+        Path.home() / '.agents/skills/stm32-autodebug',
+        Path.home() / '.codex/skills/stm32-autodebug',
+    ) if (p / 'kit/run_autodebug.py').exists()), Path.home() / '.agents/skills/stm32-autodebug')
+    py_exe = skill / '.venv/Scripts/python.exe'
+    subprocess.run([str(py_exe if py_exe.exists() else sys.executable), '-B',
                     str(skill / 'kit/run_autodebug.py'), '--project', str(project),
                     '--install-tracer', '--uart', 'USART2', '--family', 'h7'], check=True)
     # The kit preserves disabled HAL handlers in one outer comment. Escape

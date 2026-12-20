@@ -1,0 +1,39 @@
+{
+  "time": "2026-11-26T11:08:45.549910+08:00",
+  "probe": "002700543400000B56315933",
+  "hex_sha256": "c59018437e07839a57c24a266fb0afcb10720b628972b7c5ffe4a2aea97fd15b",
+  "gripper_config_us": {
+    "open": 1125,
+    "closed": 1625
+  },
+  "mcu": {
+    "device_id": "0x450",
+    "revision_id": "0x2003",
+    "flash_kib": 2048
+  },
+  "flash": {
+    "success": true,
+    "message": "programmed",
+    "halted": true,
+    "probe_id": "002700543400000B56315933",
+    "target_name": "stm32h743xx"
+  },
+  "verified_flash_bytes": 116000,
+  "uart": {
+    "port": "COM16",
+    "baud": 921600,
+    "halted_when_opened": true,
+    "valid_frames": 0,
+    "invalid_frames": 0
+  },
+  "boot_ticks_ms": [
+    741,
+    865
+  ],
+  "boot_gripper": {
+    "applied_us": 1625,
+    "ccr_us": 1625,
+    "state": 2
+  },
+  "error": "RuntimeError: Unexpected stop state: {'ticks': [0, 0, 0, 0], 'rpm': [0.0, 0.0, 0.0, 0.0], 'pwm': [0, 0, 0, 0], 'faults': 0, 'motor_mode': 0, 'link_mode': 1, 'mcu_ms': 933, 'ccr': [0, 0, 0, 0]}"
+}

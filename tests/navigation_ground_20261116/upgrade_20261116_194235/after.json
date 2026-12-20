@@ -1,0 +1,102 @@
+{
+  "capture_available": false,
+  "control": {
+    "dist_m": 0.0,
+    "heading_err_deg": 0.0,
+    "lookahead_m": 0.22,
+    "omega_mrad_s": 0,
+    "right_mm_s": 0,
+    "v_mm_s": 0
+  },
+  "control_active": true,
+  "index": 0,
+  "message": "任务已载入，可以开始巡航",
+  "motion": {
+    "arrive_radius_m": 0.02,
+    "mode": "continuous",
+    "speed_mm_s": 180,
+    "sweep": false,
+    "sweep_count": 0,
+    "sweep_step_deg": 30
+  },
+  "passed": 0,
+  "phase": "idle",
+  "pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "yaw": 0.0
+  },
+  "pose_age_ms": 0,
+  "pose_valid": false,
+  "sent": 10,
+  "serial_navigation": {
+    "anchor_pending": false,
+    "anchor_pose": null,
+    "anchor_ready": false,
+    "anchor_yaw_deg": null,
+    "can_anchor": false,
+    "connected": true,
+    "crc_errors": 0,
+    "faults": 0,
+    "gyro_yaw_mrad_s": -9,
+    "imu_flags": 449,
+    "reason": "等待 STM32 导航状态帧"
+  },
+  "shot": {
+    "count": 0,
+    "dir": "",
+    "enabled": false,
+    "interval_m": 1.0,
+    "odometer_m": 0.0
+  },
+  "state": "loaded",
+  "target": {
+    "cam": "up",
+    "claw": "open",
+    "gimbal": 90,
+    "x": 0.3,
+    "y": 0.3,
+    "yaw_deg": null
+  },
+  "target_addr": "COM3:921600",
+  "track": {
+    "count": 0,
+    "errors": 0,
+    "session": ""
+  },
+  "udp_errors": 0,
+  "waypoints": [
+    {
+      "cam": "up",
+      "claw": "open",
+      "gimbal": 90,
+      "x": 0.3,
+      "y": 0.3,
+      "yaw_deg": null
+    },
+    {
+      "cam": "up",
+      "claw": "open",
+      "gimbal": 90,
+      "x": 0.6,
+      "y": 0.3,
+      "yaw_deg": null
+    },
+    {
+      "cam": "up",
+      "claw": "open",
+      "gimbal": 90,
+      "x": 0.6,
+      "y": 0.6,
+      "yaw_deg": null
+    },
+    {
+      "cam": null,
+      "claw": null,
+      "gimbal": null,
+      "x": 1.2,
+      "y": 0.6,
+      "yaw_deg": null
+    }
+  ]
+}

@@ -1,8 +1,8 @@
-"""Drive the chassis through protocol v2 (USART1 PA9/PA10, 921600 baud).
+"""Drive the chassis through protocol v4.1 (USART1 PA9/PA10, 921600 baud).
 
-Motion payloads are 10 bytes; full motion/state frames are 16/29 bytes.
+Motion/state frames are 18/33 bytes. Optional start notifications are 9 bytes.
 Velocity axes are forward/right, while odometry positions are forward/left.
-The firmware enforces a 200 ms watchdog; fixed speed-target caps are removed.
+The firmware enforces a 200 ms watchdog and validates motion fields.
 This ground-test CLI separately limits forward speed to 150 mm/s, requires
 --ground-ready, and sends STOP before and after the movement sequence.
 """
@@ -23,13 +23,22 @@ ROOT = Path(__file__).resolve().parent.parent
 HEADER = b'\xAA\x55'
 TYPE_MOTION = 0x10
 TYPE_STATE = 0x11
-LEN_MOTION = 10
-LEN_STATE = 23
+TYPE_START = 0x14
+MOTION_PAYLOAD = struct.Struct('<BBhhhBBh')
+STATE_V3_PAYLOAD = struct.Struct('<BiiihhhH')
+STATE_PAYLOAD = struct.Struct('<BiiihhhHIh')
+LEN_MOTION = MOTION_PAYLOAD.size
+LEN_STATE_V3 = STATE_V3_PAYLOAD.size
+LEN_STATE = STATE_PAYLOAD.size
+SERVO_CDEG_UNKNOWN = 0x7FFF
 FRAME_OVERHEAD = 6
 
 PROTO_STOP = 0
 PROTO_NAV = 1
 PROTO_HOLD = 0
+PROTO_CLOSE = 1
+PROTO_OPEN = 2
+PROTO_SPEED_LIMIT = 30000
 
 MAX_MM_S = 150
 PERIOD_S = 0.020
@@ -81,9 +90,15 @@ def crc16(data: bytes) -> int:
 
 
 def motion_frame(seq: int, mode: int, v_y_mm_s: int, v_x_mm_s: int, omega_mrad_s: int,
-                 servo: int = PROTO_HOLD, mech: int = PROTO_HOLD) -> bytes:
-    payload = struct.pack('<BBhhhBB', seq & 0xFF, mode & 0xFF,
-                          int(v_y_mm_s), int(v_x_mm_s), int(omega_mrad_s), servo, mech)
+                 servo: int = PROTO_HOLD, mech: int = PROTO_HOLD, gimbal_deg: int = 150) -> bytes:
+    speeds = (0, 0, 0) if mode == PROTO_STOP else (
+        int(v_y_mm_s), int(v_x_mm_s), int(omega_mrad_s))
+    if any(abs(speed) > PROTO_SPEED_LIMIT for speed in speeds):
+        raise ValueError('v3 speed fields must be within [-30000, 30000]')
+    if mode not in (PROTO_STOP, PROTO_NAV) or servo not in range(3) or mech not in range(3):
+        raise ValueError('invalid v4.1 mode, servo, or mech')
+    angle = min(300, max(0, int(gimbal_deg)))
+    payload = MOTION_PAYLOAD.pack(seq & 0xFF, mode, *speeds, servo, mech, angle)
     body = bytes([TYPE_MOTION, LEN_MOTION]) + payload
     return HEADER + body + struct.pack('<H', crc16(body))
 
@@ -97,21 +112,23 @@ def stop_frame(seq: int) -> bytes:
 class State:
     t: float
     seq: int
-    mode: int
     x_mm: int
     y_mm: int
     yaw_cdeg: int
     v_y_mm_s: int
     v_x_mm_s: int
     omega_mrad_s: int
-    flags: int
     voltage_mv: int
+    stamp_ms: int = 0
+    servo_cdeg: int = SERVO_CDEG_UNKNOWN
 
 
 class StateParser:
     """Streaming parser; tolerates garbage and resyncs on the AA 55 header."""
 
-    def __init__(self):
+    def __init__(self, on_start=None):
+        # Deliver every valid retransmission without mixing events into State lists.
+        self.on_start = on_start
         self.buf = bytearray()
         self.crc_errors = 0
         self.length_errors = 0
@@ -142,9 +159,18 @@ class StateParser:
                 self.crc_errors += 1
                 del self.buf[:1]
                 continue
-            if self.buf[2] == TYPE_STATE and length == LEN_STATE:
-                fields = struct.unpack_from('<BBiiihhhBH', self.buf, 4)
-                out.append(State(t, *fields))
+            if self.buf[2] == TYPE_START:
+                if length != 3:
+                    self.length_errors += 1
+                elif 1 <= self.buf[5] <= 3 and self.buf[6] <= 15 and self.on_start:
+                    self.on_start(*self.buf[4:7])
+            elif self.buf[2] == TYPE_STATE:
+                if length == LEN_STATE:
+                    out.append(State(t, *STATE_PAYLOAD.unpack_from(self.buf, 4)))
+                elif length == LEN_STATE_V3:
+                    out.append(State(t, *STATE_V3_PAYLOAD.unpack_from(self.buf, 4)))
+                else:
+                    self.length_errors += 1
             del self.buf[:total]
         return out
 
@@ -308,12 +334,8 @@ def main() -> int:
         if travel_fwd is None:
             check('forward_travel', False, 'no frames in forward window')
         else:
-            # The state frame echoes PROTO_STOP whenever a fault is latched or
-            # the command was rejected, so this separates "wiring/protocol" from
-            # "chassis refuses to move".
-            check('motion_mode_active', any(s.mode != PROTO_STOP for s in fwd),
-                  f"state modes {sorted({s.mode for s in fwd})} (0=STOP, 1=NAV); "
-                  'PROTO_STOP means a latched fault or a rejected command')
+            check('forward_speed_observed', any(s.v_y_mm_s > 2 for s in fwd),
+                  f"peak forward feedback {max(s.v_y_mm_s for s in fwd)}mm/s")
             check('forward_direction', travel_fwd['dx_mm'] > 0.3 * expected,
                   f"dx={travel_fwd['dx_mm']}mm expected +{expected:.0f}mm")
             check('forward_travel', abs(travel_fwd['dx_mm'] - expected) <= tolerance,
@@ -363,13 +385,13 @@ def main() -> int:
     report['finished'] = datetime.now().isoformat(timespec='seconds')
 
     (out_dir / 'drive.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
-    header = ['t', 'seq', 'mode', 'x_mm', 'y_mm', 'yaw_cdeg', 'v_y_mm_s', 'v_x_mm_s',
-              'omega_mrad_s', 'flags', 'voltage_mv']
+    header = ['t', 'seq', 'x_mm', 'y_mm', 'yaw_cdeg', 'v_y_mm_s', 'v_x_mm_s',
+              'omega_mrad_s', 'voltage_mv']
     with (out_dir / 'states.csv').open('w', encoding='utf-8', newline='') as fh:
         fh.write(','.join(header) + '\n')
         for s in drive.states:
-            fh.write(f'{s.t:.3f},{s.seq},{s.mode},{s.x_mm},{s.y_mm},{s.yaw_cdeg},'
-                     f'{s.v_y_mm_s},{s.v_x_mm_s},{s.omega_mrad_s},{s.flags},{s.voltage_mv}\n')
+            fh.write(f'{s.t:.3f},{s.seq},{s.x_mm},{s.y_mm},{s.yaw_cdeg},'
+                     f'{s.v_y_mm_s},{s.v_x_mm_s},{s.omega_mrad_s},{s.voltage_mv}\n')
 
     print(f'evidence: {out_dir}')
     for phase, data in report['phases'].items():

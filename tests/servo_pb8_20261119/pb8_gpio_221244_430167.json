@@ -1,0 +1,49 @@
+{
+  "time": "2026-11-19T22:12:44.427575+08:00",
+  "read_only": true,
+  "tim16_start": {
+    "cr1": 129,
+    "ccmr1": 104,
+    "ccer": 1,
+    "psc": 199,
+    "arr": 19999,
+    "ccr1": 2500,
+    "bdtr": 40960
+  },
+  "pb8": {
+    "mode": 2,
+    "af": 1,
+    "output_type": 0
+  },
+  "samples": 1200,
+  "gpio_high_count": {
+    "PB8": 151,
+    "PB10": 0,
+    "PB14": 95,
+    "PB15": 87
+  },
+  "gpio_high_fraction": {
+    "PB8": 0.1258,
+    "PB10": 0.0,
+    "PB14": 0.0792,
+    "PB15": 0.0725
+  },
+  "ccr_end_us": [
+    1625,
+    1500,
+    2500
+  ],
+  "wheel_initial": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "wheel_final": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "expected_pb8_high_fraction": 0.125
+}

@@ -13,7 +13,7 @@ typedef struct {
   float ki; /* base reference PWM counts / (m/s) per 10 ms, before speed scheduling */
   float slew_rpm_s;
   int16_t output_limit; /* 1..1000 permille */
-  int8_t encoder_sign;  /* raw -> physical forward; A/B/C/D=-1/+1/+1/-1 */
+  int8_t encoder_sign;  /* raw -> physical forward; see MOTOR_ENCODER_SIGN_A..D */
 } MotorConfig;
 typedef struct {
   uint16_t raw_count;
@@ -59,6 +59,7 @@ typedef struct {
   int32_t speed_history[MOTOR_COUNT][MOTOR_SPEED_WINDOW];
   int32_t speed_sum[MOTOR_COUNT];
   uint8_t speed_at[MOTOR_COUNT], speed_used[MOTOR_COUNT];
+  uint8_t launch_pending[MOTOR_COUNT];
 } MotorControl;
 
 void MotorControl_Init(MotorControl *c, const uint16_t counts[MOTOR_COUNT]);

@@ -1,0 +1,11 @@
+LR_IROM1 0x08000000 0x00200000 {
+  ER_IROM1 0x08000000 0x00200000 {
+    *.o (RESET, +First)
+    *(InRoot$$Sections)
+    .ANY (+RO)
+    .ANY (+XO)
+  }
+  RW_AXI 0x24000000 0x00080000 {
+    .ANY (+RW +ZI)
+  }
+}

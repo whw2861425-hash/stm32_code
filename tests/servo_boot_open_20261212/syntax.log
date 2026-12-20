@@ -1,0 +1,14 @@
+C:/Keil_v5/ARM/ARMCLANG/bin/armclang.exe --target=arm-arm-none-eabi -mcpu=cortex-m7 -fsyntax-only -Wno-assume -std=c11 -O2 -Wall -Wextra -Werror -DSERVO_HOST_TEST -ICore/Inc -Itests tests/test_servo.c Core/Src/servo.c -fno-fast-math -fhonor-nans -fhonor-infinities
+exit=0
+C:/Keil_v5/ARM/ARMCLANG/bin/armclang.exe --target=arm-arm-none-eabi -mcpu=cortex-m7 -fsyntax-only -Wno-assume -std=c11 -O2 -Wall -Wextra -Werror -DSERVO_HOST_TEST -DGRIPPER_OPEN_US=1100U -DGRIPPER_CLOSE_US=1200U -DGIMBAL_UP_US=1800U -DGIMBAL_DOWN_US=1900U -ICore/Inc -Itests tests/test_servo.c Core/Src/servo.c -fno-fast-math -fhonor-nans -fhonor-infinities
+exit=0
+C:/Keil_v5/ARM/ARMCLANG/bin/armclang.exe --target=arm-arm-none-eabi -mcpu=cortex-m7 -fsyntax-only -Wno-assume -std=c11 -O2 -Wall -Wextra -Werror -DSERVO_HOST_TEST -DGRIPPER_OPEN_US=1500U -DGRIPPER_CLOSE_US=1500U -DGIMBAL_UP_US=1500U -DGIMBAL_DOWN_US=1500U -ICore/Inc -Itests tests/test_servo.c Core/Src/servo.c -fno-fast-math -fhonor-nans -fhonor-infinities
+exit=0
+C:/Keil_v5/ARM/ARMCLANG/bin/armclang.exe --target=arm-arm-none-eabi -mcpu=cortex-m7 -fsyntax-only -Wno-assume -std=c11 -O2 -Wall -Wextra -Werror -DUART_HOST_TEST -DUART1_RX_DMA_ENABLE=0 -ICore/Inc -Itests tests/test_rpi_link.c Core/Src/rpi_link.c Core/Src/stm32_protocol.c Core/Src/chassis_command.c -fno-fast-math -fhonor-nans -fhonor-infinities
+exit=0
+C:/Keil_v5/ARM/ARMCLANG/bin/armclang.exe --target=arm-arm-none-eabi -mcpu=cortex-m7 -fsyntax-only -Wno-assume -std=c11 -O2 -Wall -Wextra -Werror -DUART_HOST_TEST -DRPI_ACTUATORS_ENABLE=0 -ICore/Inc -Itests tests/test_rpi_link.c Core/Src/rpi_link.c Core/Src/stm32_protocol.c Core/Src/chassis_command.c -fno-fast-math -fhonor-nans -fhonor-infinities
+exit=0
+C:/Keil_v5/ARM/ARMCLANG/bin/armclang.exe --target=arm-arm-none-eabi -mcpu=cortex-m7 -fsyntax-only -Wno-assume -std=c11 -O2 -Wall -Wextra -Werror -DUART_HOST_TEST -DRPI_LATERAL_HOLD_ENABLE=1 -ICore/Inc -Itests tests/test_rpi_link.c Core/Src/rpi_link.c Core/Src/stm32_protocol.c Core/Src/chassis_command.c -fno-fast-math -fhonor-nans -fhonor-infinities
+exit=0
+C:/Keil_v5/ARM/ARMCLANG/bin/armclang.exe --target=arm-arm-none-eabi -mcpu=cortex-m7 -fsyntax-only -Wno-assume -std=c11 -O2 -Wall -Wextra -Werror -DS288_HOST_TEST -ICore/Inc tests/test_s288_servo.c Core/Src/s288_servo.c -fno-fast-math -fhonor-nans -fhonor-infinities
+exit=0

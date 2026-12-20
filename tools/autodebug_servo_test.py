@@ -22,13 +22,13 @@ from motion_command import encode
 from autodebug.serial_monitor import score_port
 
 TIM12 = 0x40001800
-TIM16 = 0x40014400
+TIM2 = 0x40000000
 GPIOB = 0x58020400
 FRAME_US = 20000
 ACTIVE_PULSES = (1400, 1500, 1600)
 # (timer base, CCR register offset, GPIOB pin, alternate function)
-SERVO_OUTPUTS = ((TIM12, 0x34, 14, 2), (TIM12, 0x38, 15, 2),
-                 (TIM16, 0x34, 8, 1))
+SERVO_OUTPUTS = ((TIM12, 0x34, 14, 2), (TIM2, 0x3c, 10, 1),
+                 (TIM2, 0x40, 11, 1))
 SERVO_COUNT = len(SERVO_OUTPUTS)
 
 
@@ -60,11 +60,11 @@ def select_serial_port(ports, config, allow_vcp=False, preferred_serial=None):
     return sorted(candidates, key=lambda item: (-item[0], item[1]))[0][2]
 
 
-def stable_level(before, after, pulse):
+def stable_level(before, after, pulse, frame_us=FRAME_US):
     """Expected pad level if the two counter reads bracket no PWM edge."""
     if pulse == 0:
         return 0
-    if not 0 <= before <= after < FRAME_US:
+    if not 0 <= before <= after < frame_us:
         return None
     if after < pulse:
         return 1
@@ -131,7 +131,7 @@ class ServoBench(MotorBench):
                 timer, _, pin, _ = SERVO_OUTPUTS[ch]
                 actual = (pins >> pin) & 1
                 levels[ch]['high' if actual else 'low'] += 1
-                predicted = stable_level(before[timer], after[timer], pulse)
+                predicted = stable_level(before[timer], after[timer], pulse, 3003 if timer == TIM12 else FRAME_US)
                 if predicted is None:
                     levels[ch]['ambiguous'] += 1
                 else:
@@ -152,19 +152,19 @@ class ServoBench(MotorBench):
 
     def validate_configuration(self):
         all_regs = {}
-        for timer, mask, shifts in ((TIM12, 0x11, (0, 8)), (TIM16, 1, (0,))):
+        for timer, mask, ccmr, shifts in ((TIM12, 0x1, 0x18, (0,)),
+                                          (TIM2, 0x1100, 0x1c, (0, 8))):
             regs = {name: self.t.read32(timer + offset) for name, offset in
-                    (('cr1', 0), ('ccmr1', 0x18), ('ccer', 0x20),
+                    (('cr1', 0), ('ccmr', ccmr), ('ccer', 0x20),
                      ('psc', 0x28), ('arr', 0x2c))}
-            assert regs['psc'] == 199 and regs['arr'] == FRAME_US - 1
+            assert regs['psc'] == 199 and regs['arr'] == (3003 if timer == TIM12 else FRAME_US) - 1
             assert regs['cr1'] & 1 and regs['ccer'] & mask == mask
             assert regs['ccer'] & (mask << 1) == 0  # Active high.
             for shift in shifts:
-                assert (regs['ccmr1'] >> shift) & 0x10073 == 0x60
-                assert (regs['ccmr1'] >> shift) & 8
-            if timer == TIM16:
-                regs['bdtr'] = self.t.read32(timer + 0x44)
-                assert regs['bdtr'] & 0x8000, 'TIM16 main output not enabled'
+                assert (regs['ccmr'] >> shift) & 0x10073 == 0x60
+                assert (regs['ccmr'] >> shift) & 8
+            if timer == TIM12:
+                assert regs['ccer'] & 0x10 == 0, 'PB15 must stay disabled'
             all_regs[hex(timer)] = regs
         moder = self.t.read32(GPIOB)
         afrh = self.t.read32(GPIOB + 0x24)

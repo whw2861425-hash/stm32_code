@@ -1,6 +1,6 @@
 {
   "integration": {
-    "exit_code": 1,
+    "exit_code": 0,
     "log": "integration_check.log"
   },
   "rx_dma": {

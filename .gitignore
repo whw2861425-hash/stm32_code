@@ -32,3 +32,23 @@ tests/**/*.exe
 # 本地工作流状态及离线仓库备份（避免自包含）
 .model-desk/
 backups/
+
+# 可重建的 S288 独立测试 Keil 中间产物
+tests/s288_20261128/MDK-ARM/s288/*.o
+tests/s288_20261128/MDK-ARM/s288/*.d
+tests/s288_20261128/MDK-ARM/s288/*.crf
+tests/s288_20261128/MDK-ARM/s288/*.lnp
+tests/s288_20261128/MDK-ARM/s288/*.map
+tests/s288_20261128/MDK-ARM/s288/*.htm
+tests/s288_20261128/MDK-ARM/s288/*.dep
+tests/s288_20261128/MDK-ARM/s288/*.lst
+tests/s288_20261128/MDK-ARM/s288/*.axf
+tests/s288_20261128/MDK-ARM/s288/*.build_log.htm
+tests/s288_20261128/MDK-ARM/s288/*.sct
+tests/s288_20261128/MDK-ARM/s288/*.iex
+tests/s288_20261128/MDK-ARM/s288/*.bak
+
+# 自动调试临时备份及本地大体积发布包/厂家示例压缩包
+MDK-ARM/*.autodebug.bak
+dist/MileageMonitor-Windows-x64.exe
+STM32 HAL通讯例程说明/*.zip

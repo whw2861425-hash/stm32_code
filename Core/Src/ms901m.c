@@ -8,6 +8,10 @@ static int16_t i16(const uint8_t *p)
   uint16_t u = (uint16_t)(p[0] | ((uint16_t)p[1] << 8));
   return (int16_t)(u <= 32767U ? (int32_t)u : (int32_t)u - 65536);
 }
+static int saturated(int16_t value)
+{
+  return value <= -32760 || value >= 32760;
+}
 void MS901M_Init(MS901MParser *p)
 {
   if (p)
@@ -44,7 +48,7 @@ static void decode(MS901MParser *p, uint32_t now)
     if ((id == 3 || id == 4) && n == 1 && d[0] < 4) {
       uint8_t *range = id == 3 ? &p->gyro_range : &p->accel_range;
       if (*range != d[0]) {
-        p->sample.valid_mask &= MS901M_ANGLE;
+        p->sample.valid_mask &= MS901M_ANGLE | MS901M_QUATERNION | MS901M_MAG;
         ++p->sample.epoch;
       }
       *range = d[0];
@@ -59,18 +63,34 @@ static void decode(MS901MParser *p, uint32_t now)
     p->sample.angle_ms = now;
     ++p->sample.angle_seq;
     p->sample.valid_mask |= MS901M_ANGLE;
+  } else if (id == 2 && n == 8) {
+    for (unsigned i = 0; i < 4; ++i)
+      p->sample.quaternion[i] = i16(d + 2 * i) / 32768.0;
+    p->sample.quaternion_ms = now;
+    ++p->sample.quaternion_seq;
+    p->sample.valid_mask |= MS901M_QUATERNION;
   } else if (id == 3 && n == 12) {
     /* Never silently assume the factory full-scale configuration. */
     if (p->ranges_valid != 3)
       return;
+    p->sample.accel_saturated = p->sample.gyro_saturated = 0;
     for (unsigned i = 0; i < 3; ++i) {
-      p->sample.acceleration_g[i] = i16(d + 2 * i) * (double)(2U << p->accel_range) / 32768.0;
+      int16_t accel = i16(d + 2 * i), gyro = i16(d + 6 + 2 * i);
+      p->sample.accel_saturated |= saturated(accel);
+      p->sample.gyro_saturated |= saturated(gyro);
+      p->sample.acceleration_g[i] = accel * (double)(2U << p->accel_range) / 32768.0;
       p->sample.gyro_rad_s[i] =
-          i16(d + 6 + 2 * i) * (double)(250U << p->gyro_range) / 32768.0 * pi / 180.0;
+          gyro * (double)(250U << p->gyro_range) / 32768.0 * pi / 180.0;
     }
     p->sample.acceleration_ms = p->sample.gyro_ms = now;
     ++p->sample.gyro_seq;
     p->sample.valid_mask |= MS901M_ACCEL | MS901M_GYRO;
+  } else if (id == 4 && n == 8) {
+    for (unsigned i = 0; i < 3; ++i)
+      p->sample.magnetic_counts[i] = i16(d + 2 * i);
+    p->sample.magnetic_temp_cdeg = i16(d + 6);
+    p->sample.magnetic_ms = now;
+    p->sample.valid_mask |= MS901M_MAG;
   } else {
     ++p->unknown_packets;
     return;

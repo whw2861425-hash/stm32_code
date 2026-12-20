@@ -9,6 +9,15 @@ from ground_dynamics_metrics import body_delta, intervals, pulse_metrics, steady
 
 
 class GroundDynamicsMetricChecks(unittest.TestCase):
+    def test_reoriented_capture_changes_yaw_without_reinterpreting_legacy_records(self):
+        speeds = [.1076, -.1076, -.1076, .1076]
+        rows = [{'time_s': i / 50,
+                 'distance_m': [v * i / 50 for v in speeds]} for i in range(51)]
+        self.assertAlmostEqual(body_delta(rows[0], rows[-1], yaw_sign=-1)['yaw_rad'], .5)
+        self.assertAlmostEqual(body_delta(rows[0], rows[-1])['yaw_rad'], -.5)
+        for item in intervals(rows, yaw_sign=-1):
+            self.assertAlmostEqual(item['yaw_rad_s'], .5)
+
     def test_body_translation_and_rotation_from_known_wheel_travel(self):
         zero = {'distance_m': [0.] * 4}
         for wheel_speeds, vx, vy, yaw in (

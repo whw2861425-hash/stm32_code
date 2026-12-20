@@ -31,6 +31,7 @@ extern GPIO_TypeDef gpio_a, gpio_b, gpio_c, gpio_d, gpio_e, gpio_h;
 #define GPIO_MODE_OUTPUT_PP 1U
 #define GPIO_MODE_ANALOG 3U
 #define GPIO_NOPULL 0U
+#define GPIO_PULLUP 1U
 #define GPIO_PULLDOWN 2U
 #define GPIO_SPEED_FREQ_LOW 0U
 #define SYSCFG_SWITCH_PC2 2U

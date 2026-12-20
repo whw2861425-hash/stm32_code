@@ -1,0 +1,19 @@
+{
+  "time": "2026-11-19T23:00:11.055588+08:00",
+  "passed": false,
+  "port": "COM3",
+  "baud": 921600,
+  "wheel_order": [
+    "A front-right",
+    "B front-left",
+    "C rear-left",
+    "D rear-right"
+  ],
+  "phases": {},
+  "error": "ProbeError: STLink error (9): Get IDCODE error",
+  "wire_stats": {
+    "received_state_frames": 0,
+    "host_crc_errors": 0,
+    "host_length_errors": 0
+  }
+}

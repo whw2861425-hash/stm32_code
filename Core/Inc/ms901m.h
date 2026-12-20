@@ -3,13 +3,17 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "app_config.h"
-enum { MS901M_ACCEL = 1U, MS901M_GYRO = 2U, MS901M_ANGLE = 4U };
+enum { MS901M_ACCEL = 1U, MS901M_GYRO = 2U, MS901M_ANGLE = 4U,
+       MS901M_QUATERNION = 8U, MS901M_MAG = 16U };
 typedef struct {
   /* Sensor frame. Mounting and heading sign are applied by planar odometry. */
   double acceleration_g[3], gyro_rad_s[3], angle_rad[3];
+  double quaternion[4]; /* w, x, y, z */
+  int16_t magnetic_counts[3], magnetic_temp_cdeg;
   uint32_t acceleration_ms, gyro_ms, angle_ms;
   uint32_t gyro_seq, angle_seq, epoch;
-  uint8_t valid_mask;
+  uint32_t quaternion_ms, quaternion_seq, magnetic_ms;
+  uint8_t valid_mask, gyro_saturated, accel_saturated;
 } MS901MSample;
 typedef struct {
   MS901MSample sample;

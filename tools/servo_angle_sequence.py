@@ -13,7 +13,7 @@ import time
 
 from elftools.elf.elffile import ELFFile
 from pyocd.core.helpers import ConnectHelper
-from servo_swd_test import Bench, ROOT, TIM12, symbols
+from servo_swd_test import Bench, ROOT, TIM12, TIM2, symbols
 
 
 def angle_pulse(angle):
@@ -48,7 +48,7 @@ def main():
     assert segments, 'No flash image available for identity check'
     result = {'started_at': datetime.now().astimezone().isoformat(),
               'passed': False, 'channel': args.channel,
-              'pin': ('PB14', 'PB15')[args.channel],
+              'pin': ('PB14', 'PB10')[args.channel],
               'logical_angles': args.angles, 'hold_s': args.hold,
               'ramp_s': args.ramp, 'hold_after_disconnect': True,
               'elf_sha256': hashlib.sha256(elf_path.read_bytes()).hexdigest(),
@@ -86,8 +86,10 @@ def main():
             assert list(target.read_memory_block8(bench.sym['g_servo_moving'], 3)) == [0] * 3
             timer = {name: target.read32(TIM12 + offset) for name, offset in
                      [('cr1', 0), ('ccer', 0x20), ('psc', 0x28), ('arr', 0x2c)]}
-            assert timer['psc'] == 199 and timer['arr'] == 19999
-            assert timer['cr1'] & 1 and timer['ccer'] & 0x33 == 0x11
+            assert timer['psc'] == 199 and timer['arr'] == 3002
+            assert timer['cr1'] & 1 and timer['ccer'] & 0x33 == 1
+            assert target.read32(TIM2 + 0x28) == 199 and target.read32(TIM2 + 0x2c) == 19999
+            assert target.read32(TIM2 + 0x20) & 0x3300 == 0x1100
             result['timer'] = timer
 
             def check(pulse):

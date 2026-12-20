@@ -3,16 +3,37 @@ import math
 import statistics
 
 from pid_bench_metrics import PERIMETER_M, count_speed
-LEVER_M=.2152
+LEVER_M=.2152  # Historical captures without geometry metadata.
+CURRENT_ORDER = ['FL', 'RL', 'RR', 'FR']
+CURRENT_LEVER_M = .1654
 
 
-def body_delta(first,last):
+def wheel_targets(vx, vy, yaw):
+    turn = CURRENT_LEVER_M * yaw
+    return [v/(PERIMETER_M*1000/60) for v in
+            (vx-vy-turn, vx+vy-turn, vx-vy+turn, vx+vy+turn)]
+
+
+def _motion(values, yaw_sign, order, lever):
+    a,b,c,d = values
+    if order == CURRENT_ORDER:
+        return (-a+b-c+d)/4, (-a-b+c+d)/(4*lever)
+    return (a-b+c-d)/4, yaw_sign*(-a+b+c-d)/(4*lever)
+
+
+def _geometry(capture):
+    return dict(yaw_sign=capture.get('wheel_yaw_sign', 1),
+                order=capture.get('wheel_order'), lever=capture.get('yaw_lever_m', LEVER_M))
+
+
+def body_delta(first,last,yaw_sign=1, order=None, lever=LEVER_M):
     d=[b-a for a,b in zip(first['distance_m'],last['distance_m'])]
-    return {'body_dx_m':sum(d)/4,'body_dy_m':(d[0]-d[1]+d[2]-d[3])/4,
-            'yaw_rad':(-d[0]+d[1]+d[2]-d[3])/(4*LEVER_M)}
+    left, yaw = _motion(d, yaw_sign, order, lever)
+    return {'body_dx_m':sum(d)/4,'body_dy_m':left,
+            'yaw_rad':yaw}
 
 
-def intervals(rows, period=.1):
+def intervals(rows, period=.1, yaw_sign=1, order=None, lever=LEVER_M):
     output=[]
     first=rows[0]
     for row in rows[1:]:
@@ -20,11 +41,11 @@ def intervals(rows, period=.1):
         if dt>=period-.001:
             rpm=[count_speed(first,row,ch) for ch in range(4)]
             scale=PERIMETER_M/60
-            a,b,c,d=rpm
+            left, yaw = _motion(rpm, yaw_sign, order, lever)
             output.append({'time_s':row['time_s'],'wheel_rpm':rpm,
-                'vx_mm_s':(a+b+c+d)*scale*250,
-                'vy_mm_s':(a-b+c-d)*scale*250,
-                'yaw_rad_s':(-a+b+c-d)*scale/(4*LEVER_M)})
+                'vx_mm_s':sum(rpm)*scale*250,
+                'vy_mm_s':left*scale*1000,
+                'yaw_rad_s':yaw*scale})
             first=row
     return output
 
@@ -41,7 +62,7 @@ def steady_metrics(capture):
         rows=selected_rows(capture,p)
         stable=[r for r in rows if r['time_s']>=rows[0]['time_s']+3]
         if len(stable)<400:raise ValueError('Need >=8s stable observation after excluding 3s startup')
-        bins=intervals(stable)
+        bins=intervals(stable,**_geometry(capture))
         means=[count_speed(stable[0],stable[-1],ch) for ch in range(4)]
         wheels=[]
         for ch in range(4):
@@ -80,9 +101,9 @@ def pulse_metrics(capture):
                   p['first_frame_index']<=r['frame_index']<=stop['last_frame_index']]
         zero=next(r for r in all_rows if r['mode']==0 and not any(r['target']))
         final=all_rows[-1]
-        coast=body_delta(zero,final)
+        coast=body_delta(zero,final,**_geometry(capture))
         active=[r for r in all_rows if r['frame_index']<zero['frame_index']]
-        bins=intervals(active)
+        bins=intervals(active,**_geometry(capture))
         peak=max((sign*b['vx_mm_s'] for b in bins),default=0)
         travel=sign*p['encoder_motion_after_STOP']['body_dx_m']*1000
         nominal=abs(p['vx_mm_s'])*p['requested_seconds']

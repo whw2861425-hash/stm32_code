@@ -1,0 +1,2627 @@
+{
+  "url": "http://127.0.0.1:8090/planner",
+  "http": [
+    {
+      "route": "motion",
+      "body": {
+        "mode": "continuous",
+        "speed_mm_s": 80,
+        "sweep": false
+      },
+      "response": {
+        "error": null,
+        "ok": true,
+        "status": {
+          "capture_available": false,
+          "control": {
+            "dist_m": 0.0,
+            "heading_err_deg": 0.0,
+            "lookahead_m": 0.22,
+            "omega_mrad_s": 0,
+            "right_mm_s": 0,
+            "v_mm_s": 0
+          },
+          "control_active": true,
+          "index": 0,
+          "message": "电脑串口直连，等待确认地图起点和车头",
+          "motion": {
+            "arrive_radius_m": 0.02,
+            "mode": "continuous",
+            "speed_mm_s": 80,
+            "sweep": false,
+            "sweep_count": 0,
+            "sweep_step_deg": 30
+          },
+          "passed": 0,
+          "phase": "idle",
+          "pose": {
+            "x": 0.0,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          "pose_age_ms": 16,
+          "pose_valid": false,
+          "sent": 1999,
+          "serial_navigation": {
+            "anchor_pending": false,
+            "anchor_ready": false,
+            "anchor_yaw_deg": null,
+            "can_anchor": true,
+            "connected": true,
+            "crc_errors": 0,
+            "faults": 0,
+            "gyro_yaw_mrad_s": 0,
+            "imu_flags": 457,
+            "reason": "等待 STM32 导航状态帧"
+          },
+          "shot": {
+            "count": 0,
+            "dir": "",
+            "enabled": false,
+            "interval_m": 1.0,
+            "odometer_m": 0.0
+          },
+          "state": "none",
+          "target": null,
+          "target_addr": "COM3:921600",
+          "track": {
+            "count": 0,
+            "errors": 0,
+            "session": ""
+          },
+          "udp_errors": 0,
+          "waypoints": []
+        }
+      }
+    },
+    {
+      "route": "load",
+      "body": {
+        "waypoints": [
+          {
+            "x": 0.65,
+            "y": 0.5
+          }
+        ]
+      },
+      "response": {
+        "error": null,
+        "ok": true,
+        "status": {
+          "capture_available": false,
+          "control": {
+            "dist_m": 0.0,
+            "heading_err_deg": 0.0,
+            "lookahead_m": 0.22,
+            "omega_mrad_s": 0,
+            "right_mm_s": 0,
+            "v_mm_s": 0
+          },
+          "control_active": true,
+          "index": 0,
+          "message": "任务已载入，可以开始巡航",
+          "motion": {
+            "arrive_radius_m": 0.02,
+            "mode": "continuous",
+            "speed_mm_s": 80,
+            "sweep": false,
+            "sweep_count": 0,
+            "sweep_step_deg": 30
+          },
+          "passed": 0,
+          "phase": "idle",
+          "pose": {
+            "x": 0.0,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          "pose_age_ms": 0,
+          "pose_valid": false,
+          "sent": 2000,
+          "serial_navigation": {
+            "anchor_pending": false,
+            "anchor_ready": false,
+            "anchor_yaw_deg": null,
+            "can_anchor": true,
+            "connected": true,
+            "crc_errors": 0,
+            "faults": 0,
+            "gyro_yaw_mrad_s": 0,
+            "imu_flags": 457,
+            "reason": "等待 STM32 导航状态帧"
+          },
+          "shot": {
+            "count": 0,
+            "dir": "",
+            "enabled": false,
+            "interval_m": 1.0,
+            "odometer_m": 0.0
+          },
+          "state": "loaded",
+          "target": {
+            "cam": null,
+            "claw": null,
+            "gimbal": null,
+            "x": 0.65,
+            "y": 0.5
+          },
+          "target_addr": "COM3:921600",
+          "track": {
+            "count": 0,
+            "errors": 0,
+            "session": ""
+          },
+          "udp_errors": 0,
+          "waypoints": [
+            {
+              "cam": null,
+              "claw": null,
+              "gimbal": null,
+              "x": 0.65,
+              "y": 0.5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "route": "start",
+      "body": {},
+      "response": {
+        "error": "等待有效位姿和控制授权",
+        "ok": false,
+        "status": {
+          "capture_available": false,
+          "control": {
+            "dist_m": 0.0,
+            "heading_err_deg": 0.0,
+            "lookahead_m": 0.22,
+            "omega_mrad_s": 0,
+            "right_mm_s": 0,
+            "v_mm_s": 0
+          },
+          "control_active": true,
+          "index": 0,
+          "message": "任务已载入，可以开始巡航",
+          "motion": {
+            "arrive_radius_m": 0.02,
+            "mode": "continuous",
+            "speed_mm_s": 80,
+            "sweep": false,
+            "sweep_count": 0,
+            "sweep_step_deg": 30
+          },
+          "passed": 0,
+          "phase": "idle",
+          "pose": {
+            "x": 0.0,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          "pose_age_ms": 0,
+          "pose_valid": false,
+          "sent": 2000,
+          "serial_navigation": {
+            "anchor_pending": false,
+            "anchor_ready": false,
+            "anchor_yaw_deg": null,
+            "can_anchor": true,
+            "connected": true,
+            "crc_errors": 0,
+            "faults": 0,
+            "gyro_yaw_mrad_s": 0,
+            "imu_flags": 457,
+            "reason": "等待 STM32 导航状态帧"
+          },
+          "shot": {
+            "count": 0,
+            "dir": "",
+            "enabled": false,
+            "interval_m": 1.0,
+            "odometer_m": 0.0
+          },
+          "state": "loaded",
+          "target": {
+            "cam": null,
+            "claw": null,
+            "gimbal": null,
+            "x": 0.65,
+            "y": 0.5
+          },
+          "target_addr": "COM3:921600",
+          "track": {
+            "count": 0,
+            "errors": 0,
+            "session": ""
+          },
+          "udp_errors": 0,
+          "waypoints": [
+            {
+              "cam": null,
+              "claw": null,
+              "gimbal": null,
+              "x": 0.65,
+              "y": 0.5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "route": "start_pose",
+      "body": {
+        "x": 0.5,
+        "y": 0.5,
+        "yaw_deg": 0
+      },
+      "response": {
+        "error": null,
+        "ok": true,
+        "status": {
+          "capture_available": false,
+          "control": {
+            "dist_m": 0.0,
+            "heading_err_deg": 0.0,
+            "lookahead_m": 0.22,
+            "omega_mrad_s": 0,
+            "right_mm_s": 0,
+            "v_mm_s": 0
+          },
+          "control_active": true,
+          "index": 0,
+          "message": "任务已载入，可以开始巡航",
+          "motion": {
+            "arrive_radius_m": 0.02,
+            "mode": "continuous",
+            "speed_mm_s": 80,
+            "sweep": false,
+            "sweep_count": 0,
+            "sweep_step_deg": 30
+          },
+          "passed": 0,
+          "phase": "idle",
+          "pose": {
+            "x": 0.0,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          "pose_age_ms": 16,
+          "pose_valid": false,
+          "sent": 2001,
+          "serial_navigation": {
+            "anchor_pending": true,
+            "anchor_ready": false,
+            "anchor_yaw_deg": null,
+            "can_anchor": false,
+            "connected": true,
+            "crc_errors": 0,
+            "faults": 0,
+            "gyro_yaw_mrad_s": 0,
+            "imu_flags": 457,
+            "reason": "等待 STM32 确认起点与车头"
+          },
+          "shot": {
+            "count": 0,
+            "dir": "",
+            "enabled": false,
+            "interval_m": 1.0,
+            "odometer_m": 0.0
+          },
+          "state": "loaded",
+          "target": {
+            "cam": null,
+            "claw": null,
+            "gimbal": null,
+            "x": 0.65,
+            "y": 0.5
+          },
+          "target_addr": "COM3:921600",
+          "track": {
+            "count": 0,
+            "errors": 0,
+            "session": ""
+          },
+          "udp_errors": 0,
+          "waypoints": [
+            {
+              "cam": null,
+              "claw": null,
+              "gimbal": null,
+              "x": 0.65,
+              "y": 0.5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "route": "start",
+      "body": {},
+      "response": {
+        "error": null,
+        "ok": true,
+        "status": {
+          "capture_available": false,
+          "control": {
+            "dist_m": 0.0,
+            "heading_err_deg": 0.0,
+            "lookahead_m": 0.22,
+            "omega_mrad_s": 0,
+            "right_mm_s": 0,
+            "v_mm_s": 0
+          },
+          "control_active": true,
+          "index": 0,
+          "message": "保持定向时的车头朝向，开始定点导航",
+          "motion": {
+            "arrive_radius_m": 0.02,
+            "mode": "continuous",
+            "speed_mm_s": 80,
+            "sweep": false,
+            "sweep_count": 0,
+            "sweep_step_deg": 30
+          },
+          "passed": 0,
+          "phase": "drive",
+          "pose": {
+            "odom_flags": 457,
+            "omega": 0.0,
+            "reference_yaw": 0.0,
+            "speed_mm_s": 0.0,
+            "stamp": 751890,
+            "x": 0.5,
+            "y": 0.5,
+            "yaw": 0.0
+          },
+          "pose_age_ms": 14,
+          "pose_valid": true,
+          "sent": 2002,
+          "serial_navigation": {
+            "anchor_pending": false,
+            "anchor_ready": true,
+            "anchor_yaw_deg": 0.0,
+            "can_anchor": true,
+            "connected": true,
+            "crc_errors": 0,
+            "faults": 0,
+            "gyro_yaw_mrad_s": 0,
+            "imu_flags": 457,
+            "reason": "地图起点与车头已确认"
+          },
+          "shot": {
+            "count": 0,
+            "dir": "",
+            "enabled": false,
+            "interval_m": 1.0,
+            "odometer_m": 0.0
+          },
+          "state": "cruising",
+          "target": {
+            "cam": null,
+            "claw": null,
+            "gimbal": null,
+            "x": 0.65,
+            "y": 0.5
+          },
+          "target_addr": "COM3:921600",
+          "track": {
+            "count": 1,
+            "errors": 0,
+            "session": "20261116_191638_071717"
+          },
+          "udp_errors": 0,
+          "waypoints": [
+            {
+              "cam": null,
+              "claw": null,
+              "gimbal": null,
+              "x": 0.65,
+              "y": 0.5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "route": "reset",
+      "body": {},
+      "response": {
+        "error": null,
+        "ok": true,
+        "status": {
+          "capture_available": false,
+          "control": {
+            "dist_m": 0.0,
+            "heading_err_deg": 0.4,
+            "lookahead_m": 0.22,
+            "omega_mrad_s": 0,
+            "right_mm_s": 0,
+            "v_mm_s": 0
+          },
+          "control_active": true,
+          "index": 0,
+          "message": "等待载入任务",
+          "motion": {
+            "arrive_radius_m": 0.02,
+            "mode": "continuous",
+            "speed_mm_s": 80,
+            "sweep": false,
+            "sweep_count": 0,
+            "sweep_step_deg": 30
+          },
+          "passed": 0,
+          "phase": "idle",
+          "pose": {
+            "odom_flags": 457,
+            "omega": 0.0,
+            "reference_yaw": 0.0,
+            "speed_mm_s": 0.0,
+            "stamp": 756510,
+            "x": 0.6312436292932341,
+            "y": 0.5003313154692296,
+            "yaw": 0.04974188368183839
+          },
+          "pose_age_ms": 16,
+          "pose_valid": false,
+          "sent": 2102,
+          "serial_navigation": {
+            "anchor_pending": false,
+            "anchor_ready": false,
+            "anchor_yaw_deg": null,
+            "can_anchor": true,
+            "connected": true,
+            "crc_errors": 0,
+            "faults": 0,
+            "gyro_yaw_mrad_s": 0,
+            "imu_flags": 457,
+            "reason": "等待重新确认地图起点与车头朝向"
+          },
+          "shot": {
+            "count": 0,
+            "dir": "",
+            "enabled": false,
+            "interval_m": 1.0,
+            "odometer_m": 0.0
+          },
+          "state": "none",
+          "target": null,
+          "target_addr": "COM3:921600",
+          "track": {
+            "count": 22,
+            "errors": 0,
+            "session": "20261116_191638_071717"
+          },
+          "udp_errors": 0,
+          "waypoints": []
+        }
+      }
+    },
+    {
+      "route": "motion",
+      "body": {
+        "mode": "stop_act",
+        "speed_mm_s": 120,
+        "sweep": false
+      },
+      "response": {
+        "error": null,
+        "ok": true,
+        "status": {
+          "capture_available": false,
+          "control": {
+            "dist_m": 0.0,
+            "heading_err_deg": 0.4,
+            "lookahead_m": 0.22,
+            "omega_mrad_s": 0,
+            "right_mm_s": 0,
+            "v_mm_s": 0
+          },
+          "control_active": true,
+          "index": 0,
+          "message": "等待载入任务",
+          "motion": {
+            "arrive_radius_m": 0.02,
+            "mode": "stop_act",
+            "speed_mm_s": 120,
+            "sweep": false,
+            "sweep_count": 0,
+            "sweep_step_deg": 30
+          },
+          "passed": 0,
+          "phase": "idle",
+          "pose": {
+            "odom_flags": 457,
+            "omega": 0.0,
+            "reference_yaw": 0.0,
+            "speed_mm_s": 0.0,
+            "stamp": 756510,
+            "x": 0.6312436292932341,
+            "y": 0.5003313154692296,
+            "yaw": 0.04974188368183839
+          },
+          "pose_age_ms": 16,
+          "pose_valid": false,
+          "sent": 2102,
+          "serial_navigation": {
+            "anchor_pending": false,
+            "anchor_ready": false,
+            "anchor_yaw_deg": null,
+            "can_anchor": true,
+            "connected": true,
+            "crc_errors": 0,
+            "faults": 0,
+            "gyro_yaw_mrad_s": 0,
+            "imu_flags": 457,
+            "reason": "等待重新确认地图起点与车头朝向"
+          },
+          "shot": {
+            "count": 0,
+            "dir": "",
+            "enabled": false,
+            "interval_m": 1.0,
+            "odometer_m": 0.0
+          },
+          "state": "none",
+          "target": null,
+          "target_addr": "COM3:921600",
+          "track": {
+            "count": 22,
+            "errors": 0,
+            "session": "20261116_191638_071717"
+          },
+          "udp_errors": 0,
+          "waypoints": []
+        }
+      }
+    }
+  ],
+  "samples": [
+    {
+      "t_s": 0.03099999999994907,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 457,
+        "omega": 0.0,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 0.0,
+        "stamp": 751930,
+        "x": 0.5,
+        "y": 0.5,
+        "yaw": 0.0
+      },
+      "control": {
+        "dist_m": 0.0,
+        "heading_err_deg": 0.0,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 0
+      }
+    },
+    {
+      "t_s": 0.07799999999997453,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": 0.0,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 0.0,
+        "stamp": 751970,
+        "x": 0.5,
+        "y": 0.5,
+        "yaw": 0.0
+      },
+      "control": {
+        "dist_m": 0.15,
+        "heading_err_deg": 0.0,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 12
+      }
+    },
+    {
+      "t_s": 0.11000000000012733,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": 0.0,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 0.0,
+        "stamp": 751990,
+        "x": 0.5,
+        "y": 0.5,
+        "yaw": 0.0
+      },
+      "control": {
+        "dist_m": 0.15,
+        "heading_err_deg": 0.0,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 24
+      }
+    },
+    {
+      "t_s": 0.15599999999994907,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": 0.002,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 24.041630560342615,
+        "stamp": 752050,
+        "x": 0.50099829120239,
+        "y": 0.49994156477748175,
+        "yaw": 0.0
+      },
+      "control": {
+        "dist_m": 0.15,
+        "heading_err_deg": 0.0,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 35
+      }
+    },
+    {
+      "t_s": 0.20299999999997453,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": 0.003,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 25.45584412271571,
+        "stamp": 752090,
+        "x": 0.50099829120239,
+        "y": 0.49994156477748175,
+        "yaw": 0.00017453292519943597
+      },
+      "control": {
+        "dist_m": 0.149,
+        "heading_err_deg": 0.0,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 47
+      }
+    },
+    {
+      "t_s": 0.25,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": 0.0,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 0.0,
+        "stamp": 752130,
+        "x": 0.5010567264249083,
+        "y": 0.5009398559798718,
+        "yaw": 0.00017453292519943597
+      },
+      "control": {
+        "dist_m": 0.149,
+        "heading_err_deg": -0.0,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 59
+      }
+    },
+    {
+      "t_s": 0.28099999999994907,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": 0.002,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 26.40075756488817,
+        "stamp": 752170,
+        "x": 0.5021134528498165,
+        "y": 0.5018797119597435,
+        "yaw": 0.00017453292519943597
+      },
+      "control": {
+        "dist_m": 0.149,
+        "heading_err_deg": -0.0,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 59
+      }
+    },
+    {
+      "t_s": 0.31300000000010186,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": 0.002,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 26.248809496813376,
+        "stamp": 752210,
+        "x": 0.5021134528498165,
+        "y": 0.5018797119597435,
+        "yaw": 0.00034906585039887195
+      },
+      "control": {
+        "dist_m": 0.148,
+        "heading_err_deg": -0.0,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 1,
+        "v_mm_s": 70
+      }
+    },
+    {
+      "t_s": 0.36000000000012733,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": 0.008,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 11.661903789690601,
+        "stamp": 752250,
+        "x": 0.5031117440522065,
+        "y": 0.5018212767372252,
+        "yaw": 0.000698131700797737
+      },
+      "control": {
+        "dist_m": 0.148,
+        "heading_err_deg": -0.0,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 0.40599999999994907,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": 0.026,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 41.617304093369626,
+        "stamp": 752290,
+        "x": 0.5031117440522065,
+        "y": 0.5018212767372252,
+        "yaw": 0.002094395102393204
+      },
+      "control": {
+        "dist_m": 0.147,
+        "heading_err_deg": -0.1,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 0.42200000000002547,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": 0.053,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 61.773780845922005,
+        "stamp": 752330,
+        "x": 0.5050498912344682,
+        "y": 0.5007061150897988,
+        "yaw": 0.004712388980384688
+      },
+      "control": {
+        "dist_m": 0.146,
+        "heading_err_deg": -0.2,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 0.45299999999997453,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": 0.076,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 39.05124837953327,
+        "stamp": 752350,
+        "x": 0.5060481824368581,
+        "y": 0.5006476798672805,
+        "yaw": 0.006806784082777892
+      },
+      "control": {
+        "dist_m": 0.146,
+        "heading_err_deg": -0.2,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 0.48500000000012733,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": 0.09,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 38.62641583165593,
+        "stamp": 752370,
+        "x": 0.5070464736392482,
+        "y": 0.5005892446447623,
+        "yaw": 0.009075712110370518
+      },
+      "control": {
+        "dist_m": 0.144,
+        "heading_err_deg": -0.4,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": -46,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 0.5160000000000764,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": 0.077,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 62.03224967708329,
+        "stamp": 752410,
+        "x": 0.5090430560440281,
+        "y": 0.5004723741997258,
+        "yaw": 0.011693705988362002
+      },
+      "control": {
+        "dist_m": 0.144,
+        "heading_err_deg": -0.4,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": -46,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 0.5470000000000255,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": 0.054,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 69.05070600652827,
+        "stamp": 752430,
+        "x": 0.5100413472464181,
+        "y": 0.5004139389772075,
+        "yaw": 0.01221730476396031
+      },
+      "control": {
+        "dist_m": 0.141,
+        "heading_err_deg": -0.7,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": -57,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 0.5779999999999745,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": 0.014,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 71.06335201775947,
+        "stamp": 752470,
+        "x": 0.5120379296511981,
+        "y": 0.500297068532171,
+        "yaw": 0.011868238913561452
+      },
+      "control": {
+        "dist_m": 0.139,
+        "heading_err_deg": -0.7,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": -42,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 0.5940000000000509,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.001,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 72.02777242147643,
+        "stamp": 752490,
+        "x": 0.514034512055978,
+        "y": 0.5001801980871345,
+        "yaw": 0.01151917306316258
+      },
+      "control": {
+        "dist_m": 0.139,
+        "heading_err_deg": -0.7,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": -42,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 0.6410000000000764,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": 0.002,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 83.02409288875127,
+        "stamp": 752530,
+        "x": 0.517029385663148,
+        "y": 0.5000048924195798,
+        "yaw": 0.01151917306316258
+      },
+      "control": {
+        "dist_m": 0.135,
+        "heading_err_deg": -0.7,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": -25,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 0.6880000000001019,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.01,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 84.02380615040002,
+        "stamp": 752570,
+        "x": 0.5200242592703179,
+        "y": 0.49982958675202505,
+        "yaw": 0.010995574287564272
+      },
+      "control": {
+        "dist_m": 0.131,
+        "heading_err_deg": -0.7,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": -23,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 0.7029999999999745,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": -0.015,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 84.09518416651456,
+        "stamp": 752610,
+        "x": 0.5240758593023962,
+        "y": 0.5005941370643421,
+        "yaw": 0.01012290966156712
+      },
+      "control": {
+        "dist_m": 0.128,
+        "heading_err_deg": -0.6,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": -14,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 0.7660000000000764,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": -0.012,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 86.00581375697809,
+        "stamp": 752650,
+        "x": 0.5270707329095661,
+        "y": 0.5004188313967873,
+        "yaw": 0.009773843811168248
+      },
+      "control": {
+        "dist_m": 0.125,
+        "heading_err_deg": -0.6,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": -14,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 0.8130000000001019,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": 0.006,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 78.10249675906654,
+        "stamp": 752710,
+        "x": 0.532062188921516,
+        "y": 0.5001266552841961,
+        "yaw": 0.010297442586766542
+      },
+      "control": {
+        "dist_m": 0.12,
+        "heading_err_deg": -0.6,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": -23,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 0.8600000000001273,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.012,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 84.02380615040002,
+        "stamp": 752750,
+        "x": 0.535057062528686,
+        "y": 0.49995134961664134,
+        "yaw": 0.009599310885968812
+      },
+      "control": {
+        "dist_m": 0.116,
+        "heading_err_deg": -0.6,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": -23,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 0.875,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": -0.023,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 84.1486779456457,
+        "stamp": 752770,
+        "x": 0.537053644933466,
+        "y": 0.49983447917160484,
+        "yaw": 0.008901179185171082
+      },
+      "control": {
+        "dist_m": 0.116,
+        "heading_err_deg": -0.6,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": -23,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 0.9220000000000255,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.018,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 83.0,
+        "stamp": 752810,
+        "x": 0.5401069537631542,
+        "y": 0.5006574647064401,
+        "yaw": 0.008028514559173916
+      },
+      "control": {
+        "dist_m": 0.113,
+        "heading_err_deg": -0.5,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": -9,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 0.9380000000001019,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.012,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 85.00588214941364,
+        "stamp": 752830,
+        "x": 0.5421035361679342,
+        "y": 0.5005405942614036,
+        "yaw": 0.008028514559173916
+      },
+      "control": {
+        "dist_m": 0.108,
+        "heading_err_deg": -0.5,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": -12,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 0.9850000000001273,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.013,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 86.0,
+        "stamp": 752870,
+        "x": 0.5450984097751042,
+        "y": 0.5003652885938489,
+        "yaw": 0.007504915783575622
+      },
+      "control": {
+        "dist_m": 0.105,
+        "heading_err_deg": -0.4,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": -10,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 1.030999999999949,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.013,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 86.0,
+        "stamp": 752910,
+        "x": 0.549091574584664,
+        "y": 0.5001315477037759,
+        "yaw": 0.006981317007977314
+      },
+      "control": {
+        "dist_m": 0.101,
+        "heading_err_deg": -0.4,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": -9,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 1.0470000000000255,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.007,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 82.00609733428362,
+        "stamp": 752950,
+        "x": 0.552086448191834,
+        "y": 0.49995624203622113,
+        "yaw": 0.006806784082777892
+      },
+      "control": {
+        "dist_m": 0.101,
+        "heading_err_deg": -0.4,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": -9,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 1.0779999999999745,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.003,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 80.05623023850174,
+        "stamp": 752970,
+        "x": 0.5541414658191322,
+        "y": 0.5008376627935747,
+        "yaw": 0.006806784082777892
+      },
+      "control": {
+        "dist_m": 0.096,
+        "heading_err_deg": -0.4,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": -13,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 1.125,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": -0.029,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 78.00640999302557,
+        "stamp": 753010,
+        "x": 0.5571363394263021,
+        "y": 0.5006623571260199,
+        "yaw": 0.005235987755982996
+      },
+      "control": {
+        "dist_m": 0.093,
+        "heading_err_deg": -0.3,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 1,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 1.1410000000000764,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.034,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 81.02468759581859,
+        "stamp": 753030,
+        "x": 0.5581346306286921,
+        "y": 0.5006039219035017,
+        "yaw": 0.004537856055185252
+      },
+      "control": {
+        "dist_m": 0.093,
+        "heading_err_deg": -0.3,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 1,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 1.1720000000000255,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": -0.033,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 80.0,
+        "stamp": 753070,
+        "x": 0.5621277954382521,
+        "y": 0.5003701810134287,
+        "yaw": 0.003316125578789228
+      },
+      "control": {
+        "dist_m": 0.088,
+        "heading_err_deg": -0.2,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 1.219000000000051,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.014,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 77.02596964660685,
+        "stamp": 753110,
+        "x": 0.565122669045422,
+        "y": 0.5001948753458739,
+        "yaw": 0.003141592653589792
+      },
+      "control": {
+        "dist_m": 0.085,
+        "heading_err_deg": -0.2,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 1.2660000000000764,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.004,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 81.0,
+        "stamp": 753150,
+        "x": 0.568117542652592,
+        "y": 0.5000195696783192,
+        "yaw": 0.003141592653589792
+      },
+      "control": {
+        "dist_m": 0.082,
+        "heading_err_deg": -0.2,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 1.280999999999949,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.006,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 81.0,
+        "stamp": 753170,
+        "x": 0.5701141250573719,
+        "y": 0.49990269923328273,
+        "yaw": 0.002967059728390363
+      },
+      "control": {
+        "dist_m": 0.082,
+        "heading_err_deg": -0.2,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 1.3279999999999745,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.014,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 81.02468759581859,
+        "stamp": 753210,
+        "x": 0.5731089986645419,
+        "y": 0.499727393565728,
+        "yaw": 0.002094395102393204
+      },
+      "control": {
+        "dist_m": 0.077,
+        "heading_err_deg": -0.1,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 1.375,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": 0.007,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 81.15417426109393,
+        "stamp": 753270,
+        "x": 0.5781588898990101,
+        "y": 0.5004335086555267,
+        "yaw": 0.003316125578789228
+      },
+      "control": {
+        "dist_m": 0.074,
+        "heading_err_deg": -0.2,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 1.4220000000000255,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": -0.026,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 79.00632886041473,
+        "stamp": 753310,
+        "x": 0.58115376350618,
+        "y": 0.500258202987972,
+        "yaw": 0.001570796326794896
+      },
+      "control": {
+        "dist_m": 0.071,
+        "heading_err_deg": -0.1,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 1.4380000000001019,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.033,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 77.0,
+        "stamp": 753330,
+        "x": 0.58215205470857,
+        "y": 0.5001997677654537,
+        "yaw": 0.000523598775598301
+      },
+      "control": {
+        "dist_m": 0.071,
+        "heading_err_deg": -0.1,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 1,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 1.4850000000001273,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.025,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 77.00649323271382,
+        "stamp": 753370,
+        "x": 0.58514692831574,
+        "y": 0.500024462097899,
+        "yaw": -0.000349065850398865
+      },
+      "control": {
+        "dist_m": 0.066,
+        "heading_err_deg": 0.0,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 1.5,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.014,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 76.02631123499285,
+        "stamp": 753390,
+        "x": 0.58714351072052,
+        "y": 0.4999075916528625,
+        "yaw": -0.00017453292519943597
+      },
+      "control": {
+        "dist_m": 0.063,
+        "heading_err_deg": 0.0,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 1.5470000000000255,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": 0.0,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 80.00624975587844,
+        "stamp": 753430,
+        "x": 0.59013838432769,
+        "y": 0.4997322859853078,
+        "yaw": 0.00017453292519943597
+      },
+      "control": {
+        "dist_m": 0.06,
+        "heading_err_deg": -0.0,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 1.5630000000001019,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.012,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 79.0,
+        "stamp": 753470,
+        "x": 0.5931916931573781,
+        "y": 0.500555271520143,
+        "yaw": -0.000349065850398865
+      },
+      "control": {
+        "dist_m": 0.06,
+        "heading_err_deg": -0.0,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 80
+      }
+    },
+    {
+      "t_s": 1.594000000000051,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": -0.012,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 81.02468759581859,
+        "stamp": 753490,
+        "x": 0.595188275562158,
+        "y": 0.5004384010751065,
+        "yaw": -0.00069813170079773
+      },
+      "control": {
+        "dist_m": 0.055,
+        "heading_err_deg": 0.0,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 1,
+        "v_mm_s": 76
+      }
+    },
+    {
+      "t_s": 1.6410000000000764,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": 0.003,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 85.14693182963201,
+        "stamp": 753530,
+        "x": 0.598183149169328,
+        "y": 0.5002630954075518,
+        "yaw": -0.00017453292519943597
+      },
+      "control": {
+        "dist_m": 0.052,
+        "heading_err_deg": 0.0,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 71
+      }
+    },
+    {
+      "t_s": 1.6880000000001019,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.008,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 83.05419917138447,
+        "stamp": 753570,
+        "x": 0.602176313978888,
+        "y": 0.5000293545174788,
+        "yaw": -0.000523598775598301
+      },
+      "control": {
+        "dist_m": 0.048,
+        "heading_err_deg": 0.0,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 64
+      }
+    },
+    {
+      "t_s": 1.7350000000001273,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.021,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 81.00617260431454,
+        "stamp": 753630,
+        "x": 0.606169478788448,
+        "y": 0.4997956136274058,
+        "yaw": -0.001919862177193754
+      },
+      "control": {
+        "dist_m": 0.048,
+        "heading_err_deg": 0.0,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 64
+      }
+    },
+    {
+      "t_s": 1.75,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.018,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 75.02666192761077,
+        "stamp": 753650,
+        "x": 0.6081660611932279,
+        "y": 0.4996787431823693,
+        "yaw": -0.002094395102393197
+      },
+      "control": {
+        "dist_m": 0.044,
+        "heading_err_deg": 0.1,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 58
+      }
+    },
+    {
+      "t_s": 1.780999999999949,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.012,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 76.00657866263946,
+        "stamp": 753670,
+        "x": 0.609164352395618,
+        "y": 0.4996203079598511,
+        "yaw": -0.002268928027592626
+      },
+      "control": {
+        "dist_m": 0.041,
+        "heading_err_deg": 0.1,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": -1,
+        "v_mm_s": 52
+      }
+    },
+    {
+      "t_s": 1.8130000000001019,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.007,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 70.0,
+        "stamp": 753710,
+        "x": 0.6121592260027878,
+        "y": 0.4994450022922963,
+        "yaw": -0.002268928027592626
+      },
+      "control": {
+        "dist_m": 0.041,
+        "heading_err_deg": 0.1,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": -1,
+        "v_mm_s": 52
+      }
+    },
+    {
+      "t_s": 1.8279999999999745,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": 0.0,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 71.06335201775947,
+        "stamp": 753730,
+        "x": 0.6132159524276961,
+        "y": 0.500384858272168,
+        "yaw": -0.002094395102393197
+      },
+      "control": {
+        "dist_m": 0.038,
+        "heading_err_deg": 0.1,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": -1,
+        "v_mm_s": 47
+      }
+    },
+    {
+      "t_s": 1.8600000000001273,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": 0.001,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 63.00793600809346,
+        "stamp": 753750,
+        "x": 0.6152125348324761,
+        "y": 0.5002679878271316,
+        "yaw": -0.002094395102393197
+      },
+      "control": {
+        "dist_m": 0.038,
+        "heading_err_deg": 0.1,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": -1,
+        "v_mm_s": 47
+      }
+    },
+    {
+      "t_s": 1.8910000000000764,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.009,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 60.03332407921454,
+        "stamp": 753790,
+        "x": 0.617209117237256,
+        "y": 0.5001511173820951,
+        "yaw": -0.002617993877991491
+      },
+      "control": {
+        "dist_m": 0.034,
+        "heading_err_deg": 0.1,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 40
+      }
+    },
+    {
+      "t_s": 1.9380000000001019,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": 0.003,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 48.0,
+        "stamp": 753850,
+        "x": 0.621202282046816,
+        "y": 0.49991737649202206,
+        "yaw": -0.002443460952792062
+      },
+      "control": {
+        "dist_m": 0.031,
+        "heading_err_deg": 0.2,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 35
+      }
+    },
+    {
+      "t_s": 1.969000000000051,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": -0.001,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 50.0,
+        "stamp": 753870,
+        "x": 0.622200573249206,
+        "y": 0.49985894126950386,
+        "yaw": -0.002617993877991491
+      },
+      "control": {
+        "dist_m": 0.029,
+        "heading_err_deg": 0.1,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 32
+      }
+    },
+    {
+      "t_s": 2.0,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": 0.003,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 54.037024344425184,
+        "stamp": 753890,
+        "x": 0.623198864451596,
+        "y": 0.4998005060469856,
+        "yaw": -0.002443460952792062
+      },
+      "control": {
+        "dist_m": 0.029,
+        "heading_err_deg": 0.1,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 32
+      }
+    },
+    {
+      "t_s": 2.030999999999949,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.011,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 44.0,
+        "stamp": 753930,
+        "x": 0.625195446856376,
+        "y": 0.4996836356019491,
+        "yaw": -0.002967059728390356
+      },
+      "control": {
+        "dist_m": 0.026,
+        "heading_err_deg": 0.1,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 27
+      }
+    },
+    {
+      "t_s": 2.063000000000102,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.009,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 30.59411708155671,
+        "stamp": 753950,
+        "x": 0.625195446856376,
+        "y": 0.4996836356019491,
+        "yaw": -0.003141592653589792
+      },
+      "control": {
+        "dist_m": 0.025,
+        "heading_err_deg": 0.2,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 25
+      }
+    },
+    {
+      "t_s": 2.094000000000051,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": -0.015,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 28.635642126552707,
+        "stamp": 753990,
+        "x": 0.6261937380587659,
+        "y": 0.49962520037943087,
+        "yaw": -0.004014257279586951
+      },
+      "control": {
+        "dist_m": 0.025,
+        "heading_err_deg": 0.2,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 25
+      }
+    },
+    {
+      "t_s": 2.1100000000001273,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": -0.012,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 28.0,
+        "stamp": 754010,
+        "x": 0.6271920292611559,
+        "y": 0.4995667651569126,
+        "yaw": -0.004188790204786394
+      },
+      "control": {
+        "dist_m": 0.024,
+        "heading_err_deg": 0.2,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 23
+      }
+    },
+    {
+      "t_s": 2.155999999999949,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": 0.001,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 25.632011235952593,
+        "stamp": 754050,
+        "x": 0.6282487556860641,
+        "y": 0.5005066211367843,
+        "yaw": -0.004188790204786394
+      },
+      "control": {
+        "dist_m": 0.023,
+        "heading_err_deg": 0.3,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": -1,
+        "v_mm_s": 22
+      }
+    },
+    {
+      "t_s": 2.2029999999999745,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": 0.029,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 22.47220505424423,
+        "stamp": 754110,
+        "x": 0.6292470468884541,
+        "y": 0.5004481859142661,
+        "yaw": -0.002268928027592626
+      },
+      "control": {
+        "dist_m": 0.021,
+        "heading_err_deg": 0.2,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 18
+      }
+    },
+    {
+      "t_s": 2.2350000000001273,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": 0.004,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 15.033296378372908,
+        "stamp": 754130,
+        "x": 0.6292470468884541,
+        "y": 0.5004481859142661,
+        "yaw": -0.002967059728390356
+      },
+      "control": {
+        "dist_m": 0.021,
+        "heading_err_deg": 0.2,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 18
+      }
+    },
+    {
+      "t_s": 2.25,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.003,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 25.0,
+        "stamp": 754150,
+        "x": 0.6302453380908442,
+        "y": 0.5003897506917478,
+        "yaw": -0.003316125578789221
+      },
+      "control": {
+        "dist_m": 0.021,
+        "heading_err_deg": 0.2,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 18
+      }
+    },
+    {
+      "t_s": 2.2970000000000255,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 3009,
+        "omega": -0.002,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 29.274562336608895,
+        "stamp": 754190,
+        "x": 0.6312436292932341,
+        "y": 0.5003313154692296,
+        "yaw": -0.003316125578789221
+      },
+      "control": {
+        "dist_m": 0.02,
+        "heading_err_deg": 0.2,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 0
+      }
+    },
+    {
+      "t_s": 2.344000000000051,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": 0.004,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 1.4142135623730951,
+        "stamp": 754250,
+        "x": 0.6312436292932341,
+        "y": 0.5003313154692296,
+        "yaw": -0.003490658503988657
+      },
+      "control": {
+        "dist_m": 0.019,
+        "heading_err_deg": 0.2,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 0
+      }
+    },
+    {
+      "t_s": 2.375,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": -0.002,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 0.0,
+        "stamp": 754270,
+        "x": 0.6312436292932341,
+        "y": 0.5003313154692296,
+        "yaw": -0.003665191429188086
+      },
+      "control": {
+        "dist_m": 0.019,
+        "heading_err_deg": 0.2,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 0
+      }
+    },
+    {
+      "t_s": 2.405999999999949,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": 0.0,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 0.0,
+        "stamp": 754290,
+        "x": 0.6312436292932341,
+        "y": 0.5003313154692296,
+        "yaw": -0.003665191429188086
+      },
+      "control": {
+        "dist_m": 0.019,
+        "heading_err_deg": 0.2,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 0
+      }
+    },
+    {
+      "t_s": 2.4220000000000255,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": -0.007,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 0.0,
+        "stamp": 754330,
+        "x": 0.6312436292932341,
+        "y": 0.5003313154692296,
+        "yaw": -0.004014257279586951
+      },
+      "control": {
+        "dist_m": 0.019,
+        "heading_err_deg": 0.2,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 0
+      }
+    },
+    {
+      "t_s": 2.469000000000051,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": -0.002,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 0.0,
+        "stamp": 754370,
+        "x": 0.6312436292932341,
+        "y": 0.5003313154692296,
+        "yaw": -0.004188790204786394
+      },
+      "control": {
+        "dist_m": 0.019,
+        "heading_err_deg": 0.2,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 0
+      }
+    },
+    {
+      "t_s": 2.5160000000000764,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": -0.001,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 0.0,
+        "stamp": 754410,
+        "x": 0.6312436292932341,
+        "y": 0.5003313154692296,
+        "yaw": -0.004537856055185259
+      },
+      "control": {
+        "dist_m": 0.019,
+        "heading_err_deg": 0.3,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 0
+      }
+    },
+    {
+      "t_s": 2.563000000000102,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": -0.001,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 0.0,
+        "stamp": 754470,
+        "x": 0.6312436292932341,
+        "y": 0.5003313154692296,
+        "yaw": -0.005235987755982989
+      },
+      "control": {
+        "dist_m": 0.019,
+        "heading_err_deg": 0.3,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 0
+      }
+    },
+    {
+      "t_s": 2.6100000000001273,
+      "phase": "drive",
+      "state": "cruising",
+      "pose": {
+        "odom_flags": 449,
+        "omega": -0.001,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 0.0,
+        "stamp": 754510,
+        "x": 0.6312436292932341,
+        "y": 0.5003313154692296,
+        "yaw": -0.005759586531581283
+      },
+      "control": {
+        "dist_m": 0.019,
+        "heading_err_deg": 0.3,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 0
+      }
+    },
+    {
+      "t_s": 2.655999999999949,
+      "phase": "done",
+      "state": "finished",
+      "pose": {
+        "odom_flags": 449,
+        "omega": 0.0,
+        "reference_yaw": 0.0,
+        "speed_mm_s": 0.0,
+        "stamp": 754550,
+        "x": 0.6312436292932341,
+        "y": 0.5003313154692296,
+        "yaw": -0.006283185307179584
+      },
+      "control": {
+        "dist_m": 0.0,
+        "heading_err_deg": 0.4,
+        "lookahead_m": 0.22,
+        "omega_mrad_s": 0,
+        "right_mm_s": 0,
+        "v_mm_s": 0
+      }
+    }
+  ],
+  "passed": true,
+  "start_pose": {
+    "x": 0.5,
+    "y": 0.5,
+    "yaw_deg": 0
+  },
+  "target": {
+    "x": 0.65,
+    "y": 0.5
+  },
+  "speed_limit_mm_s": 80,
+  "assets": {
+    "/planner": {
+      "status": 200,
+      "bytes": 6210
+    },
+    "/planner.js": {
+      "status": 200,
+      "bytes": 35124
+    },
+    "/planner.css": {
+      "status": 200,
+      "bytes": 7073
+    }
+  },
+  "initial_idle": {
+    "capture_available": false,
+    "control": {
+      "dist_m": 0.0,
+      "heading_err_deg": 0.0,
+      "lookahead_m": 0.22,
+      "omega_mrad_s": 0,
+      "right_mm_s": 0,
+      "v_mm_s": 0
+    },
+    "control_active": true,
+    "index": 0,
+    "message": "电脑串口直连，等待确认地图起点和车头",
+    "motion": {
+      "arrive_radius_m": 0.02,
+      "mode": "stop_act",
+      "speed_mm_s": 120,
+      "sweep": false,
+      "sweep_count": 0,
+      "sweep_step_deg": 30
+    },
+    "passed": 0,
+    "phase": "idle",
+    "pose": {
+      "x": 0.0,
+      "y": 0.0,
+      "yaw": 0.0
+    },
+    "pose_age_ms": 16,
+    "pose_valid": false,
+    "sent": 1999,
+    "serial_navigation": {
+      "anchor_pending": false,
+      "anchor_ready": false,
+      "anchor_yaw_deg": null,
+      "can_anchor": true,
+      "connected": true,
+      "crc_errors": 0,
+      "faults": 0,
+      "gyro_yaw_mrad_s": 0,
+      "imu_flags": 457,
+      "reason": "等待 STM32 导航状态帧"
+    },
+    "shot": {
+      "count": 0,
+      "dir": "",
+      "enabled": false,
+      "interval_m": 1.0,
+      "odometer_m": 0.0
+    },
+    "state": "none",
+    "target": null,
+    "target_addr": "COM3:921600",
+    "track": {
+      "count": 0,
+      "errors": 0,
+      "session": ""
+    },
+    "udp_errors": 0,
+    "waypoints": []
+  },
+  "finished": {
+    "capture_available": false,
+    "control": {
+      "dist_m": 0.0,
+      "heading_err_deg": 0.4,
+      "lookahead_m": 0.22,
+      "omega_mrad_s": 0,
+      "right_mm_s": 0,
+      "v_mm_s": 0
+    },
+    "control_active": true,
+    "index": 0,
+    "message": "任务完成",
+    "motion": {
+      "arrive_radius_m": 0.02,
+      "mode": "continuous",
+      "speed_mm_s": 80,
+      "sweep": false,
+      "sweep_count": 0,
+      "sweep_step_deg": 30
+    },
+    "passed": 1,
+    "phase": "done",
+    "pose": {
+      "odom_flags": 449,
+      "omega": 0.0,
+      "reference_yaw": 0.0,
+      "speed_mm_s": 0.0,
+      "stamp": 754550,
+      "x": 0.6312436292932341,
+      "y": 0.5003313154692296,
+      "yaw": -0.006283185307179584
+    },
+    "pose_age_ms": 14,
+    "pose_valid": true,
+    "sent": 2059,
+    "serial_navigation": {
+      "anchor_pending": false,
+      "anchor_ready": true,
+      "anchor_yaw_deg": 0.0,
+      "can_anchor": false,
+      "connected": true,
+      "crc_errors": 0,
+      "faults": 0,
+      "gyro_yaw_mrad_s": 0,
+      "imu_flags": 449,
+      "reason": "地图起点与车头已确认"
+    },
+    "shot": {
+      "count": 0,
+      "dir": "",
+      "enabled": false,
+      "interval_m": 1.0,
+      "odometer_m": 0.0
+    },
+    "state": "finished",
+    "target": {
+      "cam": null,
+      "claw": null,
+      "gimbal": null,
+      "x": 0.65,
+      "y": 0.5
+    },
+    "target_addr": "COM3:921600",
+    "track": {
+      "count": 22,
+      "errors": 0,
+      "session": "20261116_191638_071717"
+    },
+    "udp_errors": 0,
+    "waypoints": [
+      {
+        "cam": null,
+        "claw": null,
+        "gimbal": null,
+        "x": 0.65,
+        "y": 0.5
+      }
+    ]
+  },
+  "arrive_error_mm": 18.759296682705845,
+  "forward_mm": 131.24362929323408,
+  "arrival_yaw_deg": -0.3599999999999999,
+  "peak_yaw_deg": 0.7000000000000002,
+  "elapsed_s": 2.655999999999949,
+  "parked_with_anchor": {
+    "capture_available": false,
+    "control": {
+      "dist_m": 0.0,
+      "heading_err_deg": 0.4,
+      "lookahead_m": 0.22,
+      "omega_mrad_s": 0,
+      "right_mm_s": 0,
+      "v_mm_s": 0
+    },
+    "control_active": true,
+    "index": 0,
+    "message": "任务完成",
+    "motion": {
+      "arrive_radius_m": 0.02,
+      "mode": "continuous",
+      "speed_mm_s": 80,
+      "sweep": false,
+      "sweep_count": 0,
+      "sweep_step_deg": 30
+    },
+    "passed": 1,
+    "phase": "done",
+    "pose": {
+      "odom_flags": 457,
+      "omega": 0.0,
+      "reference_yaw": 0.0,
+      "speed_mm_s": 0.0,
+      "stamp": 756490,
+      "x": 0.6312436292932341,
+      "y": 0.5003313154692296,
+      "yaw": 0.04974188368183839
+    },
+    "pose_age_ms": 16,
+    "pose_valid": true,
+    "sent": 2100,
+    "serial_navigation": {
+      "anchor_pending": false,
+      "anchor_ready": true,
+      "anchor_yaw_deg": 0.0,
+      "can_anchor": true,
+      "connected": true,
+      "crc_errors": 0,
+      "faults": 0,
+      "gyro_yaw_mrad_s": 0,
+      "imu_flags": 457,
+      "reason": "地图起点与车头已确认"
+    },
+    "shot": {
+      "count": 0,
+      "dir": "",
+      "enabled": false,
+      "interval_m": 1.0,
+      "odometer_m": 0.0
+    },
+    "state": "finished",
+    "target": {
+      "cam": null,
+      "claw": null,
+      "gimbal": null,
+      "x": 0.65,
+      "y": 0.5
+    },
+    "target_addr": "COM3:921600",
+    "track": {
+      "count": 22,
+      "errors": 0,
+      "session": "20261116_191638_071717"
+    },
+    "udp_errors": 0,
+    "waypoints": [
+      {
+        "cam": null,
+        "claw": null,
+        "gimbal": null,
+        "x": 0.65,
+        "y": 0.5
+      }
+    ]
+  },
+  "track_events": [
+    "start",
+    "arrive_wp1",
+    "finish"
+  ],
+  "final_release": {
+    "capture_available": false,
+    "control": {
+      "dist_m": 0.0,
+      "heading_err_deg": 0.4,
+      "lookahead_m": 0.22,
+      "omega_mrad_s": 0,
+      "right_mm_s": 0,
+      "v_mm_s": 0
+    },
+    "control_active": true,
+    "index": 0,
+    "message": "等待载入任务",
+    "motion": {
+      "arrive_radius_m": 0.02,
+      "mode": "stop_act",
+      "speed_mm_s": 120,
+      "sweep": false,
+      "sweep_count": 0,
+      "sweep_step_deg": 30
+    },
+    "passed": 0,
+    "phase": "idle",
+    "pose": {
+      "odom_flags": 457,
+      "omega": 0.0,
+      "reference_yaw": 0.0,
+      "speed_mm_s": 0.0,
+      "stamp": 756510,
+      "x": 0.6312436292932341,
+      "y": 0.5003313154692296,
+      "yaw": 0.04974188368183839
+    },
+    "pose_age_ms": 14,
+    "pose_valid": false,
+    "sent": 2111,
+    "serial_navigation": {
+      "anchor_pending": false,
+      "anchor_ready": false,
+      "anchor_yaw_deg": null,
+      "can_anchor": true,
+      "connected": true,
+      "crc_errors": 0,
+      "faults": 0,
+      "gyro_yaw_mrad_s": 0,
+      "imu_flags": 457,
+      "reason": "等待重新确认地图起点与车头朝向"
+    },
+    "shot": {
+      "count": 0,
+      "dir": "",
+      "enabled": false,
+      "interval_m": 1.0,
+      "odometer_m": 0.0
+    },
+    "state": "none",
+    "target": null,
+    "target_addr": "COM3:921600",
+    "track": {
+      "count": 22,
+      "errors": 0,
+      "session": "20261116_191638_071717"
+    },
+    "udp_errors": 0,
+    "waypoints": []
+  }
+}

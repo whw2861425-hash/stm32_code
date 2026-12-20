@@ -1,0 +1,23 @@
+PROJECT INTEGRATION CHECK PASSED (400 MHz, 1kHz RTOS, 20kHz PWM, UART DMA, TIM7, sources, IRQ)
+test_editing_config_reaches_control_and_odometry (__main__.AppConfigTests.test_editing_config_reaches_control_and_odometry) ... ok
+test_parameter_definitions_have_one_owner (__main__.AppConfigTests.test_parameter_definitions_have_one_owner) ... ok
+test_regeneration_restores_parameters_and_is_idempotent (__main__.AppConfigTests.test_regeneration_restores_parameters_and_is_idempotent) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.980s
+
+OK
+test_acceptance_does_not_prove_return_path (__main__.LinkDiagnosisTests.test_acceptance_does_not_prove_return_path) ... ok
+test_counted_bytes_without_frames (__main__.LinkDiagnosisTests.test_counted_bytes_without_frames) ... ok
+test_error_storm_is_not_assigned_to_wiring (__main__.LinkDiagnosisTests.test_error_storm_is_not_assigned_to_wiring) ... ok
+test_parsed_rejected_commands (__main__.LinkDiagnosisTests.test_parsed_rejected_commands) ... ok
+test_silent_zero_counters_remain_undetermined (__main__.LinkDiagnosisTests.test_silent_zero_counters_remain_undetermined) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+Traceback (most recent call last):
+  File "C:\Users\whw\Desktop\32\TB6612\tests\test_pc_navigation.py", line 17, in <module>
+    from rescue_view.control import Command, crc16_modbus
+ModuleNotFoundError: No module named 'rescue_view'

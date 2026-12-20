@@ -1,0 +1,66 @@
+{
+  "time": "2026-11-22T17:18:24.598018+08:00",
+  "probe": "002700543400000B56315933",
+  "pins_in_switch_order": [
+    "PE13",
+    "PE12",
+    "PE14",
+    "PE15"
+  ],
+  "stable_transitions": [
+    {
+      "t": 0.157,
+      "mask": 0
+    },
+    {
+      "t": 25.375,
+      "mask": 2
+    },
+    {
+      "t": 33.391,
+      "mask": 0
+    },
+    {
+      "t": 34.672,
+      "mask": 4
+    },
+    {
+      "t": 41.0,
+      "mask": 0
+    }
+  ],
+  "raw_transitions": [
+    {
+      "t": 0.0,
+      "mask": 0
+    },
+    {
+      "t": 25.219,
+      "mask": 2
+    },
+    {
+      "t": 33.235,
+      "mask": 0
+    },
+    {
+      "t": 34.516,
+      "mask": 4
+    },
+    {
+      "t": 40.844,
+      "mask": 0
+    }
+  ],
+  "expected": [
+    0,
+    2,
+    0,
+    2,
+    0,
+    4,
+    0
+  ],
+  "passed": false,
+  "samples": 6852,
+  "error": "Retest did not capture the complete sequence"
+}

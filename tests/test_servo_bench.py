@@ -115,7 +115,7 @@ class ServoBenchChecks(unittest.TestCase):
             write=transmitted.append, flush=lambda: None))
         bench.motor_idle = lambda: None
         self.assertEqual(bench_module.SERVO_OUTPUTS[2],
-                         (bench_module.TIM16, 0x34, 8, 1))
+                         (bench_module.TIM2, 0x40, 11, 1))
         self.assertTrue(bench.output_is([1400, 1500, 1600]))
         self.assertFalse(bench.output_is([1400, 1500]))
         bench.request(2, 1500)

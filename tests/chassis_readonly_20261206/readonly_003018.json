@@ -1,0 +1,380 @@
+{
+  "timestamp": "2026-12-06T00:30:18",
+  "snap1": {
+    "probe_uid": "002700543400000B56315933",
+    "motor": {
+      "time_ms": 331441,
+      "mode": 0,
+      "faults": 4,
+      "fault_names": [
+        "TIMING"
+      ],
+      "fault_channels": 15,
+      "tim5_ccr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "wheels": [
+        {
+          "wheel": "A_FR",
+          "raw_count": 65517,
+          "delta": 0,
+          "total_count": -19,
+          "target_rpm": 0.0,
+          "raw_rpm": 0.0,
+          "filtered_rpm": 0.0,
+          "pwm_permille": 0
+        },
+        {
+          "wheel": "B_FL",
+          "raw_count": 65055,
+          "delta": 0,
+          "total_count": 481,
+          "target_rpm": 0.0,
+          "raw_rpm": 0.0,
+          "filtered_rpm": 0.0,
+          "pwm_permille": 0
+        },
+        {
+          "wheel": "C_RL",
+          "raw_count": 669,
+          "delta": 0,
+          "total_count": -669,
+          "target_rpm": 0.0,
+          "raw_rpm": 0.0,
+          "filtered_rpm": 0.0,
+          "pwm_permille": 0
+        },
+        {
+          "wheel": "D_RR",
+          "raw_count": 65370,
+          "delta": 0,
+          "total_count": -166,
+          "target_rpm": 0.0,
+          "raw_rpm": 0.0,
+          "filtered_rpm": -0.0,
+          "pwm_permille": 0
+        }
+      ]
+    },
+    "voltage": {
+      "adc_raw": 20883,
+      "voltage_mv": 11567,
+      "filtered_mv": 11580,
+      "filtered_v": 11.579,
+      "valid": 1,
+      "samples": 33147,
+      "errors": 0
+    },
+    "imu": {
+      "accel_g": [
+        0.9583,
+        0.0016,
+        0.153
+      ],
+      "accel_norm_g": 0.9704,
+      "gyro_deg_s": [
+        0.061,
+        -0.1221,
+        0.0
+      ],
+      "angle_deg": [
+        1.082,
+        -81.03,
+        155.374
+      ],
+      "quat_wxyz": [
+        0.1561,
+        0.6362,
+        -0.1315,
+        0.74402
+      ],
+      "mag_counts": [
+        -1,
+        -233,
+        -104
+      ],
+      "mag_temp_c": 32.41,
+      "accel_ms": 331457,
+      "gyro_ms": 331457,
+      "angle_ms": 331460,
+      "gyro_seq": 65626,
+      "angle_seq": 65647,
+      "epoch": 2,
+      "quat_ms": 331456,
+      "quat_seq": 65646,
+      "mag_ms": 331418,
+      "valid_mask": "0x1f",
+      "gyro_sat": 0,
+      "accel_sat": 0,
+      "rx_bytes": 3688879,
+      "rx_errors": 0
+    },
+    "odom": {
+      "x_m": -0.00079,
+      "y_m": -0.0017,
+      "yaw_deg": 86.3099,
+      "time_ms": 331450,
+      "valid": 1,
+      "distance_m": 0.01243,
+      "wheel_yaw_deg": 0.002,
+      "yaw_rate_deg_s": 0.0,
+      "gyro_bias_deg_s": -0.0066,
+      "gyro_yaw_rate_deg_s": 0.0,
+      "imu_age_ms": 4,
+      "flags": 457,
+      "flag_names": [
+        "IMU_USED",
+        "STATIONARY",
+        "BIAS_READY",
+        "GYRO_VALID",
+        "ATTITUDE_QUAT"
+      ],
+      "rejected_steps": 815,
+      "gyro_age_ms": 2
+    },
+    "gpio": {
+      "dip_mask": "0x0",
+      "pe8_mode": 1,
+      "pe8_idr": 0,
+      "pe8_odr": 0
+    },
+    "s288": {
+      "tx_count": 165732,
+      "rx_ok": 165558,
+      "crc_err": 0,
+      "uart_err": 0,
+      "fb_merror": 0,
+      "fb_temp": 67,
+      "fb_sensor": 48,
+      "fb_vol": 11.5,
+      "servo_deg": 0.02,
+      "target_deg": 150,
+      "fb_mode": 0,
+      "armed": 0,
+      "fault_latched": 0
+    },
+    "servo_applied_us": [
+      1125,
+      1150,
+      500
+    ],
+    "rpi": {
+      "online": 0,
+      "mode": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "tx_frames": 16574
+    },
+    "rtos": {
+      "sample_seq": 331471,
+      "completed_seq": 331471,
+      "overruns": 8,
+      "control_max_us": 4.135,
+      "latency_max_us": 3.547,
+      "stk_free_words": {
+        "ctrl": 705,
+        "comm": 484,
+        "svc": 146
+      }
+    }
+  },
+  "snap2": {
+    "probe_uid": "002700543400000B56315933",
+    "motor": {
+      "time_ms": 333895,
+      "mode": 0,
+      "faults": 4,
+      "fault_names": [
+        "TIMING"
+      ],
+      "fault_channels": 15,
+      "tim5_ccr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "wheels": [
+        {
+          "wheel": "A_FR",
+          "raw_count": 65517,
+          "delta": 0,
+          "total_count": -19,
+          "target_rpm": 0.0,
+          "raw_rpm": 0.0,
+          "filtered_rpm": 0.0,
+          "pwm_permille": 0
+        },
+        {
+          "wheel": "B_FL",
+          "raw_count": 65055,
+          "delta": 0,
+          "total_count": 481,
+          "target_rpm": 0.0,
+          "raw_rpm": 0.0,
+          "filtered_rpm": 0.0,
+          "pwm_permille": 0
+        },
+        {
+          "wheel": "C_RL",
+          "raw_count": 669,
+          "delta": 0,
+          "total_count": -669,
+          "target_rpm": 0.0,
+          "raw_rpm": 0.0,
+          "filtered_rpm": 0.0,
+          "pwm_permille": 0
+        },
+        {
+          "wheel": "D_RR",
+          "raw_count": 65370,
+          "delta": 0,
+          "total_count": -166,
+          "target_rpm": 0.0,
+          "raw_rpm": 0.0,
+          "filtered_rpm": -0.0,
+          "pwm_permille": 0
+        }
+      ]
+    },
+    "voltage": {
+      "adc_raw": 20922,
+      "voltage_mv": 11589,
+      "filtered_mv": 11581,
+      "filtered_v": 11.581,
+      "valid": 1,
+      "samples": 33392,
+      "errors": 0
+    },
+    "imu": {
+      "accel_g": [
+        0.9645,
+        -0.0006,
+        0.1459
+      ],
+      "accel_norm_g": 0.9754,
+      "gyro_deg_s": [
+        0.1221,
+        0.7935,
+        0.3052
+      ],
+      "angle_deg": [
+        1.219,
+        -81.035,
+        155.539
+      ],
+      "quat_wxyz": [
+        0.15424,
+        0.6366,
+        -0.12967,
+        0.74435
+      ],
+      "mag_counts": [
+        2,
+        -237,
+        -105
+      ],
+      "mag_temp_c": 32.45,
+      "accel_ms": 333919,
+      "gyro_ms": 333919,
+      "angle_ms": 333916,
+      "gyro_seq": 66114,
+      "angle_seq": 66134,
+      "epoch": 2,
+      "quat_ms": 333918,
+      "quat_seq": 66134,
+      "mag_ms": 333830,
+      "valid_mask": "0x1f",
+      "gyro_sat": 0,
+      "accel_sat": 0,
+      "rx_bytes": 3716231,
+      "rx_errors": 0
+    },
+    "odom": {
+      "x_m": -0.00079,
+      "y_m": -0.0017,
+      "yaw_deg": 86.3459,
+      "time_ms": 333910,
+      "valid": 1,
+      "distance_m": 0.01243,
+      "wheel_yaw_deg": 0.002,
+      "yaw_rate_deg_s": 0.2031,
+      "gyro_bias_deg_s": -0.0059,
+      "gyro_yaw_rate_deg_s": 0.0175,
+      "imu_age_ms": 2,
+      "flags": 449,
+      "flag_names": [
+        "IMU_USED",
+        "BIAS_READY",
+        "GYRO_VALID",
+        "ATTITUDE_QUAT"
+      ],
+      "rejected_steps": 826,
+      "gyro_age_ms": 1
+    },
+    "gpio": {
+      "dip_mask": "0x0",
+      "pe8_mode": 1,
+      "pe8_idr": 0,
+      "pe8_odr": 0
+    },
+    "s288": {
+      "tx_count": 166962,
+      "rx_ok": 166787,
+      "crc_err": 0,
+      "uart_err": 0,
+      "fb_merror": 0,
+      "fb_temp": 68,
+      "fb_sensor": 48,
+      "fb_vol": 11.5,
+      "servo_deg": 0.02,
+      "target_deg": 150,
+      "fb_mode": 0,
+      "armed": 0,
+      "fault_latched": 0
+    },
+    "servo_applied_us": [
+      1125,
+      1150,
+      500
+    ],
+    "rpi": {
+      "online": 0,
+      "mode": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "tx_frames": 16697
+    },
+    "rtos": {
+      "sample_seq": 333935,
+      "completed_seq": 333935,
+      "overruns": 10,
+      "control_max_us": 4.135,
+      "latency_max_us": 3.768,
+      "stk_free_words": {
+        "ctrl": 705,
+        "comm": 484,
+        "svc": 146
+      }
+    }
+  },
+  "delta_2s": {
+    "voltage_samples": 245,
+    "imu_rx_bytes": 27352,
+    "imu_gyro_seq": 488,
+    "imu_angle_seq": 487,
+    "imu_quat_seq": 488,
+    "yaw_drift_deg": 0.036,
+    "s288_rx_ok": 1229,
+    "rpi_tx_frames": 123,
+    "encoder_deltas": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

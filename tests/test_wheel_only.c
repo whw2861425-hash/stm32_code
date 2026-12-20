@@ -26,7 +26,7 @@ static void step(int a,int b,int c,int d)
   ++imu.angle_seq;++imu.gyro_seq;
   assert(FusedOdometry_Update(&f,&m,&imu,m.time_ms)==CHASSIS_OK);
   assert(f.feedback.pose.valid && f.feedback.flags==ODOM_IMU_DISABLED);
-  assert(f.feedback.imu_age_ms==UINT32_MAX && !f.imu_aligned);
+  assert(f.feedback.imu_age_ms==UINT32_MAX && !f.imu_source);
   assert(f.feedback.gyro_bias_rad_s==0 && !f.feedback.rejected_steps);
 }
 int main(void)
@@ -47,16 +47,16 @@ int main(void)
   assert(fabs(f.feedback.pose.x_m)<1e-12 && f.feedback.pose.yaw_rad==0);
   assert(fabs(f.feedback.distance_m-2000*tick)<1e-12);
   imu.angle_rad[2]=NAN;imu.gyro_rad_s[2]=INFINITY;
-  step(1000,-1000,1000,-1000);
+  step(-1000,1000,-1000,1000);
   assert(fabs(f.feedback.pose.y_m-1000*tick)<1e-12 && f.feedback.pose.yaw_rad==0);
   assert(fabs(f.feedback.distance_m-3000*tick)<1e-12);
   puts("WHEELONLY PASS 03 forward/reverse/sideways mileage ignores even fresh and nonfinite sensor data");
-  FusedOdometry_Reset(&f,&m);step(-1000,1000,1000,-1000);
+  FusedOdometry_Reset(&f,&m);step(-1000,-1000,1000,1000);
   double yaw=1000*tick/CHASSIS_YAW_LEVER_M;
   assert(f.feedback.distance_m==0 && fabs(f.feedback.pose.yaw_rad-yaw)<1e-12);
   assert(f.feedback.pose.yaw_rad==f.feedback.wheel_yaw_rad);
   puts("WHEELONLY PASS 04 yaw comes from wheel counts and in-place rotation adds no center mileage");
-  FusedOdometry_Reset(&f,&m);step(-500,1500,1500,-500);
+  FusedOdometry_Reset(&f,&m);step(-500,-500,1500,1500);
   double radius=CHASSIS_YAW_LEVER_M*.5;
   assert(fabs(f.feedback.pose.x_m-radius*sin(yaw))<1e-10);
   assert(fabs(f.feedback.pose.y_m-radius*(1-cos(yaw)))<1e-10);

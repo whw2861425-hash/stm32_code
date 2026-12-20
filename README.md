@@ -1,22 +1,22 @@
 # 工创赛 STM32机器人固件（gongchuang-robot-stm32）
 
-工程包含四轮闭环控制、树莓派v2串口接口、PB14夹爪/PB15云台和ATK-MS901M里程计融合。Keil工程为 [TB6612.uvprojx](MDK-ARM/TB6612.uvprojx)。
+工程包含四轮闭环控制、树莓派 v3 串口接口、PB14 夹爪（PTK7462，333 Hz）、PB10 垂直云台（50 Hz）、PB11 旋臂（PM25S）和 ATK-MS901M 里程计融合。Keil 工程见 [TB6612.uvprojx](MDK-ARM/TB6612.uvprojx)。
 
-先读[当前状态与下一步](当前状态与下一步.md)，再按[测试记录索引](tests/README.md)查看证据。2026-11-01阶段统一调参并整理应用架构，包含4路拨码输入和PE8默认关闭输出，完整C主机回归及编译通过，尚未烧录；此前接收恢复修复版已有烧录证据。PC模拟树莓派通信和舵机寄存器检查通过，真实树莓派复测、云台实际动作与IMU实物零漂仍待验证。
+先读[当前状态与下一步](当前状态与下一步.md)，再按[测试记录索引](tests/README.md)查看证据。2026-12-10 连接板的拨码输入为 PB2、PE8、PE10、PE12，闭合接地。PE14 为电磁铁控制，默认输出低。
 
-当前11-02 RX恢复修复版与验证边界见[通信问题复盘](通信问题复盘_20261102.md)。本轮通信分项测试通过，但IOC拨码检查失败，且PC回帧仍为0；先前11-01的全量通过仅属于当时版本。项目备份名称：`gongchuang-robot-stm32`。
+2026-11-02 的 RX 恢复修复与当时的测试边界见[通信问题复盘](通信问题复盘_20261102.md)。项目备份名称为 `gongchuang-robot-stm32`。
 
 ## 使用入口
 
-应用参数现在统一在 [app_config.h](Core/Inc/app_config.h)：PI、编码器/里程计、双舵机脉宽、IMU融合、保护、通信和调度参数。调参和模块职责见[参数配置与架构说明](参数配置与架构说明.md)。本轮重构已通过主机回归及Keil只编译，未烧录。
+应用参数统一在 [app_config.h](Core/Inc/app_config.h)，包括 PI、编码器/里程计、舵机脉宽、IMU 融合、保护、通信和调度。调参和模块职责见[参数配置与架构说明](参数配置与架构说明.md)。
 
 | 任务 | 入口 |
 | --- | --- |
 | 树莓派接线与字节协议 | [树莓派串口协议](树莓派串口协议.md)：USART1 PA9/PA10，921600/8N1 |
-| 夹爪开闭、云台俯仰 | [调试说明](夹爪与云台调试说明.md)；四项脉宽集中在 [app_config.h](Core/Inc/app_config.h) |
+| 夹爪开闭、云台俯仰、旋臂升降 | [调试说明](夹爪与云台调试说明.md)；六项脉宽集中在 [app_config.h](Core/Inc/app_config.h) |
 | IMU接线与零漂调参 | [ATK-MS901M说明](ATK_MS901M零漂优化说明.md)；参数在 [app_config.h](Core/Inc/app_config.h) |
 | 电机接线与轮位 | [四路驱动接线](四路驱动接线.md)；最新极性以当前状态及源码为准 |
-| 拨码输入与主控供电滤波 | [原理图检查及引脚配置](引脚配置与供电滤波检查_20261101.md)；原始读取GPIO_ReadDipSwitches，供电电容为设计建议 |
+| 连接板、拨码和电磁铁 | [2026-12-10 接线与电平](引脚配置与供电滤波检查_20261101.md#2026-12-10-当前连接板)。`GPIO_ReadDipSwitches()` 以 ON 为逻辑 1。 |
 | 主机回归 | [tests/run_tests.ps1](tests/run_tests.ps1)；运行方式见测试索引 |
 | 最新固件与符号 | [HEX](MDK-ARM/TB6612/TB6612.hex)；匹配HEX/AXF/MAP在[固件包](tests/communication_review_20261102/firmware_3c6d6419.zip)，解压后使用 |
 | 历史追溯与清理 | [archive/README.md](archive/README.md) |

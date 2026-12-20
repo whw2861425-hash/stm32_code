@@ -1,16 +1,4 @@
-"""Prove the servo pins physically toggle, straight from the wire command.
-
-The gimbal servo did not move on the bench while the firmware was writing
-TIM12_CH2 (PB15).  This tool separates "MCU output" from "servo/wiring": it
-drives the servo over USART1 exactly like the Pi would, then samples
-GPIOB->IDR together with TIM12->CNT over SWD.  Because the timer counts
-microseconds, the expected pin level follows from CNT: high while
-CNT < pulse, low afterwards.  Samples within +-300 us of the compare value
-and near the frame wrap are skipped, so a mismatch is a real output fault
-and not sampling skew.
-
-PB14 = TIM12_CH1 (gripper), PB15 = TIM12_CH2 (gimbal).
-"""
+"""Sample PB14 (TIM12_CH1) and PB10 (TIM2_CH3) GPIO levels over SWD."""
 from pathlib import Path
 import argparse
 import json
@@ -27,9 +15,9 @@ from rpi_link_drive import StateParser, motion_frame, PROTO_STOP, PERIOD_S  # no
 
 TIM12_CNT = 0x40001824
 TIM12_CCR1 = 0x40001834
-TIM12_CCR2 = 0x40001838
+TIM2_CCR3 = 0x4000003C
 GPIOB_IDR = 0x58020410
-PINS = {'PB14': 14, 'PB15': 15}
+PINS = {'PB14': 14, 'PB10': 10}
 SKIP_US = 300
 WRAP_US = 19900
 
@@ -72,7 +60,7 @@ def sample_pin(target, pin, pulse_us, samples=1500):
     ratio = high / (high + low) if high + low else 0.0
     return {'pin': pin, 'pulse_us': pulse_us, 'high': high, 'low': low,
             'high_fraction': round(ratio, 4),
-            'expected_fraction': round(pulse_us / 20000.0, 4),
+            'expected_fraction': round(pulse_us / (3003.0 if pin == 'PB14' else 20000.0), 4),
             'samples': samples}
 
 
@@ -94,21 +82,21 @@ def main():
             ser.rts = False
             time.sleep(0.2)
             seq = 0
-            for servo, pin in ((1, 'PB15'), (2, 'PB15'), (1, 'PB14'), (2, 'PB14')):
-                # servo=1 -> channel 1 (PB15) 1500us, servo=2 -> PB15 1000us;
-                # mech=1 -> PB14 1000us, mech=2 -> PB14 1450us
+            for servo, pin in ((1, 'PB10'), (2, 'PB10'), (1, 'PB14'), (2, 'PB14')):
+                # servo=1 -> channel 1 (PB10) 1300us, servo=2 -> PB10 1700us;
+                # mech=1 closes PB14 (1550us), mech=2 opens it (1450us).
                 end = time.time() + 1.2
                 while time.time() < end:
                     ser.write(motion_frame(seq, PROTO_STOP, 0, 0, 0,
-                                           servo=servo if pin == 'PB15' else 0,
+                                           servo=servo if pin == 'PB10' else 0,
                                            mech=servo if pin == 'PB14' else 0))
                     parser.feed(ser.read(4096), time.time())
                     seq += 1
                     time.sleep(PERIOD_S)
-                ccr = target.read32(TIM12_CCR1 if pin == 'PB14' else TIM12_CCR2)
+                ccr = target.read32(TIM12_CCR1 if pin == 'PB14' else TIM2_CCR3)
                 rows.append(sample_pin(target, pin, ccr))
                 rows[-1]['ccr'] = ccr
-                rows[-1]['channel'] = 1 if pin == 'PB15' else 0
+                rows[-1]['channel'] = 1 if pin == 'PB10' else 0
     finally:
         try:
             session.close()
@@ -127,7 +115,7 @@ def main():
     if failed:
         print('VERDICT: pin did not follow the compare value: ' + json.dumps(failed))
         return 1
-    print('VERDICT: PB14 and PB15 both pulse with the commanded widths')
+    print('VERDICT: PB14 and PB10 both pulse with the commanded widths')
     return 0
 
 

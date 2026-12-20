@@ -95,6 +95,16 @@ static void query_ranges(uint32_t now)
     ++g_imu_tx_errors;
   }
 }
+static uint32_t attitude_age(const MS901MSample *sample, uint32_t now)
+{
+  uint32_t age = (sample->valid_mask & MS901M_ANGLE) ? now - sample->angle_ms : UINT32_MAX;
+  if (sample->valid_mask & MS901M_QUATERNION) {
+    uint32_t quat_age = now - sample->quaternion_ms;
+    if (quat_age <= IMU_QUAT_MAX_AGE_MS && quat_age < age)
+      age = quat_age;
+  }
+  return age;
+}
 void IMU_Process(void)
 {
   if (!IMU_ENABLE)
@@ -148,7 +158,7 @@ void IMU_Process(void)
     seen_epoch = epoch;
   }
   __set_PRIMASK(key);
-  if (g_imu_online && (uint32_t)(now - g_ms901m_parser.sample.angle_ms) > IMU_STALE_MS)
+  if (g_imu_online && attitude_age(&g_ms901m_parser.sample, now) > IMU_STALE_MS)
     MS901M_ResetStream(&g_ms901m_parser);
   query_ranges(now);
   key = __get_PRIMASK();
@@ -160,9 +170,7 @@ void IMU_Process(void)
     seen_epoch = epoch;
   }
   g_imu_sample = g_ms901m_parser.sample;
-  g_imu_sample_age_ms = (g_imu_sample.valid_mask & MS901M_ANGLE)
-                            ? (uint32_t)(HAL_GetTick() - g_imu_sample.angle_ms)
-                            : UINT32_MAX;
+  g_imu_sample_age_ms = attitude_age(&g_ms901m_parser.sample, now);
   g_imu_online = (uint8_t)(g_imu_sample_age_ms <= IMU_STALE_MS);
   g_imu_detected_baud = g_imu_online ? IMU_BAUDRATE : 0;
   __set_PRIMASK(key);

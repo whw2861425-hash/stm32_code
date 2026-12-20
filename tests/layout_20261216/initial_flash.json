@@ -1,0 +1,158 @@
+{
+  "sha": "55680f17c70b294121e1d45f2cd6a098261f45ddf55b62329acb8f2ae0e62d86",
+  "probe": "002700543400000B56315933",
+  "port": "COM16",
+  "date": "2026-12-16 18:41:19.323941",
+  "id": "0x20036450",
+  "verified": 110456,
+  "pre": {
+    "time_ms": 2985,
+    "mode": 0,
+    "faults": 0,
+    "fault_channels": 0,
+    "tim5_ccr": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "voltage_v": 11.317,
+    "tuning_state": 0,
+    "tuning_result": 0,
+    "wheels": [
+      {
+        "wheel": "A_FL",
+        "total_count": 0,
+        "target_rpm": 0.0,
+        "ramp_rpm": 0.0,
+        "raw_rpm": 0.0,
+        "filtered_rpm": 0.0,
+        "control_rpm": 0.0,
+        "pwm_permille": 0
+      },
+      {
+        "wheel": "B_RL",
+        "total_count": 0,
+        "target_rpm": 0.0,
+        "ramp_rpm": 0.0,
+        "raw_rpm": 0.0,
+        "filtered_rpm": 0.0,
+        "control_rpm": 0.0,
+        "pwm_permille": 0
+      },
+      {
+        "wheel": "C_RR",
+        "total_count": 0,
+        "target_rpm": 0.0,
+        "ramp_rpm": 0.0,
+        "raw_rpm": 0.0,
+        "filtered_rpm": 0.0,
+        "control_rpm": 0.0,
+        "pwm_permille": 0
+      },
+      {
+        "wheel": "D_FR",
+        "total_count": 0,
+        "target_rpm": 0.0,
+        "ramp_rpm": 0.0,
+        "raw_rpm": 0.0,
+        "filtered_rpm": 0.0,
+        "control_rpm": 0.0,
+        "pwm_permille": 0
+      }
+    ]
+  },
+  "imu": {
+    "ms": 2990,
+    "acc": [
+      0.9423828125,
+      0.0013427734375,
+      0.2498779296875
+    ],
+    "gx": 0.0,
+    "yaw": 0.019041735109784855,
+    "rate": 0.0,
+    "flags": 457,
+    "age": 0,
+    "mask": 31,
+    "seq": 573,
+    "errors": 1
+  },
+  "accepted": 8,
+  "online": 1,
+  "trips": 1,
+  "offline": true,
+  "frames": 193,
+  "crc": 0,
+  "length": 0,
+  "final": {
+    "time_ms": 3867,
+    "mode": 0,
+    "faults": 0,
+    "fault_channels": 0,
+    "tim5_ccr": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "voltage_v": 11.321,
+    "tuning_state": 3,
+    "tuning_result": 0,
+    "wheels": [
+      {
+        "wheel": "A_FL",
+        "total_count": 0,
+        "target_rpm": 0.0,
+        "ramp_rpm": 0.0,
+        "raw_rpm": 0.0,
+        "filtered_rpm": 0.0,
+        "control_rpm": 0.0,
+        "pwm_permille": 0
+      },
+      {
+        "wheel": "B_RL",
+        "total_count": 0,
+        "target_rpm": 0.0,
+        "ramp_rpm": 0.0,
+        "raw_rpm": 0.0,
+        "filtered_rpm": 0.0,
+        "control_rpm": 0.0,
+        "pwm_permille": 0
+      },
+      {
+        "wheel": "C_RR",
+        "total_count": 0,
+        "target_rpm": 0.0,
+        "ramp_rpm": 0.0,
+        "raw_rpm": 0.0,
+        "filtered_rpm": 0.0,
+        "control_rpm": 0.0,
+        "pwm_permille": 0
+      },
+      {
+        "wheel": "D_FR",
+        "total_count": 0,
+        "target_rpm": 0.0,
+        "ramp_rpm": 0.0,
+        "raw_rpm": 0.0,
+        "filtered_rpm": 0.0,
+        "control_rpm": 0.0,
+        "pwm_permille": 0
+      }
+    ]
+  },
+  "last": {
+    "t": 3.859999999998763,
+    "seq": 192,
+    "x_mm": 0,
+    "y_mm": 0,
+    "yaw_cdeg": 2,
+    "v_y_mm_s": 0,
+    "v_x_mm_s": 0,
+    "omega_mrad_s": 0,
+    "voltage_mv": 11319,
+    "stamp_ms": 3851,
+    "servo_cdeg": 32767
+  }
+}

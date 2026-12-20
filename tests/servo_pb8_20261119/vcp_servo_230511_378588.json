@@ -1,0 +1,13 @@
+{
+  "time": "2026-11-19T23:05:11.378588+08:00",
+  "pin": "PB8 / TIM16_CH1",
+  "baud": 921600,
+  "passed": false,
+  "phases": [],
+  "wheel_command": "STOP for all packets",
+  "port": "COM3",
+  "error": "RuntimeError: Lost CRC-valid STM32 v3 state frames",
+  "legacy_state_frames": 0,
+  "navigation_state_frames": 26,
+  "crc_errors": 0
+}

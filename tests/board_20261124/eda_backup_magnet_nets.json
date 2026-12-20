@@ -1,0 +1,30 @@
+{
+  "source": "C:\\Users\\whw\\Desktop\\工创赛\\驱动连接板\\驱动连接板_绘图前备份_backup\\驱动连接板_绘图前备份_2026-11-22-16-25.epro2",
+  "source_sha256": "0072096cb5e72519126f4be8f1a6bf625fa514e31d6fa53efc7fee09b16fc6db",
+  "mode": "offline saved PCB export, read-only",
+  "verified_pad_nets": {
+    "P2.20": "PE8",
+    "R1.1": "PE8",
+    "R1.2": "$1N242",
+    "Q2.1": "$1N242",
+    "R2.1": "$1N242",
+    "Q2.2": "GND",
+    "R2.2": "GND",
+    "Q2.3": "$1N244",
+    "H10.2": "$1N244",
+    "D1.2": "$1N244",
+    "H10.1": "12v",
+    "D1.1": "12v",
+    "U1.2": "12v",
+    "U1.1": "GND",
+    "P2.11": "PB11",
+    "H14.1": "PB11"
+  },
+  "line_and_via_counts": {
+    "12v": 6,
+    "PE8": 2,
+    "$1N242": 4,
+    "$1N244": 3,
+    "PB11": 8
+  }
+}

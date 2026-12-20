@@ -1,0 +1,241 @@
+{
+  "time": "2026-11-26T08:58:08.779133+08:00",
+  "port": "COM16",
+  "baud": 921600,
+  "device_identity": "USB VID:PID=0483:374B SER=002700543400000B56315933 LOCATION=1-3:x.2",
+  "hex_sha256": "f6207bbceb1bcc722a8d4dc4a6c7deabaca942a664f247b7cef3fc2fc1dc834f",
+  "reset_for_static_followup": true,
+  "halted_when_serial_opened": true,
+  "dips": {
+    "expected": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      4,
+      0,
+      8,
+      0
+    ],
+    "observed": [
+      {
+        "seconds": 0.141,
+        "mask": 0
+      },
+      {
+        "seconds": 17.719,
+        "mask": 1
+      },
+      {
+        "seconds": 22.094,
+        "mask": 0
+      },
+      {
+        "seconds": 23.688,
+        "mask": 2
+      },
+      {
+        "seconds": 23.875,
+        "mask": 0
+      },
+      {
+        "seconds": 33.625,
+        "mask": 2
+      },
+      {
+        "seconds": 38.922,
+        "mask": 0
+      },
+      {
+        "seconds": 42.219,
+        "mask": 4
+      },
+      {
+        "seconds": 45.922,
+        "mask": 0
+      },
+      {
+        "seconds": 48.61,
+        "mask": 8
+      },
+      {
+        "seconds": 54.657,
+        "mask": 0
+      }
+    ],
+    "matched": 9,
+    "gpio": {
+      "dip_modes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "dip_pulls": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "dip_mask": 0,
+      "pe8_mode": 1,
+      "pe8_idr": 0,
+      "pe8_odr": 0
+    },
+    "pass_": true
+  },
+  "before_static": {
+    "ticks": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rpm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pwm": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "faults": 0,
+    "motor_mode": 0,
+    "link_mode": 0,
+    "mcu_ms": 55975,
+    "ccr": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "watchdog": {
+    "first_stop_observed_after_heartbeat_ms": [
+      253
+    ],
+    "trip_delta": 1,
+    "stop": {
+      "ticks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pwm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "faults": 0,
+      "motor_mode": 0,
+      "link_mode": 0,
+      "mcu_ms": 56666,
+      "ccr": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "navigation_arm": {
+    "seq": 102,
+    "x_mm": 0,
+    "y_mm": 0,
+    "yaw_cdeg": 500,
+    "v_y": 0,
+    "v_x": 0,
+    "omega": 0,
+    "voltage_mv": 12712,
+    "session": 638658049,
+    "epoch": 0,
+    "stamp": 58370,
+    "odom_flags": 457,
+    "faults": 0,
+    "status": 3,
+    "mode": 0
+  },
+  "navigation_release": {
+    "seq": 108,
+    "x_mm": 0,
+    "y_mm": 0,
+    "yaw_cdeg": 500,
+    "v_y": 0,
+    "v_x": 0,
+    "omega": 0,
+    "voltage_mv": 12716,
+    "session": 0,
+    "epoch": 0,
+    "stamp": 58490,
+    "odom_flags": 457,
+    "faults": 0,
+    "status": 3,
+    "mode": 0
+  },
+  "final_stop": {
+    "ticks": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rpm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pwm": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "faults": 0,
+    "motor_mode": 0,
+    "link_mode": 0,
+    "mcu_ms": 59053,
+    "ccr": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "final_gpio": {
+    "dip_modes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "dip_pulls": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "dip_mask": 0,
+    "pe8_mode": 1,
+    "pe8_idr": 0,
+    "pe8_odr": 0
+  },
+  "frames_received": {
+    "17": 2859,
+    "19": 91
+  },
+  "invalid_frames": 0
+}

@@ -74,5 +74,13 @@ int main(void)
   IMU_Process();assert(g_imu_sample.angle_seq==sequence+2U && g_imu_sample.angle_ms==4530);
   assert(!uart_mock_mask);
   puts("IMUUART PASS 07 bounded multi-pass draining preserves receive order and packet timestamps");
+  const uint8_t quat[]={0x55,0x55,2,8,0xFF,0x7F,0,0,0,0,0,0,0x32};
+  uart_mock_time=4530+IMU_STALE_MS+1U;
+  version=g_imu_sample.epoch;
+  for(unsigned i=0;i<sizeof quat;++i)put(&huart3,quat[i]);
+  IMU_Process();assert(g_imu_online && g_imu_sample_age_ms==0 && g_imu_sample.epoch==version);
+  uart_mock_time+=IMU_QUAT_MAX_AGE_MS+1U;IMU_Process();
+  assert(!g_imu_online && g_imu_sample.epoch!=version);
+  puts("IMUUART PASS 08 fresh quaternion alone keeps the link online until it goes stale");
   return 0;
 }

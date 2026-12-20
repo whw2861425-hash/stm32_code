@@ -1,0 +1,228 @@
+{
+  "time": "2026-11-24T22:19:20.845480+08:00",
+  "probe": "002700543400000B56315933",
+  "port": "COM16",
+  "bench": {
+    "hex_sha256": "7345fcc6ff357e50edbf3f383df2a2586403f62e70873ba052781e19db22b195",
+    "flash": {
+      "success": true,
+      "message": "programmed",
+      "halted": true,
+      "probe_id": "002700543400000B56315933",
+      "target_name": "stm32h743xx"
+    },
+    "flash_verified_bytes": 116064,
+    "uart_stop": {
+      "frames": 35,
+      "crc_errors": 0,
+      "last": {
+        "x": 0.0,
+        "y": 0.0,
+        "yaw": -0.0027925268031909274,
+        "forward_mm_s": 0,
+        "right_mm_s": 0,
+        "omega": -0.016,
+        "voltage_mv": 12715,
+        "session": 0,
+        "epoch": 0,
+        "stamp": 730,
+        "odom_flags": 2945,
+        "faults": 0,
+        "status": 0,
+        "mode": 0
+      }
+    },
+    "idle": {
+      "pe8_mode": 1,
+      "pe8_levels_idr_odr": [
+        0,
+        0
+      ],
+      "wheel_pwm": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "magnet": {
+    "mcu_on_ms": 61402,
+    "mcu_off_ms": 61502,
+    "pulse_ms": 100,
+    "passed": true,
+    "samples": [
+      {
+        "elapsed_ms": 0.0,
+        "idr_odr": [
+          1,
+          1
+        ],
+        "state": 1
+      },
+      {
+        "elapsed_ms": 15.0,
+        "idr_odr": [
+          1,
+          1
+        ],
+        "state": 1
+      },
+      {
+        "elapsed_ms": 31.0,
+        "idr_odr": [
+          1,
+          1
+        ],
+        "state": 1
+      },
+      {
+        "elapsed_ms": 31.0,
+        "idr_odr": [
+          1,
+          1
+        ],
+        "state": 1
+      },
+      {
+        "elapsed_ms": 47.0,
+        "idr_odr": [
+          1,
+          1
+        ],
+        "state": 1
+      },
+      {
+        "elapsed_ms": 47.0,
+        "idr_odr": [
+          1,
+          1
+        ],
+        "state": 1
+      },
+      {
+        "elapsed_ms": 62.0,
+        "idr_odr": [
+          1,
+          1
+        ],
+        "state": 1
+      },
+      {
+        "elapsed_ms": 62.0,
+        "idr_odr": [
+          1,
+          1
+        ],
+        "state": 1
+      },
+      {
+        "elapsed_ms": 78.0,
+        "idr_odr": [
+          1,
+          1
+        ],
+        "state": 1
+      },
+      {
+        "elapsed_ms": 78.0,
+        "idr_odr": [
+          1,
+          1
+        ],
+        "state": 1
+      },
+      {
+        "elapsed_ms": 94.0,
+        "idr_odr": [
+          1,
+          1
+        ],
+        "state": 1
+      },
+      {
+        "elapsed_ms": 94.0,
+        "idr_odr": [
+          1,
+          1
+        ],
+        "state": 1
+      },
+      {
+        "elapsed_ms": 109.0,
+        "idr_odr": [
+          1,
+          0
+        ],
+        "state": 2
+      },
+      {
+        "elapsed_ms": 109.0,
+        "idr_odr": [
+          0,
+          0
+        ],
+        "state": 2
+      }
+    ],
+    "final_wheel_pwm": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "prod": {
+    "hex_sha256": "f6207bbceb1bcc722a8d4dc4a6c7deabaca942a664f247b7cef3fc2fc1dc834f",
+    "flash": {
+      "success": true,
+      "message": "programmed",
+      "halted": true,
+      "probe_id": "002700543400000B56315933",
+      "target_name": "stm32h743xx"
+    },
+    "flash_verified_bytes": 116000,
+    "uart_stop": {
+      "frames": 36,
+      "crc_errors": 0,
+      "last": {
+        "x": 0.0,
+        "y": 0.0,
+        "yaw": -0.0317649923862968,
+        "forward_mm_s": 0,
+        "right_mm_s": 0,
+        "omega": -0.091,
+        "voltage_mv": 12712,
+        "session": 0,
+        "epoch": 0,
+        "stamp": 730,
+        "odom_flags": 385,
+        "faults": 0,
+        "status": 0,
+        "mode": 0
+      }
+    },
+    "idle": {
+      "pe8_mode": 1,
+      "pe8_levels_idr_odr": [
+        0,
+        0
+      ],
+      "wheel_pwm": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "pb11": {
+      "mode": 2,
+      "af": 1,
+      "psc": 199,
+      "arr": 19999,
+      "ccer": 4096,
+      "ccr4": 500
+    }
+  },
+  "production_verified": true
+}

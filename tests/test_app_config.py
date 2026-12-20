@@ -57,7 +57,7 @@ int main(void) {
   MotorControl_Init(&control, counts);
   assert(control.config[0].kp == 321.0f && control.config[3].ki == 123.0f);
   assert(control.config[2].slew_rpm_s == 456.0f && control.config[1].output_limit == 600);
-  counts[1] = 6;
+  counts[1] = (uint16_t)(6 * MOTOR_ENCODER_SIGN_B);
   MotorControl_Tick(&control, counts);
   assert(fabsf(control.feedback.motor[1].raw_rpm - 60.0f) < 0.001f);
   assert(fabsf(control.feedback.motor[1].raw_mps - 0.314159265f) < 0.00001f);
@@ -71,9 +71,9 @@ int main(void) {
   assert(fabs(odom.pose.x_m - 0.314159265) < 0.00001 && fabs(odom.pose.y_m) < 1e-8);
   snapshot.time_ms = 20;
   snapshot.motor[0].total_count -= 600;
-  snapshot.motor[1].total_count += 600;
+  snapshot.motor[1].total_count -= 600;
   snapshot.motor[2].total_count += 600;
-  snapshot.motor[3].total_count -= 600;
+  snapshot.motor[3].total_count += 600;
   assert(Chassis_OdometryUpdate(&odom, &snapshot) == CHASSIS_OK);
   assert(fabs(odom.pose.yaw_rad - 0.0314159265 / 0.35) < 0.00001);
   assert(MotorFeedback_IsStopped(&snapshot, 0.5f));
@@ -113,7 +113,7 @@ int main(void) {
             uart = (folder / "Core/Src/usart.c").read_text(encoding="utf-8")
             for num, init_kind, period in ((5, "PWM", "MOTOR_PWM_PERIOD"),
                     (6, "Base", "MOTOR_CONTROL_TIMER_PERIOD"),
-                    (12, "PWM", "SERVO_FRAME_US - 1U"), (16, "Base", "SERVO_FRAME_US - 1U")):
+                    (12, "PWM", "GRIPPER_FRAME_US - 1U"), (2, "Base", "SERVO_FRAME_US - 1U")):
                 self.assertRegex(tim, rf"htim{num}.Init.Period = {re.escape(period)};\s*/\* USER CODE END TIM{num}_AppConfig \*/\s*if \(HAL_TIM_{init_kind}_Init")
             for num, baud in ((1, "UART1_BAUDRATE"), (2, "UART2_BAUDRATE"), (3, "IMU_BAUDRATE")):
                 self.assertIn(f"huart{num}.Init.BaudRate = {baud};", uart)

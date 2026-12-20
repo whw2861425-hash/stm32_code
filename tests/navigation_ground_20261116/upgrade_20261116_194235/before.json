@@ -1,0 +1,101 @@
+{
+  "capture_available": false,
+  "control": {
+    "dist_m": 0.471,
+    "heading_err_deg": 1.1,
+    "lookahead_m": 0.22,
+    "omega_mrad_s": 0,
+    "right_mm_s": 0,
+    "v_mm_s": 0
+  },
+  "control_active": true,
+  "index": 0,
+  "message": "任务已载入，可以开始巡航",
+  "motion": {
+    "arrive_radius_m": 0.02,
+    "mode": "continuous",
+    "speed_mm_s": 180,
+    "sweep": false,
+    "sweep_count": 0,
+    "sweep_step_deg": 30
+  },
+  "passed": 0,
+  "phase": "idle",
+  "pose": {
+    "odom_flags": 449,
+    "omega": -0.009,
+    "reference_yaw": 1.5707963267948966,
+    "speed_mm_s": 0.0,
+    "stamp": 1383070,
+    "x": 0.7291485542706387,
+    "y": 0.49082317162603206,
+    "yaw": 0.36948620264719967
+  },
+  "pose_age_ms": 14,
+  "pose_valid": true,
+  "sent": 35501,
+  "serial_navigation": {
+    "anchor_pending": false,
+    "anchor_ready": true,
+    "anchor_yaw_deg": 90.0,
+    "can_anchor": false,
+    "connected": true,
+    "crc_errors": 0,
+    "faults": 0,
+    "gyro_yaw_mrad_s": -9,
+    "imu_flags": 449,
+    "reason": "地图起点与车头已确认"
+  },
+  "shot": {
+    "count": 0,
+    "dir": "",
+    "enabled": false,
+    "interval_m": 1.0,
+    "odometer_m": 0.0
+  },
+  "state": "loaded",
+  "target": {
+    "cam": "up",
+    "claw": "open",
+    "gimbal": 90,
+    "x": 0.3,
+    "y": 0.3
+  },
+  "target_addr": "COM3:921600",
+  "track": {
+    "count": 82,
+    "errors": 0,
+    "session": "20261116_192111_815853"
+  },
+  "udp_errors": 0,
+  "waypoints": [
+    {
+      "cam": "up",
+      "claw": "open",
+      "gimbal": 90,
+      "x": 0.3,
+      "y": 0.3
+    },
+    {
+      "cam": "up",
+      "claw": "open",
+      "gimbal": 90,
+      "x": 0.6,
+      "y": 0.3
+    },
+    {
+      "cam": "up",
+      "claw": "open",
+      "gimbal": 90,
+      "x": 0.6,
+      "y": 0.6
+    },
+    {
+      "cam": null,
+      "claw": null,
+      "gimbal": null,
+      "x": 1.2,
+      "y": 0.6
+    }
+  ]
+}

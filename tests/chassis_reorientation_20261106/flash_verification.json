@@ -1,0 +1,61 @@
+{
+  "port": "COM3",
+  "baud": 115200,
+  "hex_sha256": "4bf561d6041c25afb856075a5ad56ea6434366fc51d72dc8e2dddcf31daabc7a",
+  "axf_sha256": "c5e7cdaf3167c0dfd8b94586de6be0b94dee9e496b6779c4bd77a156e5fb0271",
+  "wheel_order": [
+    "FR",
+    "FL",
+    "RL",
+    "RR"
+  ],
+  "expected_encoder_sign": [
+    1,
+    -1,
+    -1,
+    1
+  ],
+  "flash": {
+    "success": true,
+    "message": "programmed",
+    "halted": true,
+    "probe_id": "005300515000000556305941",
+    "target_name": "stm32h743xx"
+  },
+  "verified_flash_bytes": 109504,
+  "halted_when_serial_opened": true,
+  "csv_records": 50,
+  "final": {
+    "faults": 0,
+    "mode": 0,
+    "pwm": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "target_rpm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "active_encoder_sign": [
+    1,
+    -1,
+    -1,
+    1
+  ],
+  "imu": {
+    "accel_g": [
+      0.9696044921875,
+      0.015625,
+      -0.1072998046875
+    ],
+    "mask": 7,
+    "angle_seq": 596
+  },
+  "firmware_pass_token": true,
+  "completed": true
+}

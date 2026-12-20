@@ -1,0 +1,35 @@
+PASS: wrap_pi(0)
+PASS: wrap_pi(350 deg) == -10 deg
+PASS: wrap_pi(-350 deg) == +10 deg
+PASS: wrap_pi(NaN) == 0
+PASS: displaced boot feedback selects the fixed calibration
+PASS: multi-turn boot selects the nearest equivalent fixed calibration
+PASS: negative-turn boot selects the equivalent fixed calibration
+PASS: boot auto-home ramps from the feedback position to the fixed calibration
+PASS: integral stays zero during slew (integral separation)
+PASS: active step outputs configured Kp/Kd
+PASS: calibration position (150 deg) reports signed 0 deg
+PASS: nonfinite position reports unknown
+PASS: wire targets 300, 0, 150 and 255 reach and report signed +150, -150, 0 and +105 deg
+PASS: out-of-range targets (-20, 350) clamp to 0 (-150 deg) and 300 (+150 deg)
+PASS: returning to 150 (0 deg) after disarm uses the fixed calibration
+PASS: PID hold pulls disturbed plant error into <= 0.03 deg deadband
+PASS: PID integrator matches steady disturbance torque (~+0.03 N*m)
+PASS: deadband freezes integrator without hunting
+PASS: stale feedback does not wind up integrator
+PASS: anti-windup clamps integral torque at +S288_I_TOR_MAX (0.08 N*m)
+PASS: target change zeroes integrator
+PASS: disarm zeroes torque/gains and tracks current position
+PASS: normal 71..82 C operating temperature does not latch fault
+PASS: single-sample overtemp glitch is debounced
+PASS: sustained overtemp (>82 C) latches fault
+PASS: temperature inside hysteresis band stays latched
+PASS: overtemp auto-recovers after continuous cooldown below hysteresis limit
+PASS: persistent hardware MError stays latched
+PASS: a second healthy reply after a one-second gap cannot clear MError
+PASS: one dropped reply interrupts cooldown without disarming
+PASS: cleared transient MError auto-recovers after cooldown
+PASS: feedback expires across tick wrap
+PASS: stale feedback disables gains and clears motion and torque
+PASS: resume from measured position
+ALL S288 HOST TESTS PASSED

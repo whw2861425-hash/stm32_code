@@ -1,4 +1,4 @@
-"""Attended ground test of protocol v2 on the current firmware."""
+"""Attended ground test of protocol v3 on the current firmware."""
 
 import argparse
 import hashlib
@@ -32,7 +32,7 @@ PLAN = (
     ('right', 60, 0, 0, 1.15, (-1, 1, -1, 1)),
     ('left', -60, 0, 0, 1.15, (1, -1, 1, -1)),
     ('forward', 0, 60, 0, 0.85, (1, 1, 1, 1)),
-    ('ccw', 0, 0, 280, 0.85, (-1, 1, 1, -1)),
+    ('ccw', 0, 0, 280, 0.85, (1, -1, -1, 1)),
 )
 REPEAT_PLAN = (
     ('right', 60, 0, 0, 1.15, (-1, 1, -1, 1)),
@@ -43,8 +43,8 @@ REPEAT_PLAN = (
 REPAIR_PLAN = REPEAT_PLAN + (
     ('forward', 0, 60, 0, 0.85, (1, 1, 1, 1)),
     ('reverse', 0, -60, 0, 0.85, (-1, -1, -1, -1)),
-    ('ccw', 0, 0, 280, 0.85, (-1, 1, 1, -1)),
-    ('cw', 0, 0, -280, 0.85, (1, -1, -1, 1)),
+    ('ccw', 0, 0, 280, 0.85, (1, -1, -1, 1)),
+    ('cw', 0, 0, -280, 0.85, (-1, 1, 1, -1)),
 )
 
 
@@ -149,8 +149,9 @@ class Bench:
             (1, 'gimbal_state', 'gimbal', EXPECTED_SERVO),
             (0, 'gripper_state', 'gripper', EXPECTED_MECH),
         ):
-            initial = before[state_name]
-            if initial not in mapping:
+            initial = next((action for action, (_, state) in mapping.items()
+                            if state == before[state_name]), None)
+            if initial is None:
                 raise RuntimeError(f'{label}: initial preset is unknown, cannot restore it')
             other = 3 - initial
             try:
@@ -209,6 +210,7 @@ class Bench:
         row = {
             'phase': label, 't': start, 'motor_read_s': end - start,
             'motor_ms': tick, 'faults': faults, 'fault_channels': channels, 'motor_mode': mode,
+            'rpi_mode': self.read_object('g_rpi_mode', 1)[0],
             'counts': [struct.unpack_from('<q', raw, i + 8)[0] for i in wheel],
             'target_rpm': [struct.unpack_from('<f', raw, i + 16)[0] for i in wheel],
             'ramp_rpm': [struct.unpack_from('<f', raw, i + 20)[0] for i in wheel],
@@ -244,27 +246,31 @@ class Bench:
     def recent_stop(self, label, count, minimum_mv=0):
         states = self.states[-count:]
         return (len(states) == count and self.seconds() - states[-1]['t'] <= 0.15
-                and all(s['phase'] == label and s['mode'] == PROTO_STOP
+                and self.samples[-1]['rpi_mode'] == PROTO_STOP
+                and all(s['phase'] == label
                         and s['voltage_mv'] >= minimum_mv for s in states))
 
-    def verify_stationary_imu(self):
+    def verify_stationary(self, require_imu=False):
         label = 'stationary_imu'
         self.phase(label, 1.0)
         recent = self.samples[-10:]
         if (len(recent) != 10 or not self.recent_stop(label, 10, minimum_mv=8000)
-                or len({row['imu_angle_seq'] for row in recent}) != 10
-                or not all(row['phase'] == label and fresh_imu_heading(row) and not row['faults']
+                or not all(row['phase'] == label and not row['faults']
                            and not row['motor_mode'] and not any(row['pwm']) for row in recent)):
-            raise RuntimeError('Preflight requires fresh fused IMU and fault-free zero-PWM STOP')
+            raise RuntimeError('Preflight requires fault-free zero-PWM STOP')
         reference = recent[0]
-        heading_start = projected_heading(reference)
-        if not all(
-            math.hypot(*row['imu_gyro_deg_s']) <= 3
-            and abs(math.remainder(projected_heading(row) - heading_start, 360)) <= 1
-            and all(abs(a - b) <= 8 for a, b in zip(row['counts'], reference['counts']))
-            for row in recent
-        ):
+        if not all(all(abs(a - b) <= 8 for a, b in zip(row['counts'], reference['counts']))
+                   for row in recent):
             raise RuntimeError('Preflight: chassis moved during STOP')
+        if require_imu:
+            if (len({row['imu_angle_seq'] for row in recent}) != 10 or
+                not all(fresh_imu_heading(row) for row in recent)):
+                raise RuntimeError('Preflight requires fresh fused IMU heading')
+            heading_start = projected_heading(reference)
+            if not all(math.hypot(*row['imu_gyro_deg_s']) <= 3
+                       and abs(math.remainder(projected_heading(row) - heading_start, 360)) <= 1
+                       for row in recent):
+                raise RuntimeError('Preflight: IMU moved during STOP')
 
     def phase(self, label, seconds, vx=0, vy=0, omega=0, expected=None, *, servo=0, mech=0,
               send=True, heading_hold=False, strafe_test=False):
@@ -276,7 +282,8 @@ class Bench:
         speed_window = []
         trim_limit = min(TRIM_CAP_RAD_S, TRIM_WHEEL_FRACTION * abs(vx) / LEVER_MM)
         if strafe_test:
-            heading_start = projected_heading(self.samples[-1])
+            if heading_hold:
+                heading_start = projected_heading(self.samples[-1])
             max_target = (abs(vx) + LEVER_MM * trim_limit) / MM_S_PER_RPM
             count_limit = max(100, 1.25 * max_target)
             window_limit = max(180, 1.5 * max_target)
@@ -295,19 +302,21 @@ class Bench:
                 row = self.sample(label)
                 next_sample = now + 0.050
                 if expected is not None:
+                    saw_nav |= row['rpi_mode'] == PROTO_NAV
                     if row['faults']:
                         raise RuntimeError(f'{label}: latched motor fault {row["faults"]}')
                     if max(map(abs, row['control_rpm'])) > window_limit:
                         raise RuntimeError(f'{label}: short-window encoder speed exceeded {window_limit:.1f} RPM')
                     if strafe_test:
-                        yaw = math.remainder(projected_heading(row) - heading_start, 360)
-                        row['projected_yaw_delta_deg'] = yaw
-                        if not fresh_imu_heading(row):
-                            raise RuntimeError(
-                                f'{label}: invalid IMU heading for fusion '
-                                f'(flags={row["odom_flags"]:#x}, age={row["imu_age_ms"]} ms)')
-                        if not math.isfinite(yaw) or abs(yaw) > 10:
-                            raise RuntimeError(f'{label}: IMU heading deviation exceeded 10 degrees')
+                        if heading_hold:
+                            yaw = math.remainder(projected_heading(row) - heading_start, 360)
+                            row['projected_yaw_delta_deg'] = yaw
+                            if not fresh_imu_heading(row):
+                                raise RuntimeError(
+                                    f'{label}: invalid IMU heading for fusion '
+                                    f'(flags={row["odom_flags"]:#x}, age={row["imu_age_ms"]} ms)')
+                            if not math.isfinite(yaw) or abs(yaw) > 10:
+                                raise RuntimeError(f'{label}: IMU heading deviation exceeded 10 degrees')
                         if max(map(abs, row['pwm'])) >= 500:
                             raise RuntimeError(f'{label}: wheel PWM reached 500 permille')
                     speed_window.append(row)
@@ -326,7 +335,7 @@ class Bench:
                         if heading_hold and vx and not vy and not omega:
                             actual = row['stable_target_rpm'] = self.stable_targets()
                             a, b, c, d = (rpm * MM_S_PER_RPM for rpm in actual)
-                            trim = (-a + b + c - d) / (4 * LEVER_MM)
+                            trim = (a - b - c + d) / (4 * LEVER_MM)
                             if (not all(map(math.isfinite, actual)) or
                                 abs((a + b + c + d) / 4) > 0.5 or
                                 abs((-a + b - c + d) / 4 - vx) > 0.5 or
@@ -337,22 +346,22 @@ class Bench:
                             raise RuntimeError(f'{label}: targets disagree with the transmitted motion frame')
             if self.states and self.states[-1]['phase'] == label:
                 state = self.states[-1]
-                saw_nav |= state['mode'] == PROTO_NAV
                 if expected is not None and (
-                    state['voltage_mv'] < 8000 or abs(state['omega_mrad_s']) > 1300
+                    state['voltage_mv'] < 8000 or
+                    (heading_hold and abs(state['omega_mrad_s']) > 1300)
                 ):
                     raise RuntimeError(f'{label}: motor voltage or yaw rate outside test bounds')
             if expected is not None and now - begin > 0.30 and not saw_nav:
-                raise RuntimeError(f'{label}: no NAV echo')
+                raise RuntimeError(f'{label}: no NAV mode observed over SWD')
             if strafe_test and now - begin > 0.15 and (
                 not self.states or now - self.states[-1]['t'] > 0.15 or
-                self.states[-1]['phase'] != label or self.states[-1]['mode'] != PROTO_NAV
+                self.states[-1]['phase'] != label or self.samples[-1]['rpi_mode'] != PROTO_NAV
             ):
-                raise RuntimeError(f'{label}: NAV status missing or stale')
+                raise RuntimeError(f'{label}: stale state frames or inactive NAV mode')
             time.sleep(0.001)
         self.pump(label)
         if expected is not None and not saw_nav:
-            raise RuntimeError(f'{label}: no NAV echo')
+            raise RuntimeError(f'{label}: no NAV mode observed over SWD')
 
     def stop_only(self):
         for _ in range(12):
@@ -371,7 +380,8 @@ def main():
     parser.add_argument('--verify-repair', action='store_true')
     parser.add_argument('--board-check', action='store_true', help='check new-board I/O, IMU, servos and motion')
     parser.add_argument('--skip-servo', action='store_true', help='omit repeated servo movement during board checks')
-    parser.add_argument('--heading-hold', action='store_true', help='allow bounded yaw trim in pure lateral NAV')
+    parser.add_argument('--heading-hold', action='store_true',
+                        help='test heading-hold firmware and enable IMU motion checks')
     parser.add_argument('--clear-debug-timing', action='store_true',
                         help='clear a known SWD timing latch only while stopped')
     parser.add_argument('--trial-ki', type=int, nargs='+', choices=(370, 550, 740, 925))
@@ -392,7 +402,6 @@ def main():
                 and clearance is not None and math.isfinite(clearance)
                 and abs(speed) * (duration + 0.25) / 1000 + 0.5 <= clearance):
             parser.error('require 100-500 mm/s, 0.5-8 s, and clearance for pulse + 0.25 s + 0.5 m')
-        args.heading_hold = True
     elif args.strafe_seconds is not None or args.clearance_m is not None:
         parser.error('duration and clearance require --strafe-mm-s')
     output = Path(__file__).resolve().parent / args.run
@@ -406,7 +415,9 @@ def main():
                  tuple(direction * sign for sign in (-1, 1, -1, 1))),)
     if args.stop_only:
         plan = ()
-    report = {'plan': plan, 'states': [], 'samples': [], 'commands': []}
+    report = {'plan': plan, 'imu_motion_guard': args.heading_hold,
+              'wheel_order': ['FR', 'FL', 'RL', 'RR'], 'wheel_yaw_sign': -1,
+              'states': [], 'samples': [], 'commands': []}
     if single_strafe:
         report['clearance_m'] = clearance
     bench = None
@@ -470,12 +481,13 @@ def main():
                         idle = bench.samples[-1]
                         report['cleared_attach_timing_fault'] = idle['faults'] == 0
                     if (idle['faults'] or idle['motor_mode'] != 0 or any(idle['pwm']) or
-                        not all(s['mode'] == PROTO_STOP and s['voltage_mv'] >= 8000
+                        idle['rpi_mode'] != PROTO_STOP or
+                        not all(s['voltage_mv'] >= 8000
                                 for s in bench.states[-5:])):
                         raise RuntimeError('Preflight requires fault-free STOP and motor voltage >= 8V')
                     report['rtos_before'] = bench.rtos_stats()
                     if single_strafe or args.stop_only:
-                        bench.verify_stationary_imu()
+                        bench.verify_stationary(require_imu=args.heading_hold)
                     if args.board_check:
                         bench.phase('stationary_imu', 4.0)
                         report['board_after_idle'] = bench.board_counters()
@@ -487,7 +499,7 @@ def main():
                             bench.check_servos()
                     if args.trial_ki:
                         original_configs = list(bench.configs())
-                        if [c[4] for c in original_configs] != [-1, 1, 1, -1]:
+                        if [c[4] for c in original_configs] != [1, -1, -1, 1]:
                             raise RuntimeError('Unexpected active encoder calibration')
                         report['original_configs'] = original_configs
                     for ki in args.trial_ki or (None,):
@@ -515,7 +527,7 @@ def main():
                             if tail['motor_mode'] != 0 or tail['faults'] or any(tail['pwm']):
                                 raise RuntimeError(f'{label}: STOP did not return four wheels to idle')
                             if single_strafe and not bench.recent_stop(label + '_stop', 5):
-                                raise RuntimeError(f'{label}: no fresh STOP confirmation on UART')
+                                raise RuntimeError(f'{label}: STOP or fresh UART telemetry missing')
                             print(f'{label}: targets and STOP verified', flush=True)
                     if args.board_check:
                         before = bench.u32('g_rpi_watchdog_trips')
